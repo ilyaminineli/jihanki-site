@@ -38,6 +38,7 @@
 **Files:**
 - Modify: `scripts/browser-qa.mjs`
 - Modify: `tests/game-archive-connections.test.mjs`
+- Modify: `tests/game-action-map.test.mjs`
 
 **Interfaces:**
 - Consumes: current `world.archiveConnections`, `engine.viewArchiveRecord()`, `engine.connectArchiveRecords()`, the existing `.crt-game-thread-row` CRT structure and canonical archive records.
@@ -47,7 +48,7 @@
 - [x] **Step 2: Add browser assertions before the first preserve action.** The Memory Weave CRT must show two titled relationship propositions, their claim text, canonical endpoint titles, and their limitation text. It must not display the former five-record instruction or a global source counter.
 - [x] **Step 3: Assert independent connection status.** Before opening endpoints, each row is independently labelled `AVAILABLE TO EXPLORE`; after its own endpoint set is opened, it is `READY TO PRESERVE`; after the explicit action, it is `PRESERVED IN NOTEBOOK`. Opening one relationship's endpoints must not ready or preserve the other.
 - [x] **Step 4: Assert the two authored caveats verbatim enough to prevent claim inflation:** the photos do not prove a continuous passage, capture order or route; the field-to-work relation does not prove the bicycle bell is audible in the finished work.
-- [x] **Step 5: Run the focused regression and full QA workflows.** The new CRT assertions are expected to fail against the current renderer because it has only title/status rows and no claim, source or limitation text. The engine invariant should pass against the current engine; it protects the no-auto-confirm boundary.
+- [x] **Step 5: Run the focused regression and full QA workflows.** The old renderer produced the expected desktop/mobile CRT failure; the old action-map resolver also produced the expected single declaration-order failure (287/288 full-suite tests passed). The engine no-auto-confirm invariant passed.
 - [x] **Step 6: Commit the test-first changes** as `test: specify relationship-led Memory Weave presentation`.
 
 **Verification:** GitHub Actions QA baseline and Validate JIHANKI archive workflows must run against the test commit. Record the intended CRT assertion failure; do not proceed if failures come from unrelated syntax or fixture errors.
@@ -57,18 +58,21 @@
 **Files:**
 - Modify: `data/game/world.json`
 - Modify: `js/game/cabinet-host.mjs`
+- Modify: `js/game/action-map.mjs`
+- Modify: `css/crt-game.css`
 - Test: coverage added in Task 1
 
 **Interfaces:**
-- Consumes: the existing `archiveConnections` fields `id`, `title`, `endpointRecordIds`, `response`, `discoveryText` and `truthLayer`; `recordById(id)` for canonical endpoint titles; current snapshot arrays for viewed and confirmed IDs.
-- Produces: richer read-only Memory Weave rows. Engine state and connection/save APIs remain unchanged.
+- Consumes: the existing `archiveConnections` fields `id`, `title`, `endpointRecordIds`, `response`, `discoveryText` and `truthLayer`; `recordById(id)` for canonical endpoint titles; current snapshot arrays and `focusedRecordId`.
+- Produces: richer read-only Memory Weave rows and focused-source-aware round-control routing. Engine state and connection/save APIs remain unchanged.
 
 - [x] **Step 1: Add authored `claimText` and `limitationText` to each of the two existing `world.archiveConnections` records.** Keep `endpointRecordIds`, `discoveryText`, `response`, `truthLayer` and IDs unchanged.
 - [x] **Step 2: Rewrite the Memory Weave scene description and orientation.** Explain that either relationship may be followed first, each has its own source evidence, and the archive remains unchanged. Remove the instruction to open all five records. Retain the same entry, exit and return path.
 - [x] **Step 3: Replace the host's generic status-only rows.** Render each relation as title, authored claim, canonical endpoint titles, authored limitation and an independent status. Resolve endpoint titles through `recordById`; use the stable ID only as a fallback. Apply `escapeHTML` to every rendered value.
+- [x] **Step 3a: Route COMPARE by focused source in `js/game/action-map.mjs`.** Prefer the unconfirmed authored connection containing `focusedRecordId`; when no connection is focused, select an endpoint-ready connection. A focused but incomplete relationship must not silently switch to the other relation. Keep the engine's endpoint check authoritative and add no persistent state.
 - [x] **Step 4: Use connection-specific status language:** `AVAILABLE TO EXPLORE`, `READY TO PRESERVE`, and `PRESERVED IN NOTEBOOK`. Remove `SOURCE RECORDS TO REVIEW` and the global instruction to open source records before connecting. Do not show missing-endpoint names as a global to-do list.
 - [x] **Step 5: Replace each hotspot's enumerated `incompleteText` with a short relationship-specific explanation.** Keep the engine's exact per-connection endpoint gate and existing response/Notebook content.
-- [x] **Step 6: Run the focused engine test and full Node regression suite through CI.** Expected: new renderer assertions pass; existing endpoint-gate, valid-order, save/reload, Notebook provenance and idempotency tests remain green.
+- [x] **Step 6: Run the focused resolver/engine tests and full Node regression suite through CI.** Expected: source-focused COMPARE selects either relationship independently; existing endpoint-gate, valid-order, save/reload, Notebook provenance and idempotency tests remain green.
 - [x] **Step 7: Commit** as `feat: make Memory Weave relationship-led`.
 
 ### Task 3: Reconcile milestone and runtime documentation
@@ -96,10 +100,11 @@
 ## Execution record — 10 December 2026
 
 - **Task 1 complete:** added the no-auto-confirm engine regression and desktop/mobile CRT acceptance coverage. The old renderer produced the expected browser RED on both viewports; the existing engine invariant passed without changing engine code.
-- **Task 2 complete:** added relationship claim/limitation copy, canonical endpoint-title rendering, independent per-relationship state labels, relationship-specific unavailable feedback and readable CRT layout. Preserved the five stable source IDs, two connection IDs and endpoint arrays, compact B1–B8 labels, documentary/interpretive truth layers, explicit COMPARE action, save v1 and Notebook provenance.
+- **Task 2 complete:** added relationship claim/limitation copy, canonical endpoint-title rendering, independent per-relationship state labels, relationship-specific unavailable feedback and readable CRT layout. Extended `js/game/action-map.mjs` so COMPARE resolves against the focused source's own relationship (or an endpoint-ready connection when no relation is focused), allowing either relationship to be preserved first. Preserved the five stable source IDs, two connection IDs and endpoint arrays, compact B1–B8 labels, documentary/interpretive truth layers, explicit COMPARE action, save v1 and Notebook provenance.
+- **Execution ruling:** the original plan omitted `js/game/action-map.mjs`. Self-review found that its `connections[0]` selection blocked the second relationship until the first was confirmed, contradicting the approved independent-order requirement. The plan was extended and the focused-source resolver was updated. Cost if this ruling is wrong: round-control behavior could select a relation unrelated to the visitor's current source.
 - **Compatibility corrections:** retained the established `LINK VIEWS` / `FIELD LINK` short slot labels and the 25 July / 3 August date distinction; retained the existing “two dated captures” relationship wording. Updated the offline-shell version fingerprint without changing its 87 dependency URLs.
 - **Task 3 complete:** runtime map, M16-A05 acceptance text and milestone checkpoint now describe the implemented encounter and distinguish automated acceptance from still-open human/device gates.
-- **Automated evidence:** code-and-browser-test HEAD `7b1ad26509f2a2d9770bb829c3107b92d2a972dd` passed Validate JIHANKI archive [#48416807456](https://github.com/ilyaminineli/jihanki-site/actions/runs/48416807456), including archive/reference integrity, all 287 Node tests, production game/experience validation, document-index, offline-shell, interface and media-manifest checks, and desktop/mobile Chromium. The final documentation commit is checked by its own exact-HEAD workflows.
+- **Automated evidence:** the resolver-focused red commit `828b1ee0eceaffb1a9a324117426a80872fc7379` produced the intended 287/288 result. The resolver fix on `63ce0c447aa26c0f356e227006c7b1955c726ddd` passed QA baseline with 288/288. The field-first browser route on `cf8d2f5caead9c507e72b8630e1b9d0583f34851` passed desktop/mobile Chromium; the archive job's only failure there was the stale generated offline-shell fingerprint, regenerated at `58641735c2f883202794ca263d0cc339211731b4`. The final documentation commit is checked by its own exact-HEAD workflows.
 - **Acceptance boundary:** automated verification does not close M16-A09 or external M15/M16 gates. Uncoached visitor comprehension, physical handset/cabinet behavior, real screen-reader use, full muted playthrough and audible-output audition remain OPEN.
 - **Final review:** self-review (no subagent tool available); an independent reviewer did not run. No merge, deployment or branch change is part of this work.
 
