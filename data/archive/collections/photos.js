@@ -1504,7 +1504,7 @@ window.JIHANKI_ARCHIVE_GROUPS.photos = [
     author: "taki",
     file: "media/photo/photos_from_japan/July/28/28.7.26.21.54-2.png",
     description:
-      "A forest road climbs beneath dense trees toward an amber streetlamp, with a dark-blue evening sky above. The photograph Takismana took directly from her bicycle during the week when they we not yet have a car.",
+      "A forest road climbs beneath dense trees toward an amber streetlamp, with a dark-blue evening sky above. The photograph Takismana took directly from her bicycle during the week before they had a car.",
     metadata: {
       locations: ["Yamanashi"],
       locationAttribution:
@@ -2703,7 +2703,7 @@ window.JIHANKI_ARCHIVE_GROUPS.photos = [
     group: "Lake Saiko / 2 August 2026",
     file: "media/photo/photos_from_japan/August/2/2.8.26.16.38.jpg",
     description:
-      "A bright light and its reflection appear above a Lake Saiko lakeshore, with tents and parked cars along the water. The renamed source file records 2 August 2026 at 16:38. The date and location align with the Saiko Ryūgū Festival (西湖竜宮祭), which the Fuji Five Lakes Tourism Federation lists for 2 August with fireworks. The photograph is contextual evidence for that evening, not a frame of fireworks itself, so the festival association remains probable rather than confirmed.",
+      "A bright light and its reflection appear above a Lake Saiko lakeshore, with tents and parked cars along the water. The renamed source file records 2 August 2026 at 16:38. The photograph was made during the Saiko Ryūgū Festival (西湖竜宮祭) on 2 August 2026. The Fuji Five Lakes Tourism Federation lists the festival for this date with fireworks at Lake Saiko. The image is contextual evidence for the festival evening, not a frame of fireworks itself.",
     metadata: {
       locations: ["Lake Saiko", "Yamanashi"],
       related: ["daily-2026-08-02"],

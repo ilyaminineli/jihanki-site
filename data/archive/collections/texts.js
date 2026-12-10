@@ -3,7 +3,7 @@ window.JIHANKI_ARCHIVE_GROUPS = window.JIHANKI_ARCHIVE_GROUPS || {};
 window.JIHANKI_ARCHIVE_GROUPS.text = [
   {
     id: "fuji-six-yokai-document",
-    title: "富士山六体妖怪 / THE SIX GREAT YŌKAI OF FUJI",
+    title: "富士山六大妖怪 / THE SIX GREAT YŌKAI OF FUJI",
     date: "2026",
     type: "text",
     category: "text",

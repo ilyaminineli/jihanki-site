@@ -10,11 +10,13 @@ window.JIHANKI_ARCHIVE_GROUPS.fieldSound = [
     author: "eli",
     group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_bird_1.opus",
-    description: "Single bird recording from the Aokigahara field session.",
+    description: "A field recording from Aokigahara, catalogued under the legacy “Bird 1” label; the label is retained without making a separate species-identification claim.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
       locations: ["Aokigahara"],
+      locationAttribution:
+        "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
     },
   },
   {
@@ -26,78 +28,72 @@ window.JIHANKI_ARCHIVE_GROUPS.fieldSound = [
     author: "eli",
     group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_birds_and_crickets.opus",
-    description: "Birds and crickets recorded together in the forest.",
+    description: "Birds and crickets recorded together in Aokigahara.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
       locations: ["Aokigahara"],
+      locationAttribution:
+        "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
     },
   },
   {
     id: "eli-texture-aoki-birds-and-crow",
-    title: "Shrine route — birds and crow",
+    title: "Aokigahara — Birds and crow",
     date: "2026",
     type: "audio",
     category: "sound",
     author: "eli",
-    group: "Field textures / Unidentified shrine",
+    group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_birds_and_crow.opus",
-    description:
-      "Bird activity and a crow recorded at an unnamed Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The contributor believes the recording was made at this shrine, not in Aokigahara; the shrine itself has not been identified.",
+    description: "Bird activity and a crow recorded in Aokigahara.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
-      locations: ["Lake Saiko–Kawaguchiko shrine route"],
-      locationContext:
-        "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
+      locations: ["Aokigahara"],
+      locationAttribution:
+        "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
       editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
-      originalFilenameNote:
-        "Legacy aoki_ filename does not establish Aokigahara provenance",
-      sourceConfidence: "contributor recollection; shrine unnamed",
     },
   },
   {
     id: "eli-texture-aoki-birds-and-people",
-    title: "Shrine route — birds and people",
+    title: "Aokigahara — Birds and people",
     date: "2026",
     type: "audio",
     category: "sound",
     author: "eli",
-    group: "Field textures / Unidentified shrine",
+    group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_birds_and_people.opus",
-    description:
-      "Birds with people audible in the surrounding environment, probably recorded at the same unnamed Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The original aoki_ filename does not establish Aokigahara as the recording location.",
+    description: "Birds with people audible in the surrounding environment, recorded in Aokigahara.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
-      locations: ["Lake Saiko–Kawaguchiko shrine route"],
-      locationContext:
-        "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
+      locations: ["Aokigahara"],
+      locationAttribution:
+        "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
       editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
-      sourceConfidence: "contributor recollection; shrine unnamed",
     },
   },
   {
     id: "eli-texture-aoki-birds-dialogue",
-    title: "Shrine route — birds and dialogue",
+    title: "Aokigahara — Birds and dialogue",
     date: "2026",
     type: "audio",
     category: "sound",
     author: "eli",
-    group: "Field textures / Unidentified shrine",
+    group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_birds_dialogue.opus",
-    description:
-      "Birds with nearby dialogue, probably recorded at the same unnamed Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The dialogue is faint and difficult to hear. The contributor suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
+    description: "Birds with nearby dialogue, recorded in Aokigahara. The dialogue is faint and difficult to hear. The source reviewer suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
-      locations: ["Lake Saiko–Kawaguchiko shrine route"],
-      locationContext:
-        "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
+      locations: ["Aokigahara"],
+      locationAttribution:
+        "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
       listeningNotes:
         "Source reviewer says the recording is much quieter than the others and the dialogue is almost inaudible; consider a modest mastering lift after level and peak review.",
       editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
-      sourceConfidence: "contributor recollection; shrine unnamed",
     },
   },
   {
@@ -109,11 +105,13 @@ window.JIHANKI_ARCHIVE_GROUPS.fieldSound = [
     author: "eli",
     group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_birds_intensive.opus",
-    description: "A denser, more active bird recording from the forest.",
+    description: "A denser, more active bird recording from Aokigahara.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
       locations: ["Aokigahara"],
+      locationAttribution:
+        "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
     },
   },
   {
@@ -125,12 +123,13 @@ window.JIHANKI_ARCHIVE_GROUPS.fieldSound = [
     author: "eli",
     group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_cricket.opus",
-    description:
-      "Cricket recording from Aokigahara. The contributor considers the level somewhat quiet and suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
+    description: "Cricket recording from Aokigahara. The source reviewer considers the level somewhat quiet and suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
       locations: ["Aokigahara"],
+      locationAttribution:
+        "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
       listeningNotes:
         "Source reviewer finds this recording somewhat quiet; consider a modest mastering lift after level and peak review.",
       editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
@@ -138,18 +137,20 @@ window.JIHANKI_ARCHIVE_GROUPS.fieldSound = [
   },
   {
     id: "eli-texture-aoki-long-japanese-cricket",
-    title: "Long Japanese cricket",
+    title: "Aokigahara — Long Japanese cricket",
     date: "2026",
     type: "audio",
     category: "sound",
     author: "eli",
-    group: "Field textures / Insects",
+    group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_long_japanese_cricket.opus",
-    description:
-      "Long-form Japanese cricket recording. The contributor considers the level good and the sound particularly interesting; no gain change is requested.",
+    description: "Long-form Japanese cricket recording from Aokigahara. The source reviewer considers the level good and the sound particularly interesting; no gain change is requested.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
+      locations: ["Aokigahara"],
+      locationAttribution:
+        "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
       listeningNotes:
         "Source reviewer considers the level good and the sound particularly interesting; no gain change requested.",
       editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
@@ -157,41 +158,40 @@ window.JIHANKI_ARCHIVE_GROUPS.fieldSound = [
   },
   {
     id: "eli-texture-aoki-rain",
-    title: "Rain during Hanabi at Lake Saiko",
+    title: "Aokigahara — Rain",
     date: "2026",
     type: "audio",
     category: "sound",
     author: "eli",
-    group: "Lake Saiko / Hanabi and weather",
+    group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_rain.opus",
-    description:
-      "Rain recorded during the first Hanabi (fireworks) event at Lake Saiko. The contributor links it to umbrella footage and photographs of cars in the mud from the same rainy event.",
+    description: "Rain recorded in Aokigahara.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
-      locations: ["Lake Saiko", "Yamanashi"],
-      locationContext: "First Hanabi event at Lake Saiko.",
+      locations: ["Aokigahara"],
+      locationAttribution:
+        "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
       editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
     },
   },
   {
     id: "eli-texture-aoki-wind",
-    title: "Wind along the road",
+    title: "Aokigahara — Wind",
     date: "2026",
     type: "audio",
     category: "sound",
     author: "eli",
-    group: "Field textures / Roadside",
+    group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_wind.opus",
-    description:
-      "Wind recorded somewhere along the road during the trip. The contributor does not remember the exact stretch of road and does not associate this with the Wind Cave; no more precise location is assigned.",
+    description: "Wind recorded in Aokigahara. The exact recording position within the forest is not identified.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
-      sourceContext:
-        "Roadside recording; the exact stretch of road is not recalled.",
+      locations: ["Aokigahara"],
+      locationAttribution:
+        "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
       editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
-      locationConfidence: "unidentified road location",
     },
   },
   {

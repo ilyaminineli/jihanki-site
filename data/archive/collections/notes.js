@@ -169,14 +169,14 @@ window.JIHANKI_ARCHIVE_GROUPS.notes = [
   },
   {
     id: "daily-2026-08-02",
-    title: "Hanabi at Lake Saiko — 2 August 2026",
+    title: "Saiko Ryūgū Festival — 2 August 2026",
     date: "2026-08-02",
     type: "text",
     category: "notes",
     author: "archive",
     project: "japan-expedition",
     group: "DAILY EXPEDITION",
-    description: "The Hanabi festival and the evening fireworks.",
+    description: "The Saiko Ryūgū Festival (西湖竜宮祭) and the evening fireworks at Lake Saiko.",
     documentId: "daily-2026-08-02",
   },
   {

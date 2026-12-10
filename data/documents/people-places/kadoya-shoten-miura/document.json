@@ -1,12 +1,23 @@
 {
   "id": "kadoya-shoten-miura",
-  "title": "三浦正重さん — かどや商店 / Kadoya Shoten",
+  "title": "Masashige Miura (三浦正重さん) — Kadoya Shoten / かどや商店",
   "documentType": "person-place-memory",
   "date": "2026",
   "status": "preserved",
-  "languages": ["ja", "en"],
-  "entityIds": ["person-miura-masashige", "Kadoya Shoten"],
-  "recordIds": ["person-miura-masashige", "photo-183", "photo-29", "dance-2"],
+  "languages": [
+    "ja",
+    "en"
+  ],
+  "entityIds": [
+    "person-miura-masashige",
+    "Kadoya Shoten"
+  ],
+  "recordIds": [
+    "person-miura-masashige",
+    "photo-183",
+    "photo-29",
+    "dance-2"
+  ],
   "tags": [
     "Kadoya Shoten",
     "かどや商店",
@@ -35,7 +46,7 @@
             },
             {
               "label": "PERSON",
-              "value": "三浦正重さん / name reading not confirmed",
+              "value": "Masashige Miura / 三浦正重さん",
               "src": ""
             },
             {
@@ -79,7 +90,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The sign in the photograph reads `かどや商店` and `河口湖の地酒`. We have not confirmed a romanized reading for the personal name. A regional tourism listing gives the shop's address as Nagahama 1338-7, Fujikawaguchiko: [Fuji Five Lakes tourism listing](https://fujisan.ne.jp/sightseeing/1860/)."
+          "text": "The sign in the photograph reads `かどや商店` and `河口湖の地酒`. The recorded self-introduction names the speaker as Masashige Miura (三浦正重). A regional tourism listing gives the shop's address as Nagahama 1338-7, Fujikawaguchiko: [Fuji Five Lakes tourism listing](https://fujisan.ne.jp/sightseeing/1860/)."
         }
       ]
     },
@@ -100,15 +111,11 @@
           "type": "callout",
           "tone": "memory",
           "label": "A NOTE OF GRATITUDE",
-          "text": "三浦さん is remembered with gratitude for the poster, the presents and the kindness shown to the travellers in Japan."
+          "text": "三浦さん is remembered with gratitude for the poster, the presents, the kindness shown to the travellers, and the good memories shared in Japan."
         },
         {
           "type": "paragraph",
           "text": "These are separate records of one place, linked to the person entry for 三浦正重さん."
-        },
-        {
-          "type": "paragraph",
-          "text": "三浦さん is remembered with gratitude for the poster, other presents and good memories from Japan."
         }
       ]
     }
@@ -116,11 +123,11 @@
   "testimony": [
     {
       "id": "miura-self-introduction",
-      "speaker": "三浦正重さん",
+      "speaker": "Masashige Miura (三浦正重さん)",
       "language": "ja",
       "text": "山梨県河口湖のかどや商店の三浦正重でさ",
       "context": "Original self-introduction retained as recorded in the source note.",
-      "handling": "No assumed romanized reading is supplied for the personal name."
+      "handling": "The personal name is rendered in roman letters as Masashige Miura, per contributor confirmation."
     }
   ],
   "presentation": {

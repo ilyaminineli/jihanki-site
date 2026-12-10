@@ -4,9 +4,13 @@
   "documentType": "field-note",
   "date": "2026-07-22",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
-  "recordIds": ["first-jihanki-note"],
+  "recordIds": [
+    "first-jihanki-note"
+  ],
   "tags": [
     "JIHANKI",
     "project origin",
@@ -78,22 +82,6 @@
           "text": "The first encounter was with a jihanki, a Japanese vending machine."
         },
         {
-          "type": "gallery",
-          "layout": "feature",
-          "items": [
-            {
-              "src": "media/photo/photos_from_japan/July/29/29.7.26.22.26.jpg",
-              "alt": "A row of illuminated Japanese vending machines at night",
-              "caption": "Machines after dark · photo-01"
-            },
-            {
-              "src": "media/photo/photos_from_japan/August/9/9.8.26.20.29.png",
-              "alt": "A single vending machine under an empty roadside canopy",
-              "caption": "A single machine under shelter · photo-02"
-            }
-          ]
-        },
-        {
           "type": "paragraph",
           "text": "At approximately 02:00, during a night walk around SAIKONEON and Lake Saiko, the machine appeared as an isolated illuminated object in the darkness."
         },
@@ -108,6 +96,10 @@
         {
           "type": "paragraph",
           "text": "Julia later described the jihanki as a kind of save point on the road: an illuminated island of refuge in a dark forest or beneath the blazing sun. Stopping to buy water turned the machine into a checkpoint. If something went wrong, the imagined respawn point was the last jihanki where we had stopped. This is a shared recollection about the machines, not a claim tied to one specific photograph."
+        },
+        {
+          "type": "paragraph",
+          "text": "The two vending-machine photographs dated 29 July and 9 August document later encounters. They are presented separately below and are not photographs of the 22 July origin encounter."
         }
       ]
     },
@@ -118,6 +110,32 @@
         {
           "type": "paragraph",
           "text": "The first-night vending-machine scene is also recorded in the 22 July expedition chapter (`daily-2026-07-22`)."
+        }
+      ]
+    },
+    {
+      "id": "later-vending-machine-photographs",
+      "title": "Later vending-machine photographs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "These photographs document later vending-machine encounters, not the origin encounter recorded on 22 July. Photo-01 is dated 29 July 2026 at 22:26. Photo-02 is dated 9 August 2026 at 20:29; its GPS match places it at Tagonoura Minato Park in Fuji City, Shizuoka."
+        },
+        {
+          "type": "gallery",
+          "layout": "feature",
+          "items": [
+            {
+              "src": "media/photo/photos_from_japan/July/29/29.7.26.22.26.jpg",
+              "alt": "A row of illuminated Japanese vending machines at night",
+              "caption": "29 July 2026 · 22:26 · photo-01"
+            },
+            {
+              "src": "media/photo/photos_from_japan/August/9/9.8.26.20.29.png",
+              "alt": "A single vending machine under an empty roadside canopy",
+              "caption": "9 August 2026 · Tagonoura Minato Park, Fuji City, Shizuoka · photo-02"
+            }
+          ]
         }
       ]
     },

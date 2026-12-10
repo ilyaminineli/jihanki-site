@@ -4,10 +4,20 @@
   "documentType": "travel-diary",
   "date": "2026-07-27",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
-  "recordIds": ["daily-2026-07-27", "photo-285"],
-  "tags": ["Japan", "Mount Fuji", "Manyōshū", "mountain ascent"],
+  "recordIds": [
+    "daily-2026-07-27",
+    "photo-285"
+  ],
+  "tags": [
+    "Japan",
+    "Mount Fuji",
+    "Manyōshū",
+    "mountain ascent"
+  ],
   "sections": [
     {
       "id": "08-00-morning-dance",
@@ -71,7 +81,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The story connected with the stone was not yet finished within the project. The source preserves the archaic text because it remained important to the expedition."
+          "text": "The archaic Japanese poem reproduced below is the text recorded from the inscription on the stone. The Russian poetic rendering and the modern Japanese rendering are translations of that inscription preserved in the source notes. A separate Manyōshū poem, 巻3・320, appears after the translations as an additional reference; it is not part of the stone inscription."
         },
         {
           "type": "paragraph",
@@ -80,7 +90,7 @@
         {
           "type": "heading",
           "level": 3,
-          "text": "Original archaic text"
+          "text": "Stone inscription — archaic Japanese original"
         },
         {
           "type": "paragraph",
@@ -134,7 +144,7 @@
         {
           "type": "heading",
           "level": 3,
-          "text": "Modern version in the source notes"
+          "text": "Modern Japanese translation in the source notes"
         },
         {
           "type": "paragraph",
@@ -161,8 +171,13 @@
           "text": "駿河にある富士の高嶺は、  \nどれほど見ても、決して見飽きることがない。"
         },
         {
+          "type": "heading",
+          "level": 3,
+          "text": "Additional Manyōshū reference — 巻3・320"
+        },
+        {
           "type": "paragraph",
-          "text": "**巻3・320**"
+          "text": "This separate poem is included in the source notes as an additional Manyōshū reference; it is not part of the text carved on the stone."
         },
         {
           "type": "paragraph",
@@ -178,7 +193,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The source notes repeat this second poem as an additional Manyōshū reference."
+          "text": "The source notes preserve this additional poem and its modern reading as a separate reference."
         }
       ]
     },
