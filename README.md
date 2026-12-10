@@ -52,8 +52,9 @@ Saved works, shelves, receipts, visitor history and acoustic traces are stored i
 
 `data/archive/collections/*.js` contains the canonical catalogue records, separated into the original nine source groups. `index.html` loads those modules before `data/archive.js`, which reconstructs the original stable global APIs for existing consumers. Edit the owning collection module, not the adapter. Long-form visitor content lives in one JSON body per document under `data/documents/` or `data/events/`, located by `data/documents/index.json`. The visitor reader loads a body only when its record is opened; public search uses the compact `data/documents/search-index.json`. Source provenance, claims and citations are retained in editorial sidecars under `data/editorial/documents/` and excluded from visitor rendering and search.
 
+                                     | -->
 **Status:** Experimental and actively maintained.
-                                      | -->
+ 
 
 <!-- ## Project documentation
 
