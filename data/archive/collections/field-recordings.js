@@ -10,7 +10,8 @@ window.JIHANKI_ARCHIVE_GROUPS.fieldSound = [
     author: "eli",
     group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_bird_1.opus",
-    description: "A field recording from Aokigahara, catalogued under the legacy “Bird 1” label; the label is retained without making a separate species-identification claim.",
+    description:
+      "A field recording from Aokigahara, catalogued under the legacy “Bird 1” label; the label is retained without making a separate species-identification claim.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
@@ -59,7 +60,8 @@ window.JIHANKI_ARCHIVE_GROUPS.fieldSound = [
     author: "eli",
     group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_birds_and_people.opus",
-    description: "Birds with people audible in the surrounding environment, recorded in Aokigahara.",
+    description:
+      "Birds with people audible in the surrounding environment, recorded in Aokigahara.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
@@ -76,7 +78,8 @@ window.JIHANKI_ARCHIVE_GROUPS.fieldSound = [
     author: "eli",
     group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_birds_dialogue.opus",
-    description: "Birds and nearby dialogue recorded in Aokigahara. The dialogue is faint and difficult to hear. The level is considerably lower than the other recordings. A modest gain increase could be considered after checking peak level and headroom; no master change is implied.",
+    description:
+      "Birds and nearby dialogue recorded in Aokigahara. The dialogue is faint and difficult to hear. The level is considerably lower than the other recordings. A modest gain increase could be considered after checking peak level and headroom; no master change is implied.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
@@ -111,7 +114,8 @@ window.JIHANKI_ARCHIVE_GROUPS.fieldSound = [
     author: "eli",
     group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_cricket.opus",
-    description: "Cricket recording from Aokigahara. The level is somewhat quiet. A modest gain increase could be considered after checking peak level and headroom; no master change is implied.",
+    description:
+      "Cricket recording from Aokigahara. The level is somewhat quiet. A modest gain increase could be considered after checking peak level and headroom; no master change is implied.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
@@ -130,13 +134,13 @@ window.JIHANKI_ARCHIVE_GROUPS.fieldSound = [
     author: "eli",
     group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_long_japanese_cricket.opus",
-    description: "Long-form Japanese cricket recording from Aokigahara. The recording level is good and the sound has a particularly interesting texture; no gain change is needed.",
+    description:
+      "Long-form Japanese cricket recording from Aokigahara. The recording level is good and the sound has a particularly interesting texture; no gain change is needed.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
       locations: ["Aokigahara"],
-      listeningNotes:
-        "The recording level is good; no gain change is needed.",
+      listeningNotes: "The recording level is good; no gain change is needed.",
       editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
     },
   },
@@ -166,7 +170,8 @@ window.JIHANKI_ARCHIVE_GROUPS.fieldSound = [
     author: "eli",
     group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_wind.opus",
-    description: "Wind recorded in Aokigahara. The exact recording position within the forest is not identified.",
+    description:
+      "Wind recorded in Aokigahara. The exact recording position within the forest is not identified.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",

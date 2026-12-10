@@ -4,20 +4,9 @@
   "documentType": "person-place-memory",
   "date": "2026",
   "status": "preserved",
-  "languages": [
-    "ja",
-    "en"
-  ],
-  "entityIds": [
-    "person-miura-masashige",
-    "Kadoya Shoten"
-  ],
-  "recordIds": [
-    "person-miura-masashige",
-    "photo-183",
-    "photo-29",
-    "dance-2"
-  ],
+  "languages": ["ja", "en"],
+  "entityIds": ["person-miura-masashige", "Kadoya Shoten"],
+  "recordIds": ["person-miura-masashige", "photo-183", "photo-29", "dance-2"],
   "tags": [
     "Kadoya Shoten",
     "かどや商店",

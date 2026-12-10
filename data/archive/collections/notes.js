@@ -176,7 +176,8 @@ window.JIHANKI_ARCHIVE_GROUPS.notes = [
     author: "archive",
     project: "japan-expedition",
     group: "DAILY EXPEDITION",
-    description: "The Saiko Ryūgū Festival (西湖竜宮祭) and the evening fireworks at Lake Saiko.",
+    description:
+      "The Saiko Ryūgū Festival (西湖竜宮祭) and the evening fireworks at Lake Saiko.",
     documentId: "daily-2026-08-02",
   },
   {
