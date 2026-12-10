@@ -1,8 +1,1 @@
-const entry = document.querySelector(".forecourt-entry");
-
-entry?.addEventListener("click", () => {
-  // Release any archive listening surface before the browser changes pages.
-  window.JIHANKI_SOUNDSCAPE?.stop?.(document, true);
-  window.JIHANKI_LISTENING_ROOM?.stop?.(document, true);
-  window.JIHANKI_AUDIO?.stop?.();
-});
+const o=document.querySelector(".forecourt-entry");o?.addEventListener("click",()=>{window.JIHANKI_SOUNDSCAPE?.stop?.(document,!0),window.JIHANKI_LISTENING_ROOM?.stop?.(document,!0),window.JIHANKI_AUDIO?.stop?.()});

@@ -8,13 +8,13 @@ The project began during the July 2026 stay of Eli Minin Eli and Takismana at SA
 - [Source repository](https://github.com/ilyaminineli/jihanki-site)
 - [SAIKONEON](https://saikoneon.com/)
 
-## The experience
+## Experience
 
-The eight physical selectors open photographs, video, music, sound, UTAU, documents, notes and performances. Other parts of the cabinet provide the Memory Map, Chronology, Search, record relationships, Collection, receipts, the integrated Acoustic Field Sound Lab, Memory Traces and Maintenance.
+The eight physical selectors open the following: photographs, videos, music, sounds, UTAU, documents, notes and performances. Other parts of the cabinet provide access to the Memory Map, Chronology, Search function, record relationships, Collection, receipts, the integrated Acoustic Field Sound Lab, Memory Traces and Maintenance settings.
 
-**JIHANKI itself is the game.** The original cabinet remains on screen while the CRT shows archive records, machine interiors, clues, investigations and service views. Visitors explore within that cabinet.
+Jihanki itself is the game. While the CRT shows archive records, machine interiors, clues, investigations and service views, the original cabinet remains on screen. Visitors can explore the cabinet.
 
-Saved works, shelves, receipts, visitor history and acoustic traces stay in the browser. Sound Lab is one integrated Acoustic Field: recordings are navigated by canonical place and archive relationships, loaded into a three-source experimental instrument, and preserved as local traces. Event recordings retain their dates and context; composed musical releases remain in the MUSIC archive.
+Saved works, shelves, receipts, visitor history and acoustic traces are stored in the browser. The Sound Lab is an integrated acoustic field in which recordings are navigated by canonical place and archive relationships. They are loaded into a three-source experimental instrument and preserved as local traces. Event recordings retain their dates and context, while composed musical releases remain in the music archive.
 
 <!-- ## Repository map
 
@@ -47,9 +47,12 @@ Saved works, shelves, receipts, visitor history and acoustic traces stay in the 
 | `.github/workflows/validate-archive.yml`                                     | Automated Node syntax and archive validation                                                                                       |
 | `sw.js`                                                                      | Offline app-shell and runtime caching                                                                                              | -->
 
+<!--
 ## Structured archive content
 
 `data/archive/collections/*.js` contains the canonical catalogue records, separated into the original nine source groups. `index.html` loads those modules before `data/archive.js`, which reconstructs the original stable global APIs for existing consumers. Edit the owning collection module, not the adapter. Long-form visitor content lives in one JSON body per document under `data/documents/` or `data/events/`, located by `data/documents/index.json`. The visitor reader loads a body only when its record is opened; public search uses the compact `data/documents/search-index.json`. Source provenance, claims and citations are retained in editorial sidecars under `data/editorial/documents/` and excluded from visitor rendering and search.
+
+                                     | -->
 
 **Status:** Experimental and actively maintained.
 

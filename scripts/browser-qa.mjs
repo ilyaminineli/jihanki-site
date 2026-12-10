@@ -7,6 +7,10 @@ import { chromium } from "playwright";
 import { createRequire } from "node:module";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import {
+  analyzeResourceRequestSegments,
+  compareViewportImageRequests,
+} from "./performance-diagnostics.mjs";
 
 const require = createRequire(import.meta.url);
 const axeSource = await readFile(
@@ -27,6 +31,67 @@ const report = {
 };
 const fail = (message) => report.errors.push(message);
 const warn = (message) => report.warnings.push(message);
+
+async function capturePerformanceCheckpoint(page, label) {
+  return page.evaluate((checkpointLabel) => {
+    const resourceEntries = performance
+      .getEntriesByType("resource")
+      .filter((entry) => {
+        try {
+          return new URL(entry.name, location.href).origin === location.origin;
+        } catch (_) {
+          return false;
+        }
+      })
+      .map((entry) => ({
+        url: entry.name,
+        initiatorType: entry.initiatorType || "other",
+        encodedBytes: Number(entry.encodedBodySize || 0),
+        decodedBytes: Number(entry.decodedBodySize || 0),
+        transferBytes: Number(entry.transferSize || 0),
+        durationMs: Number.isFinite(entry.duration) ? entry.duration : 0,
+      }));
+    const imageElements = [...document.images].map((image) => {
+      const rect = image.getBoundingClientRect();
+      const artifact = image.closest("#artifact");
+      const screenContent = image.closest("#screen-content");
+      return {
+        url: image.currentSrc || image.src,
+        alt: image.alt || "",
+        className: String(image.className || ""),
+        loading: image.loading || "auto",
+        complete: Boolean(image.complete),
+        naturalWidth: Number(image.naturalWidth || 0),
+        naturalHeight: Number(image.naturalHeight || 0),
+        top: Math.round(rect.top),
+        bottom: Math.round(rect.bottom),
+        withinViewport: rect.bottom >= 0 && rect.top <= window.innerHeight,
+        recordId:
+          image.closest("[data-temporal-open]")?.dataset.temporalOpen || null,
+        temporalYearOpen: image.closest("details.temporal-year")?.open ?? null,
+        rendered: rect.width > 0 && rect.height > 0,
+        container: artifact
+          ? "artifact"
+          : screenContent
+            ? "screen-content"
+            : "document",
+      };
+    });
+    const checkpoint = {
+      label: checkpointLabel,
+      documentIndex: Number.isFinite(window.__jihankiDocumentIndex)
+        ? window.__jihankiDocumentIndex
+        : 0,
+      documentPath: location.pathname + location.search,
+      capturedAt: new Date().toISOString(),
+      resourceEntries,
+      imageElements,
+    };
+    // Each named checkpoint owns a disjoint resource-timing interval.
+    performance.clearResourceTimings();
+    return checkpoint;
+  }, label);
+}
 
 async function scanAxe(page, label) {
   await page.addScriptTag({ content: axeSource });
@@ -49,7 +114,39 @@ async function scanAxe(page, label) {
         })),
       })),
       passes: result.passes.length,
-      incomplete: result.incomplete.length,
+      incomplete: result.incomplete.map((item) => ({
+        id: item.id,
+        impact: item.impact,
+        help: item.help,
+        helpUrl: item.helpUrl,
+        nodes: item.nodes.map((node) => ({
+          target: node.target,
+          html: node.html,
+          failureSummary: node.failureSummary,
+          any: (node.any || []).map((check) => ({
+            id: check.id,
+            impact: check.impact,
+            message: check.message,
+            data: check.data,
+            relatedNodes: (check.relatedNodes || []).map((related) => ({
+              target: related.target,
+              html: related.html,
+            })),
+          })),
+          all: (node.all || []).map((check) => ({
+            id: check.id,
+            impact: check.impact,
+            message: check.message,
+            data: check.data,
+          })),
+          none: (node.none || []).map((check) => ({
+            id: check.id,
+            impact: check.impact,
+            message: check.message,
+            data: check.data,
+          })),
+        })),
+      })),
     };
   });
   const fileName = label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -101,6 +198,31 @@ async function inspectOverflow(page, label) {
   return metrics;
 }
 
+async function installButtonCueAudit(page) {
+  await page.evaluate(() => {
+    window.__jihankiButtonCueCount = 0;
+    window.__jihankiButtonSfxCallCount = 0;
+    const originalPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (...args) {
+      const source = String(this.currentSrc || this.src || "");
+      if (source.includes("button-sound.opus"))
+        window.__jihankiButtonCueCount += 1;
+      return originalPlay.apply(this, args);
+    };
+    const originalSfx = window.JIHANKI_AUDIO?.sfx;
+    if (typeof originalSfx === "function") {
+      Object.defineProperty(window.JIHANKI_AUDIO, "sfx", {
+        configurable: true,
+        writable: true,
+        value: function (name, ...args) {
+          if (name === "button") window.__jihankiButtonSfxCallCount += 1;
+          return originalSfx.call(this, name, ...args);
+        },
+      });
+    }
+  });
+}
+
 async function validateLocalAnchors(page, label) {
   const hrefs = await page
     .locator("a[href]")
@@ -147,6 +269,7 @@ async function runViewport(browser, spec) {
     reducedMotion: "reduce",
   });
   const page = await context.newPage();
+  const performanceCheckpoints = [];
   const activate = async (locator) => {
     if (spec.mobile) await locator.tap({ timeout: 10000 });
     else await locator.click({ timeout: 10000 });
@@ -189,6 +312,172 @@ async function runViewport(browser, spec) {
   await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
   await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
 
+  await context.addInitScript(() => {
+    const performanceSessionKey = "__jihankiBrowserQaPerformanceSegments";
+    let documentIndex = 0;
+    try {
+      performance.setResourceTimingBufferSize(2000);
+      if (!sessionStorage.getItem(performanceSessionKey)) {
+        sessionStorage.setItem(performanceSessionKey, "[]");
+      }
+      documentIndex = JSON.parse(
+        sessionStorage.getItem(performanceSessionKey) || "[]",
+      ).length;
+    } catch (_) {}
+    window.__jihankiDocumentIndex = documentIndex;
+    const tasks = [];
+    window.__jihankiPerformanceTasks = tasks;
+    window.__jihankiLongTaskObserverSupported = false;
+    try {
+      const supported =
+        typeof PerformanceObserver === "function" &&
+        Array.isArray(PerformanceObserver.supportedEntryTypes) &&
+        PerformanceObserver.supportedEntryTypes.includes("longtask");
+      if (supported) {
+        const observer = new PerformanceObserver((list) => {
+          list.getEntries().forEach((entry) => {
+            tasks.push({
+              startTime: entry.startTime,
+              duration: entry.duration,
+            });
+          });
+        });
+        observer.observe({ type: "longtask", buffered: true });
+        window.__jihankiLongTaskObserver = observer;
+        window.__jihankiLongTaskObserverSupported = true;
+      }
+    } catch (_) {}
+
+    // Performance entries belong to one document. Preserve each document's
+    // post-checkpoint measurements in sessionStorage so reloads do not erase
+    // the interaction-session totals.
+    let flushed = false;
+    window.__jihankiFlushPerformanceSegment = () => {
+      if (flushed) return;
+      flushed = true;
+      try {
+        const observer = window.__jihankiLongTaskObserver;
+        if (observer?.takeRecords) {
+          observer.takeRecords().forEach((entry) => {
+            tasks.push({
+              startTime: entry.startTime,
+              duration: entry.duration,
+            });
+          });
+        }
+        const round = (value) =>
+          Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
+        const navigation = performance
+          .getEntriesByType("navigation")
+          .find((entry) => entry.entryType === "navigation");
+        const resources = performance
+          .getEntriesByType("resource")
+          .filter((entry) => {
+            try {
+              return (
+                new URL(entry.name, location.href).origin === location.origin
+              );
+            } catch (_) {
+              return false;
+            }
+          });
+        const byType = {};
+        let encodedBytes = 0;
+        let transferBytes = 0;
+        const resourceEntries = resources.map((entry) => ({
+          url: entry.name,
+          initiatorType: entry.initiatorType || "other",
+          encodedBytes: Number(entry.encodedBodySize || 0),
+          decodedBytes: Number(entry.decodedBodySize || 0),
+          transferBytes: Number(entry.transferSize || 0),
+          durationMs: round(entry.duration),
+        }));
+        for (const entry of resources) {
+          const type = String(entry.initiatorType || "other");
+          byType[type] = (byType[type] || 0) + 1;
+          encodedBytes += Number(entry.encodedBodySize || 0);
+          transferBytes += Number(entry.transferSize || 0);
+        }
+        const largest = resources
+          .slice()
+          .sort(
+            (a, b) =>
+              Number(b.decodedBodySize || b.encodedBodySize || 0) -
+              Number(a.decodedBodySize || a.encodedBodySize || 0),
+          )
+          .slice(0, 10)
+          .map((entry) => ({
+            path: (() => {
+              try {
+                return new URL(entry.name, location.href).pathname;
+              } catch (_) {
+                return entry.name;
+              }
+            })(),
+            decodedBytes: Number(entry.decodedBodySize || 0),
+            encodedBytes: Number(entry.encodedBodySize || 0),
+            transferBytes: Number(entry.transferSize || 0),
+            durationMs: round(entry.duration),
+            initiatorType: entry.initiatorType || "other",
+          }));
+        const longTaskEntries = tasks.slice();
+        const segment = {
+          capturedAt: new Date().toISOString(),
+          documentIndex: window.__jihankiDocumentIndex || 0,
+          pagePath: location.pathname + location.search,
+          navigation: navigation
+            ? {
+                domContentLoadedMs: round(navigation.domContentLoadedEventEnd),
+                loadEventMs: round(navigation.loadEventEnd),
+                transferBytes: Number(navigation.transferSize || 0),
+              }
+            : null,
+          sameOriginResources: {
+            count: resources.length,
+            encodedBytes,
+            transferBytes,
+            byInitiatorType: byType,
+            largest,
+            resourceEntries,
+          },
+          longTasks: {
+            supported: Boolean(window.__jihankiLongTaskObserverSupported),
+            count: longTaskEntries.length,
+            totalDurationMs: round(
+              longTaskEntries.reduce((sum, entry) => sum + entry.duration, 0),
+            ),
+            maxDurationMs: round(
+              longTaskEntries.reduce(
+                (max, entry) => Math.max(max, entry.duration),
+                0,
+              ),
+            ),
+            longest: longTaskEntries
+              .slice()
+              .sort((a, b) => b.duration - a.duration)
+              .slice(0, 8)
+              .map((entry) => ({
+                startTimeMs: round(entry.startTime),
+                durationMs: round(entry.duration),
+              })),
+          },
+        };
+        const segments = JSON.parse(
+          sessionStorage.getItem(performanceSessionKey) || "[]",
+        );
+        segments.push(segment);
+        sessionStorage.setItem(performanceSessionKey, JSON.stringify(segments));
+      } catch (_) {
+        // Diagnostics must never interrupt the cabinet or its navigation.
+      }
+    };
+    window.addEventListener(
+      "pagehide",
+      () => window.__jihankiFlushPerformanceSegment?.(),
+      { once: true },
+    );
+  });
+
   await page.goto(new URL("/", baseUrl).toString(), {
     waitUntil: "domcontentloaded",
   });
@@ -200,6 +489,7 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 15000 },
   );
+  await installButtonCueAudit(page);
   await page.waitForTimeout(300);
 
   const homepage = await page.evaluate(() => {
@@ -226,6 +516,178 @@ async function runViewport(browser, spec) {
   if (!homepage.machineState)
     fail(spec.name + ": machine controller did not initialise.");
 
+  // Capture the cabinet's initial usable state before archive/game route
+  // checks fetch additional media. This is a checkpoint, not a cold-paint metric:
+  // it follows DOMContentLoaded, cabinet image load, archive initialisation and
+  // the short visual-settling wait above.
+  const initialPerformanceAudit = await page.evaluate(() => {
+    const round = (value) =>
+      Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
+    const navigation = performance
+      .getEntriesByType("navigation")
+      .find((entry) => entry.entryType === "navigation");
+    const sameOrigin = performance
+      .getEntriesByType("resource")
+      .filter((entry) => {
+        try {
+          return new URL(entry.name, location.href).origin === location.origin;
+        } catch (_) {
+          return false;
+        }
+      });
+    const byType = {};
+    let encodedBytes = 0;
+    let transferBytes = 0;
+    const resourceEntries = sameOrigin.map((entry) => ({
+      url: entry.name,
+      initiatorType: entry.initiatorType || "other",
+      encodedBytes: Number(entry.encodedBodySize || 0),
+      decodedBytes: Number(entry.decodedBodySize || 0),
+      transferBytes: Number(entry.transferSize || 0),
+      durationMs: round(entry.duration),
+    }));
+    for (const entry of sameOrigin) {
+      const type = String(entry.initiatorType || "other");
+      byType[type] = (byType[type] || 0) + 1;
+      encodedBytes += Number(entry.encodedBodySize || 0);
+      transferBytes += Number(entry.transferSize || 0);
+    }
+    const longTasks = Array.isArray(window.__jihankiPerformanceTasks)
+      ? window.__jihankiPerformanceTasks.slice()
+      : [];
+    const largestResources = sameOrigin
+      .slice()
+      .sort(
+        (a, b) =>
+          Number(b.decodedBodySize || b.encodedBodySize || 0) -
+          Number(a.decodedBodySize || a.encodedBodySize || 0),
+      )
+      .slice(0, 10)
+      .map((entry) => ({
+        path: (() => {
+          try {
+            return new URL(entry.name, location.href).pathname;
+          } catch (_) {
+            return entry.name;
+          }
+        })(),
+        decodedBytes: Number(entry.decodedBodySize || 0),
+        encodedBytes: Number(entry.encodedBodySize || 0),
+        transferBytes: Number(entry.transferSize || 0),
+        durationMs: round(entry.duration),
+        initiatorType: entry.initiatorType || "other",
+      }));
+    return {
+      checkpoint: "initial-cabinet-home",
+      capturedAtMs: round(performance.now()),
+      documentIndex: Number.isFinite(window.__jihankiDocumentIndex)
+        ? window.__jihankiDocumentIndex
+        : 0,
+      documentPath: location.pathname + location.search,
+      resourceEntries,
+      navigation: navigation
+        ? {
+            domInteractiveMs: round(navigation.domInteractive),
+            domContentLoadedMs: round(navigation.domContentLoadedEventEnd),
+            loadEventMs: round(navigation.loadEventEnd),
+            responseEndMs: round(navigation.responseEnd),
+            transferBytes: Number(navigation.transferSize || 0),
+          }
+        : null,
+      sameOriginResources: {
+        count: sameOrigin.length,
+        encodedBytes,
+        transferBytes,
+        byInitiatorType: byType,
+        largest: largestResources,
+      },
+      longTasks: {
+        supported: Boolean(window.__jihankiLongTaskObserverSupported),
+        count: longTasks.length,
+        totalDurationMs: round(
+          longTasks.reduce((sum, entry) => sum + entry.duration, 0),
+        ),
+        maxDurationMs: round(
+          longTasks.reduce((max, entry) => Math.max(max, entry.duration), 0),
+        ),
+      },
+    };
+  });
+  // Start a second resource-timing window for the scripted exploration session.
+  // Keep the navigation entry and long-task observer; only clear their samples.
+  await page.evaluate(() => {
+    performance.clearResourceTimings();
+    if (Array.isArray(window.__jihankiPerformanceTasks)) {
+      window.__jihankiPerformanceTasks.length = 0;
+    }
+  });
+
+  const homeActionAudit = await page.evaluate(() => {
+    const row = document.querySelector("#screen-content .home-actions");
+    const collection = row?.querySelector('[data-home-action="collection"]');
+    const search = row?.querySelector('[data-home-action="search"]');
+    const sound = row?.querySelector(".home-audio");
+    const rect = (element) => {
+      const box = element?.getBoundingClientRect();
+      const style = element ? getComputedStyle(element) : null;
+      return box
+        ? {
+            width: Math.round(box.width * 10) / 10,
+            height: Math.round(box.height * 10) / 10,
+            computedWidth: style?.width || null,
+            computedHeight: style?.height || null,
+            minWidth: style?.minWidth || null,
+            minHeight: style?.minHeight || null,
+            boxSizing: style?.boxSizing || null,
+            transform: style?.transform || null,
+          }
+        : null;
+    };
+    return {
+      row: rect(row),
+      collection: rect(collection),
+      search: rect(search),
+      sound: rect(sound),
+    };
+  });
+  if (
+    !homeActionAudit.collection ||
+    !homeActionAudit.search ||
+    !homeActionAudit.sound
+  )
+    fail(spec.name + ": HOME is missing one of its three secondary controls.");
+  else {
+    if (
+      Math.abs(
+        homeActionAudit.collection.height - homeActionAudit.search.height,
+      ) > 1
+    )
+      fail(
+        spec.name +
+          ": Collection and Search do not share a consistent button height.",
+      );
+    if (
+      Math.abs(homeActionAudit.sound.width - homeActionAudit.sound.height) > 1
+    )
+      fail(
+        spec.name +
+          ": the home sound pictogram is not square: " +
+          JSON.stringify(homeActionAudit.sound),
+      );
+    if (
+      homeActionAudit.sound.height >
+      Math.max(
+        homeActionAudit.collection.height,
+        homeActionAudit.search.height,
+      ) +
+        1
+    )
+      fail(
+        spec.name +
+          ": the compact sound pictogram is larger than the adjacent home actions.",
+      );
+  }
+
   const cabinetMetrics = await inspectOverflow(page, spec.name + " cabinet");
   const cabinetLinks = await validateLocalAnchors(page, spec.name + " cabinet");
   const cabinetAxe = await scanAxe(page, spec.name + " cabinet home");
@@ -244,15 +706,132 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
 
+  let musicPlaybackAudit = {
+    tested: false,
+    reason: "music archive playback check not reached",
+  };
+  await activate(page.locator("#music"));
+  await page.waitForFunction(
+    () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "music",
+    null,
+    { timeout: 5000 },
+  );
+  const musicTrack = page.locator(
+    '.archive-item[data-archive-id="aokigahara-01-fujisan"]',
+  );
+  await musicTrack.waitFor({ state: "visible", timeout: 10000 });
+  await activate(musicTrack);
+  await page.locator(".media-record-player--audio").waitFor({
+    state: "attached",
+    timeout: 10000,
+  });
+  await activate(page.locator("[data-media-play]"));
+  await page.waitForFunction(
+    () => {
+      const player = document.querySelector(".media-record-player--audio");
+      const audioState = window.JIHANKI_AUDIO?.getState?.();
+      return (
+        player &&
+        !player.paused &&
+        audioState?.foregroundCount === 1 &&
+        audioState.targetVolume === 0
+      );
+    },
+    null,
+    { timeout: 10000 },
+  );
+  await page.waitForFunction(
+    () => {
+      const player = document.querySelector(".media-record-player--audio");
+      return player && player.currentTime > 0.1;
+    },
+    null,
+    { timeout: 10000 },
+  );
+  const musicBeforeMute = await page.evaluate(() => {
+    const player = document.querySelector(".media-record-player--audio");
+    const state = window.JIHANKI_AUDIO?.getState?.();
+    return {
+      playing: Boolean(player && !player.paused),
+      currentTime: player?.currentTime || 0,
+      foregroundCount: state?.foregroundCount || 0,
+      ambientTarget: state?.targetVolume ?? null,
+      activeOwners: state?.activeOwners || [],
+    };
+  });
+  if (
+    !musicBeforeMute.playing ||
+    musicBeforeMute.currentTime <= 0.1 ||
+    musicBeforeMute.foregroundCount !== 1 ||
+    musicBeforeMute.ambientTarget !== 0
+  ) {
+    fail(spec.name + ": MUSIC player did not take foreground audio ownership.");
+  }
+  await page.evaluate(() => window.JIHANKI_AUDIO.toggleMute(true));
+  await page.waitForFunction(
+    () => {
+      const player = document.querySelector(".media-record-player--audio");
+      return (
+        player?.paused && player.muted && window.JIHANKI_AUDIO?.isMuted?.()
+      );
+    },
+    null,
+    { timeout: 5000 },
+  );
+  await page.evaluate(() => window.JIHANKI_AUDIO.toggleMute(false));
+  const musicAfterUnmute = await page.evaluate(() => {
+    const player = document.querySelector(".media-record-player--audio");
+    const state = window.JIHANKI_AUDIO?.getState?.();
+    return {
+      paused: player?.paused ?? false,
+      muted: player?.muted ?? false,
+      globalMuted: window.JIHANKI_AUDIO?.isMuted?.() ?? true,
+      foregroundCount: state?.foregroundCount ?? -1,
+    };
+  });
+  if (
+    !musicAfterUnmute.paused ||
+    musicAfterUnmute.muted ||
+    musicAfterUnmute.globalMuted ||
+    musicAfterUnmute.foregroundCount !== 0
+  ) {
+    fail(
+      spec.name +
+        ": global unmute restarted or retained the interrupted MUSIC session.",
+    );
+  }
+  await activate(page.locator("#artifact-close"));
+  await page.waitForFunction(
+    () =>
+      !document.getElementById("artifact")?.classList.contains("open") &&
+      window.JIHANKI_AUDIO?.getState?.().foregroundCount === 0 &&
+      window.JIHANKI_AUDIO?.getState?.().targetVolume > 0,
+    null,
+    { timeout: 5000 },
+  );
+  musicPlaybackAudit = {
+    tested: true,
+    foregroundAudioAdvanced: musicBeforeMute.currentTime,
+    ambientSuppressedWhilePlaying: musicBeforeMute.ambientTarget === 0,
+    activeOwner: musicBeforeMute.activeOwners.join(","),
+    globalMutePausedPlayer: musicAfterUnmute.paused,
+    unmuteDidNotRestart: musicAfterUnmute.paused,
+    foregroundReleasedOnClose: true,
+  };
+
   let artifactWidthAudit = {
     tested: false,
-    reason: "desktop-only width control",
+    reason: "mobile uses the adaptive artifact surface",
   };
   let wideRelationAudit = {
     tested: false,
-    reason: "desktop-only wide mode",
+    reason: "desktop relation-card geometry is measured separately",
   };
   let mapFitAudit = [];
+  let atlasAudioAudit = {
+    tested: false,
+    reason: "Atlas audio checks not reached",
+  };
 
   if (!spec.mobile) {
     await activate(page.locator("#sound"));
@@ -261,81 +840,50 @@ async function runViewport(browser, spec) {
       null,
       { timeout: 5000 },
     );
-    await page.locator(".sound-field-layout").waitFor({
-      state: "visible",
-      timeout: 10000,
-    });
+    await page
+      .locator(".sound-field-layout")
+      .waitFor({ state: "visible", timeout: 10000 });
     const firstSoundRecord = page
       .locator(".sound-record-strip [data-sound-record]")
       .first();
     await firstSoundRecord.waitFor({ state: "visible", timeout: 10000 });
     await activate(firstSoundRecord);
-    const widthToggle = page.locator("#artifact-width-toggle");
-    await widthToggle.waitFor({ state: "visible", timeout: 5000 });
-    await activate(widthToggle);
-    await page
-      .locator("#artifact .artifact-window--wide")
-      .waitFor({ state: "visible", timeout: 5000 });
-    const afterSelection = await page.evaluate(() => ({
-      pressed: document
-        .getElementById("artifact-width-toggle")
-        ?.getAttribute("aria-pressed"),
-      stored: sessionStorage.getItem("jihanki.artifact-width-mode.v1"),
-    }));
-    if (afterSelection.pressed !== "true" || afterSelection.stored !== "wide")
+    const surface = await page.evaluate(() => {
+      const element = document.querySelector("#artifact .artifact-window");
+      const rect = element?.getBoundingClientRect();
+      return {
+        width: Math.round(rect?.width || 0),
+        viewportWidth: innerWidth,
+        widthTogglePresent: Boolean(
+          document.getElementById("artifact-width-toggle"),
+        ),
+        wideModifierPresent: Boolean(
+          element?.classList.contains("artifact-window--wide"),
+        ),
+      };
+    });
+    if (surface.widthTogglePresent || surface.wideModifierPresent)
       fail(
         spec.name +
-          ": selecting wide view did not save the tab-session preference.",
+          ": retired artifact-width UI or modifier remains in the rendered page.",
       );
+    if (surface.width < Math.min(900, surface.viewportWidth - 64))
+      fail(
+        spec.name +
+          ": default desktop artifact window is unexpectedly narrow: " +
+          JSON.stringify(surface),
+      );
+    artifactWidthAudit = {
+      tested: true,
+      mode: "default-responsive",
+      ...surface,
+    };
     await activate(page.locator("#artifact-close"));
     await page.waitForFunction(
       () => !document.getElementById("artifact")?.classList.contains("open"),
       null,
       { timeout: 5000 },
     );
-
-    await activate(page.locator("#sound"));
-    await page.locator(".sound-field-layout").waitFor({
-      state: "visible",
-      timeout: 10000,
-    });
-    const secondSoundRecord = page
-      .locator(".sound-record-strip [data-sound-record]")
-      .nth(1);
-    await secondSoundRecord.waitFor({ state: "visible", timeout: 10000 });
-    await activate(secondSoundRecord);
-    const reopenedWidth = await page.evaluate(() => ({
-      wide: document
-        .querySelector("#artifact .artifact-window")
-        ?.classList.contains("artifact-window--wide"),
-      pressed: document
-        .getElementById("artifact-width-toggle")
-        ?.getAttribute("aria-pressed"),
-      stored: sessionStorage.getItem("jihanki.artifact-width-mode.v1"),
-    }));
-    if (
-      !reopenedWidth.wide ||
-      reopenedWidth.pressed !== "true" ||
-      reopenedWidth.stored !== "wide"
-    )
-      fail(
-        spec.name +
-          ": wide view was lost when another archive record was opened.",
-      );
-    await activate(page.locator("#artifact-width-toggle"));
-    const standardStored = await page.evaluate(() =>
-      sessionStorage.getItem("jihanki.artifact-width-mode.v1"),
-    );
-    if (standardStored !== "standard")
-      fail(
-        spec.name + ": explicitly returning to standard width was not saved.",
-      );
-    await activate(page.locator("#artifact-close"));
-    artifactWidthAudit = {
-      tested: true,
-      retainedAcrossRecords: true,
-      resetByExplicitChoice: true,
-    };
   }
 
   // Exercise Acoustic Field as a first-class mobile and desktop cabinet surface.
@@ -518,7 +1066,7 @@ async function runViewport(browser, spec) {
     fullPage: true,
     animations: "disabled",
   });
-  // Check the wide reading window against a record with both related image
+  // Check the responsive reading window against a record with both related image
   // cards and a Location Index. The preview must not intrude into its copy.
   const locationRecord = page.locator('[data-archive-id="photo-06"]');
   await locationRecord.waitFor({ state: "visible", timeout: 10000 });
@@ -541,23 +1089,11 @@ async function runViewport(browser, spec) {
       state: "visible",
       timeout: 10000,
     });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "archive-record-related-media"),
+  );
   if (!spec.mobile) {
-    await activate(page.locator("#artifact-width-toggle"));
-    await page.locator("#artifact .artifact-window--wide").waitFor({
-      state: "visible",
-      timeout: 5000,
-    });
-    await page.waitForFunction(
-      () => {
-        const button = document.querySelector(
-          "#artifact-content .artifact-locations .location-link",
-        );
-        return button && parseFloat(getComputedStyle(button).fontSize) >= 12;
-      },
-      null,
-      { timeout: 5000 },
-    );
-    const wideRelationMetrics = await page.evaluate(() => {
+    const responsiveRelationMetrics = await page.evaluate(() => {
       const cards = [
         ...document.querySelectorAll(
           "#artifact-content .artifact-relations .relation-card:not(.relation-card--text-only)",
@@ -576,11 +1112,10 @@ async function runViewport(browser, spec) {
           };
         })
         .filter(Boolean);
-      const locationSection = document.querySelector(
-        "#artifact-content .artifact-locations",
-      );
       const locationButtons = [
-        ...(locationSection?.querySelectorAll(".location-link") || []),
+        ...document.querySelectorAll(
+          "#artifact-content .artifact-locations .location-link",
+        ),
       ];
       return {
         imageCards: geometry.length,
@@ -598,29 +1133,35 @@ async function runViewport(browser, spec) {
           : 0,
       };
     });
-    if (!wideRelationMetrics.imageCards)
+    if (!responsiveRelationMetrics.imageCards)
       fail(
         spec.name +
-          ": wide relation layout did not expose image-backed relation cards.",
+          ": responsive relation layout did not expose image-backed relation cards.",
       );
-    if (wideRelationMetrics.geometry.some((item) => item.gap < 6))
+    if (responsiveRelationMetrics.geometry.some((item) => item.gap < 6))
       fail(
         spec.name +
-          ": relation-copy overlaps or crowds its thumbnail in wide mode.",
+          ": relation-copy overlaps or crowds its thumbnail in the default responsive layout.",
       );
     if (
-      !wideRelationMetrics.locationCount ||
-      wideRelationMetrics.locationFontSize < 11 ||
-      wideRelationMetrics.locationMinHeight < 40
+      !responsiveRelationMetrics.locationCount ||
+      responsiveRelationMetrics.locationFontSize < 11 ||
+      responsiveRelationMetrics.locationMinHeight < 40
     )
-      fail(spec.name + ": wide LOCATION INDEX controls remain too small.");
+      fail(spec.name + ": default LOCATION INDEX controls remain too small.");
     await page.screenshot({
-      path: resolve(outputDir, spec.name + "-artifact-wide-relations.png"),
+      path: resolve(
+        outputDir,
+        spec.name + "-artifact-responsive-relations.png",
+      ),
       fullPage: true,
       animations: "disabled",
     });
-    wideRelationAudit = { tested: true, ...wideRelationMetrics };
-    await activate(page.locator("#artifact-width-toggle"));
+    wideRelationAudit = {
+      tested: true,
+      mode: "default-responsive",
+      ...responsiveRelationMetrics,
+    };
   }
   await activate(page.locator("#artifact-close"));
   await page.waitForFunction(
@@ -629,7 +1170,131 @@ async function runViewport(browser, spec) {
     { timeout: 5000 },
   );
   if (spec.mobile) {
-    wideRelationAudit = { tested: false, reason: "desktop-only wide mode" };
+    wideRelationAudit = { tested: false, reason: "mobile responsive layout" };
+  }
+
+  // M16-A03: open the actual Memory Weave portal source from ordinary PHOTO,
+  // before following any game-entry affordance or entering the game engine.
+  const standalonePortal = page.locator('[data-archive-id="photo-251"]');
+  await standalonePortal.waitFor({ state: "visible", timeout: 10000 });
+  await activate(standalonePortal);
+  await page.locator("#artifact.open .artifact-title").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await page.waitForFunction(
+    () => {
+      const image = document.querySelector(
+        "#artifact-content #artifact-body .artifact-photo img",
+      );
+      return Boolean(image && image.complete && image.naturalWidth > 0);
+    },
+    null,
+    { timeout: 10000 },
+  );
+  await page.locator("#artifact-content .artifact-caption").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const standalonePortalAudit = await page.evaluate(() => {
+    const state = window.JIHANKI_MACHINE?.getState?.();
+    const title =
+      document
+        .querySelector("#artifact-content .artifact-title")
+        ?.textContent?.trim() || "";
+    const metadata =
+      document
+        .querySelector("#artifact-content .artifact-meta")
+        ?.textContent?.trim() || "";
+    const caption =
+      document
+        .querySelector("#artifact-content #artifact-body .artifact-caption")
+        ?.textContent?.trim() || "";
+    const image = document.querySelector(
+      "#artifact-content #artifact-body .artifact-photo img",
+    );
+    const locations = [
+      ...document.querySelectorAll(
+        "#artifact-content .artifact-locations .location-link",
+      ),
+    ].map((node) => node.textContent.trim());
+    const relationTitles = [
+      ...document.querySelectorAll(
+        "#artifact-content .artifact-relations .relation-card",
+      ),
+    ].map((node) => node.innerText.trim());
+    return {
+      currentView: state?.currentView || null,
+      activeCategory: state?.activeCategory || null,
+      gameSceneVisible: Boolean(
+        document.querySelector("#screen-content .crt-game-scene"),
+      ),
+      title,
+      metadata,
+      caption,
+      imageSource: image?.getAttribute("src") || "",
+      imageLoaded: Boolean(image?.complete && image.naturalWidth > 0),
+      locations,
+      relationTitles,
+    };
+  });
+  if (
+    standalonePortalAudit.currentView === "game" ||
+    standalonePortalAudit.activeCategory !== "photo" ||
+    standalonePortalAudit.gameSceneVisible ||
+    standalonePortalAudit.title !== "Uno-Misaki Tunnel — named portal" ||
+    !standalonePortalAudit.metadata.includes("2026-08-03T20:15") ||
+    !standalonePortalAudit.metadata.toLowerCase().includes("photo") ||
+    !standalonePortalAudit.caption.includes(
+      "The portal sign names 宇の岬トンネル",
+    ) ||
+    !standalonePortalAudit.caption.includes("3 August 2026 at 20:15") ||
+    !standalonePortalAudit.caption.includes("a later capture") ||
+    !standalonePortalAudit.caption.includes("It is not Niikura Tunnel") ||
+    !standalonePortalAudit.imageLoaded ||
+    !standalonePortalAudit.imageSource.endsWith("3.8.26.20.15-3.jpg") ||
+    !standalonePortalAudit.locations.includes("Uno-Misaki Tunnel") ||
+    !standalonePortalAudit.relationTitles.some((value) =>
+      /photo-206|illuminated interior/i.test(value),
+    )
+  ) {
+    fail(
+      spec.name +
+        ": standalone PHOTO source encounter was incomplete or relied on game state. " +
+        JSON.stringify(standalonePortalAudit),
+    );
+  }
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-m16-standalone-portal-record.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(page.locator("#artifact-close"));
+  await page.waitForFunction(
+    () =>
+      !document.getElementById("artifact")?.classList.contains("open") &&
+      window.JIHANKI_MACHINE?.getState?.().activeCategory === "photo",
+    null,
+    { timeout: 5000 },
+  );
+  const standaloneReturn = await page.evaluate(() => ({
+    focusRestored:
+      document.activeElement?.matches('[data-archive-id="photo-251"]') || false,
+    gameSceneVisible: Boolean(
+      document.querySelector("#screen-content .crt-game-scene"),
+    ),
+    activeCategory: window.JIHANKI_MACHINE?.getState?.().activeCategory || null,
+  }));
+  if (
+    !standaloneReturn.focusRestored ||
+    standaloneReturn.gameSceneVisible ||
+    standaloneReturn.activeCategory !== "photo"
+  ) {
+    fail(
+      spec.name +
+        ": closing the standalone portal reader did not return to the PHOTO list without game state. " +
+        JSON.stringify(standaloneReturn),
+    );
   }
 
   // Enter the game from the canonical PHOTO record; the cabinet remains the page.
@@ -1479,8 +2144,73 @@ async function runViewport(browser, spec) {
     timeout: 10000,
   });
   const memoryWeaveIntro = await page.locator("#screen-content").innerText();
-  if (!/UNO-MISAKI \/ EVIDENCE TABLE/i.test(memoryWeaveIntro))
+  if (!/UNO-MISAKI \/ RELATIONSHIPS/i.test(memoryWeaveIntro))
     fail(spec.name + ": COMPARE from Forecourt did not open the Memory Weave.");
+  const initialRelationshipRows = await page
+    .locator("#screen-content .crt-game-thread-row")
+    .evaluateAll((rows) =>
+      rows.map((row) => ({
+        id: row.getAttribute("data-connection-id"),
+        text: row.innerText,
+        sources: [...row.querySelectorAll("[data-archive-source-id]")].map(
+          (source) => {
+            const id = source.getAttribute("data-archive-source-id");
+            return {
+              id,
+              title: source.textContent.trim(),
+              canonicalTitle:
+                window.JIHANKI_ARCHIVE?.find((record) => record.id === id)
+                  ?.title || "",
+            };
+          },
+        ),
+      })),
+    );
+  if (
+    initialRelationshipRows.length !== 2 ||
+    initialRelationshipRows.some(
+      (row) => !/AVAILABLE TO EXPLORE/.test(row.text),
+    ) ||
+    JSON.stringify(initialRelationshipRows.map((row) => row.id)) !==
+      JSON.stringify(["uno-misaki-two-views", "uno-misaki-field-to-work"]) ||
+    JSON.stringify(
+      initialRelationshipRows.map((row) =>
+        row.sources.map((source) => source.id),
+      ),
+    ) !==
+      JSON.stringify([
+        ["photo-251", "photo-206"],
+        ["daily-2026-07-25", "sound-12", "tunnel"],
+      ]) ||
+    initialRelationshipRows.some((row) =>
+      row.sources.some(
+        (source) => !source.title || source.title !== source.canonicalTitle,
+      ),
+    ) ||
+    !memoryWeaveIntro.includes(
+      "The same named tunnel was photographed on two dates.",
+    ) ||
+    !memoryWeaveIntro.includes(
+      "A dated visit, its bicycle-bell recording, and the audiovisual work form one field-memory thread.",
+    ) ||
+    !memoryWeaveIntro.includes(
+      "This does not establish a continuous passage, capture order, or a route through the tunnel.",
+    ) ||
+    !memoryWeaveIntro.includes(
+      "The finished work is not proven to contain an audible bicycle-bell passage.",
+    )
+  )
+    fail(
+      spec.name +
+        ": Memory Weave must present both independent relationships, their claims, source evidence and limitations.",
+    );
+  if (
+    /Open each of the five archive records|SOURCES READ/i.test(memoryWeaveIntro)
+  )
+    fail(
+      spec.name +
+        ": Memory Weave must not present the five sources as a required checklist.",
+    );
 
   const memoryWeaveActionNames = await page
     .locator("#game-action-buttons button[data-game-control]")
@@ -1547,6 +2277,118 @@ async function runViewport(browser, spec) {
           recordId +
           ".",
       );
+
+    if (recordId === "photo-251") {
+      const contextualAction = page.locator(
+        '#artifact [data-experience-action][data-experience-profile="memory-weave-photo-251"][data-experience-affordance="open-source-connections"]',
+      );
+      await contextualAction.waitFor({ state: "visible", timeout: 10000 });
+      if (await contextualAction.isDisabled()) {
+        const unavailableReason = await contextualAction.getAttribute(
+          "data-experience-unavailable-reason",
+        );
+        fail(
+          spec.name +
+            ": photo-251 contextual action is unavailable: " +
+            String(unavailableReason || "unknown reason"),
+        );
+      }
+      const contextualDescription = await contextualAction
+        .locator(".archive-experience-action-description")
+        .innerText();
+      if (!/canonical record links|Atlas/i.test(contextualDescription)) {
+        fail(
+          spec.name +
+            ": contextual Atlas action lacks a source-specific explanation.",
+        );
+      }
+      await activate(contextualAction);
+      const sourceReturn = page.locator(
+        "#artifact [data-return-experience-record]",
+      );
+      await sourceReturn.waitFor({ state: "visible", timeout: 10000 });
+      const atlasTitle = await page
+        .locator("#artifact")
+        .getAttribute("aria-label");
+      if (!/ATLAS OF TRACES/i.test(atlasTitle || "")) {
+        fail(
+          spec.name +
+            ": contextual source action did not open the existing Atlas window.",
+        );
+      }
+      await activate(sourceReturn);
+      await page.locator("#artifact.open .artifact-title").waitFor({
+        state: "visible",
+        timeout: 10000,
+      });
+      const returnedTitle = await page
+        .locator("#artifact .artifact-title")
+        .innerText();
+      if (returnedTitle !== expectedTitle) {
+        fail(
+          spec.name +
+            ": contextual Atlas return did not restore the exact source record.",
+        );
+      }
+      const placeAction = page.locator(
+        '#artifact [data-experience-action][data-experience-profile="memory-weave-photo-251"][data-experience-affordance="open-place-in-atlas"]',
+      );
+      await placeAction.waitFor({ state: "visible", timeout: 10000 });
+      if (await placeAction.isDisabled()) {
+        const unavailableReason = await placeAction.getAttribute(
+          "data-experience-unavailable-reason",
+        );
+        fail(
+          spec.name +
+            ": photo-251 reviewed-place action is unavailable: " +
+            String(unavailableReason || "unknown reason"),
+        );
+      }
+      await activate(placeAction);
+      await page.locator("#artifact .atlas-place-detail h3").waitFor({
+        state: "visible",
+        timeout: 10000,
+      });
+      const selectedPlace = await page
+        .locator("#artifact .atlas-place-detail h3")
+        .innerText();
+      if (selectedPlace.trim() !== "Uno-Misaki Tunnel")
+        fail(
+          spec.name +
+            ": the reviewed-place affordance opened the wrong Atlas place: " +
+            selectedPlace,
+        );
+      const placeSourceReturn = page.locator(
+        "#artifact [data-return-experience-record]",
+      );
+      await placeSourceReturn.waitFor({ state: "visible", timeout: 10000 });
+      await activate(placeSourceReturn);
+      await page.locator("#artifact.open .artifact-title").waitFor({
+        state: "visible",
+        timeout: 10000,
+      });
+      const placeReturnedTitle = await page
+        .locator("#artifact .artifact-title")
+        .innerText();
+      if (placeReturnedTitle !== expectedTitle)
+        fail(
+          spec.name +
+            ": place-specific Atlas did not return to the exact source record.",
+        );
+      performanceCheckpoints.push(
+        await capturePerformanceCheckpoint(
+          page,
+          "memory-weave-photo-251-atlas-place-return",
+        ),
+      );
+      memoryWeaveActionCoverage.push(
+        "photo-251 / canonical Uno-Misaki Tunnel / Atlas place detail / exact source return",
+      );
+      memoryWeaveActionCoverage.push(
+        "photo-251 / contextual affordance / Atlas / exact source return",
+      );
+    }
+
     const backToTrace = page.locator(
       '#artifact [data-game-trace-action="back"]',
     );
@@ -1556,9 +2398,53 @@ async function runViewport(browser, spec) {
       state: "visible",
       timeout: 10000,
     });
+    performanceCheckpoints.push(
+      await capturePerformanceCheckpoint(
+        page,
+        "memory-weave-return-to-trace-" + recordId,
+      ),
+    );
     memoryWeaveActionCoverage.push(
       recordId + " / canonical archive viewer / BACK TO TRACE",
     );
+  };
+
+  const openMemoryWeaveSpot = async (spotId, recordId) => {
+    const physicalSlot = page.locator(
+      "#products .product[data-game-hotspot='" + spotId + "']",
+    );
+    await physicalSlot.waitFor({ state: "visible", timeout: 10000 });
+    await activate(physicalSlot);
+    await page.locator("#artifact.open .artifact-title").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+    const expectedTitle = await page.evaluate(
+      (id) =>
+        window.JIHANKI_ARCHIVE?.find((record) => record.id === id)?.title || "",
+      recordId,
+    );
+    const displayedTitle = await page
+      .locator("#artifact .artifact-title")
+      .innerText();
+    if (!expectedTitle || displayedTitle !== expectedTitle)
+      fail(
+        spec.name +
+          ": physical Memory Weave source slot " +
+          spotId +
+          " did not open canonical source " +
+          recordId +
+          ".",
+      );
+    const backToTrace = page.locator(
+      '#artifact [data-game-trace-action="back"]',
+    );
+    await backToTrace.waitFor({ state: "visible", timeout: 10000 });
+    await activate(backToTrace);
+    await page.locator("#screen-content .crt-game-memory-weave").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
   };
 
   const initialEvidenceControls = await page.evaluate(() => ({
@@ -1574,23 +2460,124 @@ async function runViewport(browser, spec) {
         ": Memory Weave exposed FOLLOW/COMPARE before a source was inspected.",
     );
 
-  // Documentary relationship: INSPECT then FOLLOW opens both photographic endpoints.
-  await openMemoryWeaveSource(1, "photo-251");
-  if (await page.locator("#game-action-4").isEnabled())
+  // Start with a field-work source directly from its physical source bay.
+  await openMemoryWeaveSpot("thread-diary", "daily-2026-07-25");
+  const oneFieldEndpointRows = await page
+    .locator("#screen-content .crt-game-thread-row")
+    .evaluateAll((rows) => rows.map((row) => row.innerText));
+  if (
+    oneFieldEndpointRows.length !== 2 ||
+    oneFieldEndpointRows.some((row) => !/AVAILABLE TO EXPLORE/.test(row))
+  )
     fail(
-      spec.name +
-        ": COMPARE became available after only one documentary endpoint.",
+      spec.name + ": one field-work source must not ready either relationship.",
     );
   if (!(await page.locator("#game-action-2").isEnabled()))
     fail(
-      spec.name + ": FOLLOW did not unlock the next endpoint after INSPECT.",
+      spec.name +
+        ": FOLLOW did not continue from the visitor's chosen field-work source.",
     );
-  await openMemoryWeaveSource(2, "photo-206");
+
+  // FOLLOW must stay with the relationship represented by the focused source.
+  await openMemoryWeaveSource(2, "sound-12");
+  await openMemoryWeaveSource(2, "tunnel");
+  const fieldWorkReadyRows = await page
+    .locator("#screen-content .crt-game-thread-row")
+    .evaluateAll((rows) => rows.map((row) => row.innerText));
+  if (
+    fieldWorkReadyRows.length !== 2 ||
+    !/AVAILABLE TO EXPLORE/.test(fieldWorkReadyRows[0]) ||
+    !/READY TO PRESERVE/.test(fieldWorkReadyRows[1])
+  )
+    fail(
+      spec.name +
+        ": the field-to-work relationship should become ready independently after its own three sources.",
+    );
   if (!(await page.locator("#game-action-4").isEnabled()))
     fail(
       spec.name +
-        ": COMPARE did not unlock after both documentary endpoints were read.",
+        ": COMPARE did not select the ready field-to-work relationship.",
     );
+
+  const scrollBeforeFieldWorkConnect = await page.evaluate(() => {
+    const main = document.querySelector("#screen-content .crt-game-main");
+    const mainMax = Math.max(
+      0,
+      (main?.scrollHeight || 0) - (main?.clientHeight || 0),
+    );
+    if (main) main.scrollTop = Math.min(64, mainMax);
+    return { mainTop: main?.scrollTop ?? 0, mainMax };
+  });
+  await activate(page.locator("#game-action-4"));
+  const scrollAfterFieldWorkConnect = await page.evaluate(
+    () =>
+      document.querySelector("#screen-content .crt-game-main")?.scrollTop ?? 0,
+  );
+  if (
+    scrollBeforeFieldWorkConnect.mainMax > 12 &&
+    Math.abs(
+      scrollAfterFieldWorkConnect - scrollBeforeFieldWorkConnect.mainTop,
+    ) > 2
+  )
+    fail(
+      spec.name +
+        ": preserving the field-to-work relationship reset the CRT reading position.",
+    );
+  const fieldWorkConnectionRows = await page
+    .locator("#screen-content .crt-game-thread-row")
+    .evaluateAll((rows) =>
+      rows.map((row) => ({
+        connected: row.classList.contains("is-connected"),
+        text: row.innerText,
+      })),
+    );
+  if (
+    fieldWorkConnectionRows.length !== 2 ||
+    fieldWorkConnectionRows[0].connected ||
+    !fieldWorkConnectionRows[1].connected ||
+    !/PRESERVED IN NOTEBOOK/.test(fieldWorkConnectionRows[1].text)
+  )
+    fail(
+      spec.name +
+        ": COMPARE did not preserve only the ready field-to-work relationship.",
+    );
+  memoryWeaveActionCoverage.push(
+    "FIELD-WORK-FIRST / physical source bay / FOLLOW and focused COMPARE",
+  );
+
+  // The documentary relationship remains independently available and can be preserved second.
+  await openMemoryWeaveSource(1, "photo-251");
+  const oneDocumentaryEndpointRows = await page
+    .locator("#screen-content .crt-game-thread-row")
+    .evaluateAll((rows) => rows.map((row) => row.innerText));
+  if (
+    oneDocumentaryEndpointRows.length !== 2 ||
+    !/AVAILABLE TO EXPLORE/.test(oneDocumentaryEndpointRows[0]) ||
+    !/PRESERVED IN NOTEBOOK/.test(oneDocumentaryEndpointRows[1])
+  )
+    fail(
+      spec.name +
+        ": the documentary relationship must remain independently available after the field-work note is preserved.",
+    );
+  await openMemoryWeaveSource(2, "photo-206");
+  const documentaryReadyRows = await page
+    .locator("#screen-content .crt-game-thread-row")
+    .evaluateAll((rows) => rows.map((row) => row.innerText));
+  if (
+    documentaryReadyRows.length !== 2 ||
+    !/READY TO PRESERVE/.test(documentaryReadyRows[0]) ||
+    !/PRESERVED IN NOTEBOOK/.test(documentaryReadyRows[1])
+  )
+    fail(
+      spec.name +
+        ": only the documentary relationship should become ready after its own two sources.",
+    );
+  if (!(await page.locator("#game-action-4").isEnabled()))
+    fail(
+      spec.name +
+        ": COMPARE did not unlock for the focused documentary relationship.",
+    );
+
   const scrollBeforeThreadConnect = await page.evaluate(() => {
     const main = document.querySelector("#screen-content .crt-game-main");
     const mainMax = Math.max(
@@ -1621,26 +2608,17 @@ async function runViewport(browser, spec) {
   if (
     documentaryConnectionRows.length !== 2 ||
     !documentaryConnectionRows[0].connected ||
-    documentaryConnectionRows[1].connected
+    !documentaryConnectionRows[1].connected ||
+    !/PRESERVED IN NOTEBOOK/.test(documentaryConnectionRows[0].text) ||
+    !/PRESERVED IN NOTEBOOK/.test(documentaryConnectionRows[1].text)
   )
     fail(
       spec.name +
-        ": COMPARE did not confirm only the ready documentary relationship.",
+        ": COMPARE did not preserve the documentary relationship after the field-work relationship.",
     );
   memoryWeaveActionCoverage.push(
-    "DOCUMENTARY / INSPECT, FOLLOW and gated COMPARE",
+    "DOCUMENTARY / INSPECT, FOLLOW and focused COMPARE",
   );
-
-  // Interpretive relationship: INSPECT starts the next connection; FOLLOW traverses its remaining endpoints.
-  await openMemoryWeaveSource(1, "daily-2026-07-25");
-  await openMemoryWeaveSource(2, "sound-12");
-  await openMemoryWeaveSource(2, "tunnel");
-  if (!(await page.locator("#game-action-4").isEnabled()))
-    fail(
-      spec.name +
-        ": COMPARE did not unlock after all three interpretive endpoints were read.",
-    );
-  await activate(page.locator("#game-action-4"));
 
   const repeatedCompareDisabled = await page
     .locator("#game-action-4")
@@ -1686,7 +2664,9 @@ async function runViewport(browser, spec) {
     );
   if (
     memoryWeaveState.rows.length !== 2 ||
-    memoryWeaveState.rows.some((row) => !row.connected)
+    memoryWeaveState.rows.some(
+      (row) => !row.connected || !/PRESERVED IN NOTEBOOK/.test(row.text),
+    )
   )
     fail(
       spec.name +
@@ -1724,14 +2704,17 @@ async function runViewport(browser, spec) {
         ": the two Notebook entries did not retain their canonical sourceRecordIds exactly once.",
     );
   if (
-    !/do not establish the exact order/i.test(documentaryNote?.text || "") ||
+    !/25 July 2026 at 19:41/i.test(documentaryNote?.text || "") ||
+    !/3 August 2026 at 20:15/i.test(documentaryNote?.text || "") ||
+    !/two separate dates/i.test(documentaryNote?.text || "") ||
+    /same 25 July 2026 visit/i.test(documentaryNote?.text || "") ||
     !/does not prove that the bicycle bell is audible in the finished video/i.test(
       interpretiveNote?.text || "",
     )
   )
     fail(
       spec.name +
-        ": Notebook persistence did not retain both documentary and interpretive source caveats.",
+        ": Notebook persistence did not retain the cross-date documentary and audiovisual source caveats.",
     );
   memoryWeaveActionCoverage.push(
     "PERSISTENCE / connection IDs, sourceRecordIds, truth layers and caveats",
@@ -1952,10 +2935,15 @@ async function runViewport(browser, spec) {
         spec.name +
           ": Field Notebook history did not preserve both truth-layer labels.",
       );
-    if (!/do not establish the exact order/i.test(notebookHistory))
+    if (
+      !/25 July 2026 at 19:41/i.test(notebookHistory) ||
+      !/3 August 2026 at 20:15/i.test(notebookHistory) ||
+      !/two separate dates/i.test(notebookHistory) ||
+      /same 25 July 2026 visit/i.test(notebookHistory)
+    )
       fail(
         spec.name +
-          ": documentary Notebook entry lost its source-order caveat.",
+          ": documentary Notebook entry lost its cross-date source caveat.",
       );
     if (
       !/does not prove that the bicycle bell is audible in the finished video/i.test(
@@ -2127,14 +3115,36 @@ async function runViewport(browser, spec) {
   };
 
   const memoryWeaveNotebook = await inspectMemoryWeaveNotebook("first visit");
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "memory-weave-notebook-return"),
+  );
   const memoryWeaveNotebookMetrics = memoryWeaveNotebook.notebookMetrics;
   const memoryWeaveNotebookAxe = memoryWeaveNotebook.notebookAxe;
   const memoryWeaveNotebookDialogAxe = memoryWeaveNotebook.notebookDialogAxe;
 
   // The Notebook helper returns to the same Memory Weave scene before the HOME/reload test.
 
-  // Physical HOME exits to normal machine home without deleting the saved trace.
+  // Physical HOME exits the Memory Weave scene without deleting its saved trace.
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "memory-weave-before-home-reset"),
+  );
+  await page.evaluate(() => {
+    window.__memoryWeavePhysicalHomeClicks = 0;
+    document.addEventListener(
+      "click",
+      (event) => {
+        if (event.target?.closest?.("#home-button"))
+          window.__memoryWeavePhysicalHomeClicks += 1;
+      },
+      { capture: true, once: true },
+    );
+  });
   await activate(page.locator("#home-button"));
+  if ((await page.evaluate(() => window.__memoryWeavePhysicalHomeClicks)) !== 1)
+    fail(
+      spec.name +
+        ": physical HOME did not receive pointer activation from Memory Weave.",
+    );
   await page.waitForFunction(
     () =>
       window.JIHANKI_MACHINE?.getState?.().currentView !== "game" &&
@@ -2216,7 +3226,12 @@ async function runViewport(browser, spec) {
   )
     fail(
       spec.name +
-        ": HOME/reload/PHOTO re-entry did not resume Memory Weave with its five viewed sources and two confirmed connections.",
+        ": HOME/reload/PHOTO re-entry did not preserve completed Three Marks, both mechanism inputs, the rubbing, five viewed Memory Weave sources and two confirmed connections. " +
+        JSON.stringify({
+          viewedArchiveRecordIds: memoryWeaveReentry.viewedArchiveRecordIds,
+          confirmedArchiveConnectionIds:
+            memoryWeaveReentry.confirmedArchiveConnectionIds,
+        }),
     );
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-game-memory-weave-reentry.png"),
@@ -2225,6 +3240,291 @@ async function runViewport(browser, spec) {
   });
   const memoryWeaveNotebookAfterReload =
     await inspectMemoryWeaveNotebook("after reload");
+
+  // M16-A06 / visitor-authored Field Impression: keep it interpretive, local to the
+  // game save, source-free unless a source is explicitly attached, and safely rendered.
+  await activate(page.locator("#game-action-7"));
+  await page.locator("#screen-content .crt-game-context").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await activate(page.locator('#screen-content [data-game-panel="notebook"]'));
+  await page.locator("#screen-content .crt-game-composer > summary").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const visitorImpressionText =
+    "The return pipe feels like a pause between dates. <b>Not archive truth.</b>";
+  const fieldImpressionAccessibility = await page
+    .locator("#crt-game-impression")
+    .evaluate((input) => ({
+      label: [...(input.labels || [])]
+        .map((label) => label.textContent.trim())
+        .join(" "),
+      describedBy: input.getAttribute("aria-describedby") || "",
+      required: input.required,
+    }));
+  if (
+    !/FIELD IMPRESSION/i.test(fieldImpressionAccessibility.label) ||
+    !fieldImpressionAccessibility.describedBy.includes(
+      "crt-game-impression-storage",
+    ) ||
+    !fieldImpressionAccessibility.describedBy.includes(
+      "crt-game-impression-help",
+    ) ||
+    !fieldImpressionAccessibility.required
+  )
+    fail(
+      spec.name +
+        ": the Field Impression textarea lacks its own accessible label, storage status and help description. " +
+        JSON.stringify(fieldImpressionAccessibility),
+    );
+
+  const fieldImpressionDomainsBefore = await page.evaluate(() => ({
+    canonicalRecords: JSON.stringify(
+      (window.JIHANKI_ARCHIVE || [])
+        .filter((record) => ["photo-251", "photo-206"].includes(record.id))
+        .sort((a, b) => a.id.localeCompare(b.id)),
+    ),
+    collection: localStorage.getItem("jihanki.collection.v1"),
+    receipts: localStorage.getItem("jihanki.receipts.v1"),
+    machine: localStorage.getItem("jihanki.machine.v1"),
+  }));
+  await activate(page.locator("#screen-content .crt-game-composer > summary"));
+  await page.locator("#crt-game-impression").fill(visitorImpressionText);
+  await activate(
+    page.locator(
+      '#screen-content .crt-game-impression-form button[type="submit"]',
+    ),
+  );
+  await page.waitForFunction(
+    (expected) =>
+      [
+        ...document.querySelectorAll("#screen-content .crt-game-list > li"),
+      ].some((entry) => entry.textContent.includes(expected)),
+    visitorImpressionText,
+    { timeout: 10000 },
+  );
+  const visitorImpressionBeforeReload = await page.evaluate((expected) => {
+    const envelope = JSON.parse(
+      localStorage.getItem("jihanki.game-engine.save.v1") || "null",
+    );
+    const state = envelope?.state || {};
+    const matching = (state.notebookEntries || []).filter(
+      (entry) => entry.kind === "visitor-impression" && entry.text === expected,
+    );
+    const visibleEntry = [
+      ...document.querySelectorAll("#screen-content .crt-game-list > li"),
+    ].find((entry) => entry.textContent.includes(expected));
+    const paragraph = visibleEntry?.querySelector("p");
+    return {
+      matchCount: matching.length,
+      entry: matching[0] || null,
+      renderedText: paragraph?.textContent || "",
+      renderedMarkup: paragraph?.innerHTML || "",
+      renderedChildElements: paragraph?.children.length || 0,
+      archiveRecords: JSON.stringify(
+        (window.JIHANKI_ARCHIVE || [])
+          .filter((record) => ["photo-251", "photo-206"].includes(record.id))
+          .sort((a, b) => a.id.localeCompare(b.id)),
+      ),
+      collection: localStorage.getItem("jihanki.collection.v1"),
+      receipts: localStorage.getItem("jihanki.receipts.v1"),
+      machine: localStorage.getItem("jihanki.machine.v1"),
+      duplicateCopiesOutsideGameSave: Object.entries(localStorage)
+        .filter(
+          ([key, value]) =>
+            key !== "jihanki.game-engine.save.v1" &&
+            String(value).includes(expected),
+        )
+        .map(([key]) => key),
+    };
+  }, visitorImpressionText);
+  if (
+    visitorImpressionBeforeReload.matchCount !== 1 ||
+    visitorImpressionBeforeReload.entry?.truthLayer !== "interpretive" ||
+    visitorImpressionBeforeReload.entry?.kind !== "visitor-impression" ||
+    JSON.stringify(
+      visitorImpressionBeforeReload.entry?.sourceRecordIds || [],
+    ) !== "[]" ||
+    visitorImpressionBeforeReload.renderedText !== visitorImpressionText ||
+    visitorImpressionBeforeReload.renderedChildElements !== 0 ||
+    !visitorImpressionBeforeReload.renderedMarkup.includes("&lt;b&gt;") ||
+    visitorImpressionBeforeReload.duplicateCopiesOutsideGameSave.length
+  )
+    fail(
+      spec.name +
+        ": the visitor impression was not stored once as an escaped, source-free interpretive game note. " +
+        JSON.stringify({
+          matchCount: visitorImpressionBeforeReload.matchCount,
+          entry: visitorImpressionBeforeReload.entry,
+          renderedText: visitorImpressionBeforeReload.renderedText,
+          renderedMarkup: visitorImpressionBeforeReload.renderedMarkup,
+          duplicateCopiesOutsideGameSave:
+            visitorImpressionBeforeReload.duplicateCopiesOutsideGameSave,
+        }),
+    );
+  if (
+    visitorImpressionBeforeReload.archiveRecords !==
+      fieldImpressionDomainsBefore.canonicalRecords ||
+    visitorImpressionBeforeReload.collection !==
+      fieldImpressionDomainsBefore.collection ||
+    visitorImpressionBeforeReload.receipts !==
+      fieldImpressionDomainsBefore.receipts ||
+    visitorImpressionBeforeReload.machine !==
+      fieldImpressionDomainsBefore.machine
+  )
+    fail(
+      spec.name +
+        ": saving a visitor impression changed canonical archive records, Collection, receipts or machine state.",
+    );
+
+  const fieldImpressionAxe = await scanAxe(
+    page,
+    spec.name + " Visitor Field Impression",
+  );
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-field-impression.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+
+  // The note must survive a second real page reload and return to its saved scene.
+  await activate(page.locator("#home-button"));
+  await page.waitForFunction(
+    () => window.JIHANKI_MACHINE?.getState?.().currentView !== "game",
+    null,
+    { timeout: 10000 },
+  );
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.locator("#machine-image").waitFor({
+    state: "visible",
+    timeout: 15000,
+  });
+  await page.waitForFunction(
+    () => Boolean(window.JIHANKI_MACHINE && window.JIHANKI_ARCHIVE?.length),
+    null,
+    { timeout: 15000 },
+  );
+  await activate(page.locator("#photo"));
+  const visitorNoteReentryRecord = page.locator('[data-archive-id="photo-02"]');
+  await visitorNoteReentryRecord.waitFor({ state: "visible", timeout: 10000 });
+  await activate(visitorNoteReentryRecord);
+  const visitorNoteReentryTrace = page.locator(
+    '#artifact [data-game-trace-action="follow"]',
+  );
+  await visitorNoteReentryTrace.waitFor({ state: "visible", timeout: 10000 });
+  await activate(visitorNoteReentryTrace);
+  await page.locator("#screen-content .crt-game-memory-weave").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const visitorImpressionAfterReload = await page.evaluate((expected) => {
+    const envelope = JSON.parse(
+      localStorage.getItem("jihanki.game-engine.save.v1") || "null",
+    );
+    const state = envelope?.state || {};
+    const entries = (state.notebookEntries || []).filter(
+      (entry) => entry.kind === "visitor-impression" && entry.text === expected,
+    );
+    return {
+      currentScene: state.currentSceneId || null,
+      matchingEntries: entries.length,
+      entry: entries[0] || null,
+      canonicalRecords: JSON.stringify(
+        (window.JIHANKI_ARCHIVE || [])
+          .filter((record) => ["photo-251", "photo-206"].includes(record.id))
+          .sort((a, b) => a.id.localeCompare(b.id)),
+      ),
+      collection: localStorage.getItem("jihanki.collection.v1"),
+      receipts: localStorage.getItem("jihanki.receipts.v1"),
+      machine: localStorage.getItem("jihanki.machine.v1"),
+    };
+  }, visitorImpressionText);
+  if (
+    visitorImpressionAfterReload.currentScene !== "memory-weave" ||
+    visitorImpressionAfterReload.matchingEntries !== 1 ||
+    visitorImpressionAfterReload.entry?.truthLayer !== "interpretive" ||
+    JSON.stringify(
+      visitorImpressionAfterReload.entry?.sourceRecordIds || [],
+    ) !== "[]" ||
+    visitorImpressionAfterReload.canonicalRecords !==
+      fieldImpressionDomainsBefore.canonicalRecords ||
+    visitorImpressionAfterReload.collection !==
+      fieldImpressionDomainsBefore.collection ||
+    visitorImpressionAfterReload.receipts !==
+      fieldImpressionDomainsBefore.receipts ||
+    visitorImpressionAfterReload.machine !==
+      fieldImpressionDomainsBefore.machine
+  )
+    fail(
+      spec.name +
+        ": HOME/reload/PHOTO re-entry did not preserve the single interpretive Field Impression and its separate data domains. " +
+        JSON.stringify({
+          currentScene: visitorImpressionAfterReload.currentScene,
+          matchingEntries: visitorImpressionAfterReload.matchingEntries,
+          entry: visitorImpressionAfterReload.entry,
+        }),
+    );
+
+  await activate(page.locator("#game-action-7"));
+  await page.locator("#screen-content .crt-game-context").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await activate(page.locator('#screen-content [data-game-panel="notebook"]'));
+  const restoredImpressionRow = page
+    .locator("#screen-content .crt-game-list > li")
+    .filter({ hasText: visitorImpressionText });
+  await restoredImpressionRow.waitFor({ state: "visible", timeout: 10000 });
+  const restoredNotebookAxe = await scanAxe(
+    page,
+    spec.name + " Recovered Field Impression Notebook",
+  );
+  await page.screenshot({
+    path: resolve(
+      outputDir,
+      spec.name + "-game-field-impression-recovered.png",
+    ),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(page.locator("#screen-content [data-game-notebook-return]"));
+  await page.locator("#screen-content .crt-game-context").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-memory-weave").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  memoryWeaveActionCoverage.push(
+    "FIELD IMPRESSION / interpretive provenance / isolated save / HOME-reload recovery",
+  );
+  const visitorImpressionAcceptance = {
+    createdThroughComposer: true,
+    accessibleFieldLabel: fieldImpressionAccessibility.label,
+    truthLayer: visitorImpressionAfterReload.entry?.truthLayer || null,
+    sourceRecordIds: visitorImpressionAfterReload.entry?.sourceRecordIds || [],
+    persistedAfterReload: visitorImpressionAfterReload.matchingEntries === 1,
+    canonicalArchiveUnchanged:
+      visitorImpressionAfterReload.canonicalRecords ===
+      fieldImpressionDomainsBefore.canonicalRecords,
+    collectionReceiptsAndMachineUnchanged:
+      visitorImpressionAfterReload.collection ===
+        fieldImpressionDomainsBefore.collection &&
+      visitorImpressionAfterReload.receipts ===
+        fieldImpressionDomainsBefore.receipts &&
+      visitorImpressionAfterReload.machine ===
+        fieldImpressionDomainsBefore.machine,
+    safeTextRendering:
+      visitorImpressionBeforeReload.renderedChildElements === 0,
+    axe: {
+      beforeReload: fieldImpressionAxe.violations?.length || 0,
+      afterReload: restoredNotebookAxe.violations?.length || 0,
+    },
+  };
 
   // Return from Memory Weave to Forecourt before checking Forecourt actions.
   await activate(page.locator("#game-action-8"));
@@ -2266,14 +3566,35 @@ async function runViewport(browser, spec) {
 
   // PRESERVE writes only to the visitor's Museum and leaves canonical archive data untouched.
   const museumBeforePreserve = await page.evaluate(
-    () => window.JIHANKI_MUSEUM?.isKept?.("photo-02") || false,
+    () => window.JIHANKI_MUSEUM?.keptIds?.() || [],
   );
   await activate(page.locator("#game-action-6"));
-  const museumAfterPreserve = await page.evaluate(
-    () => window.JIHANKI_MUSEUM?.isKept?.("photo-02") || false,
+  const museumAfterPreserve = await page.evaluate(() => ({
+    kept: window.JIHANKI_MUSEUM?.keptIds?.() || [],
+    canonicalIds: (window.JIHANKI_ARCHIVE || []).map((record) => record.id),
+    notice: document.getElementById("machine-announcer")?.textContent || "",
+  }));
+  const newlyKept = museumAfterPreserve.kept.filter(
+    (id) => !museumBeforePreserve.includes(id),
   );
-  if (museumBeforePreserve || !museumAfterPreserve)
-    fail(spec.name + ": PRESERVE did not add photo-02 to the visitor Museum.");
+  if (
+    newlyKept.length !== 1 ||
+    !museumAfterPreserve.canonicalIds.includes(newlyKept[0]) ||
+    !/PRESERVED IN YOUR MUSEUM/i.test(museumAfterPreserve.notice)
+  )
+    fail(
+      spec.name +
+        ": PRESERVE must add the currently focused canonical source record to the visitor Museum: " +
+        JSON.stringify({
+          before: museumBeforePreserve,
+          after: museumAfterPreserve.kept,
+          newlyKept,
+          notice: museumAfterPreserve.notice,
+        }),
+    );
+  await page.evaluate((ids) => {
+    ids.forEach((id) => window.JIHANKI_MUSEUM.toggleKeep(id));
+  }, newlyKept);
   forecourtActionCoverage.push(
     "PRESERVE / save canonical source to personal Museum",
   );
@@ -2378,17 +3699,35 @@ async function runViewport(browser, spec) {
         ": closing Pocket details did not return focus to its initiating control.",
     );
 
-  // Leave Pocket, then Context, before FOLLOW is used on the Forecourt scene.
-  await activate(page.locator("#game-action-8"));
+  // Escape unwinds Pocket → Context → scene, restoring focus at each level.
+  await page.keyboard.press("Escape");
   await page.locator("#screen-content .crt-game-context").waitFor({
     state: "visible",
     timeout: 10000,
   });
-  await activate(page.locator("#game-action-8"));
+  const pocketEscapeFocusReturned = await page.evaluate(
+    () =>
+      document.activeElement?.matches('[data-game-panel="pocket"]') || false,
+  );
+  if (!pocketEscapeFocusReturned)
+    fail(
+      spec.name +
+        ": Escape from Pocket did not restore focus to its Context card.",
+    );
+
+  await page.keyboard.press("Escape");
   await page.locator("#screen-content .crt-game-scene").waitFor({
     state: "visible",
     timeout: 10000,
   });
+  const contextEscapeFocusReturned = await page.evaluate(
+    () => document.activeElement?.id === "game-action-7",
+  );
+  if (!contextEscapeFocusReturned)
+    fail(
+      spec.name +
+        ": Escape from Context did not restore focus to the physical CONTEXT action.",
+    );
 
   // FOLLOW enters Return Channel from the Forecourt without leaving the cabinet.
   if (spec.mobile) {
@@ -2534,6 +3873,32 @@ async function runViewport(browser, spec) {
       spec.name +
         ": the incorrect STEADY cycle incorrectly completed Three Marks.",
     );
+  const rejectedMechanismSave = await page.evaluate(() => {
+    const envelope = JSON.parse(
+      localStorage.getItem("jihanki.game-engine.save.v1") || "null",
+    );
+    const savedState = envelope?.state || {};
+    return {
+      status: savedState.questProgress?.["quest-three-marks"]?.status || null,
+      relayPowered: savedState.flags?.["cooling-relay-on"] === true,
+      threePulseCycle:
+        savedState.flags?.["three-pulse-cycle-selected"] === true,
+      rubbingGranted: (savedState.inventoryObjectIds || []).includes(
+        "obj-return-rubbing",
+      ),
+    };
+  });
+  if (
+    rejectedMechanismSave.status !== "ready" ||
+    !rejectedMechanismSave.relayPowered ||
+    rejectedMechanismSave.threePulseCycle ||
+    rejectedMechanismSave.rubbingGranted
+  )
+    fail(
+      spec.name +
+        ": rejected STEADY alignment must remain ready, retain the powered relay, leave THREE / REST unset and grant no rubbing. " +
+        JSON.stringify(rejectedMechanismSave),
+    );
   returnChannelActionCoverage.push("COMPARE / reject STEADY");
 
   // CYCLE is a scene tool in CONTEXT; it is not the permanent meaning of control 06.
@@ -2578,10 +3943,32 @@ async function runViewport(browser, spec) {
   const completedMechanismText = await page
     .locator("#screen-content")
     .innerText();
-  if (!/MACHINE RESPONSE RECORDED|THREE MARKS/i.test(completedMechanismText))
+  const completedMechanismSave = await page.evaluate(() => {
+    const envelope = JSON.parse(
+      localStorage.getItem("jihanki.game-engine.save.v1") || "null",
+    );
+    const savedState = envelope?.state || {};
+    return {
+      status: savedState.questProgress?.["quest-three-marks"]?.status || null,
+      relayPowered: savedState.flags?.["cooling-relay-on"] === true,
+      threePulseCycle:
+        savedState.flags?.["three-pulse-cycle-selected"] === true,
+      rubbingGranted: (savedState.inventoryObjectIds || []).includes(
+        "obj-return-rubbing",
+      ),
+    };
+  });
+  if (
+    !/MACHINE RESPONSE RECORDED|THREE MARKS/i.test(completedMechanismText) ||
+    completedMechanismSave.status !== "complete" ||
+    !completedMechanismSave.relayPowered ||
+    !completedMechanismSave.threePulseCycle ||
+    !completedMechanismSave.rubbingGranted
+  )
     fail(
       spec.name +
-        ": the successful comparison did not report an accepted machine action.",
+        ": the correct THREE / REST alignment must complete Three Marks and persist both mechanism inputs plus its reward. " +
+        JSON.stringify(completedMechanismSave),
     );
 
   // POCKET is a Context destination; preserve the existing reward and source slip.
@@ -2605,6 +3992,11 @@ async function runViewport(browser, spec) {
       spec.name +
         ": Pocket did not preserve the source Carbon Slip and fictional rubbing.",
     );
+  // Instrument the current page realm; page.reload() below replaces it.
+  await installButtonCueAudit(page);
+  const gameCueCountBefore = await page.evaluate(
+    () => window.__jihankiButtonCueCount || 0,
+  );
   await activate(page.locator("#game-action-8"));
   await page
     .locator("#screen-content .crt-game-context")
@@ -2652,7 +4044,51 @@ async function runViewport(browser, spec) {
     "NOTEBOOK / open and return through Context",
   );
 
-  // HOME must preserve the game save. Reload and re-enter through the same PHOTO record.
+  // HOME must preserve the game save. Capture each boundary so a reload regression
+  // can be attributed to the machine exit, browser startup, or game re-entry.
+  const readThreeMarksEnvelope = () =>
+    page.evaluate(() => {
+      let envelope = null;
+      let raw = null;
+      try {
+        raw = localStorage.getItem("jihanki.game-engine.save.v1");
+        envelope = raw ? JSON.parse(raw) : null;
+      } catch (error) {
+        return { rawPresent: Boolean(raw), parseError: String(error) };
+      }
+      const savedState = envelope?.state || {};
+      return {
+        rawPresent: Boolean(raw),
+        envelopeFormat: envelope?.format || null,
+        envelopeSchemaVersion: envelope?.schemaVersion ?? null,
+        worldId: envelope?.worldId || savedState.worldId || null,
+        exportedAt: envelope?.exportedAt || null,
+        savedAt: savedState.savedAt || null,
+        questStatus:
+          savedState.questProgress?.["quest-three-marks"]?.status || null,
+        coolingRelayOn: savedState.flags?.["cooling-relay-on"] === true,
+        threePulseCycleSelected:
+          savedState.flags?.["three-pulse-cycle-selected"] === true,
+        inventoryObjectIds: savedState.inventoryObjectIds || [],
+        viewedArchiveRecordIds: savedState.viewedArchiveRecordIds || [],
+        confirmedArchiveConnectionIds:
+          savedState.confirmedArchiveConnectionIds || [],
+      };
+    });
+  const threeMarksBeforeHome = await readThreeMarksEnvelope();
+  if (
+    threeMarksBeforeHome.questStatus !== "complete" ||
+    !threeMarksBeforeHome.coolingRelayOn ||
+    !threeMarksBeforeHome.threePulseCycleSelected ||
+    !threeMarksBeforeHome.inventoryObjectIds.includes("obj-carbon-slip") ||
+    !threeMarksBeforeHome.inventoryObjectIds.includes("obj-return-rubbing")
+  ) {
+    fail(
+      spec.name +
+        ": Three Marks was already absent before HOME; cannot attribute the loss to reload. " +
+        JSON.stringify(threeMarksBeforeHome),
+    );
+  }
   await activate(page.locator("#home-button"));
   await page.waitForFunction(
     () =>
@@ -2679,6 +4115,7 @@ async function runViewport(browser, spec) {
       spec.name +
         ": the game-action bank was not fully hidden, aria-hidden and disabled after physical HOME.",
     );
+  const threeMarksAfterHome = await readThreeMarksEnvelope();
   await page.reload({ waitUntil: "domcontentloaded" });
   await page
     .locator("#machine-image")
@@ -2688,6 +4125,8 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 15000 },
   );
+  const threeMarksAfterReload = await readThreeMarksEnvelope();
+  await installButtonCueAudit(page);
   await activate(page.locator("#photo"));
   const reentryRecord = page.locator('[data-archive-id="photo-02"]');
   await reentryRecord.waitFor({ state: "visible", timeout: 10000 });
@@ -2706,6 +4145,7 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 10000 },
   );
+  const threeMarksAfterGameReentry = await readThreeMarksEnvelope();
   const restoredSceneText = await page.locator("#screen-content").innerText();
   if (!/RETURN CHANNEL/i.test(restoredSceneText)) {
     // A new save starts in the Forecourt; an existing save may restore Return Channel.
@@ -2736,11 +4176,24 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 10000 },
   );
-  const reentry = await page.evaluate(() => ({
-    currentView: window.JIHANKI_MACHINE?.getState?.().currentView || null,
-    pocketText: document.getElementById("screen-content")?.innerText || "",
-    url: location.pathname,
-  }));
+  const reentry = await page.evaluate(() => {
+    const envelope = JSON.parse(
+      localStorage.getItem("jihanki.game-engine.save.v1") || "null",
+    );
+    const savedState = envelope?.state || {};
+    return {
+      currentView: window.JIHANKI_MACHINE?.getState?.().currentView || null,
+      pocketText: document.getElementById("screen-content")?.innerText || "",
+      url: location.pathname,
+      questStatus:
+        savedState.questProgress?.["quest-three-marks"]?.status || null,
+      relayPowered: savedState.flags?.["cooling-relay-on"] === true,
+      threePulseCycle:
+        savedState.flags?.["three-pulse-cycle-selected"] === true,
+      inventoryObjectIds: savedState.inventoryObjectIds || [],
+    };
+  });
+  const threeMarksAfterPocketReturn = await readThreeMarksEnvelope();
   if (
     reentry.currentView !== "game" ||
     !/CARBON SLIP/i.test(reentry.pocketText)
@@ -2753,6 +4206,25 @@ async function runViewport(browser, spec) {
     fail(
       spec.name +
         ": HOME/reload/PHOTO re-entry did not preserve the completed Return-Channel Rubbing.",
+    );
+  if (
+    reentry.questStatus !== "complete" ||
+    !reentry.relayPowered ||
+    !reentry.threePulseCycle ||
+    !reentry.inventoryObjectIds.includes("obj-carbon-slip") ||
+    !reentry.inventoryObjectIds.includes("obj-return-rubbing")
+  )
+    fail(
+      spec.name +
+        ": Three Marks was not preserved after the Return Channel HOME/reload/re-entry sequence. " +
+        JSON.stringify({
+          threeMarksBeforeHome,
+          threeMarksAfterHome,
+          threeMarksAfterReload,
+          threeMarksAfterGameReentry,
+          threeMarksAfterPocketReturn,
+          reentry,
+        }),
     );
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-game-reentry-pocket.png"),
@@ -2767,11 +4239,216 @@ async function runViewport(browser, spec) {
   await page
     .locator("#screen-content .crt-game-scene")
     .waitFor({ state: "visible", timeout: 10000 });
+  const gameCueCountAfter = await page.evaluate(
+    () => window.__jihankiButtonCueCount || 0,
+  );
+  if (gameCueCountAfter <= gameCueCountBefore)
+    fail(
+      spec.name +
+        ": in-CRT game action buttons did not play the cabinet press cue.",
+    );
+  mapFitAudit.push({
+    gameButtonFeedback: {
+      observed: gameCueCountAfter > gameCueCountBefore,
+      presses: gameCueCountAfter - gameCueCountBefore,
+    },
+  });
   await activate(page.locator("#home-button"));
+  const finalHomeState = await page.evaluate(() => ({
+    machine: window.JIHANKI_MACHINE?.getState?.() || null,
+    homeBootVisible: Boolean(
+      document.querySelector("#screen-content .home-boot"),
+    ),
+    artifactOpen: Boolean(
+      document.getElementById("artifact")?.classList.contains("open"),
+    ),
+    actionBankHidden: Boolean(
+      document.getElementById("game-action-buttons")?.hidden,
+    ),
+    actionBankAriaHidden:
+      document
+        .getElementById("game-action-buttons")
+        ?.getAttribute("aria-hidden") || null,
+  }));
+  if (
+    finalHomeState.machine?.currentView !== "idle" ||
+    finalHomeState.machine?.activeCategory !== null ||
+    !finalHomeState.homeBootVisible ||
+    finalHomeState.artifactOpen
+  ) {
+    fail(
+      spec.name +
+        ": final HOME did not restore the ordinary cabinet state: " +
+        JSON.stringify(finalHomeState),
+    );
+  }
+
+  // Sound Lab is dynamically rendered into the same artifact window; its view
+  // controls must receive the same press feedback as cabinet and game buttons.
+  await page.evaluate(() => window.JIHANKI_AUDIO?.toggleMute?.(false));
+  const soundLabCueBefore = await page.evaluate(() => ({
+    play: window.__jihankiButtonCueCount || 0,
+    calls: window.__jihankiButtonSfxCallCount || 0,
+    muted: window.JIHANKI_AUDIO?.isMuted?.() ?? null,
+  }));
+  await activate(page.locator("#sound"));
+  await page.locator("#artifact .sound-installation").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const soundLabGeometry = await page.evaluate(() => {
+    const panel = document.querySelector("#artifact .artifact-window");
+    const home = document.getElementById("home-button");
+    const archiveControl = document.querySelector("#products .product");
+    const close = document.getElementById("artifact-close");
+    if (!panel || !home || !close) return null;
+    const panelRect = panel.getBoundingClientRect();
+    return {
+      viewportWidth: innerWidth,
+      viewportHeight: innerHeight,
+      panelWidth: panelRect.width,
+      panelHeight: panelRect.height,
+      panelLeft: panelRect.left,
+      panelTop: panelRect.top,
+      panelRight: panelRect.right,
+      panelBottom: panelRect.bottom,
+      panelWidthRatio: panelRect.width / innerWidth,
+      panelHeightRatio: panelRect.height / innerHeight,
+      panelMaxWidth: getComputedStyle(panel).maxWidth,
+      homeInToolbar: Boolean(home.closest(".artifact-window-tools")),
+      homePointerEvents: getComputedStyle(home).pointerEvents,
+      archivePointerEvents: archiveControl
+        ? getComputedStyle(archiveControl).pointerEvents
+        : null,
+      closeVisible: close.getBoundingClientRect().height > 0,
+      closeInToolbar: Boolean(close.closest(".artifact-window-tools")),
+      backgroundIsolated: document.body.classList.contains("sound-lab-open"),
+      scrollHeight: panel.scrollHeight,
+      clientHeight: panel.clientHeight,
+    };
+  });
+  if (
+    !soundLabGeometry ||
+    soundLabGeometry.panelWidthRatio < 0.995 ||
+    soundLabGeometry.panelWidthRatio > 1.005 ||
+    soundLabGeometry.panelHeightRatio < 0.995 ||
+    soundLabGeometry.panelHeightRatio > 1.005 ||
+    Math.abs(soundLabGeometry.panelLeft) > 1 ||
+    Math.abs(soundLabGeometry.panelTop) > 1 ||
+    Math.abs(soundLabGeometry.panelRight - soundLabGeometry.viewportWidth) >
+      1 ||
+    Math.abs(soundLabGeometry.panelBottom - soundLabGeometry.viewportHeight) >
+      1 ||
+    soundLabGeometry.panelMaxWidth !== "none" ||
+    soundLabGeometry.homeInToolbar ||
+    soundLabGeometry.homePointerEvents !== "none" ||
+    soundLabGeometry.archivePointerEvents !== "none" ||
+    !soundLabGeometry.closeVisible ||
+    !soundLabGeometry.closeInToolbar ||
+    !soundLabGeometry.backgroundIsolated
+  )
+    fail(
+      spec.name +
+        ": Sound Lab must fill the viewport, use X to close and isolate the cabinet: " +
+        JSON.stringify(soundLabGeometry),
+    );
+  mapFitAudit.push({ soundLabFloatingWorkspace: soundLabGeometry });
+  await page.evaluate(() => {
+    window.__soundLabViewClickCount = 0;
+    document.addEventListener(
+      "click",
+      (event) => {
+        if (event.target?.closest?.('[data-sound-view="instrument"]'))
+          window.__soundLabViewClickCount += 1;
+      },
+      true,
+    );
+  });
+  const instrumentViewButton = page.locator(
+    '#artifact [data-sound-view="instrument"]',
+  );
+  await activate(instrumentViewButton);
+  await page.waitForTimeout(150);
+  const soundLabCueAfter = await page.evaluate(() => ({
+    play: window.__jihankiButtonCueCount || 0,
+    calls: window.__jihankiButtonSfxCallCount || 0,
+    muted: window.JIHANKI_AUDIO?.isMuted?.() ?? null,
+    viewClicks: window.__soundLabViewClickCount || 0,
+    instrumentPressed:
+      document
+        .querySelector('#artifact [data-sound-view="instrument"]')
+        ?.getAttribute("aria-pressed") || null,
+    activeView:
+      document
+        .querySelector("#artifact [data-sound-view].is-active")
+        ?.getAttribute("data-sound-view") || null,
+    customSfxMode:
+      document
+        .querySelector('#artifact [data-sound-view="instrument"]')
+        ?.getAttribute("data-jihanki-sfx") || null,
+  }));
+  if (soundLabCueAfter.calls <= soundLabCueBefore.calls)
+    fail(
+      spec.name +
+        ": Sound Lab press cue diagnostic " +
+        JSON.stringify({ before: soundLabCueBefore, after: soundLabCueAfter }),
+    );
+  if (soundLabCueAfter.calls <= soundLabCueBefore.calls)
+    fail(
+      spec.name + ": Sound Lab controls did not call the shared button cue.",
+    );
+  if (soundLabCueAfter.muted)
+    fail(spec.name + ": Sound Lab press cue was muted during browser QA.");
+  if (soundLabCueAfter.play <= soundLabCueBefore.play)
+    fail(
+      spec.name +
+        ": Sound Lab called the button SFX API but did not attempt button-sound playback (" +
+        JSON.stringify({ before: soundLabCueBefore, after: soundLabCueAfter }) +
+        ").",
+    );
+  mapFitAudit.push({
+    soundLabButtonFeedback: {
+      observed: soundLabCueAfter.calls > soundLabCueBefore.calls,
+      sfxCalls: soundLabCueAfter.calls - soundLabCueBefore.calls,
+      playbackAttempts: soundLabCueAfter.play - soundLabCueBefore.play,
+      muted: soundLabCueAfter.muted,
+    },
+  });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "sound-lab-before-close"),
+  );
+  await activate(page.locator("#artifact-close"));
   await page.waitForFunction(
-    () => window.JIHANKI_MACHINE?.getState?.().activeCategory === null,
+    () =>
+      !document.getElementById("artifact")?.classList.contains("open") &&
+      !document.body.classList.contains("sound-lab-open") &&
+      Boolean(document.querySelector("#screen-content .home-boot")),
     null,
     { timeout: 5000 },
+  );
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "sound-lab-after-close-home-boot"),
+  );
+  // Keep this baseline HOME transition deterministic without changing the
+  // machine's rare authored anomaly behaviour for the rest of the session.
+  await page.evaluate(() => {
+    const anomalies = window.JIHANKI_ANOMALIES;
+    if (!anomalies?.maybe) return;
+    const originalMaybe = anomalies.maybe;
+    anomalies.maybe = (trigger) => {
+      anomalies.maybe = originalMaybe;
+      return false;
+    };
+  });
+  // The physical HOME control becomes available again after X closes the panel.
+  await activate(page.locator("#home-button"));
+  await page.waitForFunction(
+    () => Boolean(document.querySelector("#screen-content .home-boot")),
+    null,
+    { timeout: 5000 },
+  );
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "physical-home-reset"),
   );
 
   // Atlas is the single Home archive entry; Chronicle lives inside its WHEN lens.
@@ -2780,20 +4457,62 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
+  const atlasDialogName = await page
+    .locator("#artifact")
+    .getAttribute("aria-label");
+  const atlasShellHeadingCount = await page
+    .locator("#artifact .atlas-shell h1")
+    .count();
+  const duplicateDialogHeadingCount = await page
+    .locator("#artifact #artifact-dialog-title")
+    .count();
+  if (
+    atlasDialogName !== "ATLAS OF TRACES" ||
+    duplicateDialogHeadingCount !== 0 ||
+    atlasShellHeadingCount < 1
+  )
+    fail(
+      spec.name +
+        ": Atlas dialog naming or single-heading contract failed: " +
+        JSON.stringify({
+          atlasDialogName,
+          atlasShellHeadingCount,
+          duplicateDialogHeadingCount,
+        }),
+    );
   await page
     .locator('#artifact [data-atlas-current-view="territory"]')
     .waitFor({
       state: "visible",
       timeout: 10000,
     });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "atlas-entry-territory-before-screenshot",
+    ),
+  );
   await page.locator("#artifact .map-canvas").waitFor({
     state: "visible",
     timeout: 10000,
   });
+  await page.waitForTimeout(60);
   await activate(page.locator('#artifact [data-atlas-view="chronicle"]'));
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('#artifact [data-atlas-view="chronicle"]')
+        ?.getAttribute("aria-pressed") === "true" &&
+      Boolean(document.querySelector("#artifact .temporal-archive")),
+    null,
+    { timeout: 10000 },
+  );
   await page
     .locator("#artifact .temporal-archive")
     .waitFor({ state: "visible", timeout: 10000 });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "atlas-chronicle-initial-mount"),
+  );
   const chronologyAudit = await page.evaluate(() => {
     const root = document.querySelector("#artifact .temporal-archive");
     const records = [...(root?.querySelectorAll(".temporal-record") || [])];
@@ -2803,19 +4522,69 @@ async function runViewport(browser, spec) {
     return {
       recordCards: records.length,
       dayDates,
-      yearOnlyNote: Boolean(root?.querySelector(".temporal-year-only-note")),
+      precisionNoteCount:
+        root?.querySelectorAll(".temporal-precision-note").length || 0,
+      precisionNote:
+        root?.querySelector(".temporal-precision-note")?.textContent || "",
+      yearOnlyBuckets:
+        root?.querySelectorAll(".temporal-year-only").length || 0,
       fakeTiles:
         root?.querySelectorAll(
           ".temporal-record-placeholder, .temporal-gap, .temporal-echo",
         ).length || 0,
+      actions: [
+        ...(root?.querySelectorAll(".temporal-actions button") || []),
+      ].map((button) => button.textContent.trim()),
+      hasMapAction: Boolean(root?.querySelector("[data-temporal-map]")),
+      hasJumpAction: Boolean(root?.querySelector("[data-temporal-scroll]")),
+      repeatedDashboard: Boolean(
+        root?.querySelector(
+          ".temporal-lead-grid, .temporal-summary, .temporal-locality, .temporal-now, .temporal-timeline-heading, .temporal-year-stamp",
+        ),
+      ),
       stats: window.JIHANKI_TEMPORAL?.stats?.() || null,
-      purpose: root?.querySelector(".temporal-purpose")?.textContent || "",
     };
   });
   if (!chronologyAudit.recordCards || !chronologyAudit.stats?.total)
     fail(
       spec.name + ": archive timeline did not render the catalogue records.",
     );
+  if (
+    chronologyAudit.actions.length !== 1 ||
+    chronologyAudit.actions[0] !== "Random record" ||
+    chronologyAudit.hasMapAction ||
+    chronologyAudit.hasJumpAction
+  )
+    fail(
+      spec.name +
+        ": Chronicle exposes redundant navigation controls: " +
+        JSON.stringify(chronologyAudit),
+    );
+  if (chronologyAudit.repeatedDashboard)
+    fail(
+      spec.name +
+        ": Chronicle repeats catalogue/year statistics in multiple summary blocks.",
+    );
+  if (chronologyAudit.stats.year) {
+    if (
+      chronologyAudit.precisionNoteCount !== 1 ||
+      !/order within a year is unknown/i.test(chronologyAudit.precisionNote)
+    )
+      fail(
+        spec.name +
+          ": Chronicle must explain year-only ordering once, not once per block or year.",
+      );
+    if (chronologyAudit.yearOnlyBuckets < 1)
+      fail(
+        spec.name +
+          ": year-only records are not separated from precise chronology entries.",
+      );
+  } else if (chronologyAudit.precisionNoteCount) {
+    fail(
+      spec.name +
+        ": Chronicle shows a year-only explanation when no year-only records exist.",
+    );
+  }
   const sortedDayDates = chronologyAudit.dayDates
     .slice()
     .sort((a, b) => b.localeCompare(a));
@@ -2828,21 +4597,125 @@ async function runViewport(browser, spec) {
       spec.name +
         ": chronology still contains empty-year or fake-thumbnail placeholders.",
     );
-  if (chronologyAudit.stats?.year && !chronologyAudit.yearOnlyNote)
-    fail(
-      spec.name + ": year-only records do not explain their unknown sequence.",
-    );
-  if (
-    !/order within that year is not documented/i.test(chronologyAudit.purpose)
-  )
-    fail(
-      spec.name +
-        ": chronology does not explain the limits of year-only dates.",
-    );
+
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-atlas-chronicle.png"),
     fullPage: true,
     animations: "disabled",
+  });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "atlas-chronicle-after-first-fullpage-screenshot",
+    ),
+  );
+
+  // M16 route: Chronicle -> canonical Memory Weave source -> its contextual
+  // date affordance -> Atlas Chronicle -> exact source -> same Atlas view.
+  const chroniclePhoto251 = page.locator(
+    '#artifact .atlas-chronicle .temporal-record[data-temporal-open="photo-251"]',
+  );
+  await chroniclePhoto251.evaluate((element) => {
+    const year = element.closest("details.temporal-year");
+    if (year) year.open = true;
+  });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "chronicle-photo-251-after-year-expanded",
+    ),
+  );
+  await chroniclePhoto251.waitFor({ state: "visible", timeout: 10000 });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "chronicle-photo-251-after-year-wait-before-click",
+    ),
+  );
+  await activate(chroniclePhoto251);
+  await page.locator("#artifact .artifact-title").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "chronicle-photo-251-after-scroll-and-open",
+    ),
+  );
+  const chronicleSourceTitle = await page
+    .locator("#artifact .artifact-title")
+    .innerText();
+  const chronicleDateAction = page.locator(
+    '#artifact [data-experience-profile="memory-weave-photo-251"][data-experience-affordance="open-date-in-chronicle"]',
+  );
+  await chronicleDateAction.waitFor({ state: "visible", timeout: 10000 });
+  if (chronicleSourceTitle.trim() !== "Uno-Misaki Tunnel — named portal")
+    fail(
+      spec.name +
+        ": Chronicle did not open the selected canonical photo-251 source: " +
+        chronicleSourceTitle,
+    );
+  await activate(chronicleDateAction);
+  await page.locator("#artifact .atlas-chronicle .temporal-archive").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const contextualChronicleReturn = await page.evaluate(() => ({
+    dialogName: document.getElementById("artifact")?.getAttribute("aria-label"),
+    focusedRecordId:
+      document
+        .querySelector("#artifact .atlas-focus-record-heading small")
+        ?.textContent?.trim() || null,
+    focusedRecordTitle:
+      document
+        .querySelector("#artifact .atlas-focus-record > strong")
+        ?.textContent?.trim() || null,
+    returnControl: Boolean(
+      document.querySelector("#artifact [data-return-experience-record]"),
+    ),
+  }));
+  if (
+    contextualChronicleReturn.dialogName !== "ATLAS OF TRACES" ||
+    contextualChronicleReturn.focusedRecordId !== "photo-251" ||
+    contextualChronicleReturn.focusedRecordTitle !==
+      "Uno-Misaki Tunnel — named portal" ||
+    !contextualChronicleReturn.returnControl
+  )
+    fail(
+      spec.name +
+        ": Chronicle date affordance lost its canonical focus or exact source-return affordance: " +
+        JSON.stringify(contextualChronicleReturn),
+    );
+  await activate(page.locator("#artifact [data-return-experience-record]"));
+  await page.locator("#artifact .artifact-title").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const returnedChronicleSource = await page
+    .locator("#artifact .artifact-title")
+    .innerText();
+  if (returnedChronicleSource.trim() !== "Uno-Misaki Tunnel — named portal")
+    fail(
+      spec.name +
+        ": Chronicle date affordance did not return to its exact canonical source record.",
+    );
+  await page.locator("#artifact [data-return-atlas]").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await activate(page.locator("#artifact [data-return-atlas]"));
+  await page
+    .locator(
+      '#artifact .atlas-chronicle .temporal-record[data-temporal-open="photo-251"]',
+    )
+    .waitFor({ state: "visible", timeout: 10000 });
+  mapFitAudit.push({
+    chronicleToCanonicalRecord: "photo-251",
+    contextualAffordance: "open-date-in-chronicle",
+    focusedRecordId: contextualChronicleReturn.focusedRecordId,
+    exactSourceReturn: returnedChronicleSource.trim(),
+    restoredAtlasView: "chronicle",
   });
 
   await activate(page.locator('#artifact [data-atlas-view="territory"]'));
@@ -2856,14 +4729,6 @@ async function runViewport(browser, spec) {
       spec.name +
         ": Territory still exposes the retired duplicate map-mode switcher.",
     );
-
-  if (!spec.mobile) {
-    await activate(page.locator("#artifact-width-toggle"));
-    await page.locator("#artifact .artifact-window--wide").waitFor({
-      state: "visible",
-      timeout: 5000,
-    });
-  }
 
   const territoryMetrics = await page.evaluate(() => {
     const canvas = document.querySelector("#artifact .map-canvas");
@@ -2912,9 +4777,22 @@ async function runViewport(browser, spec) {
     fullPage: true,
     animations: "disabled",
   });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "atlas-lens-territory-after-screenshot",
+    ),
+  );
 
   // Constellations: source-defined record links stay separate from place membership.
   await activate(page.locator('#artifact [data-atlas-view="constellations"]'));
+  // Atlas deliberately preserves a focused canonical record across lenses.
+  // Use its explicit search-return control before testing the unfiltered index.
+  const clearFocusedConstellation = page.locator(
+    "#artifact .atlas-constellation-detail [data-atlas-clear-record]",
+  );
+  if (await clearFocusedConstellation.count())
+    await activate(clearFocusedConstellation);
   await page.locator("#artifact .atlas-constellations").waitFor({
     state: "visible",
     timeout: 10000,
@@ -2980,6 +4858,12 @@ async function runViewport(browser, spec) {
     fullPage: true,
     animations: "disabled",
   });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "atlas-lens-constellations-after-screenshot",
+    ),
+  );
 
   // Opening a canonical source record must retain a contextual Back to Atlas action;
   // the normal artifact X remains an independent close action.
@@ -2993,6 +4877,9 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "atlas-source-record-return"),
+  );
 
   // Chronicle reuses the existing temporal renderer and its date-precision model.
   await activate(page.locator('#artifact [data-atlas-view="chronicle"]'));
@@ -3000,34 +4887,61 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
-  const atlasChronicle = await page.evaluate(() => ({
-    stats: window.JIHANKI_TEMPORAL?.stats?.() || null,
-    records: document.querySelectorAll(
-      "#artifact .temporal-archive .temporal-record",
-    ).length,
-    hasYearOnlyNote: Boolean(
-      document.querySelector(
-        "#artifact .temporal-archive .temporal-year-only-note",
+  const atlasChronicle = await page.evaluate(() => {
+    const root = document.querySelector(
+      "#artifact .atlas-chronicle .temporal-archive",
+    );
+    return {
+      stats: window.JIHANKI_TEMPORAL?.stats?.() || null,
+      records: root?.querySelectorAll(".temporal-record").length || 0,
+      precisionNoteCount:
+        root?.querySelectorAll(".temporal-precision-note").length || 0,
+      repeatedDashboard: Boolean(
+        root?.querySelector(
+          ".temporal-lead-grid, .temporal-summary, .temporal-locality, .temporal-now",
+        ),
       ),
-    ),
-    purpose:
-      document.querySelector("#artifact .temporal-archive .temporal-purpose")
-        ?.textContent || "",
-  }));
+      atlasStats: Boolean(
+        document.querySelector("#artifact .atlas-chronicle-stats"),
+      ),
+      focusDateDuplicate: Boolean(
+        document.querySelector("#artifact .atlas-focus-date"),
+      ),
+    };
+  });
   if (!atlasChronicle.stats?.total || !atlasChronicle.records)
     fail(spec.name + ": Atlas Chronicle did not reuse the canonical timeline.");
-  if (atlasChronicle.stats.year && !atlasChronicle.hasYearOnlyNote)
-    fail(spec.name + ": Atlas Chronicle hides year-only date uncertainty.");
-  if (!/order within that year is not documented/i.test(atlasChronicle.purpose))
+  if (atlasChronicle.stats.year && atlasChronicle.precisionNoteCount !== 1)
     fail(
       spec.name +
-        ": Atlas Chronicle does not explain limits of year-only dates.",
+        ": Atlas Chronicle does not show the single year-only precision note.",
     );
+  if (
+    atlasChronicle.repeatedDashboard ||
+    atlasChronicle.atlasStats ||
+    atlasChronicle.focusDateDuplicate
+  )
+    fail(
+      spec.name +
+        ": Atlas Chronicle repeats chronology statistics or the focused record date.",
+    );
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "atlas-lens-chronicle-before-screenshot",
+    ),
+  );
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-atlas-chronicle.png"),
     fullPage: true,
     animations: "disabled",
   });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "atlas-lens-chronicle-after-screenshot",
+    ),
+  );
 
   // The same selected archive record remains the active trace when changing lenses.
   const chronicleFocusId = await page
@@ -3112,18 +5026,319 @@ async function runViewport(browser, spec) {
   }));
   if (!trajectoryDetail.hasDisclaimer || trajectoryDetail.routeGeometry)
     fail(spec.name + ": Trajectory detail implies unsupported route geometry.");
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "atlas-lens-trajectories-before-screenshot",
+    ),
+  );
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-atlas-trajectories.png"),
     fullPage: true,
     animations: "disabled",
   });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "atlas-lens-trajectories-after-screenshot",
+    ),
+  );
 
+  // Simulate the ambient loop having stopped while Atlas was open. Closing
+  // the trace must resume it without requiring a HOME press.
+  await page.waitForTimeout(60);
+  const cueCountBeforeClose = await page.evaluate(
+    () => window.__jihankiButtonCueCount || 0,
+  );
+  await page.evaluate(() => window.JIHANKI_AUDIO.stop());
+  const ambientBeforeClose = await page.evaluate(
+    () => window.JIHANKI_AUDIO?.getState?.().ambientPlaying,
+  );
+  if (ambientBeforeClose !== false)
+    fail(
+      spec.name + ": ambient test precondition did not pause the machine loop.",
+    );
   await activate(page.locator("#artifact-close"));
+  await page.waitForFunction(
+    () => {
+      const state = window.JIHANKI_AUDIO?.getState?.();
+      return Boolean(state && (state.ambientPlaying || state.ambientPlayError));
+    },
+    null,
+    { timeout: 5000 },
+  );
+  const atlasAudioState = await page.evaluate(() => {
+    const state = window.JIHANKI_AUDIO?.getState?.();
+    return {
+      buttonCueCount: window.__jihankiButtonCueCount || 0,
+      ambientPlaying: state?.ambientPlaying ?? false,
+      ambientRequested: state?.ambientRequested ?? false,
+      ambientPlayError: state?.ambientPlayError ?? null,
+      activeOwners: state?.activeOwners || [],
+    };
+  });
+  if (atlasAudioState.buttonCueCount <= cueCountBeforeClose)
+    fail(spec.name + ": closing Atlas did not play the cabinet press sound.");
+  if (
+    !atlasAudioState.ambientPlaying ||
+    !atlasAudioState.ambientRequested ||
+    atlasAudioState.ambientPlayError
+  ) {
+    fail(
+      spec.name +
+        ": ambient sound did not resume when Atlas closed: " +
+        JSON.stringify({
+          requested: atlasAudioState.ambientRequested,
+          playing: atlasAudioState.ambientPlaying,
+          playError: atlasAudioState.ambientPlayError,
+          activeOwners: atlasAudioState.activeOwners,
+        }),
+    );
+  }
+  atlasAudioAudit = {
+    tested: true,
+    atlasButtonCueObserved: atlasAudioState.buttonCueCount > 0,
+    closeButtonCueObserved:
+      atlasAudioState.buttonCueCount > cueCountBeforeClose,
+    ambientWasStoppedBeforeClose: ambientBeforeClose === false,
+    ambientResumedOnClose: atlasAudioState.ambientPlaying,
+    ambientPlayError: atlasAudioState.ambientPlayError,
+    activeOwnersAfterClose: atlasAudioState.activeOwners,
+  };
   mapFitAudit.push({
     atlasConstellations: constellationAudit,
     atlasChronicle: atlasChronicle.stats,
     atlasTrajectories: trajectoryDetail,
+    atlasAudio: atlasAudioAudit,
   });
+
+  const sessionPerformanceAudit = await page.evaluate(() => {
+    const round = (value) =>
+      Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
+    window.__jihankiFlushPerformanceSegment?.();
+    const segments = JSON.parse(
+      sessionStorage.getItem("__jihankiBrowserQaPerformanceSegments") || "[]",
+    );
+    const resources = segments.map(
+      (segment) => segment.sameOriginResources || {},
+    );
+    const longTasks = segments.map((segment) => segment.longTasks || {});
+    const byType = {};
+    for (const resource of resources) {
+      for (const [type, count] of Object.entries(
+        resource.byInitiatorType || {},
+      )) {
+        byType[type] = (byType[type] || 0) + count;
+      }
+    }
+    const largest = resources
+      .flatMap((resource) => resource.largest || [])
+      .sort(
+        (a, b) =>
+          Number(b.decodedBytes || b.encodedBytes || 0) -
+          Number(a.decodedBytes || a.encodedBytes || 0),
+      )
+      .slice(0, 10);
+    const taskEntries = longTasks.flatMap((entry) => entry.longest || []);
+    return {
+      documentSegments: segments.length,
+      documentNavigations: segments.map((segment, index) => ({
+        index: index + 1,
+        documentIndex: Number.isFinite(segment.documentIndex)
+          ? segment.documentIndex
+          : index,
+        documentPath: segment.pagePath || null,
+        capturedAt: segment.capturedAt,
+        navigation: segment.navigation,
+      })),
+      resourceSegments: segments.map((segment, index) => ({
+        segmentId: "document-reload-tail-" + (index + 1),
+        label: "document-reload-tail",
+        documentIndex: Number.isFinite(segment.documentIndex)
+          ? segment.documentIndex
+          : index,
+        documentPath: segment.pagePath || null,
+        capturedAt: segment.capturedAt,
+        entries: segment.sameOriginResources?.resourceEntries || [],
+      })),
+      sameOriginResources: {
+        count: resources.reduce((sum, item) => sum + (item.count || 0), 0),
+        encodedBytes: resources.reduce(
+          (sum, item) => sum + (item.encodedBytes || 0),
+          0,
+        ),
+        transferBytes: resources.reduce(
+          (sum, item) => sum + (item.transferBytes || 0),
+          0,
+        ),
+        byInitiatorType: byType,
+        largest,
+      },
+      longTasks: {
+        supported: longTasks.some((entry) => entry.supported),
+        count: longTasks.reduce((sum, item) => sum + (item.count || 0), 0),
+        totalDurationMs: round(
+          longTasks.reduce((sum, item) => sum + (item.totalDurationMs || 0), 0),
+        ),
+        maxDurationMs: round(
+          longTasks.reduce(
+            (max, item) => Math.max(max, item.maxDurationMs || 0),
+            0,
+          ),
+        ),
+        longest: taskEntries
+          .sort((a, b) => b.durationMs - a.durationMs)
+          .slice(0, 8),
+      },
+    };
+  });
+
+  const initialResources = initialPerformanceAudit.sameOriginResources;
+  const sessionResources = sessionPerformanceAudit.sameOriginResources;
+  const initialTasks = initialPerformanceAudit.longTasks;
+  const sessionTasks = sessionPerformanceAudit.longTasks;
+  const checkpointResourceEntries = performanceCheckpoints.flatMap(
+    (checkpoint) => checkpoint.resourceEntries || [],
+  );
+  const checkpointByInitiatorType = {};
+  for (const entry of checkpointResourceEntries) {
+    const type = String(entry.initiatorType || "other");
+    checkpointByInitiatorType[type] =
+      (checkpointByInitiatorType[type] || 0) + 1;
+  }
+  const checkpointEncodedBytes = checkpointResourceEntries.reduce(
+    (sum, entry) => sum + Number(entry.encodedBytes || 0),
+    0,
+  );
+  const checkpointTransferBytes = checkpointResourceEntries.reduce(
+    (sum, entry) => sum + Number(entry.transferBytes || 0),
+    0,
+  );
+  const checkpointLargest = checkpointResourceEntries
+    .map((entry) => ({
+      path: (() => {
+        try {
+          return new URL(entry.url, baseUrl).pathname;
+        } catch (_) {
+          return entry.url;
+        }
+      })(),
+      decodedBytes: Number(entry.decodedBytes || 0),
+      encodedBytes: Number(entry.encodedBytes || 0),
+      transferBytes: Number(entry.transferBytes || 0),
+      durationMs: Number(entry.durationMs || 0),
+      initiatorType: entry.initiatorType || "other",
+    }))
+    .sort(
+      (a, b) =>
+        Number(b.decodedBytes || b.encodedBytes || 0) -
+        Number(a.decodedBytes || a.encodedBytes || 0),
+    )
+    .slice(0, 10);
+  const cumulativeByInitiatorType = { ...initialResources.byInitiatorType };
+  for (const [type, count] of Object.entries(
+    sessionResources.byInitiatorType,
+  )) {
+    cumulativeByInitiatorType[type] =
+      (cumulativeByInitiatorType[type] || 0) + count;
+  }
+  for (const [type, count] of Object.entries(checkpointByInitiatorType)) {
+    cumulativeByInitiatorType[type] =
+      (cumulativeByInitiatorType[type] || 0) + count;
+  }
+  const cumulativeLargest = [
+    ...(initialResources.largest || []),
+    ...(sessionResources.largest || []),
+    ...checkpointLargest,
+  ]
+    .sort(
+      (a, b) =>
+        Number(b.decodedBytes || b.encodedBytes || 0) -
+        Number(a.decodedBytes || a.encodedBytes || 0),
+    )
+    .slice(0, 10);
+  const resourceRequestSegments = [
+    {
+      segmentId: "initial-cabinet-home",
+      label: "initial-cabinet-home",
+      documentIndex: initialPerformanceAudit.documentIndex || 0,
+      documentPath: initialPerformanceAudit.documentPath || "/",
+      capturedAt: initialPerformanceAudit.capturedAt || null,
+      entries: initialPerformanceAudit.resourceEntries || [],
+    },
+    ...performanceCheckpoints.map((checkpoint, index) => ({
+      segmentId: checkpoint.label + "-" + (index + 1),
+      label: checkpoint.label,
+      documentIndex: checkpoint.documentIndex,
+      documentPath: checkpoint.documentPath,
+      capturedAt: checkpoint.capturedAt,
+      entries: checkpoint.resourceEntries || [],
+      imageElements: checkpoint.imageElements || [],
+    })),
+    ...(sessionPerformanceAudit.resourceSegments || []),
+  ];
+  const resourceRequestAnalysis = analyzeResourceRequestSegments(
+    resourceRequestSegments,
+  );
+  const initialPerformanceReport = { ...initialPerformanceAudit };
+  delete initialPerformanceReport.resourceEntries;
+  const sessionPerformanceReport = { ...sessionPerformanceAudit };
+  delete sessionPerformanceReport.resourceSegments;
+  const performanceAudit = {
+    initialCabinetRender: initialPerformanceReport,
+    postInitialSession: sessionPerformanceReport,
+    resourceCheckpoints: resourceRequestSegments.map((segment) => ({
+      segmentId: segment.segmentId,
+      label: segment.label,
+      documentIndex: segment.documentIndex,
+      documentPath: segment.documentPath,
+      capturedAt: segment.capturedAt,
+      resourceCount: segment.entries.length,
+      imageRequestCount: segment.entries.filter((entry) => {
+        const url = String(entry.url || "");
+        return (
+          /\.(?:avif|bmp|gif|ico|jpe?g|png|svg|webp)(?:$|[?#])/i.test(url) ||
+          ["img", "image"].includes(
+            String(entry.initiatorType || "").toLowerCase(),
+          )
+        );
+      }).length,
+      domImageCount: (segment.imageElements || []).length,
+      loadedDomImageCount: (segment.imageElements || []).filter(
+        (image) => image.complete && image.naturalWidth > 0,
+      ).length,
+      imageElements: segment.imageElements || [],
+    })),
+    resourceRequestAnalysis,
+    cumulative: {
+      sameOriginResources: {
+        count:
+          initialResources.count +
+          sessionResources.count +
+          checkpointResourceEntries.length,
+        encodedBytes:
+          initialResources.encodedBytes +
+          sessionResources.encodedBytes +
+          checkpointEncodedBytes,
+        transferBytes:
+          initialResources.transferBytes +
+          sessionResources.transferBytes +
+          checkpointTransferBytes,
+        byInitiatorType: cumulativeByInitiatorType,
+        largest: cumulativeLargest,
+      },
+      longTasks: {
+        supported: initialTasks.supported || sessionTasks.supported,
+        count: initialTasks.count + sessionTasks.count,
+        totalDurationMs:
+          initialTasks.totalDurationMs + sessionTasks.totalDurationMs,
+        maxDurationMs: Math.max(
+          initialTasks.maxDurationMs || 0,
+          sessionTasks.maxDurationMs || 0,
+        ),
+      },
+    },
+  };
 
   // Aokigahara standalone page: real image, section navigation and internal links.
   await page.goto(new URL("/projects/aokigahara/", baseUrl).toString(), {
@@ -3181,6 +5396,7 @@ async function runViewport(browser, spec) {
 
   report.viewports.push({
     name: spec.name,
+    performanceAudit,
     viewport: {
       width: spec.width,
       height: spec.height,
@@ -3191,9 +5407,11 @@ async function runViewport(browser, spec) {
     cabinetLinks,
     cabinetAxe,
     keyboardFocus,
+    musicPlaybackAudit,
     artifactWidthAudit,
     wideRelationAudit,
     mapFitAudit,
+    atlasAudioAudit,
     chronologyAudit,
     forecourt,
     forecourtMetrics,
@@ -3212,6 +5430,7 @@ async function runViewport(browser, spec) {
     memoryWeaveHomeBank,
     memoryWeaveReentry,
     memoryWeaveNotebookAfterReload,
+    visitorImpressionAcceptance,
     returnChannelActionCoverage,
     inactiveActionBank,
     pocketAxe,
@@ -3231,6 +5450,133 @@ async function runViewport(browser, spec) {
   await context.close();
 }
 
+async function runResponsiveLayoutViewport(browser, spec) {
+  const context = await browser.newContext({
+    viewport: { width: spec.width, height: spec.height },
+    deviceScaleFactor: 1,
+    isMobile: Boolean(spec.mobile),
+    hasTouch: Boolean(spec.mobile),
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  const failedLocalRequests = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("requestfailed", (request) => {
+    if (new URL(request.url()).origin === new URL(baseUrl).origin)
+      failedLocalRequests.push(
+        request.url() + " — " + (request.failure()?.errorText || "failed"),
+      );
+  });
+  page.on("response", (response) => {
+    if (
+      new URL(response.url()).origin === new URL(baseUrl).origin &&
+      response.status() >= 400
+    )
+      failedLocalRequests.push(response.status() + " " + response.url());
+  });
+  await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
+  await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
+
+  await page.goto(new URL("/", baseUrl).toString(), {
+    waitUntil: "domcontentloaded",
+  });
+  await page
+    .locator("#machine-image")
+    .waitFor({ state: "visible", timeout: 15000 });
+  await page.waitForFunction(
+    () => Boolean(window.JIHANKI_MACHINE && window.JIHANKI_ARCHIVE?.length),
+    null,
+    { timeout: 15000 },
+  );
+  const homepage = await page.evaluate(() => ({
+    title: document.title,
+    imageLoaded: Boolean(
+      document.getElementById("machine-image")?.complete &&
+      document.getElementById("machine-image")?.naturalWidth > 0,
+    ),
+    archiveRecords: window.JIHANKI_ARCHIVE?.length || 0,
+  }));
+  if (!homepage.imageLoaded)
+    fail(spec.name + ": cabinet artwork did not load.");
+  if (!homepage.archiveRecords)
+    fail(spec.name + ": archive did not initialise.");
+  const homepageMetrics = await inspectOverflow(page, spec.name + " homepage");
+  const homepageLinks = await validateLocalAnchors(
+    page,
+    spec.name + " homepage",
+  );
+  const homepageAxe = await scanAxe(page, spec.name + " homepage");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-homepage.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+
+  await page.goto(new URL("/projects/aokigahara/", baseUrl).toString(), {
+    waitUntil: "domcontentloaded",
+  });
+  await page.locator("main h1").waitFor({ state: "visible", timeout: 15000 });
+  const cover = page.locator(".release-cover img").first();
+  await cover.waitFor({ state: "visible", timeout: 15000 });
+  await cover.evaluate((image) =>
+    image.complete
+      ? Promise.resolve()
+      : new Promise((resolve) => {
+          image.addEventListener("load", resolve, { once: true });
+          image.addEventListener("error", resolve, { once: true });
+        }),
+  );
+  const project = await page.evaluate(() => {
+    const coverImage = document.querySelector(".release-cover img");
+    return {
+      title: document.title,
+      heading: document.querySelector("main h1")?.textContent?.trim() || "",
+      coverLoaded: Boolean(coverImage?.complete && coverImage.naturalWidth > 0),
+    };
+  });
+  if (!project.heading) fail(spec.name + ": project heading is missing.");
+  if (!project.coverLoaded) fail(spec.name + ": project cover did not load.");
+  const projectMetrics = await inspectOverflow(page, spec.name + " Aokigahara");
+  const projectLinks = await validateLocalAnchors(
+    page,
+    spec.name + " Aokigahara",
+  );
+  const projectAxe = await scanAxe(page, spec.name + " Aokigahara");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-aokigahara.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+
+  if (pageErrors.length)
+    fail(spec.name + ": browser errors: " + pageErrors.join(" | "));
+  if (failedLocalRequests.length)
+    fail(
+      spec.name + ": failed local requests: " + failedLocalRequests.join(" | "),
+    );
+  report.viewports.push({
+    name: spec.name,
+    layoutOnly: true,
+    viewport: {
+      width: spec.width,
+      height: spec.height,
+      mobile: Boolean(spec.mobile),
+    },
+    homepage,
+    homepageMetrics,
+    homepageLinks,
+    homepageAxe,
+    project,
+    projectMetrics,
+    projectLinks,
+    projectAxe,
+    pageErrors,
+    failedLocalRequests,
+  });
+  await context.close();
+}
+
 const browser = await chromium.launch({ headless: true });
 try {
   await runViewport(browser, { name: "desktop", width: 1440, height: 960 });
@@ -3240,8 +5586,37 @@ try {
     height: 844,
     mobile: true,
   });
+  await runResponsiveLayoutViewport(browser, {
+    name: "desktop-1440x900",
+    width: 1440,
+    height: 900,
+  });
+  await runResponsiveLayoutViewport(browser, {
+    name: "mobile-360x800",
+    width: 360,
+    height: 800,
+    mobile: true,
+  });
+  await runResponsiveLayoutViewport(browser, {
+    name: "mobile-320x800",
+    width: 320,
+    height: 800,
+    mobile: true,
+  });
 } finally {
   await browser.close();
+}
+const desktopViewport = report.viewports.find(
+  (viewport) => viewport.name === "desktop",
+);
+const mobileViewport = report.viewports.find(
+  (viewport) => viewport.name === "mobile",
+);
+if (desktopViewport && mobileViewport) {
+  report.responsiveImageComparison = compareViewportImageRequests(
+    desktopViewport.performanceAudit.resourceRequestAnalysis,
+    mobileViewport.performanceAudit.resourceRequestAnalysis,
+  );
 }
 await writeFile(
   resolve(outputDir, "report.json"),

@@ -1,12 +1,1 @@
-{
-  "documentId": "daily-2026-07-21",
-  "sourceProvenance": [
-    {
-      "format": "markdown",
-      "gitBlobSha": "282a06f3e1b932936c1f8f2a2b55baec9e521205",
-      "role": "dated source-derived expedition chapter",
-      "migrationStatus": "migrated-to-json; source-file-removed",
-      "runtimeDependency": false
-    }
-  ]
-}
+{"documentId":"daily-2026-07-21","sourceProvenance":[{"format":"markdown","gitBlobSha":"282a06f3e1b932936c1f8f2a2b55baec9e521205","role":"dated source-derived expedition chapter","migrationStatus":"migrated-to-json; source-file-removed","runtimeDependency":false}]}

@@ -1,12 +1,1 @@
-{
-  "documentId": "daily-2026-07-31",
-  "sourceProvenance": [
-    {
-      "format": "markdown",
-      "path": "documents/notes/transcripts/transcript-133-camui-gackpo-birthday.md",
-      "role": "full first-person event account; Transcript 133",
-      "migrationStatus": "source-retained-in-notes; narrative-integrated-into-canonical-json",
-      "runtimeDependency": false
-    }
-  ]
-}
+{"documentId":"daily-2026-07-31","sourceProvenance":[{"format":"markdown","path":"documents/notes/transcripts/transcript-133-camui-gackpo-birthday.md","role":"full first-person event account; Transcript 133","migrationStatus":"source-retained-in-notes; narrative-integrated-into-canonical-json","runtimeDependency":false}]}
