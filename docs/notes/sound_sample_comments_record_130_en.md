@@ -2,7 +2,7 @@
 
 ## Record 130
 
-> **Editorial correction:** All field recordings with the legacy `aoki_` filename prefix were recorded in Aokigahara. The location guesses below that place some of these recordings at a shrine on the Lake Saiko–Kawaguchiko route, during the Lake Saiko hanabi event, or along an unidentified road are superseded. The original comments remain here as a record of the review, not as the current location metadata.
+> **Editorial correction:** All field recordings with the legacy `aoki_` filename prefix were recorded in Aokigahara. The location guesses below that place some of these recordings at a shrine on the Lake Saiko–Kawaguchiko route, during the Lake Saiko hanabi event, or along an unidentified road are superseded. The original comments remain here as historical notes; current location metadata appears in the archive entries.
 
 The samples are listed in the order in which they appear in the recording. Names that were unclear when spoken or were written down phonetically are marked in square brackets.
 

@@ -5770,7 +5770,7 @@
             "Fuji City",
             "Shizuoka"
           ],
-          "listeningNotes": "Source reviewer finds this take slightly quiet; consider a modest mastering lift after level and peak review."
+          "listeningNotes": "The recording is slightly quiet. A modest mastering gain increase could be considered after checking peak level and headroom."
         }
       },
       {
@@ -5793,7 +5793,7 @@
         "author": "field archive",
         "group": "Voices / animal traces",
         "file": "media/sound/taki/Dialogue reconstruct 1.opus",
-        "description": "Reconstructed dialogue fragment, take 1. Its original source and recording location are unknown; the source reviewer recalls that it has been reused in several works.",
+        "description": "Reconstructed dialogue fragment, take 1. Its original source and recording location are unknown. It has been reused in several works.",
         "metadata": {
           "sourceConfidence": "source and location unknown",
           "listeningNotes": "The recording has been reused in multiple works; no more specific provenance is established."
@@ -5808,10 +5808,10 @@
         "author": "field archive",
         "group": "Voices / animal traces",
         "file": "media/sound/taki/Dialogue reconstruct 2.opus",
-        "description": "Reconstructed dialogue fragment, take 2. Its original source and recording location are unknown. The source reviewer is not fond of this take and finds some of its sounds odd or silly.",
+        "description": "Reconstructed dialogue fragment, take 2. Its original source and recording location are unknown. Some sounds in the fragment are unusual.",
         "metadata": {
           "sourceConfidence": "source and location unknown",
-          "listeningNotes": "The source reviewer is less satisfied with this take; retain as an archive item, not as a confirmed preferred version."
+          "listeningNotes": "Retained as an archive item; no preferred version is designated."
         }
       },
       {
@@ -5823,7 +5823,7 @@
         "author": "field archive",
         "group": "Voices / animal traces",
         "file": "media/sound/taki/Shiki 1.opus",
-        "description": "Shika 1 field recording. The contributor remains unsure whether the animal sound is a deer or a bird. Retain the established Shika label without asserting a confirmed species.",
+        "description": "Shika 1 field recording. The animal sound may be a deer or a bird; the species is unresolved. The established Shika label is retained.",
         "metadata": {
           "related": [
             "sound-09"
@@ -5841,7 +5841,7 @@
         "author": "field archive",
         "group": "Voices / animal traces",
         "file": "media/sound/taki/Shiki 2.opus",
-        "description": "Second Shika recording from the same source session as Shika 1. The contributor remains unsure whether the animal sound is a deer or a bird; retain the established Shika label without asserting a confirmed species.",
+        "description": "Second Shika recording from the same session as Shika 1. The animal sound may be a deer or a bird; the species is unresolved. The established Shika label is retained.",
         "metadata": {
           "related": [
             "sound-08"
@@ -5948,7 +5948,7 @@
         "author": "field archive",
         "group": "Kawaguchiko / Clock-tower chime",
         "file": "media/sound/taki/Melody (ambience).opus",
-        "description": "A favourite melodic chime used in two works. The contributor thinks it most likely came from a clock tower in Kawaguchiko that played a tune at a particular hour, but recalls a similar chime in Nagahama too; the precise source remains likely rather than certain.",
+        "description": "A melodic chime used in two works. It may have come from a clock tower in Kawaguchiko that played a tune at a particular hour; a similar chime was also heard in Nagahama. The precise source remains unconfirmed.",
         "metadata": {
           "related": [
             "sound-15"
@@ -6035,8 +6035,7 @@
           "role": "soundscape",
           "locations": [
             "Aokigahara"
-          ],
-          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara."
+          ]
         }
       },
       {
@@ -6054,8 +6053,7 @@
           "role": "soundscape",
           "locations": [
             "Aokigahara"
-          ],
-          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara."
+          ]
         }
       },
       {
@@ -6074,7 +6072,6 @@
           "locations": [
             "Aokigahara"
           ],
-          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
           "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
         }
       },
@@ -6094,7 +6091,6 @@
           "locations": [
             "Aokigahara"
           ],
-          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
           "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
         }
       },
@@ -6107,15 +6103,14 @@
         "author": "eli",
         "group": "Field textures / Aokigahara",
         "file": "media/sound/eli/textures/aoki_birds_dialogue.opus",
-        "description": "Birds with nearby dialogue, recorded in Aokigahara. The dialogue is faint and difficult to hear. The source reviewer suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
+        "description": "Birds and nearby dialogue recorded in Aokigahara. The dialogue is faint and difficult to hear. The level is considerably lower than the other recordings. A modest gain increase could be considered after checking peak level and headroom; no mastering change is implied.",
         "metadata": {
           "sourceSet": "eli-textures",
           "role": "soundscape",
           "locations": [
             "Aokigahara"
           ],
-          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
-          "listeningNotes": "Source reviewer says the recording is much quieter than the others and the dialogue is almost inaudible; consider a modest mastering lift after level and peak review.",
+          "listeningNotes": "The dialogue is almost inaudible and the recording is considerably quieter than the others. A modest mastering gain increase could be considered after checking peak level and headroom.",
           "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
         }
       },
@@ -6134,8 +6129,7 @@
           "role": "soundscape",
           "locations": [
             "Aokigahara"
-          ],
-          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara."
+          ]
         }
       },
       {
@@ -6147,15 +6141,14 @@
         "author": "eli",
         "group": "Field textures / Aokigahara",
         "file": "media/sound/eli/textures/aoki_cricket.opus",
-        "description": "Cricket recording from Aokigahara. The source reviewer considers the level somewhat quiet and suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
+        "description": "Cricket recording from Aokigahara. The level is somewhat quiet. A modest gain increase could be considered after checking peak level and headroom; no mastering change is implied.",
         "metadata": {
           "sourceSet": "eli-textures",
           "role": "soundscape",
           "locations": [
             "Aokigahara"
           ],
-          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
-          "listeningNotes": "Source reviewer finds this recording somewhat quiet; consider a modest mastering lift after level and peak review.",
+          "listeningNotes": "The level is somewhat quiet; a modest mastering gain increase could be considered after checking peak level and headroom.",
           "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
         }
       },
@@ -6168,15 +6161,14 @@
         "author": "eli",
         "group": "Field textures / Aokigahara",
         "file": "media/sound/eli/textures/aoki_long_japanese_cricket.opus",
-        "description": "Long-form Japanese cricket recording from Aokigahara. The source reviewer considers the level good and the sound particularly interesting; no gain change is requested.",
+        "description": "Long-form Japanese cricket recording from Aokigahara. The recording level is good and the sound has a particularly interesting texture; no gain change is needed.",
         "metadata": {
           "sourceSet": "eli-textures",
           "role": "soundscape",
           "locations": [
             "Aokigahara"
           ],
-          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
-          "listeningNotes": "Source reviewer considers the level good and the sound particularly interesting; no gain change requested.",
+          "listeningNotes": "The recording level is good; no gain change is needed.",
           "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
         }
       },
@@ -6196,7 +6188,6 @@
           "locations": [
             "Aokigahara"
           ],
-          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
           "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
         }
       },
@@ -6216,7 +6207,6 @@
           "locations": [
             "Aokigahara"
           ],
-          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
           "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
         }
       },
@@ -6244,11 +6234,11 @@
         "author": "eli",
         "group": "Field textures / Roadside",
         "file": "media/sound/eli/textures/long_cricket.opus",
-        "description": "A separate long-form cricket recording. The contributor considers this recording quiet and suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
+        "description": "A separate long-form cricket recording. The level is quiet. A modest gain increase could be considered after checking peak level and headroom; no mastering change is implied.",
         "metadata": {
           "sourceSet": "eli-textures",
           "role": "soundscape",
-          "listeningNotes": "Source reviewer finds this recording quiet and recommends a modest level increase.",
+          "listeningNotes": "The level is quiet; a modest gain increase could be considered after checking peak level and headroom.",
           "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
         }
       },
@@ -6337,11 +6327,11 @@
         "author": "Shared session",
         "group": "Musical fragments / Eli",
         "file": "media/sound/eli/melodies/steel_tongue_drum.opus",
-        "description": "Steel tongue-drum recording from a shared session. The player was not remembered, so the performance remains attributed to us.",
+        "description": "Steel tongue-drum recording from a shared session. The performer is unidentified; the recording remains attributed to the shared session.",
         "metadata": {
           "sourceSet": "eli-melodies",
           "role": "musical-fragment",
-          "contributorAttribution": "Shared session; exact performer not remembered."
+          "performanceAttribution": "Shared session; performer unidentified."
         }
       },
       {
@@ -6429,7 +6419,7 @@
         "author": "eli",
         "group": "Kawaguchiko / Festival sounds",
         "file": "media/sound/eli/fx/garagara_and_voice.opus",
-        "description": "Rattling hand-held bells and voices from a festival in the Kawaguchiko area. The contributor says spectators were given small bells on sticks to ring in support of performers. This is not a tunnel recording; the exact festival is not confirmed.",
+        "description": "Rattling hand-held bells and voices from a festival in the Kawaguchiko area. Spectators appear to have been given small bells on sticks to ring in support of the performers. This is not a tunnel recording; the exact festival is unconfirmed.",
         "metadata": {
           "sourceSet": "eli-fx",
           "role": "field-effect",
@@ -13082,7 +13072,7 @@
           "Fuji City",
           "Shizuoka"
         ],
-        "listeningNotes": "Source reviewer finds this take slightly quiet; consider a modest mastering lift after level and peak review."
+        "listeningNotes": "The recording is slightly quiet. A modest mastering gain increase could be considered after checking peak level and headroom."
       }
     },
     {
@@ -13105,7 +13095,7 @@
       "author": "field archive",
       "group": "Voices / animal traces",
       "file": "media/sound/taki/Dialogue reconstruct 1.opus",
-      "description": "Reconstructed dialogue fragment, take 1. Its original source and recording location are unknown; the source reviewer recalls that it has been reused in several works.",
+      "description": "Reconstructed dialogue fragment, take 1. Its original source and recording location are unknown. It has been reused in several works.",
       "metadata": {
         "sourceConfidence": "source and location unknown",
         "listeningNotes": "The recording has been reused in multiple works; no more specific provenance is established."
@@ -13120,10 +13110,10 @@
       "author": "field archive",
       "group": "Voices / animal traces",
       "file": "media/sound/taki/Dialogue reconstruct 2.opus",
-      "description": "Reconstructed dialogue fragment, take 2. Its original source and recording location are unknown. The source reviewer is not fond of this take and finds some of its sounds odd or silly.",
+      "description": "Reconstructed dialogue fragment, take 2. Its original source and recording location are unknown. Some sounds in the fragment are unusual.",
       "metadata": {
         "sourceConfidence": "source and location unknown",
-        "listeningNotes": "The source reviewer is less satisfied with this take; retain as an archive item, not as a confirmed preferred version."
+        "listeningNotes": "Retained as an archive item; no preferred version is designated."
       }
     },
     {
@@ -13135,7 +13125,7 @@
       "author": "field archive",
       "group": "Voices / animal traces",
       "file": "media/sound/taki/Shiki 1.opus",
-      "description": "Shika 1 field recording. The contributor remains unsure whether the animal sound is a deer or a bird. Retain the established Shika label without asserting a confirmed species.",
+      "description": "Shika 1 field recording. The animal sound may be a deer or a bird; the species is unresolved. The established Shika label is retained.",
       "metadata": {
         "related": [
           "sound-09"
@@ -13153,7 +13143,7 @@
       "author": "field archive",
       "group": "Voices / animal traces",
       "file": "media/sound/taki/Shiki 2.opus",
-      "description": "Second Shika recording from the same source session as Shika 1. The contributor remains unsure whether the animal sound is a deer or a bird; retain the established Shika label without asserting a confirmed species.",
+      "description": "Second Shika recording from the same session as Shika 1. The animal sound may be a deer or a bird; the species is unresolved. The established Shika label is retained.",
       "metadata": {
         "related": [
           "sound-08"
@@ -13260,7 +13250,7 @@
       "author": "field archive",
       "group": "Kawaguchiko / Clock-tower chime",
       "file": "media/sound/taki/Melody (ambience).opus",
-      "description": "A favourite melodic chime used in two works. The contributor thinks it most likely came from a clock tower in Kawaguchiko that played a tune at a particular hour, but recalls a similar chime in Nagahama too; the precise source remains likely rather than certain.",
+      "description": "A melodic chime used in two works. It may have come from a clock tower in Kawaguchiko that played a tune at a particular hour; a similar chime was also heard in Nagahama. The precise source remains unconfirmed.",
       "metadata": {
         "related": [
           "sound-15"
@@ -13345,8 +13335,7 @@
         "role": "soundscape",
         "locations": [
           "Aokigahara"
-        ],
-        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara."
+        ]
       }
     },
     {
@@ -13364,8 +13353,7 @@
         "role": "soundscape",
         "locations": [
           "Aokigahara"
-        ],
-        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara."
+        ]
       }
     },
     {
@@ -13384,7 +13372,6 @@
         "locations": [
           "Aokigahara"
         ],
-        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
         "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
       }
     },
@@ -13404,7 +13391,6 @@
         "locations": [
           "Aokigahara"
         ],
-        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
         "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
       }
     },
@@ -13417,15 +13403,14 @@
       "author": "eli",
       "group": "Field textures / Aokigahara",
       "file": "media/sound/eli/textures/aoki_birds_dialogue.opus",
-      "description": "Birds with nearby dialogue, recorded in Aokigahara. The dialogue is faint and difficult to hear. The source reviewer suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
+      "description": "Birds and nearby dialogue recorded in Aokigahara. The dialogue is faint and difficult to hear. The level is considerably lower than the other recordings. A modest gain increase could be considered after checking peak level and headroom; no mastering change is implied.",
       "metadata": {
         "sourceSet": "eli-textures",
         "role": "soundscape",
         "locations": [
           "Aokigahara"
         ],
-        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
-        "listeningNotes": "Source reviewer says the recording is much quieter than the others and the dialogue is almost inaudible; consider a modest mastering lift after level and peak review.",
+        "listeningNotes": "The dialogue is almost inaudible and the recording is considerably quieter than the others. A modest mastering gain increase could be considered after checking peak level and headroom.",
         "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
       }
     },
@@ -13444,8 +13429,7 @@
         "role": "soundscape",
         "locations": [
           "Aokigahara"
-        ],
-        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara."
+        ]
       }
     },
     {
@@ -13457,15 +13441,14 @@
       "author": "eli",
       "group": "Field textures / Aokigahara",
       "file": "media/sound/eli/textures/aoki_cricket.opus",
-      "description": "Cricket recording from Aokigahara. The source reviewer considers the level somewhat quiet and suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
+      "description": "Cricket recording from Aokigahara. The level is somewhat quiet. A modest gain increase could be considered after checking peak level and headroom; no mastering change is implied.",
       "metadata": {
         "sourceSet": "eli-textures",
         "role": "soundscape",
         "locations": [
           "Aokigahara"
         ],
-        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
-        "listeningNotes": "Source reviewer finds this recording somewhat quiet; consider a modest mastering lift after level and peak review.",
+        "listeningNotes": "The level is somewhat quiet; a modest mastering gain increase could be considered after checking peak level and headroom.",
         "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
       }
     },
@@ -13478,15 +13461,14 @@
       "author": "eli",
       "group": "Field textures / Aokigahara",
       "file": "media/sound/eli/textures/aoki_long_japanese_cricket.opus",
-      "description": "Long-form Japanese cricket recording from Aokigahara. The source reviewer considers the level good and the sound particularly interesting; no gain change is requested.",
+      "description": "Long-form Japanese cricket recording from Aokigahara. The recording level is good and the sound has a particularly interesting texture; no gain change is needed.",
       "metadata": {
         "sourceSet": "eli-textures",
         "role": "soundscape",
         "locations": [
           "Aokigahara"
         ],
-        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
-        "listeningNotes": "Source reviewer considers the level good and the sound particularly interesting; no gain change requested.",
+        "listeningNotes": "The recording level is good; no gain change is needed.",
         "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
       }
     },
@@ -13506,7 +13488,6 @@
         "locations": [
           "Aokigahara"
         ],
-        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
         "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
       }
     },
@@ -13526,7 +13507,6 @@
         "locations": [
           "Aokigahara"
         ],
-        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
         "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
       }
     },
@@ -13554,11 +13534,11 @@
       "author": "eli",
       "group": "Field textures / Roadside",
       "file": "media/sound/eli/textures/long_cricket.opus",
-      "description": "A separate long-form cricket recording. The contributor considers this recording quiet and suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
+      "description": "A separate long-form cricket recording. The level is quiet. A modest gain increase could be considered after checking peak level and headroom; no mastering change is implied.",
       "metadata": {
         "sourceSet": "eli-textures",
         "role": "soundscape",
-        "listeningNotes": "Source reviewer finds this recording quiet and recommends a modest level increase.",
+        "listeningNotes": "The level is quiet; a modest gain increase could be considered after checking peak level and headroom.",
         "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
       }
     },
@@ -13647,11 +13627,11 @@
       "author": "Shared session",
       "group": "Musical fragments / Eli",
       "file": "media/sound/eli/melodies/steel_tongue_drum.opus",
-      "description": "Steel tongue-drum recording from a shared session. The player was not remembered, so the performance remains attributed to us.",
+      "description": "Steel tongue-drum recording from a shared session. The performer is unidentified; the recording remains attributed to the shared session.",
       "metadata": {
         "sourceSet": "eli-melodies",
         "role": "musical-fragment",
-        "contributorAttribution": "Shared session; exact performer not remembered."
+        "performanceAttribution": "Shared session; performer unidentified."
       }
     },
     {
@@ -13739,7 +13719,7 @@
       "author": "eli",
       "group": "Kawaguchiko / Festival sounds",
       "file": "media/sound/eli/fx/garagara_and_voice.opus",
-      "description": "Rattling hand-held bells and voices from a festival in the Kawaguchiko area. The contributor says spectators were given small bells on sticks to ring in support of performers. This is not a tunnel recording; the exact festival is not confirmed.",
+      "description": "Rattling hand-held bells and voices from a festival in the Kawaguchiko area. Spectators appear to have been given small bells on sticks to ring in support of the performers. This is not a tunnel recording; the exact festival is unconfirmed.",
       "metadata": {
         "sourceSet": "eli-fx",
         "role": "field-effect",

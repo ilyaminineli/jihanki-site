@@ -72,7 +72,7 @@ window.JIHANKI_ARCHIVE_GROUPS.sound = [
         "Shizuoka",
       ],
       listeningNotes:
-        "Source reviewer finds this take slightly quiet; consider a modest mastering lift after level and peak review.",
+        "The recording is slightly quiet. A modest mastering gain increase could be considered after checking peak level and headroom.",
     },
   },
   {
@@ -96,7 +96,7 @@ window.JIHANKI_ARCHIVE_GROUPS.sound = [
     group: "Voices / animal traces",
     file: "media/sound/taki/Dialogue reconstruct 1.opus",
     description:
-      "Reconstructed dialogue fragment, take 1. Its original source and recording location are unknown; the source reviewer recalls that it has been reused in several works.",
+      "Reconstructed dialogue fragment, take 1. Its original source and recording location are unknown. It has been reused in several works.",
     metadata: {
       sourceConfidence: "source and location unknown",
       listeningNotes:
@@ -113,11 +113,11 @@ window.JIHANKI_ARCHIVE_GROUPS.sound = [
     group: "Voices / animal traces",
     file: "media/sound/taki/Dialogue reconstruct 2.opus",
     description:
-      "Reconstructed dialogue fragment, take 2. Its original source and recording location are unknown. The source reviewer is not fond of this take and finds some of its sounds odd or silly.",
+      "Reconstructed dialogue fragment, take 2. Its original source and recording location are unknown. Some sounds in the fragment are unusual.",
     metadata: {
       sourceConfidence: "source and location unknown",
       listeningNotes:
-        "The source reviewer is less satisfied with this take; retain as an archive item, not as a confirmed preferred version.",
+        "Retained as an archive item; no preferred version is designated.",
     },
   },
   {
@@ -130,7 +130,7 @@ window.JIHANKI_ARCHIVE_GROUPS.sound = [
     group: "Voices / animal traces",
     file: "media/sound/taki/Shiki 1.opus",
     description:
-      "Shika 1 field recording. The contributor remains unsure whether the animal sound is a deer or a bird. Retain the established Shika label without asserting a confirmed species.",
+      "Shika 1 field recording. The animal sound may be a deer or a bird; the species is unresolved. The established Shika label is retained.",
     metadata: {
       related: ["sound-09"],
       animalIdentification: "Unresolved: deer or bird",
@@ -147,7 +147,7 @@ window.JIHANKI_ARCHIVE_GROUPS.sound = [
     group: "Voices / animal traces",
     file: "media/sound/taki/Shiki 2.opus",
     description:
-      "Second Shika recording from the same source session as Shika 1. The contributor remains unsure whether the animal sound is a deer or a bird; retain the established Shika label without asserting a confirmed species.",
+      "Second Shika recording from the same session as Shika 1. The animal sound may be a deer or a bird; the species is unresolved. The established Shika label is retained.",
     metadata: {
       related: ["sound-08"],
       animalIdentification: "Unresolved: deer or bird",
@@ -245,7 +245,7 @@ window.JIHANKI_ARCHIVE_GROUPS.sound = [
     group: "Kawaguchiko / Clock-tower chime",
     file: "media/sound/taki/Melody (ambience).opus",
     description:
-      "A favourite melodic chime used in two works. The contributor thinks it most likely came from a clock tower in Kawaguchiko that played a tune at a particular hour, but recalls a similar chime in Nagahama too; the precise source remains likely rather than certain.",
+      "A melodic chime used in two works. It may have come from a clock tower in Kawaguchiko that played a tune at a particular hour; a similar chime was also heard in Nagahama. The precise source remains unconfirmed.",
     metadata: {
       related: ["sound-15"],
       locations: ["Kawaguchiko"],

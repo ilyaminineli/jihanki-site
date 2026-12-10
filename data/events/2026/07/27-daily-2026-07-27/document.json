@@ -81,7 +81,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The archaic Japanese poem reproduced below is the text recorded from the inscription on the stone. The Russian poetic rendering and the modern Japanese rendering are translations of that inscription preserved in the source notes. A separate Manyōshū poem, 巻3・320, appears after the translations as an additional reference; it is not part of the stone inscription."
+          "text": "The archaic Japanese poem reproduced below is the text inscribed on the stone. The Russian poetic rendering and modern Japanese version are translations of that inscription. A separate Manyōshū poem, 巻3・320, follows as an additional reference; it is not part of the inscription."
         },
         {
           "type": "paragraph",
@@ -144,7 +144,7 @@
         {
           "type": "heading",
           "level": 3,
-          "text": "Modern Japanese translation in the source notes"
+          "text": "Modern Japanese translation"
         },
         {
           "type": "paragraph",
@@ -177,7 +177,7 @@
         },
         {
           "type": "paragraph",
-          "text": "This separate poem is included in the source notes as an additional Manyōshū reference; it is not part of the text carved on the stone."
+          "text": "This separate poem, 巻3・320, is included as an additional Manyōshū reference; it is not part of the text carved on the stone."
         },
         {
           "type": "paragraph",
@@ -193,7 +193,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The source notes preserve this additional poem and its modern reading as a separate reference."
+          "text": "The additional poem and its modern reading are preserved here as a separate reference."
         }
       ]
     },
