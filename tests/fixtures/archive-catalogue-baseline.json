@@ -1910,7 +1910,7 @@
         "group": "Forest roads / bicycle period",
         "author": "taki",
         "file": "media/photo/photos_from_japan/July/28/28.7.26.21.54-2.png",
-        "description": "A forest road climbs beneath dense trees toward an amber streetlamp, with a dark-blue evening sky above. The photograph Takismana took directly from her bicycle during the week when they we not yet have a car.",
+        "description": "A forest road climbs beneath dense trees toward an amber streetlamp, with a dark-blue evening sky above. The photograph Takismana took directly from her bicycle during the week before they had a car.",
         "metadata": {
           "locations": [
             "Yamanashi"
@@ -3391,7 +3391,7 @@
         "category": "photo",
         "group": "Lake Saiko / 2 August 2026",
         "file": "media/photo/photos_from_japan/August/2/2.8.26.16.38.jpg",
-        "description": "A bright light and its reflection appear above a Lake Saiko lakeshore, with tents and parked cars along the water. The renamed source file records 2 August 2026 at 16:38. The date and location align with the Saiko Ryūgū Festival (西湖竜宮祭), which the Fuji Five Lakes Tourism Federation lists for 2 August with fireworks. The photograph is contextual evidence for that evening, not a frame of fireworks itself, so the festival association remains probable rather than confirmed.",
+        "description": "A bright light and its reflection appear above a Lake Saiko lakeshore, with tents and parked cars along the water. The renamed source file records 2 August 2026 at 16:38. The photograph was made during the Saiko Ryūgū Festival (西湖竜宮祭) on 2 August 2026. The Fuji Five Lakes Tourism Federation lists the festival for this date with fireworks at Lake Saiko. The image is contextual evidence for the festival evening, not a frame of fireworks itself.",
         "metadata": {
           "locations": [
             "Lake Saiko",
@@ -6029,13 +6029,14 @@
         "author": "eli",
         "group": "Field textures / Aokigahara",
         "file": "media/sound/eli/textures/aoki_bird_1.opus",
-        "description": "Single bird recording from the Aokigahara field session.",
+        "description": "A field recording from Aokigahara, catalogued under the legacy “Bird 1” label; the label is retained without making a separate species-identification claim.",
         "metadata": {
           "sourceSet": "eli-textures",
           "role": "soundscape",
           "locations": [
             "Aokigahara"
-          ]
+          ],
+          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara."
         }
       },
       {
@@ -6047,78 +6048,75 @@
         "author": "eli",
         "group": "Field textures / Aokigahara",
         "file": "media/sound/eli/textures/aoki_birds_and_crickets.opus",
-        "description": "Birds and crickets recorded together in the forest.",
+        "description": "Birds and crickets recorded together in Aokigahara.",
         "metadata": {
           "sourceSet": "eli-textures",
           "role": "soundscape",
           "locations": [
             "Aokigahara"
-          ]
+          ],
+          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara."
         }
       },
       {
         "id": "eli-texture-aoki-birds-and-crow",
-        "title": "Shrine route — birds and crow",
+        "title": "Aokigahara — Birds and crow",
         "date": "2026",
         "type": "audio",
         "category": "sound",
         "author": "eli",
-        "group": "Field textures / Unidentified shrine",
+        "group": "Field textures / Aokigahara",
         "file": "media/sound/eli/textures/aoki_birds_and_crow.opus",
-        "description": "Bird activity and a crow recorded at an unnamed Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The contributor believes the recording was made at this shrine, not in Aokigahara; the shrine itself has not been identified.",
+        "description": "Bird activity and a crow recorded in Aokigahara.",
         "metadata": {
           "sourceSet": "eli-textures",
           "role": "soundscape",
           "locations": [
-            "Lake Saiko–Kawaguchiko shrine route"
+            "Aokigahara"
           ],
-          "locationContext": "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
-          "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md",
-          "originalFilenameNote": "Legacy aoki_ filename does not establish Aokigahara provenance",
-          "sourceConfidence": "contributor recollection; shrine unnamed"
+          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
+          "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
         }
       },
       {
         "id": "eli-texture-aoki-birds-and-people",
-        "title": "Shrine route — birds and people",
+        "title": "Aokigahara — Birds and people",
         "date": "2026",
         "type": "audio",
         "category": "sound",
         "author": "eli",
-        "group": "Field textures / Unidentified shrine",
+        "group": "Field textures / Aokigahara",
         "file": "media/sound/eli/textures/aoki_birds_and_people.opus",
-        "description": "Birds with people audible in the surrounding environment, probably recorded at the same unnamed Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The original aoki_ filename does not establish Aokigahara as the recording location.",
+        "description": "Birds with people audible in the surrounding environment, recorded in Aokigahara.",
         "metadata": {
           "sourceSet": "eli-textures",
           "role": "soundscape",
           "locations": [
-            "Lake Saiko–Kawaguchiko shrine route"
+            "Aokigahara"
           ],
-          "locationContext": "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
-          "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md",
-          "sourceConfidence": "contributor recollection; shrine unnamed"
+          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
+          "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
         }
       },
       {
         "id": "eli-texture-aoki-birds-dialogue",
-        "title": "Shrine route — birds and dialogue",
+        "title": "Aokigahara — Birds and dialogue",
         "date": "2026",
         "type": "audio",
         "category": "sound",
         "author": "eli",
-        "group": "Field textures / Unidentified shrine",
+        "group": "Field textures / Aokigahara",
         "file": "media/sound/eli/textures/aoki_birds_dialogue.opus",
-        "description": "Birds with nearby dialogue, probably recorded at the same unnamed Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The dialogue is faint and difficult to hear. The contributor suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
+        "description": "Birds with nearby dialogue, recorded in Aokigahara. The dialogue is faint and difficult to hear. The source reviewer suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
         "metadata": {
           "sourceSet": "eli-textures",
           "role": "soundscape",
           "locations": [
-            "Lake Saiko–Kawaguchiko shrine route"
+            "Aokigahara"
           ],
-          "locationContext": "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
+          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
           "listeningNotes": "Source reviewer says the recording is much quieter than the others and the dialogue is almost inaudible; consider a modest mastering lift after level and peak review.",
-          "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md",
-          "sourceConfidence": "contributor recollection; shrine unnamed"
+          "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
         }
       },
       {
@@ -6130,13 +6128,14 @@
         "author": "eli",
         "group": "Field textures / Aokigahara",
         "file": "media/sound/eli/textures/aoki_birds_intensive.opus",
-        "description": "A denser, more active bird recording from the forest.",
+        "description": "A denser, more active bird recording from Aokigahara.",
         "metadata": {
           "sourceSet": "eli-textures",
           "role": "soundscape",
           "locations": [
             "Aokigahara"
-          ]
+          ],
+          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara."
         }
       },
       {
@@ -6148,71 +6147,77 @@
         "author": "eli",
         "group": "Field textures / Aokigahara",
         "file": "media/sound/eli/textures/aoki_cricket.opus",
-        "description": "Cricket recording from Aokigahara. The contributor considers the level somewhat quiet and suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
+        "description": "Cricket recording from Aokigahara. The source reviewer considers the level somewhat quiet and suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
         "metadata": {
           "sourceSet": "eli-textures",
           "role": "soundscape",
           "locations": [
             "Aokigahara"
           ],
+          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
           "listeningNotes": "Source reviewer finds this recording somewhat quiet; consider a modest mastering lift after level and peak review.",
           "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
         }
       },
       {
         "id": "eli-texture-aoki-long-japanese-cricket",
-        "title": "Long Japanese cricket",
+        "title": "Aokigahara — Long Japanese cricket",
         "date": "2026",
         "type": "audio",
         "category": "sound",
         "author": "eli",
-        "group": "Field textures / Insects",
+        "group": "Field textures / Aokigahara",
         "file": "media/sound/eli/textures/aoki_long_japanese_cricket.opus",
-        "description": "Long-form Japanese cricket recording. The contributor considers the level good and the sound particularly interesting; no gain change is requested.",
+        "description": "Long-form Japanese cricket recording from Aokigahara. The source reviewer considers the level good and the sound particularly interesting; no gain change is requested.",
         "metadata": {
           "sourceSet": "eli-textures",
           "role": "soundscape",
+          "locations": [
+            "Aokigahara"
+          ],
+          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
           "listeningNotes": "Source reviewer considers the level good and the sound particularly interesting; no gain change requested.",
           "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
         }
       },
       {
         "id": "eli-texture-aoki-rain",
-        "title": "Rain during Hanabi at Lake Saiko",
+        "title": "Aokigahara — Rain",
         "date": "2026",
         "type": "audio",
         "category": "sound",
         "author": "eli",
-        "group": "Lake Saiko / Hanabi and weather",
+        "group": "Field textures / Aokigahara",
         "file": "media/sound/eli/textures/aoki_rain.opus",
-        "description": "Rain recorded during the first Hanabi (fireworks) event at Lake Saiko. The contributor links it to umbrella footage and photographs of cars in the mud from the same rainy event.",
+        "description": "Rain recorded in Aokigahara.",
         "metadata": {
           "sourceSet": "eli-textures",
           "role": "soundscape",
           "locations": [
-            "Lake Saiko",
-            "Yamanashi"
+            "Aokigahara"
           ],
-          "locationContext": "First Hanabi event at Lake Saiko.",
+          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
           "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
         }
       },
       {
         "id": "eli-texture-aoki-wind",
-        "title": "Wind along the road",
+        "title": "Aokigahara — Wind",
         "date": "2026",
         "type": "audio",
         "category": "sound",
         "author": "eli",
-        "group": "Field textures / Roadside",
+        "group": "Field textures / Aokigahara",
         "file": "media/sound/eli/textures/aoki_wind.opus",
-        "description": "Wind recorded somewhere along the road during the trip. The contributor does not remember the exact stretch of road and does not associate this with the Wind Cave; no more precise location is assigned.",
+        "description": "Wind recorded in Aokigahara. The exact recording position within the forest is not identified.",
         "metadata": {
           "sourceSet": "eli-textures",
           "role": "soundscape",
-          "sourceContext": "Roadside recording; the exact stretch of road is not recalled.",
-          "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md",
-          "locationConfidence": "unidentified road location"
+          "locations": [
+            "Aokigahara"
+          ],
+          "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
+          "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
         }
       },
       {
@@ -6866,14 +6871,14 @@
       },
       {
         "id": "daily-2026-08-02",
-        "title": "Hanabi at Lake Saiko — 2 August 2026",
+        "title": "Saiko Ryūgū Festival — 2 August 2026",
         "date": "2026-08-02",
         "type": "text",
         "category": "notes",
         "author": "archive",
         "project": "japan-expedition",
         "group": "DAILY EXPEDITION",
-        "description": "The Hanabi festival and the evening fireworks.",
+        "description": "The Saiko Ryūgū Festival (西湖竜宮祭) and the evening fireworks at Lake Saiko.",
         "documentId": "daily-2026-08-02"
       },
       {
@@ -7218,7 +7223,7 @@
     "text": [
       {
         "id": "fuji-six-yokai-document",
-        "title": "富士山六体妖怪 / THE SIX GREAT YŌKAI OF FUJI",
+        "title": "富士山六大妖怪 / THE SIX GREAT YŌKAI OF FUJI",
         "date": "2026",
         "type": "text",
         "category": "text",
@@ -9223,7 +9228,7 @@
       "group": "Forest roads / bicycle period",
       "author": "taki",
       "file": "media/photo/photos_from_japan/July/28/28.7.26.21.54-2.png",
-      "description": "A forest road climbs beneath dense trees toward an amber streetlamp, with a dark-blue evening sky above. The photograph Takismana took directly from her bicycle during the week when they we not yet have a car.",
+      "description": "A forest road climbs beneath dense trees toward an amber streetlamp, with a dark-blue evening sky above. The photograph Takismana took directly from her bicycle during the week before they had a car.",
       "metadata": {
         "locations": [
           "Yamanashi"
@@ -10704,7 +10709,7 @@
       "category": "photo",
       "group": "Lake Saiko / 2 August 2026",
       "file": "media/photo/photos_from_japan/August/2/2.8.26.16.38.jpg",
-      "description": "A bright light and its reflection appear above a Lake Saiko lakeshore, with tents and parked cars along the water. The renamed source file records 2 August 2026 at 16:38. The date and location align with the Saiko Ryūgū Festival (西湖竜宮祭), which the Fuji Five Lakes Tourism Federation lists for 2 August with fireworks. The photograph is contextual evidence for that evening, not a frame of fireworks itself, so the festival association remains probable rather than confirmed.",
+      "description": "A bright light and its reflection appear above a Lake Saiko lakeshore, with tents and parked cars along the water. The renamed source file records 2 August 2026 at 16:38. The photograph was made during the Saiko Ryūgū Festival (西湖竜宮祭) on 2 August 2026. The Fuji Five Lakes Tourism Federation lists the festival for this date with fireworks at Lake Saiko. The image is contextual evidence for the festival evening, not a frame of fireworks itself.",
       "metadata": {
         "locations": [
           "Lake Saiko",
@@ -13334,13 +13339,14 @@
       "author": "eli",
       "group": "Field textures / Aokigahara",
       "file": "media/sound/eli/textures/aoki_bird_1.opus",
-      "description": "Single bird recording from the Aokigahara field session.",
+      "description": "A field recording from Aokigahara, catalogued under the legacy “Bird 1” label; the label is retained without making a separate species-identification claim.",
       "metadata": {
         "sourceSet": "eli-textures",
         "role": "soundscape",
         "locations": [
           "Aokigahara"
-        ]
+        ],
+        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara."
       }
     },
     {
@@ -13352,78 +13358,75 @@
       "author": "eli",
       "group": "Field textures / Aokigahara",
       "file": "media/sound/eli/textures/aoki_birds_and_crickets.opus",
-      "description": "Birds and crickets recorded together in the forest.",
+      "description": "Birds and crickets recorded together in Aokigahara.",
       "metadata": {
         "sourceSet": "eli-textures",
         "role": "soundscape",
         "locations": [
           "Aokigahara"
-        ]
+        ],
+        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara."
       }
     },
     {
       "id": "eli-texture-aoki-birds-and-crow",
-      "title": "Shrine route — birds and crow",
+      "title": "Aokigahara — Birds and crow",
       "date": "2026",
       "type": "audio",
       "category": "sound",
       "author": "eli",
-      "group": "Field textures / Unidentified shrine",
+      "group": "Field textures / Aokigahara",
       "file": "media/sound/eli/textures/aoki_birds_and_crow.opus",
-      "description": "Bird activity and a crow recorded at an unnamed Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The contributor believes the recording was made at this shrine, not in Aokigahara; the shrine itself has not been identified.",
+      "description": "Bird activity and a crow recorded in Aokigahara.",
       "metadata": {
         "sourceSet": "eli-textures",
         "role": "soundscape",
         "locations": [
-          "Lake Saiko–Kawaguchiko shrine route"
+          "Aokigahara"
         ],
-        "locationContext": "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
-        "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md",
-        "originalFilenameNote": "Legacy aoki_ filename does not establish Aokigahara provenance",
-        "sourceConfidence": "contributor recollection; shrine unnamed"
+        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
+        "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
       }
     },
     {
       "id": "eli-texture-aoki-birds-and-people",
-      "title": "Shrine route — birds and people",
+      "title": "Aokigahara — Birds and people",
       "date": "2026",
       "type": "audio",
       "category": "sound",
       "author": "eli",
-      "group": "Field textures / Unidentified shrine",
+      "group": "Field textures / Aokigahara",
       "file": "media/sound/eli/textures/aoki_birds_and_people.opus",
-      "description": "Birds with people audible in the surrounding environment, probably recorded at the same unnamed Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The original aoki_ filename does not establish Aokigahara as the recording location.",
+      "description": "Birds with people audible in the surrounding environment, recorded in Aokigahara.",
       "metadata": {
         "sourceSet": "eli-textures",
         "role": "soundscape",
         "locations": [
-          "Lake Saiko–Kawaguchiko shrine route"
+          "Aokigahara"
         ],
-        "locationContext": "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
-        "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md",
-        "sourceConfidence": "contributor recollection; shrine unnamed"
+        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
+        "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
       }
     },
     {
       "id": "eli-texture-aoki-birds-dialogue",
-      "title": "Shrine route — birds and dialogue",
+      "title": "Aokigahara — Birds and dialogue",
       "date": "2026",
       "type": "audio",
       "category": "sound",
       "author": "eli",
-      "group": "Field textures / Unidentified shrine",
+      "group": "Field textures / Aokigahara",
       "file": "media/sound/eli/textures/aoki_birds_dialogue.opus",
-      "description": "Birds with nearby dialogue, probably recorded at the same unnamed Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The dialogue is faint and difficult to hear. The contributor suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
+      "description": "Birds with nearby dialogue, recorded in Aokigahara. The dialogue is faint and difficult to hear. The source reviewer suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
       "metadata": {
         "sourceSet": "eli-textures",
         "role": "soundscape",
         "locations": [
-          "Lake Saiko–Kawaguchiko shrine route"
+          "Aokigahara"
         ],
-        "locationContext": "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
+        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
         "listeningNotes": "Source reviewer says the recording is much quieter than the others and the dialogue is almost inaudible; consider a modest mastering lift after level and peak review.",
-        "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md",
-        "sourceConfidence": "contributor recollection; shrine unnamed"
+        "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
       }
     },
     {
@@ -13435,13 +13438,14 @@
       "author": "eli",
       "group": "Field textures / Aokigahara",
       "file": "media/sound/eli/textures/aoki_birds_intensive.opus",
-      "description": "A denser, more active bird recording from the forest.",
+      "description": "A denser, more active bird recording from Aokigahara.",
       "metadata": {
         "sourceSet": "eli-textures",
         "role": "soundscape",
         "locations": [
           "Aokigahara"
-        ]
+        ],
+        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara."
       }
     },
     {
@@ -13453,71 +13457,77 @@
       "author": "eli",
       "group": "Field textures / Aokigahara",
       "file": "media/sound/eli/textures/aoki_cricket.opus",
-      "description": "Cricket recording from Aokigahara. The contributor considers the level somewhat quiet and suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
+      "description": "Cricket recording from Aokigahara. The source reviewer considers the level somewhat quiet and suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
       "metadata": {
         "sourceSet": "eli-textures",
         "role": "soundscape",
         "locations": [
           "Aokigahara"
         ],
+        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
         "listeningNotes": "Source reviewer finds this recording somewhat quiet; consider a modest mastering lift after level and peak review.",
         "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
       }
     },
     {
       "id": "eli-texture-aoki-long-japanese-cricket",
-      "title": "Long Japanese cricket",
+      "title": "Aokigahara — Long Japanese cricket",
       "date": "2026",
       "type": "audio",
       "category": "sound",
       "author": "eli",
-      "group": "Field textures / Insects",
+      "group": "Field textures / Aokigahara",
       "file": "media/sound/eli/textures/aoki_long_japanese_cricket.opus",
-      "description": "Long-form Japanese cricket recording. The contributor considers the level good and the sound particularly interesting; no gain change is requested.",
+      "description": "Long-form Japanese cricket recording from Aokigahara. The source reviewer considers the level good and the sound particularly interesting; no gain change is requested.",
       "metadata": {
         "sourceSet": "eli-textures",
         "role": "soundscape",
+        "locations": [
+          "Aokigahara"
+        ],
+        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
         "listeningNotes": "Source reviewer considers the level good and the sound particularly interesting; no gain change requested.",
         "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
       }
     },
     {
       "id": "eli-texture-aoki-rain",
-      "title": "Rain during Hanabi at Lake Saiko",
+      "title": "Aokigahara — Rain",
       "date": "2026",
       "type": "audio",
       "category": "sound",
       "author": "eli",
-      "group": "Lake Saiko / Hanabi and weather",
+      "group": "Field textures / Aokigahara",
       "file": "media/sound/eli/textures/aoki_rain.opus",
-      "description": "Rain recorded during the first Hanabi (fireworks) event at Lake Saiko. The contributor links it to umbrella footage and photographs of cars in the mud from the same rainy event.",
+      "description": "Rain recorded in Aokigahara.",
       "metadata": {
         "sourceSet": "eli-textures",
         "role": "soundscape",
         "locations": [
-          "Lake Saiko",
-          "Yamanashi"
+          "Aokigahara"
         ],
-        "locationContext": "First Hanabi event at Lake Saiko.",
+        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
         "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
       }
     },
     {
       "id": "eli-texture-aoki-wind",
-      "title": "Wind along the road",
+      "title": "Aokigahara — Wind",
       "date": "2026",
       "type": "audio",
       "category": "sound",
       "author": "eli",
-      "group": "Field textures / Roadside",
+      "group": "Field textures / Aokigahara",
       "file": "media/sound/eli/textures/aoki_wind.opus",
-      "description": "Wind recorded somewhere along the road during the trip. The contributor does not remember the exact stretch of road and does not associate this with the Wind Cave; no more precise location is assigned.",
+      "description": "Wind recorded in Aokigahara. The exact recording position within the forest is not identified.",
       "metadata": {
         "sourceSet": "eli-textures",
         "role": "soundscape",
-        "sourceContext": "Roadside recording; the exact stretch of road is not recalled.",
-        "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md",
-        "locationConfidence": "unidentified road location"
+        "locations": [
+          "Aokigahara"
+        ],
+        "locationAttribution": "Contributor confirmation: this legacy aoki_ recording was recorded in Aokigahara.",
+        "editorialSource": "docs/notes/sound_sample_comments_record_130_en.md"
       }
     },
     {
@@ -14169,14 +14179,14 @@
     },
     {
       "id": "daily-2026-08-02",
-      "title": "Hanabi at Lake Saiko — 2 August 2026",
+      "title": "Saiko Ryūgū Festival — 2 August 2026",
       "date": "2026-08-02",
       "type": "text",
       "category": "notes",
       "author": "archive",
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
-      "description": "The Hanabi festival and the evening fireworks.",
+      "description": "The Saiko Ryūgū Festival (西湖竜宮祭) and the evening fireworks at Lake Saiko.",
       "documentId": "daily-2026-08-02"
     },
     {
@@ -14519,7 +14529,7 @@
     },
     {
       "id": "fuji-six-yokai-document",
-      "title": "富士山六体妖怪 / THE SIX GREAT YŌKAI OF FUJI",
+      "title": "富士山六大妖怪 / THE SIX GREAT YŌKAI OF FUJI",
       "date": "2026",
       "type": "text",
       "category": "text",
