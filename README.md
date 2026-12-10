@@ -8,7 +8,7 @@ The project began during the July 2026 stay of Eli Minin Eli and Takismana at SA
 - [Source repository](https://github.com/ilyaminineli/jihanki-site)
 - [SAIKONEON](https://saikoneon.com/)
 
-## The experience
+## Experience
 
 The eight physical selectors open the following: photographs, videos, music, sounds, UTAU, documents, notes and performances. Other parts of the cabinet provide access to the Memory Map, Chronology, Search function, record relationships, Collection, receipts, the integrated Acoustic Field Sound Lab, Memory Traces and Maintenance settings.
 
