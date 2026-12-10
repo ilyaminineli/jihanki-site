@@ -149,9 +149,7 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 
 **Purpose:** Make the archive's temporal and geographical structure explicit enough to support navigation, event dossiers and later systemic interactions.
 
-
 **Acceptance review — 10 December 2026:** [M12 Event, Day, Place and Route Acceptance Review](../implementation/M12_EVENT_DAY_PLACE_ROUTE_ACCEPTANCE.md) audits the current v2 event evidence, day/event document split, place graph, trail sequences and reference validator. The foundation is useful but M12 is **IN PROGRESS / NOT ACCEPTED**: stable place IDs, many-to-many day/event acceptance evidence, a multi-day event date contract, per-assignment spatial precision and route-segment semantics still need an approved design and owner-grounded pilot. The remaining M11 owner questions continue to gate factual place/route promotion.
-
 
 **Work**
 
@@ -240,7 +238,6 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 
 **Implementation checkpoint — 9 December 2026:** M15-A's Three Marks mechanism remains a four-state, two-input finite model derived from version-one save flags. M15-B now has an integrated production-engine storage test proving that relay/cycle flags survive export/import and reload while Receipt, Collection, Museum and canonical archive data remain separate; reset clears only the game-engine namespace. The exact-head workflow passes 272/272 regression tests plus archive validation and desktop/mobile Chromium. M15 remains in progress for the complete system-owner, feedback, recovery and human/device audit.
 
-
 **Ownership / transition audit checkpoint — 9 December 2026:** the current machine-state audit is consolidated in the [Machine-State Ownership and Transition Matrix](../implementation/MACHINE_STATE_OWNERSHIP_TRANSITION_MATRIX.md). It maps machine view/transaction ownership, the in-cabinet game host, engine/save boundaries, the machine-owned artifact dialog, focus restoration, shared audio/mute, maintenance and reset effects. The Systems handoff now cites the current source snapshot and existing exact-head workflow evidence. No duplicate state machine, save namespace, audio owner or player-facing control was introduced.
 
 **Resolved Web-host findings:** the production host now unwinds one level of nested in-CRT `panelHistory` per Escape before the root Escape follows the machine-owned exit path. HOME feedback reads the engine persistence snapshot and no longer claims durable save for volatile/unavailable or future-version read-only state. Production host/engine tests cover these transitions; the detailed ownership and external acceptance contract remains in the [machine-state matrix](../implementation/MACHINE_STATE_OWNERSHIP_TRANSITION_MATRIX.md).
@@ -248,7 +245,6 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 **Audio observability checkpoint — 9 December 2026:** the shared `js/audio.js` owner now exposes a bounded `ambientPlayError` diagnostic when ambient `play()` is rejected synchronously or asynchronously. A successful retry clears the diagnostic. Browser QA waits for either playback or the recorded failure and reports the actual rejection rather than a generic timeout. This is diagnostic only: it does not create a second audio owner, bypass mute, resume foreground media, or change machine/panel ownership. Candidate `077d4cf35d3631f27f25436ccbad45f33c8ef998` passes Archive/Browser workflow [#48404198433](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198433): **286/286** regressions, **71/71** production game tests, **6/6** focused validations, 87 offline dependencies, 365 media assets and desktop/mobile Chromium with zero page errors/warnings. This is automated browser evidence, not physical audio/device acceptance.
 
 M15 remains **IN PROGRESS**. O1/O2 are resolved in the Web host and ambient restoration diagnostics are observable in QA. Human/device recovery, real assistive-technology, audible-output and owner acceptance remain separate external gates.
-
 
 ## M16 — Integrated archive-first immersive-sim slice
 
@@ -279,17 +275,17 @@ M15 remains **IN PROGRESS**. O1/O2 are resolved in the Web host and ambient rest
 
 The initial cabinet checkpoint is captured after DOMContentLoaded, the cabinet image load, archive/machine initialisation and a 300 ms settling interval. It is **not** a cold first-paint measurement:
 
-| Diagnostic | Desktop | Mobile |
-| --- | ---: | ---: |
-| Initial checkpoint — same-origin resources | 72 | 72 |
-| Initial checkpoint — transfer bytes | 2.28 MB | 2.28 MB |
-| Initial DOMContentLoaded / load | 174.6 / 178.5 ms | 163.9 / 164.0 ms |
-| Post-checkpoint document segments retained | 3 | 3 |
-| Post-checkpoint resources across those segments | 381 | 431 |
-| Post-checkpoint transfer bytes | 18.99 MB | 31.77 MB |
-| Post-checkpoint image resource entries | 51 | 104 |
-| Post-checkpoint long tasks — count / total / maximum | 3 / 197 ms / 75 ms | 5 / 299 ms / 76 ms |
-| Cumulative transfer bytes, including initial checkpoint | 21.27 MB | 34.05 MB |
+| Diagnostic                                              |            Desktop |             Mobile |
+| ------------------------------------------------------- | -----------------: | -----------------: |
+| Initial checkpoint — same-origin resources              |                 72 |                 72 |
+| Initial checkpoint — transfer bytes                     |            2.28 MB |            2.28 MB |
+| Initial DOMContentLoaded / load                         |   174.6 / 178.5 ms |   163.9 / 164.0 ms |
+| Post-checkpoint document segments retained              |                  3 |                  3 |
+| Post-checkpoint resources across those segments         |                381 |                431 |
+| Post-checkpoint transfer bytes                          |           18.99 MB |           31.77 MB |
+| Post-checkpoint image resource entries                  |                 51 |                104 |
+| Post-checkpoint long tasks — count / total / maximum    | 3 / 197 ms / 75 ms | 5 / 299 ms / 76 ms |
+| Cumulative transfer bytes, including initial checkpoint |           21.27 MB |           34.05 MB |
 
 The three post-checkpoint segments comprise the remainder of the first document plus two subsequent cabinet document loads in the scripted flow. Transfer totals include repeated resource requests across those reloads; they are not unique-asset sizes. The mobile run recorded roughly twice as many image resource entries as desktop. That is a diagnostic lead, not yet proof of duplicate downloads or a device-performance defect. The largest observed individual resources include an archive PNG at about 898 KB, the cabinet image at about 691 KB and the ambient Opus loop at about 597 KB.
 
@@ -299,14 +295,14 @@ These are local Chromium observations without production-network throttling or a
 
 **Measured follow-up — exact-head workflow [#2862](https://github.com/ilyaminineli/jihanki-site/actions/runs/48345449585), commit `f886accc7a5cb9df3ca198f43f9dd9b552a27812`:** archive integrity and desktop/mobile Chromium passed; the complete regression suite passed **276/276**, the generated offline shell and document indexes validated, and the 365-asset media manifest was current. The browser report contained zero page errors and zero warnings. At the first Chronicle mount, the view already contains 288 archive-image elements using native `loading="lazy"`; only 2 desktop / 7 mobile image requests were recorded in that interval. The subsequent checkpoints isolate the synthetic test actions:
 
-| Image requests between checkpoints | Desktop | Mobile |
-| --- | ---: | ---: |
-| First Chronicle mount | 2 | 7 |
-| Immediately after the first `fullPage: true` Chronicle screenshot | 14 | 17 |
-| After expanding the year containing `photo-251` | 0 | 0 |
-| After the locator wait, before click | 0 | 0 |
-| During click/auto-scroll and opening the source record | 1 | 13 |
-| Next Territory checkpoint, after the timeline DOM had been replaced | 1 | 37 |
+| Image requests between checkpoints                                  | Desktop | Mobile |
+| ------------------------------------------------------------------- | ------: | -----: |
+| First Chronicle mount                                               |       2 |      7 |
+| Immediately after the first `fullPage: true` Chronicle screenshot   |      14 |     17 |
+| After expanding the year containing `photo-251`                     |       0 |      0 |
+| After the locator wait, before click                                |       0 |      0 |
+| During click/auto-scroll and opening the source record              |       1 |     13 |
+| Next Territory checkpoint, after the timeline DOM had been replaced |       1 |     37 |
 
 The first full-page screenshot itself therefore causes a measurable batch of native lazy-image loads. Expanding the older year and waiting for the card cause no additional requests. The Playwright click then scrolls to `photo-251`, which is still approximately 25,686 px below the desktop viewport and 16,747 px below the mobile viewport in the pre-click snapshot. The following checkpoint can record requests that finish after the Chronicle DOM has already been replaced; its Territory snapshot contains only two image elements. This is why interval totals cannot be attributed to the lens visible at the end of an interval.
 
@@ -390,43 +386,32 @@ Use the following as the current working set:
 - [Japan Photo Location, Chronology and Folder Reconciliation](../PHOTO_LOCATION_RECONCILIATION_2026-12-07.md)
 - [EXIF Export Review and Owner Questions](../PHOTO_GEOLOCATION_EXPORT_REVIEW_2026-12-07.md)
 
-
 **M15 Web/QA closure pass — 9 December 2026:** the game host now unwinds the existing in-CRT panel stack on Escape and exits only from the scene root. The machine-owned artifact dialog still closes before host-level Escape. HOME status now distinguishes writable persistent storage, unavailable/volatile storage and a future-version read-only save. Production-engine/host integration coverage exercises nested Escape and all three persistence states; the M15 matrix maps all twelve transition rows to automated evidence and leaves physical handset/cabinet, screen-reader and audible-output acceptance open. M15 remains IN PROGRESS until those external gates pass.
 
 ## M16 acceptance resumption — scope frozen
 
 The [M16 Integrated Experience Acceptance brief](../implementation/M16_INTEGRATED_EXPERIENCE_ACCEPTANCE.md) now defines A01–A09 against the current Chronicle/Atlas, cabinet Forecourt/Return Channel, Three Marks, five-source Memory Weave and Field Notebook slice. This is an acceptance pass only: no new rooms, records, quests, collectibles, machine systems or UI surfaces are approved before the current slice passes source integrity, route diversity, reversible-state, contextual-return, recovery, sensory/accessibility and uncoached-playtest gates. M16 remains IN PROGRESS pending actual visitor and device evidence.
 
-
 **M15 keyboard-focus refinement — 9 December 2026:** the CRT panel stack now retains the opener associated with each level. Opening a panel moves programmatic focus to its heading; Escape/RETURN restores the invoking control where it still exists. Production integration QA covers Pocket, Notebook, Status and Context returns, and desktop/mobile Chromium asserts the focus destination across Pocket → Context → scene. This remains an automated focus contract; actual screen-reader announcements and physical keyboard/touch ergonomics remain external acceptance.
-
 
 **M15 external sign-off protocol prepared — 9 December 2026:** [M15 Physical Device, Recovery and Assistive Acceptance](../implementation/M15_HUMAN_DEVICE_ACCEPTANCE.md) now provides H01–H07 procedures and a NOT RUN evidence register for Escape/focus, save recovery, physical maintenance/transaction transitions, iOS/Android handsets, real screen readers, reduced motion/audio and an uncoached visitor. This is a runnable handoff only; M15 is not marked complete until those sessions are actually performed and evidenced.
 
-
 **M16-A01 source reconciliation — 9 December 2026:** an exact-head comparison found that the Memory Weave description incorrectly grouped the 25 July interior photograph (`photo-206`) and 3 August portal photograph (`photo-251`) into one 25 July visit. The canonical archive and curated record graph agree that these are separate dated captures of the same named Uno-Misaki Tunnel. The game-world connection and scene description now preserve that distinction. A new integration test resolves all five scene IDs to canonical archive records, validates both connection endpoints, and protects year-only date precision for `sound-12` and `tunnel`. Automated A01 subchecks pass; human interpretation and uncoached comprehension remain open.
-
 
 **M16-A02 alternate-route checkpoint — 9 December 2026:** a new real-data integration test loads the existing canonical archive collections, relationship graph and Atlas/Chronicle modules, then checks that the Uno-Misaki portal/interior sources remain reachable through PHOTO, search, Constellations, Territory and Chronicle without loading the game engine. Automated route availability is covered; first-time visitor route choice and comprehension remain open for uncoached review.
 
-
 **M16-A03 standalone record encounter — browser acceptance added:** desktop/mobile Chromium now opens canonical `photo-251` directly from the normal PHOTO category before any game-mode transition. It verifies the title, minute-precision catalogue date, loaded source image, archive caption and its explicit date/location caveats, the Uno-Misaki location index, related `photo-206` source link, and exact focus restoration to the PHOTO list on close. This proves the existing standalone record path at the browser level; whether a first-time visitor understands the record without coaching remains open.
-
 
 **M16-A04 Three Marks recovery checkpoint — browser assertions extended:** the browser journey now checks the rejected STEADY state as `ready`, with the relay powered, THREE / REST unset and no rubbing reward; it then checks the correct THREE / REST result as `complete` with both mechanism flags and the existing rubbing. After HOME and full reload/re-entry, the same quest status, both flags and reward must still be present. Existing engine tests already cover the four deterministic mechanism states and save import; the new browser checks bind those mechanics to the actual cabinet and reload path. Human comprehension remains open.
 
-
 **M16-A04 automated acceptance passed — 9 December 2026:** candidate `52e273509091dc5ae287822436014d2ff411d776` / GitHub Actions [#2886](https://github.com/ilyaminineli/jihanki-site/actions/runs/48394113768) passed 281/281 regression tests, 71/71 game/production tests, 4/4 focused game checks, archive/reference integrity, 87-dependency offline shell validation, 365-asset media manifest and desktop/mobile Chromium with zero errors/warnings. The browser journey asserts that rejected STEADY remains ready with no reward, correct THREE / REST completes with both mechanism flags and the rubbing, and HOME/full reload/PHOTO re-entry preserve them. A05's earlier Memory Weave reload remains a separate acceptance scenario. Human clue comprehension remains open.
 
-
 **M16-A05 alternate Memory Weave path acceptance added — 9 December 2026:** `tests/game-archive-connections.test.mjs` now executes both visual-first (portal/interior, then diary/sound/work) and field-work-first (diary/sound/work, then interior/portal) paths. Each route must reject premature connection attempts, confirm only after its own canonical endpoints are reviewed, reach the same two connections within the same five records, and preserve both confirmations plus exact endpoint provenance in a newly loaded engine instance. The desktop/mobile browser QA continues to verify the two Notebook entries, provenance, truth layers, caveats, accessibility and reload. Uncoached route comprehension remains open.
-
 
 **M16-A06 Notebook composer and provenance acceptance added — 9 December 2026:** desktop/mobile Chromium now submits a visitor-authored Field Impression through the existing Notebook composer, checks the accessible field label, interpretive truth layer, empty source provenance, HTML-safe rendering and game-save-only persistence, then exits via HOME, reloads and re-enters through the canonical PHOTO trace. The test asserts the canonical tunnel records, Collection, receipts and machine storage remain unchanged. The textarea now announces “FIELD IMPRESSION” as its label and exposes storage status/help as description. Uncoached visitor comprehension remains open.
 
 **M16-A07/A08 automated evidence consolidated — 9 December 2026:** the acceptance brief now maps contextual record/Notebook/dialog/panel returns, HOME/reload recovery, invalid-save rejection, reduced-motion, keyboard/focus, mobile target, axe and shared mute/audio ownership checks to their existing browser and unit suites. This records automated coverage only; uncoached return comprehension, real screen readers, full physical muted use and audible-output audition remain external gates.
 
 **M16-A05 relationship-led Memory Weave implementation — 10 December 2026:** the existing five-source scene now presents its two authored relationships as independent evidence encounters. The CRT displays each claim, its canonical source titles, limitation and per-connection availability/preservation state. The five source bays remain independent and order-free; LINK VIEWS and FIELD LINK retain their established compact physical labels, while COMPARE remains the visitor's explicit preservation action. The round-control resolver now follows the focused source to its own authored relationship, so the field-to-work encounter can be preserved before the earlier-declared photo relationship. The production engine, version-one save, Notebook provenance contract and both endpoint sets are unchanged. The exact-head QA baseline and archive/browser workflow passed 288/288 regression tests; desktop/mobile Chromium exercises the field-work-first physical source-bay route before the documentary relation. Validators and offline-shell checks pass. This is an automated mechanics checkpoint, not M16 acceptance: uncoached source choice/comprehension, physical-device, real screen-reader, full muted-use and audible-output evidence remain open.
-
 
 **Sound Lab viewport correction — 9 December 2026:** the dedicated Acoustic Field artifact window is now a flush 100% viewport surface, with no 90/92dvh sizing, 1240px desktop ceiling or outer overlay gutters. Mobile safe-area padding remains inside the workspace. Browser QA checks all four edges on desktop/mobile; `tests/cabinet-host-interaction.test.mjs`, `tests/soundscape-handoff.test.mjs` and `scripts/validate-interface.mjs` now enforce the full-viewport contract while keeping the shared artifact width cap unchanged for ordinary archive dialogs.

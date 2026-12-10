@@ -4,15 +4,9 @@
   "documentType": "travel-diary",
   "date": "2026-07-31",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": [
-    "daily-2026-07-31",
-    "photo-229",
-    "photo-233"
-  ],
+  "recordIds": ["daily-2026-07-31", "photo-229", "photo-233"],
   "tags": [
     "Japan",
     "Gakupo",

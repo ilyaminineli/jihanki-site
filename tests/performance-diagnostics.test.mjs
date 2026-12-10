@@ -118,7 +118,10 @@ test("compares viewport image URL sets without claiming the cause of differences
 
 test("ignores malformed URLs and treats empty inputs as valid", () => {
   const result = analyzeResourceRequestSegments([
-    { segmentId: "one", entries: [{ url: "not a URL" }, image("https://jihanki.test/a.png")] },
+    {
+      segmentId: "one",
+      entries: [{ url: "not a URL" }, image("https://jihanki.test/a.png")],
+    },
   ]);
   assert.equal(result.totalResourceRequests, 1);
   assert.equal(result.uniqueImageUrlCount, 1);

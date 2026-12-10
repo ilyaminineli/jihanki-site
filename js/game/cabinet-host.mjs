@@ -568,7 +568,9 @@ function renderArchiveConnectionState(data) {
             escapeHTML(endpoint.title) +
             "</span>",
         )
-        .join('<span class="crt-game-thread-source-separator" aria-hidden="true"> · </span>');
+        .join(
+          '<span class="crt-game-thread-source-separator" aria-hidden="true"> · </span>',
+        );
       return (
         '<li class="crt-game-thread-row' +
         (done ? " is-connected" : "") +
@@ -1469,9 +1471,7 @@ function openGamePanel(panel, returnFocus) {
 
 function returnGamePanel() {
   const parent = panelHistory.length ? panelHistory.pop() : null;
-  const returnFocus = panelFocusHistory.length
-    ? panelFocusHistory.pop()
-    : null;
+  const returnFocus = panelFocusHistory.length ? panelFocusHistory.pop() : null;
   if (currentPanel === "notebook") {
     notebookReturnMarkup = null;
     notebookReturnPanel = null;
@@ -2236,7 +2236,9 @@ document.addEventListener(
         returnGamePanel();
         announce(
           currentPanel
-            ? "RETURNED TO " + (panelLabels[parentPanel] || "THE PREVIOUS PANEL") + "."
+            ? "RETURNED TO " +
+                (panelLabels[parentPanel] || "THE PREVIOUS PANEL") +
+                "."
             : "RETURNED TO THE GAME SCENE.",
         );
         return;

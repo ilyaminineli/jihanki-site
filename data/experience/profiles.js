@@ -13,8 +13,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
             "Open this record's links in Atlas to see how it is connected to other records.",
           handlerId: "machine.open-record-connections",
           preconditions: ["record-has-relationships", "archive-view-available"],
-          unavailableText:
-            "Source connections are unavailable right now.",
+          unavailableText: "Source connections are unavailable right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -26,8 +25,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           handlerId: "machine.open-record-atlas-view",
           view: "territory",
           preconditions: ["record-has-place", "archive-view-available"],
-          unavailableText:
-            "The Memory Map cannot open this place right now.",
+          unavailableText: "The Memory Map cannot open this place right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -39,8 +37,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           handlerId: "machine.open-record-atlas-view",
           view: "chronicle",
           preconditions: ["record-has-date", "archive-view-available"],
-          unavailableText:
-            "Chronology cannot open this date right now.",
+          unavailableText: "Chronology cannot open this date right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -57,8 +54,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
             "Open this record's links in Atlas to see how it is connected to other records.",
           handlerId: "machine.open-record-connections",
           preconditions: ["record-has-relationships", "archive-view-available"],
-          unavailableText:
-            "Source connections are unavailable right now.",
+          unavailableText: "Source connections are unavailable right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -70,8 +66,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           handlerId: "machine.open-record-atlas-view",
           view: "territory",
           preconditions: ["record-has-place", "archive-view-available"],
-          unavailableText:
-            "The Memory Map cannot open this place right now.",
+          unavailableText: "The Memory Map cannot open this place right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -83,8 +78,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           handlerId: "machine.open-record-atlas-view",
           view: "chronicle",
           preconditions: ["record-has-date", "archive-view-available"],
-          unavailableText:
-            "Chronology cannot open this date right now.",
+          unavailableText: "Chronology cannot open this date right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -101,8 +95,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
             "Open this record's links in Atlas to see how it is connected to other records.",
           handlerId: "machine.open-record-connections",
           preconditions: ["record-has-relationships", "archive-view-available"],
-          unavailableText:
-            "Source connections are unavailable right now.",
+          unavailableText: "Source connections are unavailable right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -119,8 +112,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
             "Open this record's links in Atlas to see how it is connected to other records.",
           handlerId: "machine.open-record-connections",
           preconditions: ["record-has-relationships", "archive-view-available"],
-          unavailableText:
-            "Source connections are unavailable right now.",
+          unavailableText: "Source connections are unavailable right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -137,8 +129,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
             "Open this record's links in Atlas to see how it is connected to other records.",
           handlerId: "machine.open-record-connections",
           preconditions: ["record-has-relationships", "archive-view-available"],
-          unavailableText:
-            "Source connections are unavailable right now.",
+          unavailableText: "Source connections are unavailable right now.",
           persistence: "none",
           returnContext: "source-record",
         },

@@ -65,7 +65,10 @@ test("game save reset and reload preserve real Receipt, Collection and Museum do
   const first = await loadHostModules(storage);
   const receipt = first.window.JIHANKI_RECEIPTS.create(visitorRecord);
   assert.ok(receipt.code.startsWith("JHK-"));
-  assert.equal(first.window.JIHANKI_COLLECTION.add(visitorRecord, receipt).id, "photo-02");
+  assert.equal(
+    first.window.JIHANKI_COLLECTION.add(visitorRecord, receipt).id,
+    "photo-02",
+  );
   assert.equal(first.window.JIHANKI_MUSEUM.toggleKeep("photo-02"), true);
   first.window.JIHANKI_MUSEUM.setView("kept", "title", "photo");
 
@@ -89,9 +92,9 @@ test("game save reset and reload preserve real Receipt, Collection and Museum do
   assert.equal(engine.performAction("cooling-switch").accepted, true);
   assert.equal(engine.performAction("pulse-cycle-selector").accepted, true);
   const mechanism = () =>
-    engine.getSnapshot().mechanisms.find(
-      (entry) => entry.id === "return-channel-three-marks",
-    );
+    engine
+      .getSnapshot()
+      .mechanisms.find((entry) => entry.id === "return-channel-three-marks");
   assert.equal(mechanism().stateId, "relay-on-three-rest");
   assert.equal(engine.save().accepted, true);
   const gameSave = engine.exportSave();
@@ -106,20 +109,30 @@ test("game save reset and reload preserve real Receipt, Collection and Museum do
   // Simulate a full page reload: the canonical world derives its current
   // mechanism snapshot from the saved version-one flags.
   const reloaded = await loadHostModules(storage);
-  assert.equal(reloaded.window.JIHANKI_RECEIPTS.get(receipt.id)?.code, receipt.code);
+  assert.equal(
+    reloaded.window.JIHANKI_RECEIPTS.get(receipt.id)?.code,
+    receipt.code,
+  );
   assert.equal(reloaded.window.JIHANKI_COLLECTION.contains("photo-02"), true);
-  assert.equal(reloaded.window.JIHANKI_COLLECTION.objects()[0]?.receiptCode, receipt.code);
+  assert.equal(
+    reloaded.window.JIHANKI_COLLECTION.objects()[0]?.receiptCode,
+    receipt.code,
+  );
   assert.equal(reloaded.window.JIHANKI_MUSEUM.isKept("photo-02"), true);
   assert.equal(reloaded.window.JIHANKI_MUSEUM.preferences().lastTab, "kept");
 
-  const restoredEngine = reloaded.window.JIHANKI_GAME_ENGINE.create({ world, storage });
+  const restoredEngine = reloaded.window.JIHANKI_GAME_ENGINE.create({
+    world,
+    storage,
+  });
   const restoredMechanism = restoredEngine
     .getSnapshot()
     .mechanisms.find((entry) => entry.id === "return-channel-three-marks");
   assert.equal(restoredEngine.getSnapshot().currentSceneId, "machine-interior");
-  assert.deepEqual(Array.from(restoredEngine.getSnapshot().inventoryObjectIds), [
-    "obj-carbon-slip",
-  ]);
+  assert.deepEqual(
+    Array.from(restoredEngine.getSnapshot().inventoryObjectIds),
+    ["obj-carbon-slip"],
+  );
   assert.equal(restoredMechanism.stateId, "relay-on-three-rest");
   assert.deepEqual(readKeys(storage, visitorKeys), visitorStateBeforeGame);
   assert.deepEqual(visitorRecord, archiveSnapshot);
@@ -132,16 +145,26 @@ test("game save reset and reload preserve real Receipt, Collection and Museum do
   assert.deepEqual(visitorRecord, archiveSnapshot);
 
   const afterReset = await loadHostModules(storage);
-  assert.equal(afterReset.window.JIHANKI_RECEIPTS.get(receipt.id)?.code, receipt.code);
+  assert.equal(
+    afterReset.window.JIHANKI_RECEIPTS.get(receipt.id)?.code,
+    receipt.code,
+  );
   assert.equal(afterReset.window.JIHANKI_COLLECTION.contains("photo-02"), true);
   assert.equal(afterReset.window.JIHANKI_MUSEUM.isKept("photo-02"), true);
-  const freshEngine = afterReset.window.JIHANKI_GAME_ENGINE.create({ world, storage });
+  const freshEngine = afterReset.window.JIHANKI_GAME_ENGINE.create({
+    world,
+    storage,
+  });
   assert.equal(freshEngine.getSnapshot().currentSceneId, world.startingSceneId);
-  assert.deepEqual(Array.from(freshEngine.getSnapshot().inventoryObjectIds), []);
+  assert.deepEqual(
+    Array.from(freshEngine.getSnapshot().inventoryObjectIds),
+    [],
+  );
   assert.equal(
-    freshEngine.getSnapshot().mechanisms.find(
-      (entry) => entry.id === "return-channel-three-marks",
-    ).stateId,
+    freshEngine
+      .getSnapshot()
+      .mechanisms.find((entry) => entry.id === "return-channel-three-marks")
+      .stateId,
     "relay-off-steady",
   );
   assert.deepEqual(readKeys(storage, visitorKeys), visitorStateBeforeGame);
@@ -151,6 +174,8 @@ test("game save reset and reload preserve real Receipt, Collection and Museum do
   assert.deepEqual(readKeys(storage, visitorKeys), {
     ...visitorStateBeforeGame,
     "jihanki.receipts.v1": storage.getItem("jihanki.receipts.v1"),
-    "jihanki.receipt-sequence.v1": storage.getItem("jihanki.receipt-sequence.v1"),
+    "jihanki.receipt-sequence.v1": storage.getItem(
+      "jihanki.receipt-sequence.v1",
+    ),
   });
 });

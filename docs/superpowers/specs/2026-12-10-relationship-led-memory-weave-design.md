@@ -84,11 +84,13 @@ Remove the explicit connection action and rely entirely on existing Atlas relati
 Each relationship is presented as a compact comparison proposition, with its endpoints and authored limitation:
 
 **Two views of one passage**
+
 - Sources: photo-251, photo-206.
 - Claim: the same named tunnel was photographed on two dates.
 - Limitation: this does not prove a continuous passage, capture order or a route through the tunnel.
 
 **A visit becomes a work**
+
 - Sources: daily-2026-07-25, sound-12, tunnel.
 - Claim: the diary, field recording and audiovisual work have the authored field-to-work relationship.
 - Limitation: the finished work is not proven to contain an audible bicycle-bell passage.
@@ -114,15 +116,15 @@ A visitor can work on either relationship first. The second relationship does no
 
 ## 6. Runtime and state ownership
 
-| Concern | Existing owner to retain |
-| --- | --- |
-| Canonical records and authored relationship edges | Archive catalogue and JIHANKI_RELATIONSHIPS |
-| Contextual record actions and Atlas return | data/experience/profiles.js, js/experience-runtime.js, machine Atlas adapter |
-| Per-connection endpoint review and confirmation | Classic JIHANKI_GAME_ENGINE / connectArchiveRecords() |
-| Confirmed IDs and Notebook discoveries | Existing version-1 game save and game engine |
-| CRT scene and action presentation | js/game/cabinet-host.mjs |
-| Expanded reading/dialog/focus lifecycle | Machine-owned #artifact via public machine API |
-| Audio/mute | JIHANKI_AUDIO only |
+| Concern                                           | Existing owner to retain                                                     |
+| ------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Canonical records and authored relationship edges | Archive catalogue and JIHANKI_RELATIONSHIPS                                  |
+| Contextual record actions and Atlas return        | data/experience/profiles.js, js/experience-runtime.js, machine Atlas adapter |
+| Per-connection endpoint review and confirmation   | Classic JIHANKI_GAME_ENGINE / connectArchiveRecords()                        |
+| Confirmed IDs and Notebook discoveries            | Existing version-1 game save and game engine                                 |
+| CRT scene and action presentation                 | js/game/cabinet-host.mjs                                                     |
+| Expanded reading/dialog/focus lifecycle           | Machine-owned #artifact via public machine API                               |
+| Audio/mute                                        | JIHANKI_AUDIO only                                                           |
 
 No new persistent state is expected. The five existing viewedArchiveRecordIds, two confirmedArchiveConnectionIds and two source-linked Notebook notes remain the data contract. Do not reinterpret “viewed” as “understood”.
 

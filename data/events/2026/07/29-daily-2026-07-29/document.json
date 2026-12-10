@@ -4,19 +4,10 @@
   "documentType": "travel-diary",
   "date": "2026-07-29",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": [
-    "daily-2026-07-29"
-  ],
-  "tags": [
-    "Japan",
-    "Ryugu Cave",
-    "Mount Koyodai",
-    "yōkai"
-  ],
+  "recordIds": ["daily-2026-07-29"],
+  "tags": ["Japan", "Ryugu Cave", "Mount Koyodai", "yōkai"],
   "sections": [
     {
       "id": "afternoon-hike",

@@ -3,8 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
-const read = (path) =>
-  readFile(new URL("../" + path, import.meta.url), "utf8");
+const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 
 async function loadArchiveRoutes() {
   const window = {

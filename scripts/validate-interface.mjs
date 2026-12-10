@@ -711,7 +711,9 @@ requireText(
   "Sound Lab record rows must present the recording title as their leading content.",
 );
 if (/sound-record-index/.test(soundscape + soundCss)) {
-  issues.push("Redundant recording ID column must not consume Sound Lab record-list width.");
+  issues.push(
+    "Redundant recording ID column must not consume Sound Lab record-list width.",
+  );
 }
 requireText(
   soundscape,
@@ -1402,7 +1404,9 @@ requireText(
   "The single visible Sound Lab module heading must use its display type scale.",
 );
 if (/\.exploration-heading h1/.test(soundTypeScale)) {
-  issues.push("Sound Lab must not reintroduce a generated dialog heading above its own module heading.");
+  issues.push(
+    "Sound Lab must not reintroduce a generated dialog heading above its own module heading.",
+  );
 }
 
 requireText(

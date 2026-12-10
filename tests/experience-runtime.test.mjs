@@ -55,10 +55,7 @@ function fixture({
         return record?.metadata?.locations || [];
       },
       places() {
-        return [
-          { name: "Uno-Misaki Tunnel" },
-          { name: "Yamanashi" },
-        ];
+        return [{ name: "Uno-Misaki Tunnel" }, { name: "Yamanashi" }];
       },
     },
     JIHANKI_TEMPORAL: {

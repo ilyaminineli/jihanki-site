@@ -20,8 +20,8 @@ This queue turns the current archive-integrity and chronology review findings in
 
 These items reproduce the unresolved categories from the 7 December catalogue parity/stability report. The table below records their current 9 December disposition; the 7 December descriptions remain as historical audit context.
 
-| ID          | Canonical target                              | Finding to review                                                                     | Required evidence / safe disposition                                                                                                                                                                 | Status |
-| ----------- | --------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| ID          | Canonical target                              | Finding to review                                                                     | Required evidence / safe disposition                                                                                                                                                                 | Status   |
+| ----------- | --------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
 | M11-ARC-001 | `photo-277`, `photo-289`, `photo-272`         | Descriptions contain plain-text photo IDs.                                            | Inspect the exact description context and canonical relationship graph. Convert to structured links only where the intended target and relation are unambiguous; otherwise retain prose and explain. | resolved |
 | M11-ARC-002 | `photo-180`                                   | Catalogue date differs from timestamped source filename.                              | Compare original media, EXIF DateTimeOriginal, filename provenance, review notes and related event body. Keep capture time distinct from event date; do not choose a value from filename alone.      | resolved |
 | M11-ARC-003 | `kadoya-shoten-miura`                         | Structured document-list validation fails.                                            | Inspect document body, manifest and parser contract; repair only malformed structure without changing prose meaning or inventing references.                                                         | resolved |
@@ -37,18 +37,18 @@ These items reproduce the unresolved categories from the 7 December catalogue pa
 
 **Current resolution checkpoint — 9 December 2026:** all ten grouped findings are now resolved by source correction or explicit typed/non-change disposition, and the exact-head archive validator passes. This does not close M11's remaining owner-confirmation or external acceptance work.
 
-| ID | Resolution evidence / disposition |
-| --- | --- |
-| M11-ARC-001 | photo-277, photo-289 and photo-272 descriptions no longer embed stable IDs as prose; existing structured related-record metadata/curated edges remain the reference path. No new edges were inferred. |
+| ID          | Resolution evidence / disposition                                                                                                                                                                                                                                                              |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M11-ARC-001 | photo-277, photo-289 and photo-272 descriptions no longer embed stable IDs as prose; existing structured related-record metadata/curated edges remain the reference path. No new edges were inferred.                                                                                          |
 | M11-ARC-002 | photo-180 remains associated with the 15 August Nagahama event only through the reviewed sourceDateConflict entry in data/relationships/events.js. The original filename timestamp and catalogue/event date remain distinct; conflict status is explicitly reviewed, not silently overwritten. |
-| M11-ARC-003 | kadoya-shoten-miura now uses valid string list items. The rendered reader retains the documented connections to photo-183, photo-29 and dance-2. |
-| M11-ARC-004 | japan-trip-2026 structured lists are restored as text arrays and are exercised through the public document reader. |
-| M11-ARC-005 | daily-2026-07-24 now references the existing media/photo/photos_from_japan/July/28/28.7.26.08.09.jpg asset for photo-224. The prior July 24 path is absent from the rendered reader test. |
-| M11-ARC-006 | The Japan-trip document no longer models event-2026-08-16-mt-fuji-lantern-floating as an archive record. It remains a typed event/document reference in data/relationships/events.js. |
-| M11-ARC-007 | The 16 August event document's recordIds contain only its five canonical photo records (photo-24 through photo-28). Its own ID is a document/event identifier, not an archive-record self-link. |
-| M11-ARC-008 | The Kadoya graph already carries curated, reciprocal connections for the shop-contact record, photo-183, photo-29 and dance-2. The validator/read tests confirm the actual graph and reader. |
-| M11-ARC-009 | The public Nagahama event body contains “Fireworks opened above the lake that evening”; the generated public search index includes its terms. A visitor-API test confirms the phrase resolves the 15 August event. |
-| M11-ARC-010 | The July 24 document explicitly references photo-224 and its canonical July 28 asset; a reader-level test confirms the generated image element and source path. |
+| M11-ARC-003 | kadoya-shoten-miura now uses valid string list items. The rendered reader retains the documented connections to photo-183, photo-29 and dance-2.                                                                                                                                               |
+| M11-ARC-004 | japan-trip-2026 structured lists are restored as text arrays and are exercised through the public document reader.                                                                                                                                                                             |
+| M11-ARC-005 | daily-2026-07-24 now references the existing media/photo/photos_from_japan/July/28/28.7.26.08.09.jpg asset for photo-224. The prior July 24 path is absent from the rendered reader test.                                                                                                      |
+| M11-ARC-006 | The Japan-trip document no longer models event-2026-08-16-mt-fuji-lantern-floating as an archive record. It remains a typed event/document reference in data/relationships/events.js.                                                                                                          |
+| M11-ARC-007 | The 16 August event document's recordIds contain only its five canonical photo records (photo-24 through photo-28). Its own ID is a document/event identifier, not an archive-record self-link.                                                                                                |
+| M11-ARC-008 | The Kadoya graph already carries curated, reciprocal connections for the shop-contact record, photo-183, photo-29 and dance-2. The validator/read tests confirm the actual graph and reader.                                                                                                   |
+| M11-ARC-009 | The public Nagahama event body contains “Fireworks opened above the lake that evening”; the generated public search index includes its terms. A visitor-API test confirms the phrase resolves the 15 August event.                                                                             |
+| M11-ARC-010 | The July 24 document explicitly references photo-224 and its canonical July 28 asset; a reader-level test confirms the generated image element and source path.                                                                                                                                |
 
 **Exact-head automated evidence:** Archive/Browser [run #48404198433](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198433), QA baseline [run #48404198293](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198293), browser artifact [jihanki-browser-qa-2897](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198433/artifacts/16333942196).
 
@@ -61,9 +61,8 @@ These items reproduce the unresolved categories from the 7 December catalogue pa
 | M11-DEV-001  | Physical mobile and desktop device acceptance  | Record device, browser, viewport, touch/keyboard behavior, reading fit, return context and observed defects. Chromium emulation is not physical-device evidence.                            | owner-confirmation |
 | M11-A11Y-001 | Assistive-technology acceptance                | Actual keyboard-only and screen-reader session, with focus order, announcements, dialog return and control names recorded. Automated axe and DOM assertions are not substitutes.            | owner-confirmation |
 | M11-SND-001  | Audible output and mute acceptance             | Confirm real audio output, archive/game transitions, global mute persistence and cancellation of active one-shot cues on an output device.                                                  | owner-confirmation |
-| M11-SAVE-001 | Production save/runtime boundary               | Verify classic production authority, one-time legacy ESM import, source-key preservation, reset isolation and rejection/recovery behavior.                                                   | resolved           |
+| M11-SAVE-001 | Production save/runtime boundary               | Verify classic production authority, one-time legacy ESM import, source-key preservation, reset isolation and rejection/recovery behavior.                                                  | resolved           |
 | M11-OWN-001  | Optional Field Impression scope                | Project owner explicitly chooses retain-in-slice or defer. Existing source implementation does not imply approval.                                                                          | owner-confirmation |
-
 
 ### M11-SAVE-001 technical resolution — 10 December 2026
 
@@ -100,6 +99,7 @@ A task may be closed as `deferred-unknown` when evidence is insufficient. Do not
 The ten ARC rows above are closed for the specific validator/source findings they describe. The exact-head scripts/validate-archive.mjs run is green, but it is not evidence that all historical dates/locations have been independently confirmed or that the project-wide M11 milestone is complete.
 
 Still open:
+
 - M11-HUM-001 / M11-HUM-002: unfamiliar visitor and investigation comprehension sessions.
 - M11-DEV-001: real physical mobile/desktop device acceptance.
 - M11-A11Y-001: actual keyboard-only and screen-reader sessions.

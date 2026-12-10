@@ -4,9 +4,7 @@
   "documentType": "travel-diary",
   "date": "2026-07-24",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
   "recordIds": [
     "daily-2026-07-24",
@@ -19,13 +17,7 @@
     "eli-texture-aoki-cricket",
     "eli-texture-aoki-long-japanese-cricket"
   ],
-  "tags": [
-    "Japan",
-    "Tokyo",
-    "Akihabara",
-    "Aokigahara",
-    "Mount Fuji"
-  ],
+  "tags": ["Japan", "Tokyo", "Akihabara", "Aokigahara", "Mount Fuji"],
   "sections": [
     {
       "id": "12-13-kawaguchiko-station",

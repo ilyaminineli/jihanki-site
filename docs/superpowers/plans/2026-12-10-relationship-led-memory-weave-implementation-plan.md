@@ -36,11 +36,13 @@
 ### Task 1: Add failing acceptance coverage
 
 **Files:**
+
 - Modify: `scripts/browser-qa.mjs`
 - Modify: `tests/game-archive-connections.test.mjs`
 - Modify: `tests/game-action-map.test.mjs`
 
 **Interfaces:**
+
 - Consumes: current `world.archiveConnections`, `engine.viewArchiveRecord()`, `engine.connectArchiveRecords()`, the existing `.crt-game-thread-row` CRT structure and canonical archive records.
 - Produces: regression coverage for explicit preservation and the relationship-led CRT content contract; no production interface changes.
 
@@ -56,6 +58,7 @@
 ### Task 2: Implement relationship-led CRT presentation
 
 **Files:**
+
 - Modify: `data/game/world.json`
 - Modify: `js/game/cabinet-host.mjs`
 - Modify: `js/game/action-map.mjs`
@@ -63,6 +66,7 @@
 - Test: coverage added in Task 1
 
 **Interfaces:**
+
 - Consumes: the existing `archiveConnections` fields `id`, `title`, `endpointRecordIds`, `response`, `discoveryText` and `truthLayer`; `recordById(id)` for canonical endpoint titles; current snapshot arrays and `focusedRecordId`.
 - Produces: richer read-only Memory Weave rows and focused-source-aware round-control routing. Engine state and connection/save APIs remain unchanged.
 
@@ -78,11 +82,13 @@
 ### Task 3: Reconcile milestone and runtime documentation
 
 **Files:**
+
 - Modify: `docs/implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md`
 - Modify: `docs/implementation/M16_INTEGRATED_EXPERIENCE_ACCEPTANCE.md`
 - Modify: `docs/project/DEVELOPMENT_MILESTONES.md` only if its current M14–M16 wording describes the old checklist interaction
 
 **Interfaces:**
+
 - Consumes: the implemented scene copy, CRT row/status behavior and exact-head workflow results from Task 2.
 - Produces: documentation that distinguishes automated mechanics acceptance from still-open uncoached visitor/device acceptance.
 
@@ -94,8 +100,6 @@
 - [x] **Step 6: Inspect the final commit range and both workflows at the exact final SHA.** Report any remaining human/device gates separately; do not mark M16 accepted.
 
 ---
-
-
 
 ## Execution record — 10 December 2026
 

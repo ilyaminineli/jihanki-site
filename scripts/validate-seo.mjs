@@ -173,7 +173,6 @@ countUnique(titles, "page title");
 countUnique(descriptions, "meta description");
 countUnique(canonicals, "canonical URL");
 
-
 const internalPrototypeRoutes = [
   "css/layout/game_ui_direction/index.html",
   "css/layout/interaction_zone_map/index.html",
@@ -189,7 +188,12 @@ for (const route of internalPrototypeRoutes) {
   }
   const htmlTag = html.match(/<html\b[^>]*>/i)?.[0] || "";
   if (value(htmlTag, "lang") !== defaultLanguage)
-    report(route + ': internal prototype must declare lang="' + defaultLanguage + '".');
+    report(
+      route +
+        ': internal prototype must declare lang="' +
+        defaultLanguage +
+        '".',
+    );
   const robots = byName(html, "robots");
   const directives = new Set(
     value(robots[0] || "", "content")
@@ -197,13 +201,27 @@ for (const route of internalPrototypeRoutes) {
       .split(",")
       .map((directive) => directive.trim()),
   );
-  if (robots.length !== 1 || !directives.has("noindex") || !directives.has("nofollow"))
-    report(route + ": internal prototype must declare robots noindex,nofollow.");
+  if (
+    robots.length !== 1 ||
+    !directives.has("noindex") ||
+    !directives.has("nofollow")
+  )
+    report(
+      route + ": internal prototype must declare robots noindex,nofollow.",
+    );
   if (tags(html, "link").some((tag) => /\brel=["']canonical["']/i.test(tag)))
-    report(route + ": internal prototype must not declare a public canonical URL.");
+    report(
+      route + ": internal prototype must not declare a public canonical URL.",
+    );
   const titleMatches = [...html.matchAll(/<title[^>]*>([\s\S]*?)<\/title>/gi)];
-  if (titleMatches.length !== 1 || !titleMatches[0]?.[1].trim() || titleMatches[0]?.[1].trim() === "Document")
-    report(route + ": internal prototype must have a descriptive document title.");
+  if (
+    titleMatches.length !== 1 ||
+    !titleMatches[0]?.[1].trim() ||
+    titleMatches[0]?.[1].trim() === "Document"
+  )
+    report(
+      route + ": internal prototype must have a descriptive document title.",
+    );
 }
 
 const sitemap = await readFile(join(root, "sitemap.xml"), "utf8").catch(

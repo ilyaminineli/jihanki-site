@@ -3,8 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
-const read = (path) =>
-  readFile(new URL("../" + path, import.meta.url), "utf8");
+const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 
 async function loadCanonicalArchive() {
   const context = vm.createContext({
@@ -39,7 +38,10 @@ test("M16 Memory Weave uses five existing canonical records and only its two aut
   const byId = new Map(records.map((record) => [record.id, record]));
   const scene = world.scenes.find((entry) => entry.id === "memory-weave");
 
-  assert.ok(scene, "the existing Memory Weave scene must remain in the cabinet world");
+  assert.ok(
+    scene,
+    "the existing Memory Weave scene must remain in the cabinet world",
+  );
   assert.deepEqual(scene.archiveRecordIds, [
     "photo-251",
     "photo-206",
@@ -68,13 +70,19 @@ test("M16 Memory Weave uses five existing canonical records and only its two aut
     connectionIds,
   );
   for (const id of connectionIds) {
-    const connection = world.archiveConnections.find((entry) => entry.id === id);
-    assert.ok(connection, id + " must have one authored documentary/interpretive definition");
+    const connection = world.archiveConnections.find(
+      (entry) => entry.id === id,
+    );
+    assert.ok(
+      connection,
+      id + " must have one authored documentary/interpretive definition",
+    );
     assert.ok(
       connection.endpointRecordIds.every((endpoint) =>
         scene.archiveRecordIds.includes(endpoint),
       ),
-      id + " may connect only records exposed in the existing five-source cluster",
+      id +
+        " may connect only records exposed in the existing five-source cluster",
     );
     assert.ok(
       connection.endpointRecordIds.every((endpoint) => byId.has(endpoint)),
@@ -86,19 +94,30 @@ test("M16 Memory Weave uses five existing canonical records and only its two aut
 test("M16 tunnel relationship keeps the 25 July interior and 3 August portal captures distinct", async () => {
   const world = JSON.parse(await read("data/game/world.json"));
   const groups = await loadCanonicalArchive();
-  const byId = new Map(Object.values(groups).flat().map((record) => [record.id, record]));
+  const byId = new Map(
+    Object.values(groups)
+      .flat()
+      .map((record) => [record.id, record]),
+  );
   const links = await loadRecordLinks();
 
   const interior = byId.get("photo-206");
   const portal = byId.get("photo-251");
-  assert.ok(interior && portal, "both tunnel photographs must resolve in the canonical photo catalogue");
+  assert.ok(
+    interior && portal,
+    "both tunnel photographs must resolve in the canonical photo catalogue",
+  );
   assert.equal(interior.date, "2026-07-25T19:41");
   assert.equal(portal.date, "2026-08-03T20:15");
   assert.ok(interior.metadata.locations.includes("Uno-Misaki Tunnel"));
   assert.ok(portal.metadata.locations.includes("Uno-Misaki Tunnel"));
 
-  const interiorLink = links["photo-206"].find((entry) => entry.id === "photo-251");
-  const portalLink = links["photo-251"].find((entry) => entry.id === "photo-206");
+  const interiorLink = links["photo-206"].find(
+    (entry) => entry.id === "photo-251",
+  );
+  const portalLink = links["photo-251"].find(
+    (entry) => entry.id === "photo-206",
+  );
   assert.equal(interiorLink.kind, "same-tunnel-location-different-date");
   assert.equal(portalLink.kind, "same-tunnel-location-different-date");
   assert.match(interiorLink.label, /25 JULY INTERIOR; 3 AUGUST PORTAL/);
@@ -113,19 +132,31 @@ test("M16 tunnel relationship keeps the 25 July interior and 3 August portal cap
   assert.match(connection.discoveryText, /3 August 2026 at 20:15/);
   assert.match(connection.discoveryText, /two separate dates/i);
   assert.doesNotMatch(connection.discoveryText, /same 25 July 2026 visit/i);
-  assert.doesNotMatch(connection.discoveryText, /same documented tunnel visit/i);
+  assert.doesNotMatch(
+    connection.discoveryText,
+    /same documented tunnel visit/i,
+  );
 
   const weave = world.scenes.find((entry) => entry.id === "memory-weave");
-  assert.match(weave.description, /25 July and the named portal on 3 August 2026/);
+  assert.match(
+    weave.description,
+    /25 July and the named portal on 3 August 2026/,
+  );
   assert.doesNotMatch(weave.description, /one documented visit/i);
-  const connectSpot = weave.spots.find((spot) => spot.connectionId === connection.id);
+  const connectSpot = weave.spots.find(
+    (spot) => spot.connectionId === connection.id,
+  );
   assert.match(connectSpot.response, /two dated captures/i);
 });
 
 test("M16 field-work connection preserves the audio/video limitation and does not invent sound dates", async () => {
   const world = JSON.parse(await read("data/game/world.json"));
   const groups = await loadCanonicalArchive();
-  const byId = new Map(Object.values(groups).flat().map((record) => [record.id, record]));
+  const byId = new Map(
+    Object.values(groups)
+      .flat()
+      .map((record) => [record.id, record]),
+  );
   const diary = byId.get("daily-2026-07-25");
   const bell = byId.get("sound-12");
   const work = byId.get("tunnel");
@@ -133,7 +164,10 @@ test("M16 field-work connection preserves the audio/video limitation and does no
     (entry) => entry.id === "uno-misaki-field-to-work",
   );
 
-  assert.ok(diary && bell && work, "diary, field sound and audiovisual work must all be canonical records");
+  assert.ok(
+    diary && bell && work,
+    "diary, field sound and audiovisual work must all be canonical records",
+  );
   assert.equal(diary.date, "2026-07-25");
   assert.equal(bell.date, "2026");
   assert.equal(work.date, "2026");
@@ -145,5 +179,8 @@ test("M16 field-work connection preserves the audio/video limitation and does no
     "sound-12",
     "tunnel",
   ]);
-  assert.match(connection.discoveryText, /does not prove that the bicycle bell is audible in the finished video/i);
+  assert.match(
+    connection.discoveryText,
+    /does not prove that the bicycle bell is audible in the finished video/i,
+  );
 });

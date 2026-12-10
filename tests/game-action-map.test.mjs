@@ -367,11 +367,7 @@ test("Memory Weave compares the relationship that contains the focused source re
     sceneId: "memory-weave",
     focusedRecordId: "tunnel",
     snapshot: {
-      viewedArchiveRecordIds: [
-        "daily-2026-07-25",
-        "sound-12",
-        "tunnel",
-      ],
+      viewedArchiveRecordIds: ["daily-2026-07-25", "sound-12", "tunnel"],
       confirmedArchiveConnectionIds: [],
     },
   });

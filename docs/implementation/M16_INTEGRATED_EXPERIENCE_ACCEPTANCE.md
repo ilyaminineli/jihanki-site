@@ -27,17 +27,17 @@ The acceptance target is the implemented archive/machine relationship, not a pro
 
 ## 3. Acceptance gates
 
-| ID | Evidence required | Pass condition |
-| --- | --- | --- |
-| M16-A01 | Source/relationship audit | Every source is a canonical archive ID; date, place and relationship claims match reviewed evidence; inference and fiction remain labelled. |
-| M16-A02 | Route diversity | Existing Chronicle, category/search, relationship and geographic/chronological routes can reach meaningful source understanding without forcing the game quest. |
-| M16-A03 | Standalone record encounter | A visitor can open and understand an individual archive record without solving Three Marks or completing Memory Weave. |
-| M16-A04 | Three Marks | A wrong alignment gives legible, reversible feedback; the correct existing alignment changes the mechanism deterministically; reload preserves accepted progress. |
-| M16-A05 | Memory Weave | The five canonical source shortcuts remain independently usable; the two relationship-led encounters show their exact endpoint sets, claim and limitation, preserve independently through explicit COMPARE and never auto-confirm from browsing. Uncoached comprehension remains a separate human gate. |
-| M16-A06 | Notebook and provenance | Visitor impressions remain visibly interpretive and game-local, retain only their actual source IDs and never alter canonical archive text. |
-| M16-A07 | Contextual return and recovery | Record → Atlas/Chronicle/game context → exact prior record/scene returns work; HOME, Escape, dialog close and reload have distinct, predictable effects. |
-| M16-A08 | Sensory and access paths | The slice remains usable when muted or silent, with reduced motion, keyboard and touch; no clue requires sound or hover. |
-| M16-A09 | Uncoached integrated playtest | A first-time visitor can find a source, understand its relationship to the machine, make or reject an interpretation, and return to the same context without step-by-step coaching. |
+| ID      | Evidence required              | Pass condition                                                                                                                                                                                                                                                                                          |
+| ------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M16-A01 | Source/relationship audit      | Every source is a canonical archive ID; date, place and relationship claims match reviewed evidence; inference and fiction remain labelled.                                                                                                                                                             |
+| M16-A02 | Route diversity                | Existing Chronicle, category/search, relationship and geographic/chronological routes can reach meaningful source understanding without forcing the game quest.                                                                                                                                         |
+| M16-A03 | Standalone record encounter    | A visitor can open and understand an individual archive record without solving Three Marks or completing Memory Weave.                                                                                                                                                                                  |
+| M16-A04 | Three Marks                    | A wrong alignment gives legible, reversible feedback; the correct existing alignment changes the mechanism deterministically; reload preserves accepted progress.                                                                                                                                       |
+| M16-A05 | Memory Weave                   | The five canonical source shortcuts remain independently usable; the two relationship-led encounters show their exact endpoint sets, claim and limitation, preserve independently through explicit COMPARE and never auto-confirm from browsing. Uncoached comprehension remains a separate human gate. |
+| M16-A06 | Notebook and provenance        | Visitor impressions remain visibly interpretive and game-local, retain only their actual source IDs and never alter canonical archive text.                                                                                                                                                             |
+| M16-A07 | Contextual return and recovery | Record → Atlas/Chronicle/game context → exact prior record/scene returns work; HOME, Escape, dialog close and reload have distinct, predictable effects.                                                                                                                                                |
+| M16-A08 | Sensory and access paths       | The slice remains usable when muted or silent, with reduced motion, keyboard and touch; no clue requires sound or hover.                                                                                                                                                                                |
+| M16-A09 | Uncoached integrated playtest  | A first-time visitor can find a source, understand its relationship to the machine, make or reject an interpretation, and return to the same context without step-by-step coaching.                                                                                                                     |
 
 ### A01 — current source reconciliation checkpoint
 
@@ -45,13 +45,13 @@ The automated source contract now resolves all five Memory Weave IDs against the
 
 The field-work connection keeps the diary's 25 July date, while `sound-12` and `tunnel` remain year-precision records (`2026`) rather than receiving invented capture/production timestamps. The relationship's own wording also preserves the limitation that the bicycle bell is not proven audible in the finished video.
 
-| A01 automated subcheck | Result |
-| --- | --- |
-| Five scene source IDs resolve to canonical archive records | PASS — regression test |
-| Both authored connection endpoints resolve within the same five-source cluster | PASS — regression test |
-| 25 July interior / 3 August portal dates agree across archive and graph | PASS — regression test |
-| Field sound and audiovisual work retain year-only date precision | PASS — regression test |
-| Human interpretation of source relationships and uncertainty | OPEN — uncoached review still required |
+| A01 automated subcheck                                                         | Result                                 |
+| ------------------------------------------------------------------------------ | -------------------------------------- |
+| Five scene source IDs resolve to canonical archive records                     | PASS — regression test                 |
+| Both authored connection endpoints resolve within the same five-source cluster | PASS — regression test                 |
+| 25 July interior / 3 August portal dates agree across archive and graph        | PASS — regression test                 |
+| Field sound and audiovisual work retain year-only date precision               | PASS — regression test                 |
+| Human interpretation of source relationships and uncertainty                   | OPEN — uncoached review still required |
 
 ### A02 — alternate archive routes (automated source-backed check)
 
@@ -65,25 +65,25 @@ The canonical portal record is now exercised through the repository's real archi
 
 The check demonstrates independent route availability at the rendering/API layer; it does not establish that an unfamiliar visitor discovers or understands all routes without coaching.
 
-| A02 automated subcheck | Result |
-| --- | --- |
-| PHOTO category and search return canonical portal/interior records | PASS — real-data integration test |
-| Constellations exposes the source-backed cross-date relationship | PASS — real-data integration test |
-| Territory exposes the shared named-place record index | PASS — real-data integration test |
-| Chronicle retains both minute-precision dates | PASS — real-data integration test |
-| Uncoached visitor route choice and comprehension | OPEN — participant review required |
+| A02 automated subcheck                                             | Result                             |
+| ------------------------------------------------------------------ | ---------------------------------- |
+| PHOTO category and search return canonical portal/interior records | PASS — real-data integration test  |
+| Constellations exposes the source-backed cross-date relationship   | PASS — real-data integration test  |
+| Territory exposes the shared named-place record index              | PASS — real-data integration test  |
+| Chronicle retains both minute-precision dates                      | PASS — real-data integration test  |
+| Uncoached visitor route choice and comprehension                   | OPEN — participant review required |
 
 ### A03 — standalone record encounter (automated source-backed check)
 
 The real desktop/mobile Chromium route now opens canonical `photo-251` directly from the ordinary PHOTO category, before invoking the Return Trace action or entering game mode. The browser check validates the displayed title, exact catalogue date, loaded source image, archive caption, named location and related `photo-206` source link. It closes the machine-owned artifact window and verifies that focus returns to the same PHOTO list item while the cabinet remains outside game mode.
 
-| A03 automated subcheck | Result |
-| --- | --- |
-| Canonical portal opens directly from PHOTO without a game/quest state | PASS — desktop/mobile browser QA |
-| Title, date, loaded image and factual caption are present | PASS — desktop/mobile browser QA |
-| Uno-Misaki place index and related interior source are visible | PASS — desktop/mobile browser QA |
-| Reader close returns focus to the exact PHOTO list item | PASS — desktop/mobile browser QA |
-| Visitor understanding of the record and its uncertainty | OPEN — uncoached participant review required |
+| A03 automated subcheck                                                | Result                                       |
+| --------------------------------------------------------------------- | -------------------------------------------- |
+| Canonical portal opens directly from PHOTO without a game/quest state | PASS — desktop/mobile browser QA             |
+| Title, date, loaded image and factual caption are present             | PASS — desktop/mobile browser QA             |
+| Uno-Misaki place index and related interior source are visible        | PASS — desktop/mobile browser QA             |
+| Reader close returns focus to the exact PHOTO list item               | PASS — desktop/mobile browser QA             |
+| Visitor understanding of the record and its uncertainty               | OPEN — uncoached participant review required |
 
 ### A04 — Three Marks reversible failure and reload recovery (automated source-backed check)
 
@@ -95,13 +95,13 @@ The existing desktop/mobile browser route now asserts the full transition agains
 
 The engine unit tests additionally cover incomplete, misaligned and successful states, toggling the cycle back and forth, import of steady/cycle saves, all four deterministic mechanism states and transition logging.
 
-| A04 automated subcheck | Result |
-| --- | --- |
-| Wrong STEADY alignment is legible, reversible and grants no reward | PASS — desktop/mobile browser QA and engine test |
+| A04 automated subcheck                                                            | Result                                           |
+| --------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Wrong STEADY alignment is legible, reversible and grants no reward                | PASS — desktop/mobile browser QA and engine test |
 | Correct THREE / REST alignment completes the quest and grants the existing reward | PASS — desktop/mobile browser QA and engine test |
-| Mechanism inputs and completion survive HOME and full reload | PASS — desktop/mobile browser QA |
-| All four mechanism states are deterministic | PASS — engine test |
-| Visitor comprehension of the clue and reversible failure | OPEN — uncoached participant review required |
+| Mechanism inputs and completion survive HOME and full reload                      | PASS — desktop/mobile browser QA                 |
+| All four mechanism states are deterministic                                       | PASS — engine test                               |
+| Visitor comprehension of the clue and reversible failure                          | OPEN — uncoached participant review required     |
 
 **Verified automated candidate:** `52e273509091dc5ae287822436014d2ff411d776` — GitHub Actions archive validation run [#2886](https://github.com/ilyaminineli/jihanki-site/actions/runs/48394113768). Results: 281/281 regression tests, 71/71 production game tests, 4/4 focused game validation tests, archive/reference integrity passed, generated offline shell validated (87 dependencies), media manifest current (365 assets), and desktop/mobile Chromium passed both viewports with zero browser errors or warnings. The Playwright run includes the rejected STEADY → accepted THREE / REST → HOME → full reload → PHOTO / Return Trace path and confirms quest status, both mechanism flags and both persistent game objects after re-entry. Artifact: [browser QA screenshots and accessibility reports](https://github.com/ilyaminineli/jihanki-site/actions/runs/48394113768/artifacts/16328979064).
 
@@ -125,14 +125,14 @@ In both routes, premature preservation is rejected until that connection's own c
 
 The desktop/mobile browser scenario now starts with the field diary through its physical B3 source bay, follows to the sound recording and work, and explicitly preserves the field-to-work relation first. It then opens the portal photograph (including the existing Atlas/Place affordance and exact source return), follows to the illuminated interior and preserves the documentary relation second. This checks that the round-control resolver selects COMPARE from the focused source rather than connection declaration order. The browser also verifies both relationship cards, canonical source titles, claims and limitations, independent readiness, exactly two Notebook connection-discovery entries, documentary/interpretive layers and source IDs, caveats, responsive layout, axe checks, Notebook Context return and persistence after reload.
 
-| A05 automated subcheck | Result |
-| --- | --- |
-| All five IDs are canonical and limited to this existing source cluster | PASS — source-integrity regression |
-| Both links require their own complete endpoint evidence | PASS — engine integration regression |
-| Visual-first and field-work-first source orders reach the same two relationships | PASS — alternate-order engine integration regression |
-| Notebook retains exactly two connection entries with correct truth layers and source IDs | PASS — desktop/mobile browser QA |
-| Notebook entries survive HOME/reload/re-entry and remain accessible | PASS — desktop/mobile browser QA |
-| Visitor comprehension, source choice and ability to explain each relationship's claim/limitation without coaching | OPEN — uncoached participant review required |
+| A05 automated subcheck                                                                                            | Result                                               |
+| ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| All five IDs are canonical and limited to this existing source cluster                                            | PASS — source-integrity regression                   |
+| Both links require their own complete endpoint evidence                                                           | PASS — engine integration regression                 |
+| Visual-first and field-work-first source orders reach the same two relationships                                  | PASS — alternate-order engine integration regression |
+| Notebook retains exactly two connection entries with correct truth layers and source IDs                          | PASS — desktop/mobile browser QA                     |
+| Notebook entries survive HOME/reload/re-entry and remain accessible                                               | PASS — desktop/mobile browser QA                     |
+| Visitor comprehension, source choice and ability to explain each relationship's claim/limitation without coaching | OPEN — uncoached participant review required         |
 
 ### A06 — visitor Field Impressions and Notebook provenance (automated UI acceptance)
 
@@ -144,14 +144,14 @@ The existing engine test already checks that visitor impressions are bounded, tr
 4. It compares the two canonical tunnel records, Collection, receipts and machine storage before and after submission; none may change.
 5. It exits via HOME, reloads the page, re-enters through PHOTO / FOLLOW RETURN TRACE, and checks the same note appears in Notebook exactly once with the same interpretive provenance.
 
-| A06 automated subcheck | Result |
-| --- | --- |
-| Engine enforces bounded interpretive notes and saves in game namespace | PASS — `tests/game-engine-core.test.mjs` |
-| Textarea has a meaningful accessible name and describes save status/help | PASS — desktop/mobile Chromium |
-| Visitor note renders as escaped text, not markup | PASS — desktop/mobile Chromium |
-| Source-free field note remains interpretive and is stored only in game save | PASS — desktop/mobile Chromium |
-| Canonical archive, Collection, receipts and machine state remain unchanged | PASS — desktop/mobile Chromium |
-| Field Impression survives HOME, full reload and contextual re-entry | PASS — desktop/mobile Chromium |
+| A06 automated subcheck                                                              | Result                                       |
+| ----------------------------------------------------------------------------------- | -------------------------------------------- |
+| Engine enforces bounded interpretive notes and saves in game namespace              | PASS — `tests/game-engine-core.test.mjs`     |
+| Textarea has a meaningful accessible name and describes save status/help            | PASS — desktop/mobile Chromium               |
+| Visitor note renders as escaped text, not markup                                    | PASS — desktop/mobile Chromium               |
+| Source-free field note remains interpretive and is stored only in game save         | PASS — desktop/mobile Chromium               |
+| Canonical archive, Collection, receipts and machine state remain unchanged          | PASS — desktop/mobile Chromium               |
+| Field Impression survives HOME, full reload and contextual re-entry                 | PASS — desktop/mobile Chromium               |
 | Visitor understands the difference between personal impression and archive evidence | OPEN — uncoached participant review required |
 
 ### A07 — contextual return and recovery (automated source-backed check)
@@ -163,12 +163,12 @@ The existing browser and host integration suites exercise the live return contra
 - Pocket details and machine-owned artifact dialogs close without leaving the underlying panel. Escape closes the dialog first, then unwinds one CRT level, and the scene-root Escape is a guarded machine exit.
 - Physical HOME returns to the ordinary cabinet and hides/disables the game action bank. Three Marks and Memory Weave state are verified after full reload and contextual PHOTO re-entry. Save import rejects unknown canonical source IDs and invalid Notebook provenance without replacing the current save.
 
-| A07 automated subcheck | Result |
-| --- | --- |
+| A07 automated subcheck                                                                           | Result                                                   |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
 | Standalone record, Notebook source, dialog and nested-panel returns preserve exact context/focus | PASS — desktop/mobile browser and host integration tests |
-| HOME/reload/re-entry preserves Memory Weave and Three Marks progress | PASS — desktop/mobile browser and engine save tests |
-| Invalid archive or Notebook provenance is rejected without replacing current state | PASS — engine save/integration tests |
-| Visitor predicts return behavior and recovers without coaching | OPEN — uncoached participant review required |
+| HOME/reload/re-entry preserves Memory Weave and Three Marks progress                             | PASS — desktop/mobile browser and engine save tests      |
+| Invalid archive or Notebook provenance is rejected without replacing current state               | PASS — engine save/integration tests                     |
+| Visitor predicts return behavior and recovers without coaching                                   | OPEN — uncoached participant review required             |
 
 ### A08 — sensory and access paths (automated checkpoints; external audition open)
 
@@ -178,13 +178,13 @@ The dedicated Acoustic Field / Sound Lab surface is now flush to the full viewpo
 
 The audio regressions cover shared mute ownership, cancellation of foreground media and one-shot/pickup sequences, ambient restoration and the rule that unmute does not replay interrupted foreground media. The engine has no audio input in its progression API; successful game actions are resolved by the engine and state conditions, not by cue playback.
 
-| A08 automated subcheck | Result |
-| --- | --- |
-| Reduced-motion preference reaches both Chromium viewports; game action transitions are suppressed | PASS — desktop/mobile Chromium |
-| Keyboard focus and Tab order remain visible and predictable; axe scans critical surfaces | PASS — browser and accessibility tests |
-| Mobile Notebook disclosure, Memory Weave, game controls and audio-workspace touch targets are measured | PASS — desktop/mobile Chromium |
-| Global mute and foreground/one-shot cancellation preserve audio ownership | PASS — audio session and soundscape tests |
-| Real screen-reader output, full muted playthrough and physical audible-output quality | OPEN — assistive/device audition required |
+| A08 automated subcheck                                                                                 | Result                                    |
+| ------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
+| Reduced-motion preference reaches both Chromium viewports; game action transitions are suppressed      | PASS — desktop/mobile Chromium            |
+| Keyboard focus and Tab order remain visible and predictable; axe scans critical surfaces               | PASS — browser and accessibility tests    |
+| Mobile Notebook disclosure, Memory Weave, game controls and audio-workspace touch targets are measured | PASS — desktop/mobile Chromium            |
+| Global mute and foreground/one-shot cancellation preserve audio ownership                              | PASS — audio session and soundscape tests |
+| Real screen-reader output, full muted playthrough and physical audible-output quality                  | OPEN — assistive/device audition required |
 
 ## 4. Automated evidence already available
 

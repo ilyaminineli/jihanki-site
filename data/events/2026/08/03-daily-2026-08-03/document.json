@@ -4,9 +4,7 @@
   "documentType": "travel-diary",
   "date": "2026-08-03",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
   "recordIds": [
     "daily-2026-08-03",

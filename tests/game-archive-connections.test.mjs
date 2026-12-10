@@ -116,22 +116,14 @@ test("Memory Weave supports visual-first and field-work-first routes without low
       firstConnection: "uno-misaki-two-views",
       firstEndpoints: ["photo-251", "photo-206"],
       secondConnection: "uno-misaki-field-to-work",
-      secondEndpoints: [
-        "daily-2026-07-25",
-        "sound-12",
-        "tunnel",
-      ],
+      secondEndpoints: ["daily-2026-07-25", "sound-12", "tunnel"],
       remainingOrder: ["daily-2026-07-25", "sound-12", "tunnel"],
     },
     {
       name: "field-work-first",
       openingOrder: ["daily-2026-07-25", "sound-12", "tunnel"],
       firstConnection: "uno-misaki-field-to-work",
-      firstEndpoints: [
-        "daily-2026-07-25",
-        "sound-12",
-        "tunnel",
-      ],
+      firstEndpoints: ["daily-2026-07-25", "sound-12", "tunnel"],
       secondConnection: "uno-misaki-two-views",
       secondEndpoints: ["photo-251", "photo-206"],
       remainingOrder: ["photo-206", "photo-251"],
@@ -146,7 +138,8 @@ test("Memory Weave supports visual-first and field-work-first routes without low
     assert.equal(
       premature.accepted,
       false,
-      route.name + " cannot confirm a connection before any endpoint is reviewed",
+      route.name +
+        " cannot confirm a connection before any endpoint is reviewed",
     );
     assert.equal(premature.reason, "connection-evidence-not-reviewed");
 
@@ -156,14 +149,19 @@ test("Memory Weave supports visual-first and field-work-first routes without low
     }
 
     const first = engine.connectArchiveRecords(route.firstConnection);
-    assert.equal(first.accepted, true, route.name + " first relationship should be evidence-ready");
+    assert.equal(
+      first.accepted,
+      true,
+      route.name + " first relationship should be evidence-ready",
+    );
     assert.equal(first.result.connectionId, route.firstConnection);
 
     const secondTooEarly = engine.connectArchiveRecords(route.secondConnection);
     assert.equal(
       secondTooEarly.accepted,
       false,
-      route.name + " must not confirm the other relationship before its own endpoints are reviewed",
+      route.name +
+        " must not confirm the other relationship before its own endpoints are reviewed",
     );
     assert.equal(secondTooEarly.reason, "connection-evidence-not-reviewed");
 
@@ -172,7 +170,11 @@ test("Memory Weave supports visual-first and field-work-first routes without low
       assert.equal(viewed.accepted, true, route.name + " must open " + id);
     }
     const second = engine.connectArchiveRecords(route.secondConnection);
-    assert.equal(second.accepted, true, route.name + " second relationship should be evidence-ready");
+    assert.equal(
+      second.accepted,
+      true,
+      route.name + " second relationship should be evidence-ready",
+    );
     assert.equal(second.result.connectionId, route.secondConnection);
 
     const snapshot = engine.getSnapshot();
@@ -198,15 +200,20 @@ test("Memory Weave supports visual-first and field-work-first routes without low
     assert.deepEqual(
       Array.from(restoredSnapshot.confirmedArchiveConnectionIds).sort(),
       ["uno-misaki-field-to-work", "uno-misaki-two-views"].sort(),
-      route.name + " must preserve both connection confirmations through a new engine instance",
+      route.name +
+        " must preserve both connection confirmations through a new engine instance",
     );
     for (const endpoints of [route.firstEndpoints, route.secondEndpoints]) {
       const note = restoredSnapshot.notebookEntries.find(
         (entry) =>
           entry.kind === "connection-discovery" &&
-          JSON.stringify(Array.from(entry.sourceRecordIds)) === JSON.stringify(endpoints),
+          JSON.stringify(Array.from(entry.sourceRecordIds)) ===
+            JSON.stringify(endpoints),
       );
-      assert.ok(note, route.name + " must retain each connection's exact endpoint provenance");
+      assert.ok(
+        note,
+        route.name + " must retain each connection's exact endpoint provenance",
+      );
     }
   }
 });
@@ -233,7 +240,9 @@ test("reviewing all five Memory Weave sources does not preserve either relations
   ]);
   assert.deepEqual(Array.from(snapshot.confirmedArchiveConnectionIds), []);
   assert.equal(
-    snapshot.notebookEntries.some((entry) => entry.kind === "connection-discovery"),
+    snapshot.notebookEntries.some(
+      (entry) => entry.kind === "connection-discovery",
+    ),
     false,
   );
 });

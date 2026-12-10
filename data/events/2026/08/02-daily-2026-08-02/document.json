@@ -4,14 +4,9 @@
   "documentType": "travel-diary",
   "date": "2026-08-02",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": [
-    "daily-2026-08-02",
-    "photo-179"
-  ],
+  "recordIds": ["daily-2026-08-02", "photo-179"],
   "tags": [
     "Japan",
     "Hanabi",

@@ -118,7 +118,9 @@ test("resolved M11 references render as canonical lists and the corrected photo-
   const day = await runtime.api.load("daily-2026-07-24");
   assert.ok(day?.recordIds.includes("photo-224"));
   const dayHtml = runtime.api.render(day.id);
-  assert.ok(dayHtml.includes("media/photo/photos_from_japan/July/28/28.7.26.08.09.jpg"));
+  assert.ok(
+    dayHtml.includes("media/photo/photos_from_japan/July/28/28.7.26.08.09.jpg"),
+  );
   assert.ok(dayHtml.includes("Bamiyan sign"));
   assert.equal(
     dayHtml.includes("media/photo/photos_from_japan/July/24/28.7.26.08.09.jpg"),
@@ -134,7 +136,9 @@ test("Nagahama phrase is publicly searchable and lantern event references stay t
 
   const results = await runtime.api.search("fireworks opened above the lake");
   assert.ok(
-    results.some((entry) => entry.id === "event-2026-08-15-nagahama-furusato-festival"),
+    results.some(
+      (entry) => entry.id === "event-2026-08-15-nagahama-furusato-festival",
+    ),
     "all public query terms should resolve the Nagahama event",
   );
 

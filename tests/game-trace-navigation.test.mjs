@@ -157,7 +157,10 @@ test("physical B1–B8 labels are compact uppercase names and preserve full worl
   }
   const memoryWeaveDescriptions = new Map([
     ["thread-photo-portal", "Open the named tunnel portal photograph"],
-    ["thread-photo-interior", "Open the illuminated tunnel interior photograph"],
+    [
+      "thread-photo-interior",
+      "Open the illuminated tunnel interior photograph",
+    ],
     ["thread-diary", "Open the 25 July field diary"],
     ["thread-bell", "Open the bicycle-bell recording"],
     ["thread-work", "Open the TUNNEL audiovisual work"],
@@ -165,7 +168,9 @@ test("physical B1–B8 labels are compact uppercase names and preserve full worl
     ["connect-field-work", "Preserve the field-to-work relationship"],
   ]);
   for (const [id, description] of memoryWeaveDescriptions) {
-    const authoredSpot = scene("memory-weave").spots.find((spot) => spot.id === id);
+    const authoredSpot = scene("memory-weave").spots.find(
+      (spot) => spot.id === id,
+    );
     assert.equal(authoredSpot.label, description);
   }
   assert.equal(

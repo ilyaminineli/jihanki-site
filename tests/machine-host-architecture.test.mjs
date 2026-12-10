@@ -626,8 +626,13 @@ test("HOME releases game-host presentation state before the machine renders HOME
 
 test("the contextual Atlas adapter revalidates requested place membership and index presence", async () => {
   const machine = await readProjectFile("js/machine.js");
-  const start = machine.indexOf("function canOpenAtlasFromRecord(view, recordId, requestedState = {})");
-  const end = machine.indexOf("function openAtlasFromRecord(view, state, recordId)", start);
+  const start = machine.indexOf(
+    "function canOpenAtlasFromRecord(view, recordId, requestedState = {})",
+  );
+  const end = machine.indexOf(
+    "function openAtlasFromRecord(view, state, recordId)",
+    start,
+  );
   assert.ok(start >= 0 && end > start);
   const admission = machine.slice(start, end);
   assert.match(admission, /requestedState\?\.place/);
@@ -659,7 +664,9 @@ test("the machine opens the geographic Places map by default", async () => {
 test("the machine exposes a guarded contextual Atlas adapter with an exact source-record return", async () => {
   const machine = await readProjectFile("js/machine.js");
   assert.ok(
-    machine.includes("function canOpenAtlasFromRecord(view, recordId, requestedState = {})"),
+    machine.includes(
+      "function canOpenAtlasFromRecord(view, recordId, requestedState = {})",
+    ),
   );
   assert.ok(machine.includes("canOpenAtlasFromRecord,"));
   assert.ok(machine.includes('String(activeArtifact?.item?.id || "") !== id'));

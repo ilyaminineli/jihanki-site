@@ -94,15 +94,15 @@ Give a first-time visitor only the ordinary cabinet context. Do not explain Esca
 
 Fill one row per device/session. Attach recordings only with the participant's consent and redact unrelated personal data.
 
-| Case | Device / browser / assistive technology | Result | Evidence reference | Tester / date |
-| --- | --- | --- | --- | --- |
-| M15-H01 Escape and focus | Not run — external keyboard/device | NOT RUN | — | — |
-| M15-H02 storage and recovery | Not run — disposable device/profile | NOT RUN | — | — |
-| M15-H03 cabinet and maintenance | Not run — physical cabinet | NOT RUN | — | — |
-| M15-H04 handset and touch | Not run — physical handset(s) | NOT RUN | — | — |
-| M15-H05 screen reader | Not run — real assistive technology | NOT RUN | — | — |
-| M15-H06 reduced motion / audio | Not run — physical audio output | NOT RUN | — | — |
-| M15-H07 uncoached visitor | Not run — participant session | NOT RUN | — | — |
+| Case                            | Device / browser / assistive technology | Result  | Evidence reference | Tester / date |
+| ------------------------------- | --------------------------------------- | ------- | ------------------ | ------------- |
+| M15-H01 Escape and focus        | Not run — external keyboard/device      | NOT RUN | —                  | —             |
+| M15-H02 storage and recovery    | Not run — disposable device/profile     | NOT RUN | —                  | —             |
+| M15-H03 cabinet and maintenance | Not run — physical cabinet              | NOT RUN | —                  | —             |
+| M15-H04 handset and touch       | Not run — physical handset(s)           | NOT RUN | —                  | —             |
+| M15-H05 screen reader           | Not run — real assistive technology     | NOT RUN | —                  | —             |
+| M15-H06 reduced motion / audio  | Not run — physical audio output         | NOT RUN | —                  | —             |
+| M15-H07 uncoached visitor       | Not run — participant session           | NOT RUN | —                  | —             |
 
 ## 5. Closure rule
 

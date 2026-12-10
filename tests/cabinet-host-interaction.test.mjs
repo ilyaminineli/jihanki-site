@@ -857,16 +857,28 @@ test("the active cabinet host exposes visitor impressions through the physical b
     const notebookEscape = document.dispatch("keydown", { key: "Escape" });
     assert.equal(notebookEscape.defaultPrevented, true);
     assert.match(screen.innerHTML, /MACHINE \/ CONTEXT/i);
-    assert.equal(notebookCard.focused, true, "Escape must restore focus to the Notebook opener");
+    assert.equal(
+      notebookCard.focused,
+      true,
+      "Escape must restore focus to the Notebook opener",
+    );
     assert.equal(currentView, "game");
     assert.equal(exitCalls, 0, "Escape from Notebook must not leave game mode");
 
     const contextEscape = document.dispatch("keydown", { key: "Escape" });
     assert.equal(contextEscape.defaultPrevented, true);
     assert.match(screen.innerHTML, /RETURN CHANNEL/i);
-    assert.equal(bank.buttons[6].focused, true, "Escape must restore focus to the Context action");
+    assert.equal(
+      bank.buttons[6].focused,
+      true,
+      "Escape must restore focus to the Context action",
+    );
     assert.equal(currentView, "game");
-    assert.equal(exitCalls, 0, "Escape from Context must unwind to the scene root");
+    assert.equal(
+      exitCalls,
+      0,
+      "Escape from Context must unwind to the scene root",
+    );
 
     for (const [panelName, panelPattern] of [
       ["pocket", /POCKET/],
@@ -886,7 +898,11 @@ test("the active cabinet host exposes visitor impressions through the physical b
       const panelReturn = document.dispatch("keydown", { key: "Escape" });
       assert.equal(panelReturn.defaultPrevented, true);
       assert.match(screen.innerHTML, /MACHINE \/ CONTEXT/i);
-      assert.equal(opener.focused, true, "Escape must restore the in-CRT card that opened " + panelName);
+      assert.equal(
+        opener.focused,
+        true,
+        "Escape must restore the in-CRT card that opened " + panelName,
+      );
       const sceneReturn = document.dispatch("keydown", { key: "Escape" });
       assert.equal(sceneReturn.defaultPrevented, true);
       assert.match(screen.innerHTML, /RETURN CHANNEL/i);
@@ -1258,25 +1274,54 @@ test("Sound Lab uses a full-viewport machine workspace and exits through the art
     readFile(new URL("../css/sound-lab.css", import.meta.url), "utf8"),
   ]);
   assert.doesNotMatch(html, /artifact-width-toggle/);
-  assert.doesNotMatch(machine, /artifactWidthToggle|ARTIFACT_WIDTH_MODE_KEY|setArtifactWideMode/);
+  assert.doesNotMatch(
+    machine,
+    /artifactWidthToggle|ARTIFACT_WIDTH_MODE_KEY|setArtifactWideMode/,
+  );
   assert.ok(artifactCss.includes("width: min(1240px, calc(100vw - 48px))"));
   assert.doesNotMatch(wideCss, /artifact-window--wide|artifact-width-toggle/);
-  assert.match(soundCss, /#artifact:has\(\.sound-installation\)\s*\{[^}]*align-items: stretch;[^}]*justify-content: stretch;[^}]*padding: 0;/s);
-  assert.match(soundCss, /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*width: 100%;[^}]*max-width: none;[^}]*height: 100dvh;[^}]*max-height: 100dvh;/s);
-  assert.match(soundCss, /@media \(max-width: 760px\)[\s\S]*?#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*width: 100%;[^}]*height: 100dvh;[^}]*max-height: 100dvh;/s);
+  assert.match(
+    soundCss,
+    /#artifact:has\(\.sound-installation\)\s*\{[^}]*align-items: stretch;[^}]*justify-content: stretch;[^}]*padding: 0;/s,
+  );
+  assert.match(
+    soundCss,
+    /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*width: 100%;[^}]*max-width: none;[^}]*height: 100dvh;[^}]*max-height: 100dvh;/s,
+  );
+  assert.match(
+    soundCss,
+    /@media \(max-width: 760px\)[\s\S]*?#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*width: 100%;[^}]*height: 100dvh;[^}]*max-height: 100dvh;/s,
+  );
   assert.doesNotMatch(soundCss, /width: min\(1240px, calc\(100vw - 48px\)\)/);
   assert.doesNotMatch(soundCss, /height: (?:90|92)dvh;/);
   assert.ok(soundCss.includes("overflow-y: auto;"));
   assert.ok(soundCss.includes("background: transparent;"));
-  assert.match(soundCss, /body\.sound-lab-open #viewport,[\s\S]*?#viewport \*\s*\{[^}]*pointer-events: none !important;/);
+  assert.match(
+    soundCss,
+    /body\.sound-lab-open #viewport,[\s\S]*?#viewport \*\s*\{[^}]*pointer-events: none !important;/,
+  );
   assert.doesNotMatch(soundCss, /#home-button\.sound-lab-home-action/);
-  assert.doesNotMatch(machine, /soundLabHomeControlSnapshot|toolbar\.insertBefore\(home/);
+  assert.doesNotMatch(
+    machine,
+    /soundLabHomeControlSnapshot|toolbar\.insertBefore\(home/,
+  );
   assert.match(machine, /function setSoundLabBackgroundIsolation\(enabled\)/);
-  assert.match(machine, /document\.body\.classList\.toggle\("sound-lab-open", Boolean\(enabled\)\)/);
-  assert.match(machine, /setSoundLabBackgroundIsolation\(false\);[\s\S]*?JIHANKI_SOUNDSCAPE\.dispose/);
-  assert.match(machine, /setSoundLabBackgroundIsolation\(true\);[\s\S]*?suppressForPanel/);
+  assert.match(
+    machine,
+    /document\.body\.classList\.toggle\("sound-lab-open", Boolean\(enabled\)\)/,
+  );
+  assert.match(
+    machine,
+    /setSoundLabBackgroundIsolation\(false\);[\s\S]*?JIHANKI_SOUNDSCAPE\.dispose/,
+  );
+  assert.match(
+    machine,
+    /setSoundLabBackgroundIsolation\(true\);[\s\S]*?suppressForPanel/,
+  );
   assert.match(html, /id="artifact-close"[\s\S]*?aria-label="Close"/);
-  assert.ok(soundCss.includes("#artifact:has(.sound-installation) .artifact-window"));
+  assert.ok(
+    soundCss.includes("#artifact:has(.sound-installation) .artifact-window"),
+  );
 });
 
 test("Sound Lab is a full-viewport close-only workspace with inert cabinet background", async () => {
@@ -1288,9 +1333,15 @@ test("Sound Lab is a full-viewport close-only workspace with inert cabinet backg
   assert.match(machine, /function setSoundLabBackgroundIsolation\(enabled\)/);
   assert.match(machine, /setSoundLabBackgroundIsolation\(true\)/);
   assert.match(machine, /setSoundLabBackgroundIsolation\(false\)/);
-  assert.match(soundCss, /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*width: 100%;[^}]*max-width: none;[^}]*height: 100dvh;[^}]*max-height: 100dvh;/s);
+  assert.match(
+    soundCss,
+    /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*width: 100%;[^}]*max-width: none;[^}]*height: 100dvh;[^}]*max-height: 100dvh;/s,
+  );
   assert.doesNotMatch(soundCss, /height: (?:90|92)dvh;/);
-  assert.match(soundCss, /body\.sound-lab-open #viewport,[\s\S]*?pointer-events: none !important/);
+  assert.match(
+    soundCss,
+    /body\.sound-lab-open #viewport,[\s\S]*?pointer-events: none !important/,
+  );
   assert.match(artifactCss, /#artifact-close/);
 });
 

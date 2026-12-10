@@ -84,9 +84,7 @@
       "</span><h2>" +
       esc(selected.label) +
       "</h2>" +
-      (selected.description
-        ? "<p>" + esc(selected.description) + "</p>"
-        : "") +
+      (selected.description ? "<p>" + esc(selected.description) + "</p>" : "") +
       "</header>"
     );
   }

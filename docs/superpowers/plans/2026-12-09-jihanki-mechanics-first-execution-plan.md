@@ -136,7 +136,6 @@ The performance diagnostics added to Chromium are observational. There is no agr
 
 **Acceptance in this checkpoint:** source validation and automated transition/save tests are added. Browser HOME diagnostics now record the machine state instead of timing out without context. Real unfamiliar-player, physical-device, screen-reader and audible-output acceptance remain separate and open.
 
-
 ## M14-B checkpoint — place-specific machine adapter (9 December 2026)
 
 The `OPEN PLACE IN ATLAS` affordance resolves the first location in a canonical record's authored location order that is also present in the geography index. For the reviewed Uno-Misaki tunnel photographs, this opens the named `Uno-Misaki Tunnel` detail inside the existing Atlas Territory view, not an unfiltered map.
@@ -144,7 +143,6 @@ The `OPEN PLACE IN ATLAS` affordance resolves the first location in a canonical 
 The runtime uses `JIHANKI_GEOGRAPHY.locations(record)` and `places()`; the machine boundary independently verifies that the requested place is both linked to the currently open canonical source record and present in the geography index. Unknown, unrelated or unsupported place requests fail closed. The Atlas return control restores the exact originating record. No canonical record or relationship is mutated.
 
 Acceptance added: runtime tests for first-place selection and unindexed-place rejection; machine-boundary contract tests; desktop/mobile browser coverage for opening the tunnel detail and returning to the same source record. M14 remains in progress pending exact-head archive/browser CI and human/assistive-technology acceptance.
-
 
 ## M15-B implementation checkpoint — subsystem persistence and separation
 
@@ -167,14 +165,14 @@ The exact-head desktop/mobile run passes this route along with the existing Fore
 
 The browser QA now captures navigation timing, same-origin resource transfer totals, largest assets and main-thread long tasks **before** it navigates to the separate Aokigahara project.
 
-| Diagnostic | Desktop 1440 × 960 | Mobile 390 × 844 |
-| --- | ---: | ---: |
-| DOM content loaded | 195 ms | 151 ms |
-| Load event | 195 ms | 153 ms |
-| Same-origin resources observed over the full scripted cabinet session | 135 | 185 |
-| Cumulative same-origin transfer bytes | 9.76 MB | 22.58 MB |
-| Image resources observed | 27 | 80 |
-| Long tasks observed | 4 | 4 |
-| Long-task total / maximum | 297 ms / 84 ms | 283 ms / 84 ms |
+| Diagnostic                                                            | Desktop 1440 × 960 | Mobile 390 × 844 |
+| --------------------------------------------------------------------- | -----------------: | ---------------: |
+| DOM content loaded                                                    |             195 ms |           151 ms |
+| Load event                                                            |             195 ms |           153 ms |
+| Same-origin resources observed over the full scripted cabinet session |                135 |              185 |
+| Cumulative same-origin transfer bytes                                 |            9.76 MB |         22.58 MB |
+| Image resources observed                                              |                 27 |               80 |
+| Long tasks observed                                                   |                  4 |                4 |
+| Long-task total / maximum                                             |     297 ms / 84 ms |   283 ms / 84 ms |
 
 The largest individual transfers include an archive PNG at about 898 KB, the machine image at about 691 KB, the ambient Opus loop at about 597 KB and several other archive images between roughly 0.5 and 0.6 MB. These are **whole scripted-session totals**, not the cost of a cold first paint and not measurements under production network throttling. The next performance slice should separate initial-viewport cost from lazy-loaded archive/session cost, audit responsive image delivery and caching, and preserve original documentary media as canonical sources.
