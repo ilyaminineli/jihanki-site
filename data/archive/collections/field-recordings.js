@@ -76,13 +76,13 @@ window.JIHANKI_ARCHIVE_GROUPS.fieldSound = [
     author: "eli",
     group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_birds_dialogue.opus",
-    description: "Birds and nearby dialogue recorded in Aokigahara. The dialogue is faint and difficult to hear. The level is considerably lower than the other recordings. A modest gain increase could be considered after checking peak level and headroom; no mastering change is implied.",
+    description: "Birds and nearby dialogue recorded in Aokigahara. The dialogue is faint and difficult to hear. The level is considerably lower than the other recordings. A modest gain increase could be considered after checking peak level and headroom; no master change is implied.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
       locations: ["Aokigahara"],
       listeningNotes:
-        "The dialogue is almost inaudible and the recording is considerably quieter than the others. A modest mastering gain increase could be considered after checking peak level and headroom.",
+        "The dialogue is almost inaudible and the recording is considerably quieter than the others. A modest master gain increase could be considered after checking peak level and headroom.",
       editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
     },
   },
@@ -111,13 +111,13 @@ window.JIHANKI_ARCHIVE_GROUPS.fieldSound = [
     author: "eli",
     group: "Field textures / Aokigahara",
     file: "media/sound/eli/textures/aoki_cricket.opus",
-    description: "Cricket recording from Aokigahara. The level is somewhat quiet. A modest gain increase could be considered after checking peak level and headroom; no mastering change is implied.",
+    description: "Cricket recording from Aokigahara. The level is somewhat quiet. A modest gain increase could be considered after checking peak level and headroom; no master change is implied.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",
       locations: ["Aokigahara"],
       listeningNotes:
-        "The level is somewhat quiet; a modest mastering gain increase could be considered after checking peak level and headroom.",
+        "The level is somewhat quiet; a modest master gain increase could be considered after checking peak level and headroom.",
       editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
     },
   },
@@ -199,7 +199,7 @@ window.JIHANKI_ARCHIVE_GROUPS.fieldSound = [
     group: "Field textures / Roadside",
     file: "media/sound/eli/textures/long_cricket.opus",
     description:
-      "A separate long-form cricket recording. The level is quiet. A modest gain increase could be considered after checking peak level and headroom; no mastering change is implied.",
+      "A separate long-form cricket recording. The level is quiet. A modest gain increase could be considered after checking peak level and headroom; no master change is implied.",
     metadata: {
       sourceSet: "eli-textures",
       role: "soundscape",

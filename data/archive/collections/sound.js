@@ -72,7 +72,7 @@ window.JIHANKI_ARCHIVE_GROUPS.sound = [
         "Shizuoka",
       ],
       listeningNotes:
-        "The recording is slightly quiet. A modest mastering gain increase could be considered after checking peak level and headroom.",
+        "The recording is slightly quiet. A modest master gain increase could be considered after checking peak level and headroom.",
     },
   },
   {

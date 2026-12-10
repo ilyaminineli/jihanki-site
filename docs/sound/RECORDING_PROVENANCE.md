@@ -58,7 +58,7 @@ The official commemorations took place on 6 August in Hiroshima and 9 August in 
 - **Melody (isolated):** The cleaned version of the same clock-tower melody.
 - **Nagahama Furusato Festival songs and story:** These remain grouped with the event on **15 August 2026**. Their event context is separate from the Lake Saiko Hanabi recordings.
 
-## Listening and mastering notes
+## Listening and master notes
 
 The source comments suggest reviewing a modest gain increase for:
 
@@ -67,7 +67,7 @@ The source comments suggest reviewing a modest gain increase for:
 - Long cricket.
 - Ame 2.
 
-These are listening recommendations, not completed mastering changes. Audition each file and check peak headroom before modifying the source media. The Long Japanese cricket level was considered good; no lift is requested.
+These are listening recommendations, not completed master changes. Audition each file and check peak headroom before modifying the source media. The Long Japanese cricket level was considered good; no lift is requested.
 
 ## Archive and game boundary
 

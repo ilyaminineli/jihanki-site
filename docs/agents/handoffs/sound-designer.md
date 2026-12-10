@@ -395,7 +395,7 @@ A new owner-supplied four-page commentary, _Комментарии к звуко
 - Rain/wind provenance was revised without overclaiming: Lake Saiko first hanabi is a possible rain source; wind location is unconfirmed. Ame 1/2 may be from the Fujisan Dragon Tower outing.
 - Bird 1 and Shika animal identifications remain uncertain. The Shika display spelling is retained.
 - The two Alarm files are versions of the Nagasaki remembrance siren. The speaker's exact recording date remains unconfirmed, even though official 2026 references confirm Hiroshima on 6 August / 08:15 and Nagasaki on 9 August / 11:02.
-- The speaker's proposed level lifts for birds-and-dialogue, Aokigahara cricket, long cricket and Ame 2 are recorded as mastering notes only. No audio media was re-encoded or gain-adjusted; audition and peak/headroom review remain necessary.
+- The speaker's proposed level lifts for birds-and-dialogue, Aokigahara cricket, long cricket and Ame 2 are recorded as master notes only. No audio media was re-encoded or gain-adjusted; audition and peak/headroom review remain necessary.
 
 **Boundary**
 
