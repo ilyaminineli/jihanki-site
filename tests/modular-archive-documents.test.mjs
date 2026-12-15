@@ -29,6 +29,13 @@ function createRuntime() {
     },
     console: { error: (...args) => errors.push(args.join(" ")) },
   });
+  for (const relativePath of ["js/shared/regex.js", "js/shared/text.js"]) {
+    vm.runInContext(
+      readFileSync(path.join(root, relativePath), "utf8"),
+      context,
+      { filename: relativePath },
+    );
+  }
   const source = readFileSync(
     path.join(root, "js/archive-documents.js"),
     "utf8",
