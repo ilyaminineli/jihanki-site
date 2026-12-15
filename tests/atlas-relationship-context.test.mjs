@@ -257,6 +257,12 @@ function loadArchiveContext() {
     ],
   };
   const context = vm.createContext({ window });
+  vm.runInContext(sharedRegexSource, context, {
+    filename: "js/shared/regex.js",
+  });
+  vm.runInContext(sharedTextSource, context, {
+    filename: "js/shared/text.js",
+  });
   vm.runInContext(relationshipsSource, context, {
     filename: "js/relationships.js",
   });
