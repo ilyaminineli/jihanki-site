@@ -1101,11 +1101,11 @@ function Ee(e) {
       );
   }
   if ("operate" === o.action && o.flagId) {
-    window.JIHANKI_AUDIO && window.JIHANKI_AUDIO.sfx("button");
-    const e = Boolean(V().flags?.[o.flagId]);
-    O = e
+    const acceptedFlagValue = Boolean(V().flags?.[o.flagId]);
+    O = acceptedFlagValue
       ? o.onText || o.response || "RELAY OPERATED."
       : o.offText || o.response || "RELAY RETURNED TO IDLE.";
+    window.JIHANKI_AUDIO?.sfx?.("button");
   } else O = i.result?.response || o.response || "MACHINE RESPONSE RECORDED.";
   const s = V().machineDisplay?.sceneId,
     r = s !== n.sceneId;
