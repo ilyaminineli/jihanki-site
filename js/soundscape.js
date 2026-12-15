@@ -1,23 +1,12 @@
 !(function () {
   "use strict";
-  const e = /\.(mp3|wav|ogg|m4a|aac|flac|opus)$/i,
+  const e = window.JIHANKI_REGEX.audioFilePath,
     t = "jihanki.acoustic-field.traces.v1",
     a = "__all__",
     s = "__unlocated__",
     n = new WeakMap(),
     r = new WeakSet(),
-    o = (e) =>
-      String(e ?? "").replace(
-        /[&<>"']/g,
-        (e) =>
-          ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;",
-          })[e],
-      );
+    o = window.JIHANKI_SHARED.escapeHTML;
   function i() {
     return (
       window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() ||
