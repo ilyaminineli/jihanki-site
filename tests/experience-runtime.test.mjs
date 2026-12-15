@@ -7,10 +7,11 @@ const profileSource = await readFile(
   new URL("../data/experience/profiles.js", import.meta.url),
   "utf8",
 );
-const runtimeSource = await readFile(
-  new URL("../js/experience-runtime.js", import.meta.url),
-  "utf8",
-);
+const [runtimeSource, sharedRegexSource, sharedTextSource] = await Promise.all([
+  readFile(new URL("../js/experience-runtime.js", import.meta.url), "utf8"),
+  readFile(new URL("../js/shared/regex.js", import.meta.url), "utf8"),
+  readFile(new URL("../js/shared/text.js", import.meta.url), "utf8"),
+]);
 
 function fixture({
   hasRelationships = true,
@@ -109,6 +110,8 @@ function fixture({
     },
   };
   const context = vm.createContext({ window, console });
+  vm.runInContext(sharedRegexSource, context, { filename: "js/shared/regex.js" });
+  vm.runInContext(sharedTextSource, context, { filename: "js/shared/text.js" });
   vm.runInContext(profileSource, context, { filename: "profiles.js" });
   vm.runInContext(runtimeSource, context, {
     filename: "experience-runtime.js",
