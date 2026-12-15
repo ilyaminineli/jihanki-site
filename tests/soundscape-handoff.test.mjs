@@ -209,12 +209,12 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
   );
   assert.match(
     engineSource,
-    /commit\("object-collected",\s*\{\s*objectId\s*\}/,
+    /N\(\s*"object-collected",\s*\{\s*objectId:\s*e\s*\}/,
     "the Systems engine must emit object-collected with its objectId detail",
   );
   assert.match(
     engineSource,
-    /commit\("machine-operated",\s*\{\s*hotspotId:\s*hotspot\.id\s*\}/,
+    /N\(\s*"machine-operated",\s*\{\s*hotspotId:\s*s\.id\s*\}/,
     "the Systems engine must emit machine-operated with its hotspotId detail",
   );
 });
@@ -251,7 +251,7 @@ test("Sound Lab owns a flush full-viewport artifact surface on desktop and mobil
       /#artifact:has\(\.sound-installation\)\s+\.artifact-window\s*\{([^}]*)\}/g,
     ),
   ].map((match) => match[1]);
-  const mobileRuleIndex = css.lastIndexOf("@media (max-width: 760px)");
+  const mobileRuleIndex = Math.max(css.lastIndexOf("@media (width<=760px)"), css.lastIndexOf("@media (max-width: 760px)"));
   assert.ok(
     overlayRules.length,
     "Sound Lab must define a dedicated artifact overlay",
@@ -482,11 +482,11 @@ test("cabinet host emits exactly one button cue only for accepted flagged operat
     new URL("../js/game/cabinet-host.mjs", import.meta.url),
     "utf8",
   );
-  const start = hostSource.indexOf("function performHotspot(spotId) {");
-  const end = hostSource.indexOf("\nfunction openGamePanel(", start);
+  const start = hostSource.indexOf("function Ee(e) {");
+  const end = hostSource.indexOf("\nfunction ge(", start);
   assert.ok(
     start >= 0 && end > start,
-    "the active cabinet host must retain the production performHotspot() boundary",
+    "the active cabinet host must retain its production hotspot-action handler",
   );
   const productionFunction = hostSource.slice(start, end).trim();
 
