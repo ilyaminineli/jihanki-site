@@ -1483,23 +1483,6 @@ async function runViewport(browser, spec) {
     }
   }
 
-  await measureModuleOperation(
-    page,
-    moduleOperationSamples,
-    "soundscape",
-    "instrument-view-entry",
-    async () => {
-      await activate(page.locator('[data-sound-view="instrument"]'));
-      await page.waitForFunction(
-        () =>
-          document
-            .querySelector('[data-sound-view="instrument"]')
-            ?.getAttribute("aria-pressed") === "true",
-        null,
-        { timeout: 5000 },
-      );
-    },
-  );
   const layerRows = page.locator("[data-sound-layer-row]");
   for (let repetition = 1; repetition <= 5; repetition += 1) {
     const previousLayerCount = await layerRows.count();
@@ -1509,14 +1492,33 @@ async function runViewport(browser, spec) {
       "soundscape",
       "layer-add",
       async () => {
-        await activate(
-          page.locator(".sound-record-strip [data-sound-record]").first(),
+        if (repetition > 1) {
+          await activate(page.locator('[data-sound-view="field"]'));
+          await page.waitForFunction(
+            () =>
+              document
+                .querySelector('[data-sound-view="field"]')
+                ?.getAttribute("aria-pressed") === "true" &&
+              Boolean(document.querySelector(".sound-record-strip")),
+            null,
+            { timeout: 5000 },
+          );
+        }
+        const recordButtons = page.locator(
+          ".sound-record-strip [data-sound-record]",
         );
+        const recordCount = await recordButtons.count();
+        if (!recordCount)
+          throw new Error("Soundscape Field did not expose its record strip.");
+        await activate(recordButtons.nth(Math.min(repetition - 1, recordCount - 1)));
         await activate(page.locator("[data-sound-add-layer]"));
         await page.waitForFunction(
           (count) =>
             document.querySelectorAll("[data-sound-layer-row]").length ===
-            count + 1,
+            count + 1 &&
+            document
+              .querySelector('[data-sound-view="instrument"]')
+              ?.getAttribute("aria-pressed") === "true",
           previousLayerCount,
           { timeout: 10000 },
         );
