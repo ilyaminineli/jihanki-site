@@ -1676,12 +1676,29 @@ async function runViewport(browser, spec) {
       page,
       spec.name + "-soundscape-layer-add",
       async () => {
-        await activate(
-          page.locator(".sound-record-strip [data-sound-record]").first(),
+        await activate(page.locator('[data-sound-view="field"]'));
+        await page.waitForFunction(
+          () =>
+            document
+              .querySelector('[data-sound-view="field"]')
+              ?.getAttribute("aria-pressed") === "true" &&
+            Boolean(document.querySelector(".sound-record-strip")),
+          null,
+          { timeout: 5000 },
         );
+        const recordButtons = page.locator(
+          ".sound-record-strip [data-sound-record]",
+        );
+        if (!(await recordButtons.count()))
+          throw new Error("Soundscape Field did not expose its record strip for trace capture.");
+        await activate(recordButtons.first());
         await activate(page.locator("[data-sound-add-layer]"));
         await page.waitForFunction(
-          () => document.querySelectorAll("[data-sound-layer-row]").length >= 2,
+          () =>
+            document.querySelectorAll("[data-sound-layer-row]").length >= 2 &&
+            document
+              .querySelector('[data-sound-view="instrument"]')
+              ?.getAttribute("aria-pressed") === "true",
           null,
           { timeout: 10000 },
         );
