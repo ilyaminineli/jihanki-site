@@ -35,6 +35,7 @@ let A = null,
 const w = Object.freeze([".crt-game", ".crt-game-main"]),
   M = new Map();
 let U = null;
+const K = window.JIHANKI_SHARED.escapeHTML;
 const k = Object.freeze({
     aperture:
       '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v13h-15zM8 8.5h8v7H8zM11 5.5v-2M13 18.5v2"/></svg>',
@@ -72,15 +73,6 @@ const k = Object.freeze({
   B = new MutationObserver(() => {
     (l?.classList.contains("open") ? Te() : (v = null), q(), Y());
   });
-function K(e) {
-  return String(null == e ? "" : e).replace(
-    /[&<>"']/g,
-    (e) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        e
-      ],
-  );
-}
 function x() {
   const e = r?.querySelector(".crt-game-notice"),
     t = e?.querySelectorAll?.(".crt-game-notice-copy") || [];
