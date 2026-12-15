@@ -336,6 +336,8 @@ This is browser-test instrumentation, not a production media change: canonical i
 
 Profile js/machine.js, js/game/cabinet-host.mjs and js/soundscape.js on desktop and mobile through the existing Playwright journey. Capture repeated operation p50/p95/max, source-owner callback cost, document-wide Long Tasks, frame intervals, DOM/memory/media observations and representative Chromium traces. Use evidence to sequence extraction; do not split modules by line count. See [Runtime Profiling — M44](../RUNTIME_PROFILING_M44.md) and [M44 Refactoring and Deconsolidation Plan](../implementation/M44_DECONSOLIDATION_PLAN.md).
 
+**M44 first browser baseline — 16 December 2026:** desktop/mobile Chromium QA passed and uploaded 106 artifacts. Nine-sample Atlas view-switch p95 was 120.8 ms desktop / 131.4 ms mobile. Five-sample cabinet scene transitions stayed below 52 ms p95; panel close/return reached 63.2 / 80.2 ms. Soundscape view switching p95 was 34.0 / 51.3 ms, while initial field/filter/layer-add remain single-sample observations requiring repeat. Full data and limits: [M44 First Desktop/Mobile Profiling Results](../implementation/M44_PROFILE_RESULTS_2026-12-16.md). The broader regression suite remains at 250 passed / 45 failed.
+
 ## 5. Execution order and hold points
 
 **Current execution priority — owner direction, 9 December 2026:** prioritise **M14 → M15 → M16** as the primary mechanics delivery track. Run **M11 → M12 → M13** in parallel as the archive-trust, event/place-model and catalogue-authoring track. M17 visitor acceptance remains a mandatory cross-cutting gate before expansion or release.

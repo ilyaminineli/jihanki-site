@@ -15,3 +15,8 @@ Each complete run writes module-performance-desktop.json, module-performance-mob
 Repeated p95 above 50 ms is a trace-investigation trigger. Main-thread Long Tasks above 50 ms during core interactions must be correlated with a Chromium trace. User-visible p95 above 100 ms is a candidate UX issue. Repeated growth in DOM nodes, listeners, observers, active media or heap is a lifecycle investigation. Do not extract modules based on line count.
 
 See implementation/M44_DECONSOLIDATION_PLAN.md for staged extraction order and legacy ESM retirement gates.
+
+
+## First measured run
+
+The first successful desktop/mobile baseline is recorded in [M44 First Desktop/Mobile Profiling Results](implementation/M44_PROFILE_RESULTS_2026-12-16.md). The strongest repeated timing candidate is machine-owned Atlas view switching; Soundscape initial render/location/layer-add still need more samples before choosing an extraction boundary.

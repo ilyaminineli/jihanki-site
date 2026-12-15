@@ -41,3 +41,8 @@ Every change stays on game-design, identifies state ownership before moving code
 | Legacy ESM duplicate | import graph and migration/fixture contract | Separate retirement gate |
 
 Only refactor for a stable responsibility or measured user impact. Do not invent a performance bottleneck to justify architectural cleanup.
+
+
+## First profile decision
+
+The first desktop/mobile measurements are recorded in [M44 First Desktop/Mobile Profiling Results](../implementation/M44_PROFILE_RESULTS_2026-12-16.md). Prioritise tracing the machine Atlas render/view pipeline (nine samples per viewport), then investigate cabinet panel return and observer lifecycle; repeat source-rich Soundscape field/filter/layer-add measurements before selecting its extraction seam. These priorities are investigations, not confirmed CPU bottlenecks.
