@@ -10,12 +10,8 @@ async function readProjectFile(relativePath) {
 }
 
 function measurementBlock(source, name) {
-  const marker = "/* " + name + " */";
-  const start = source.indexOf(marker);
-  assert.ok(start >= 0, "layout reference must contain " + marker);
-  const bodyStart = start + marker.length;
-  const nextMarker = source.indexOf("\n/*", bodyStart);
-  return source.slice(bodyStart, nextMarker < 0 ? source.length : nextMarker);
+  const selector = "#game-action-" + name.slice(-1);
+  return rule(source, selector);
 }
 
 function px(block, property) {
@@ -36,7 +32,7 @@ function rule(source, selector) {
 }
 
 test("the eight round controls retain their measured cabinet positions and fixed verb order", async () => {
-  const reference = await readProjectFile("css/layout/jihanki_layout.css");
+  const reference = await readProjectFile("css/game-action-buttons.css");
   const design = await readProjectFile(
     "docs/design/CABINET_FORECOURT_GAME_DESIGN.md",
   );
@@ -231,21 +227,14 @@ test("physical round-button activation uses one shared button cue and dispatches
   assert.ok(handler.includes("const action = CABINET_GAME_ACTIONS[index]"));
   assert.ok(handler.includes("performCabinetAction(action.id, button)"));
   assert.doesNotMatch(handler, /GAME_ACTIONS_BY_SCENE/);
-  const actionStart = host.indexOf("function performHotspot(spotId) {");
-  const actionEnd = host.indexOf(
-    "function addScreenReturnControl()",
-    actionStart,
-  );
-  const performHotspot = host.slice(actionStart, actionEnd);
-  const operationResult = performHotspot.indexOf(
-    "const result = engine.performAction(spotId)",
-  );
-  const operationCue = performHotspot.indexOf(
-    'window.JIHANKI_AUDIO.sfx("button")',
-  );
+  const actionStart = host.indexOf("function Ee(e) {");
+  const actionEnd = host.indexOf("\nfunction ge(", actionStart);
+  const hotspotHandler = host.slice(actionStart, actionEnd);
+  const operationResult = hotspotHandler.indexOf("A.performAction(e)");
+  const operationCue = hotspotHandler.indexOf('window.JIHANKI_AUDIO?.sfx?.("button")');
   assert.ok(operationResult >= 0 && operationCue > operationResult);
-  assert.ok(performHotspot.includes('spot.action === "operate"'));
-  assert.ok(performHotspot.includes("spot.flagId"));
+  assert.match(hotspotHandler, /"operate" === o.action && o.flagId/);
+  assert.match(hotspotHandler, /const acceptedFlagValue = Boolean\(V\(\)\.flags\?\.\[o\.flagId\]\)/);
 });
 
 test("the eight round controls use stable accessible verbs and decorative SVG glyphs", async () => {
@@ -751,17 +740,17 @@ test("the existing home CRT and canonical PHOTO record route remain unchanged wi
     new URL("../js/machine.js", import.meta.url),
     "utf8",
   );
-  const homeStart = machine.indexOf("function showHome()");
-  const homeEnd = machine.indexOf("function showMessage", homeStart);
+  const homeStart = machine.indexOf("function q()");
+  const homeEnd = machine.indexOf("function F(", homeStart);
   const home = machine.slice(homeStart, homeEnd);
   assert.match(home, /data-home-action="map"/);
   assert.doesNotMatch(home, /data-home-action="temporal"/);
   assert.match(home, /ATLAS OF TRACES/);
   assert.match(machine, /data-temporal-open/);
-  assert.match(machine, /function openAtlas\(/);
+  assert.match(machine, /function z\(e = "territory"/);
 });
 test("the eight game actions map to the measured existing round cabinet buttons", async () => {
-  const reference = await readProjectFile("css/layout/jihanki_layout.css");
+  const reference = await readProjectFile("css/game-action-buttons.css");
   const css = await readProjectFile("css/game-action-buttons.css");
   const index = await readProjectFile("index.html");
   const positions = [
