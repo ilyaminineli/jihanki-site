@@ -957,7 +957,7 @@
           "audio" === n ||
           "music" === n ||
           "sound" === n ||
-          /^(mp3|wav|ogg|m4a|aac|flac|opus)$/.test(r)
+          window.JIHANKI_REGEX.audioExtension.test(r)
         ) {
           const t = window.JIHANKI_MEDIA_RECORD?.render(e) || "";
           return t
