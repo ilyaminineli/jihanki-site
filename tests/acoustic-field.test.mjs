@@ -102,7 +102,7 @@ test("the Instrument exposes reverse as a per-layer operation and preserves it i
     "utf8",
   );
   assert.match(source, /data-sound-layer-reverse/);
-  assert.match(source, /reversed:\s*layer\.reversed/);
+  assert.match(source, /reversed:\s*e\.reversed/);
 });
 
 test("the shared audio layer builds and caches a reversed source without changing the archive file", async () => {
