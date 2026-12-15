@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
-const source = await readFile(
-  new URL("../js/atlas.js", import.meta.url),
-  "utf8",
-);
+const [source, sharedRegexSource, sharedTextSource] = await Promise.all([
+  readFile(new URL("../js/atlas.js", import.meta.url), "utf8"),
+  readFile(new URL("../js/shared/regex.js", import.meta.url), "utf8"),
+  readFile(new URL("../js/shared/text.js", import.meta.url), "utf8"),
+]);
 
 function fixture() {
   const records = [
@@ -200,6 +201,8 @@ function fixture() {
 function loadAtlas() {
   const data = fixture();
   const context = vm.createContext({ window: data.window });
+  vm.runInContext(sharedRegexSource, context, { filename: "js/shared/regex.js" });
+  vm.runInContext(sharedTextSource, context, { filename: "js/shared/text.js" });
   vm.runInContext(source, context, { filename: "js/atlas.js" });
   return { ...data, atlas: data.window.JIHANKI_ATLAS };
 }
