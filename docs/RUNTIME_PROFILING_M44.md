@@ -20,3 +20,14 @@ See implementation/M44_DECONSOLIDATION_PLAN.md for staged extraction order and l
 ## First measured run
 
 The first successful desktop/mobile baseline is recorded in [M44 First Desktop/Mobile Profiling Results](implementation/M44_PROFILE_RESULTS_2026-12-16.md). The strongest repeated timing candidate is machine-owned Atlas view switching; Soundscape initial render/location/layer-add still need more samples before choosing an extraction boundary.
+
+
+## Second profiling pass
+
+The next run measures `JIHANKI_ATLAS.render()`, `JIHANKI_ATLAS.currentViewMarkup()` and `JIHANKI_TEMPORAL.render()` independently across all four Atlas views, with one warm-up and five measured calls per API/view. This is synchronous `performance.now()` duration, separate from Playwright wall time.
+
+Soundscape initial Field render, location filter/reset, layer-add and playback-start are each repeated five times per viewport. The first four layer-add cycles remove their layer so that the fifth leaves one active layer for playback validation. Dedicated Atlas render-cycle and Soundscape layer-add Chromium traces are captured.
+
+The trace configuration excludes `disabled-by-default-v8.cpu_profiler`: the first trace inspection found that enabling it adds `CpuProfiler::StartProfiling` events that themselves consume tens of milliseconds. The next trace focuses on regular timeline, V8 event and Blink user-timing streams without that startup cost.
+
+Callback attribution is by **registration owner**. Its measured duration includes synchronous downstream work invoked by that callback; it is not exclusive CPU attribution. Direct API timings separate Atlas/Temporal rendering from machine navigation orchestration.

@@ -191,7 +191,6 @@ async function captureChromiumPerformanceTrace(page, label, action) {
         "v8",
         "blink.user_timing",
         "disabled-by-default-devtools.timeline",
-        "disabled-by-default-v8.cpu_profiler",
       ].join(","),
       transferMode: "ReturnAsStream",
     });
@@ -416,6 +415,7 @@ async function runViewport(browser, spec) {
   const page = await context.newPage();
   const performanceCheckpoints = [];
   const moduleOperationSamples = [];
+  const renderApiSamples = [];
   const moduleTraceCaptures = [];
   let soundPlaybackAudit = { attempted: false, started: false, error: "Sound Lab profiling not reached." };
   const activate = async (locator) => {
@@ -463,7 +463,7 @@ async function runViewport(browser, spec) {
   await context.addInitScript(() => {
     // QA-only attribution for the three refactoring owners. This wrapper is
     // installed before application scripts and is absent from public sessions.
-    const profileOwners = ["machine", "cabinet-host", "soundscape"];
+    const profileOwners = ["machine", "cabinet-host", "soundscape", "atlas", "temporal"]
     const profile = {
       schemaVersion: 1,
       registrations: Object.fromEntries(
@@ -478,6 +478,8 @@ async function runViewport(browser, spec) {
       const value = String(stack || "");
       if (value.includes("cabinet-host.mjs")) return "cabinet-host";
       if (value.includes("soundscape.js")) return "soundscape";
+      if (value.includes("atlas.js")) return "atlas";
+      if (value.includes("temporal.js")) return "temporal";
       if (value.includes("machine.js")) return "machine";
       return null;
     };
@@ -1319,10 +1321,37 @@ async function runViewport(browser, spec) {
       });
     },
   );
+  for (let repetition = 2; repetition <= 5; repetition += 1) {
+    await activate(page.locator("#artifact-close"));
+    await page.waitForFunction(
+      () => !document.getElementById("artifact")?.classList.contains("open"),
+      null,
+      { timeout: 5000 },
+    );
+    await measureModuleOperation(
+      page,
+      moduleOperationSamples,
+      "soundscape",
+      "field-initial-render",
+      async () => {
+        await activate(page.locator("#sound"));
+        await page.waitForFunction(
+          () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "sound",
+          null,
+          { timeout: 5000 },
+        );
+        await page.locator(".sound-field-layout").waitFor({
+          state: "visible",
+          timeout: 10000,
+        });
+      },
+      { repetition },
+    );
+  }
   performanceCheckpoints.push(
     await capturePerformanceCheckpoint(
       page,
-      "soundscape:field-initial-render",
+      "soundscape:field-initial-render-five-cycles",
       "soundscape",
     ),
   );
@@ -1403,69 +1432,91 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
 
-  const locationFilter = page.locator(
+  const allPlacesFilter = page.locator(
+    '.sound-place-entry[data-sound-place="__all__"]',
+  );
+  const initialPlaceFilter = page.locator(
     '.sound-place-entry:not([data-sound-place="__all__"])',
   ).first();
-  if (await locationFilter.count()) {
-    const placeId = await locationFilter.getAttribute("data-sound-place");
-    await measureModuleOperation(
-      page,
-      moduleOperationSamples,
-      "soundscape",
-      "location-filter",
-      async () => {
-        await activate(locationFilter);
-        await page.waitForFunction(
-          (id) =>
-            document.querySelector(
-              '.sound-place-entry[data-sound-place="' + id + '"]',
-            )?.getAttribute("aria-pressed") === "true",
-          placeId,
-          { timeout: 5000 },
-        );
-      },
-      { hasPlaceFilter: true },
+  if (await initialPlaceFilter.count()) {
+    const placeId = await initialPlaceFilter.getAttribute("data-sound-place");
+    const placeFilter = page.locator(
+      '.sound-place-entry[data-sound-place="' + placeId + '"]',
     );
-    await measureModuleOperation(
-      page,
-      moduleOperationSamples,
-      "soundscape",
-      "location-filter-reset",
-      async () => {
-        await activate(page.locator('.sound-place-entry[data-sound-place="__all__"]'));
-        await page.waitForFunction(
-          () =>
-            document.querySelector(
-              '.sound-place-entry[data-sound-place="__all__"]',
-            )?.getAttribute("aria-pressed") === "true",
-          null,
-          { timeout: 5000 },
-        );
-      },
-    );
+    for (let repetition = 1; repetition <= 5; repetition += 1) {
+      await measureModuleOperation(
+        page,
+        moduleOperationSamples,
+        "soundscape",
+        "location-filter",
+        async () => {
+          await activate(placeFilter);
+          await page.waitForFunction(
+            (id) =>
+              document.querySelector(
+                '.sound-place-entry[data-sound-place="' + id + '"]',
+              )?.getAttribute("aria-pressed") === "true",
+            placeId,
+            { timeout: 5000 },
+          );
+        },
+        { hasPlaceFilter: true, repetition },
+      );
+      await measureModuleOperation(
+        page,
+        moduleOperationSamples,
+        "soundscape",
+        "location-filter-reset",
+        async () => {
+          await activate(allPlacesFilter);
+          await page.waitForFunction(
+            () =>
+              document.querySelector(
+                '.sound-place-entry[data-sound-place="__all__"]',
+              )?.getAttribute("aria-pressed") === "true",
+            null,
+            { timeout: 5000 },
+          );
+        },
+        { repetition },
+      );
+    }
   }
-  const firstFieldRecord = page
-    .locator(".sound-record-strip [data-sound-record]")
-    .first();
-  await measureModuleOperation(
-    page,
-    moduleOperationSamples,
-    "soundscape",
-    "layer-add",
-    async () => {
-      await activate(firstFieldRecord);
-      await activate(page.locator("[data-sound-add-layer]"));
-      await page.locator("[data-sound-layer-row]").waitFor({
-        state: "visible",
-        timeout: 10000,
-      });
-    },
-  );
-  await page.locator("[data-sound-layer-row]").waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
 
+  const layerRows = page.locator("[data-sound-layer-row]");
+  for (let repetition = 1; repetition <= 5; repetition += 1) {
+    const previousLayerCount = await layerRows.count();
+    await measureModuleOperation(
+      page,
+      moduleOperationSamples,
+      "soundscape",
+      "layer-add",
+      async () => {
+        await activate(
+          page.locator(".sound-record-strip [data-sound-record]").first(),
+        );
+        await activate(page.locator("[data-sound-add-layer]"));
+        await page.waitForFunction(
+          (count) =>
+            document.querySelectorAll("[data-sound-layer-row]").length ===
+            count + 1,
+          previousLayerCount,
+          { timeout: 10000 },
+        );
+      },
+      { repetition, previousLayerCount },
+    );
+    if (repetition < 5) {
+      await activate(page.locator(".sound-layer-remove").last());
+      await page.waitForFunction(
+        (count) =>
+          document.querySelectorAll("[data-sound-layer-row]").length === count,
+        previousLayerCount,
+        { timeout: 5000 },
+      );
+    }
+  }
+  await layerRows.waitFor({ state: "visible", timeout: 10000 });
   const instrumentAudit = await page.evaluate(() => {
     const visible = (element) => {
       const rect = element.getBoundingClientRect();
@@ -1517,10 +1568,19 @@ async function runViewport(browser, spec) {
   });
 
   await page.evaluate(() => window.JIHANKI_AUDIO?.toggleMute?.(false));
-  const layerPlayButton = page.locator("[data-sound-layer-play]").first();
-  soundPlaybackAudit = { attempted: false, started: false, error: null };
-  if (await layerPlayButton.count()) {
-    soundPlaybackAudit.attempted = true;
+  soundPlaybackAudit = {
+    attempted: true,
+    started: false,
+    attempts: [],
+    startedCount: 0,
+    error: null,
+  };
+  for (let repetition = 1; repetition <= 5; repetition += 1) {
+    const layerPlayButton = page.locator("[data-sound-layer-play]").first();
+    if (!(await layerPlayButton.count())) {
+      soundPlaybackAudit.error = "No Soundscape layer playback control was rendered.";
+      break;
+    }
     await measureModuleOperation(
       page,
       moduleOperationSamples,
@@ -1543,8 +1603,9 @@ async function runViewport(browser, spec) {
           { timeout: 5000 },
         );
       },
+      { repetition },
     );
-    soundPlaybackAudit.started = await page.evaluate(() => {
+    const started = await page.evaluate(() => {
       const bank = document.querySelector("[data-sound-audio-bank]");
       return Boolean(
         bank &&
@@ -1553,10 +1614,11 @@ async function runViewport(browser, spec) {
           ),
       );
     });
-    soundPlaybackAudit.error = soundPlaybackAudit.started
-      ? null
-      : "The layer play control did not leave an audio element playing.";
-    if (soundPlaybackAudit.started) {
+    soundPlaybackAudit.attempts.push({ repetition, started });
+    if (started) soundPlaybackAudit.startedCount += 1;
+    soundPlaybackAudit.started = soundPlaybackAudit.started || started;
+
+    if (repetition === 5 && started) {
       await measureModuleOperation(
         page,
         moduleOperationSamples,
@@ -1571,9 +1633,42 @@ async function runViewport(browser, spec) {
         ).length,
         longTaskCount: window.__jihankiPerformanceTasks?.length || 0,
       }));
-      await activate(page.locator("[data-sound-layer-play]").first());
+    }
+
+    const stopButton = page.locator("[data-sound-layer-play]").first();
+    if (await stopButton.getAttribute("aria-pressed") === "true") {
+      await activate(stopButton);
+      await page.waitForFunction(
+        () =>
+          document
+            .querySelector("[data-sound-layer-play]")
+            ?.getAttribute("aria-pressed") !== "true",
+        null,
+        { timeout: 5000 },
+      );
     }
   }
+  if (soundPlaybackAudit.startedCount !== 5) {
+    soundPlaybackAudit.error =
+      "Playback did not start in every repeat; inspect attempts and browser media state.";
+  }
+  moduleTraceCaptures.push(
+    await captureChromiumPerformanceTrace(
+      page,
+      spec.name + "-soundscape-layer-add",
+      async () => {
+        await activate(
+          page.locator(".sound-record-strip [data-sound-record]").first(),
+        );
+        await activate(page.locator("[data-sound-add-layer]"));
+        await page.waitForFunction(
+          () => document.querySelectorAll("[data-sound-layer-row]").length >= 2,
+          null,
+          { timeout: 10000 },
+        );
+      },
+    ),
+  );
   const soundViewSequence = ["trace", "instrument", "trace", "instrument", "trace"];
   for (let index = 0; index < soundViewSequence.length; index += 1) {
     const view = soundViewSequence[index];
@@ -5371,6 +5466,73 @@ async function runViewport(browser, spec) {
   performanceCheckpoints.push(
     await capturePerformanceCheckpoint(page, "atlas-chronicle-initial-mount"),
   );
+  const directRenderApiSamples = await page.evaluate(() => {
+    const atlas = window.JIHANKI_ATLAS;
+    const temporal = window.JIHANKI_TEMPORAL;
+    if (
+      typeof atlas?.render !== "function" ||
+      typeof atlas?.currentViewMarkup !== "function" ||
+      typeof atlas?.normalizeState !== "function" ||
+      typeof temporal?.render !== "function"
+    ) {
+      throw new Error("Atlas/Temporal render APIs are not available for profiling.");
+    }
+    const samples = [];
+    const measure = (owner, operation, view, invoke) => {
+      invoke(); // warm-up, excluded from samples
+      for (let repetition = 1; repetition <= 5; repetition += 1) {
+        const startedAt = performance.now();
+        invoke();
+        samples.push({
+          owner,
+          operation,
+          view,
+          repetition,
+          durationMs: Math.round((performance.now() - startedAt) * 100) / 100,
+        });
+      }
+    };
+    for (const view of atlas.views().map((item) => item.id)) {
+      const state = atlas.normalizeState(view, {});
+      measure("atlas", "render", view, () => atlas.render(view, state));
+      measure(
+        "atlas",
+        "current-view-markup",
+        view,
+        () => atlas.currentViewMarkup(view, state),
+      );
+    }
+    measure("temporal", "render", "chronicle", () => temporal.render());
+    return samples;
+  });
+  renderApiSamples.push(...directRenderApiSamples);
+
+  moduleTraceCaptures.push(
+    await captureChromiumPerformanceTrace(
+      page,
+      spec.name + "-atlas-render-cycle",
+      async () => {
+        for (const view of [
+          "territory",
+          "chronicle",
+          "constellations",
+          "trajectories",
+          "chronicle",
+        ]) {
+          await activate(page.locator('#artifact [data-atlas-view="' + view + '"]'));
+          await page.waitForFunction(
+            (expected) =>
+              document
+                .querySelector("#artifact .atlas-shell")
+                ?.getAttribute("data-atlas-current-view") === expected,
+            view,
+            { timeout: 10000 },
+          );
+        }
+      },
+    ),
+  );
+
   const chronologyAudit = await page.evaluate(() => {
     const root = document.querySelector("#artifact .temporal-archive");
     const records = [...(root?.querySelectorAll(".temporal-record") || [])];
@@ -6203,6 +6365,13 @@ async function runViewport(browser, spec) {
   );
   const moduleOperationSummary =
     summarizeModuleOperationSamples(moduleOperationSamples);
+  const renderApiSummary = summarizeModuleOperationSamples(
+    renderApiSamples.map((sample) => ({
+      owner: sample.owner,
+      operation: sample.operation + "/" + sample.view,
+      wallDurationMs: sample.durationMs,
+    })),
+  );
   const modulePerformanceProfile = {
     schemaVersion: 1,
     viewport: {
@@ -6220,7 +6389,7 @@ async function runViewport(browser, spec) {
     },
     methodology: {
       eventAndMutationObserverAttribution:
-        "Synchronous callback duration attributed by source-file stack at registration.",
+        "Owner is the source file registering the callback; duration is inclusive and may include downstream modules.",
       wallTime:
         "Measured from before the user action through the visible-state wait; includes automation/browser wait and is not CPU-only.",
       longTasks:
@@ -6234,6 +6403,8 @@ async function runViewport(browser, spec) {
     },
     operationSummary: moduleOperationSummary,
     operationSamples: moduleOperationSamples,
+    renderApiSummary,
+    renderApiSamples,
     callbackProfile: moduleProfileCallbacks,
     traceCaptures: moduleTraceCaptures,
     soundPlaybackAudit,
@@ -6531,6 +6702,29 @@ if (desktopViewport && mobileViewport) {
 }
 const desktopModuleProfile = desktopViewport?.modulePerformanceProfile || null;
 const mobileModuleProfile = mobileViewport?.modulePerformanceProfile || null;
+const renderApiKeys = new Set([
+  ...(desktopModuleProfile?.renderApiSummary || []).map(
+    (item) => item.owner + "|" + item.operation,
+  ),
+  ...(mobileModuleProfile?.renderApiSummary || []).map(
+    (item) => item.owner + "|" + item.operation,
+  ),
+]);
+const renderApiComparisons = [...renderApiKeys].sort().map((key) => {
+  const [owner, operation] = key.split("|");
+  return {
+    owner,
+    operation,
+    desktop:
+      desktopModuleProfile?.renderApiSummary?.find(
+        (item) => item.owner === owner && item.operation === operation,
+      ) || null,
+    mobile:
+      mobileModuleProfile?.renderApiSummary?.find(
+        (item) => item.owner === owner && item.operation === operation,
+      ) || null,
+  };
+});
 const comparisonKeys = new Set([
   ...(desktopModuleProfile?.operationSummary || []).map(
     (item) => item.owner + "|" + item.operation,
@@ -6559,6 +6753,7 @@ report.modulePerformance = {
   interpretation:
     "Desktop and mobile distributions are kept separate. Wall time includes the awaited UI-state condition; callback profiles are synchronous JavaScript attribution; Long Tasks remain document-wide.",
   operationComparisons,
+  renderApiComparisons,
   callbackOwners: {
     desktop: desktopModuleProfile?.callbackProfile?.callbacks || [],
     mobile: mobileModuleProfile?.callbackProfile?.callbacks || [],
@@ -6590,7 +6785,29 @@ const profileMarkdown = [
     );
   }),
   "",
-  "Callback attribution records synchronous event-listener, timer and MutationObserver callback cost by owner. Long Tasks are document-wide and are not assigned to a module without evidence. Frame intervals are sampled during measured operations. Memory values are Chromium-only observations.",
+  "",
+  "## Direct Atlas and Temporal render API timings",
+  "",
+  "| API | Desktop p50 / p95 (ms) | Mobile p50 / p95 (ms) | Samples desktop / mobile |",
+  "|---|---:|---:|---:|",
+  ...renderApiComparisons.map((item) => {
+    const format = (summary) =>
+      summary
+        ? [summary.wallTime.p50Ms, summary.wallTime.p95Ms]
+            .map((value) => value === null ? "n/a" : value.toFixed(2))
+            .join(" / ")
+        : "n/a";
+    return (
+      "| " + item.owner + "." + item.operation + " | " +
+      format(item.desktop) + " | " + format(item.mobile) + " | " +
+      (item.desktop?.wallTime.sampleCount ?? 0) + " / " +
+      (item.mobile?.wallTime.sampleCount ?? 0) + " |"
+    );
+  }),
+  "",
+  "Direct API calls use synchronous performance.now() after one warm-up per API/view; they are separate from Playwright wall time. Atlas.render includes its current-view markup internally; current-view-markup and Temporal.render are also timed independently.",
+  "",
+  "Callback attribution uses the source file registering each callback. Duration is inclusive of downstream calls; a machine-registered delegated callback may include Atlas/Temporal render work. Long Tasks remain document-wide.",
   "",
   "Raw per-viewport measurements: `module-performance-desktop.json` and `module-performance-mobile.json`.",
   "Representative Chromium traces are included as `trace-*.json` files.",
