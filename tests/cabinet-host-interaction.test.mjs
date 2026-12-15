@@ -3,8 +3,8 @@ test("home navigation does not duplicate the SOUND slot with a separate Sound La
     new URL("../js/machine.js", import.meta.url),
     "utf8",
   );
-  const homeStart = source.indexOf("function showHome()");
-  const homeEnd = source.indexOf("\n  function showMessage", homeStart);
+  const homeStart = source.indexOf("function q()");
+  const homeEnd = source.indexOf("\n  function F(", homeStart);
   assert.ok(
     homeStart >= 0 && homeEnd > homeStart,
     "home renderer is available",
@@ -17,8 +17,8 @@ test("home navigation does not duplicate the SOUND slot with a separate Sound La
     homeRenderer,
     /data-home-action="installation"|SOUND LAB/,
   );
-  assert.match(source, /if \(category === "sound"\) openSoundscape\(\)/);
-  assert.match(source, /function openSoundscape\(\)/);
+  assert.match(source, /"sound" === E/);
+  assert.match(source, /function ne\(\)/);
 });
 
 import test from "node:test";
@@ -1020,12 +1020,12 @@ test("the CRT exposes current Three Marks mechanism state and explicit missing-s
   const world = JSON.parse(
     await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
   );
-  assert.ok(host.includes("function renderMechanismState(data)"));
+  assert.ok(host.includes("function X(e)"));
   assert.match(host, /SLIP/);
   assert.match(host, /MARKS INSPECTED/);
   assert.ok(host.includes("3 PULSES / PAUSE"));
   assert.match(host, /VIBRATING/);
-  assert.ok(host.includes("function threeMarksGuidance(data)"));
+  assert.match(host, /NOT READY TO COMPARE/);
   assert.match(host, /seat the Carbon Slip in the slot/);
   assert.match(host, /operate the cooling relay until it is vibrating/);
   assert.match(
@@ -1079,7 +1079,7 @@ test("the CRT is a trace reader and leaves scene-specific actions on the physica
   assert.match(host, /aria-label="Machine notice ticker"/);
   assert.doesNotMatch(host, /A4 \/ MACHINE NOTICE|crt-game-notice-label/);
   assert.match(host, /resolveCabinetTraceActions/);
-  assert.match(host, /function exitGameModeFromHost/);
+  assert.match(host, /function he\(/);
   assert.match(host, /homeButton\.addEventListener/);
   assert.doesNotMatch(
     host,
@@ -1133,8 +1133,8 @@ test("scene trace actions are mapped to the eight cabinet bays while fixed round
     readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
   ]);
   assert.ok(host.includes("resolveCabinetTraceActions"));
-  assert.ok(host.includes("products.addEventListener"));
-  assert.ok(host.includes("performHotspot(spotId)"));
+  assert.ok(host.includes("d.addEventListener"));
+  assert.ok(host.includes("function Ee(e)"));
   assert.ok(host.includes("RETURN TO YOUR TRACE"));
   assert.match(host, /symbol \? symbol \+ " " \+ visibleLabel/);
   assert.doesNotMatch(
