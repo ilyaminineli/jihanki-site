@@ -1,11 +1,5 @@
 !(function () {
-  const t = (t) =>
-    String(t ?? "")
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;")
-      .replaceAll("'", "&#039;");
+  const t = window.JIHANKI_SHARED.escapeHTML;
   function e(t, e) {
     const n = String(t || "").trim();
     if (/^(javascript|data):/i.test(n)) return "#";
@@ -33,10 +27,10 @@
             '" loading="lazy" decoding="async"><span class="artifact-media-status" role="status" aria-live="polite"></span></span>',
         ),
       )),
-      (l = l.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (n, l, s) => {
+      (l = l.replace(window.JIHANKI_REGEX.markdown.inlineLink, (n, l, s) => {
         const r = e(s, a),
           c = s.split("?")[0].split(".").pop().toLowerCase();
-        return /^(mp3|wav|ogg|m4a|aac|flac|opus)$/.test(c)
+        return window.JIHANKI_REGEX.audioExtension.test(c)
           ? o(
               '<div class="markdown-audio"><div class="markdown-audio-label">' +
                 l +
@@ -52,13 +46,13 @@
                 "</a>",
             );
       })),
-      (l = l.replace(/`([^`]+)`/g, (e, n) => o("<code>" + t(n) + "</code>"))),
+      (l = l.replace(window.JIHANKI_REGEX.markdown.inlineCode, (e, n) => o("<code>" + t(n) + "</code>"))),
       (l = l
-        .replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>")
-        .replace(/__([^_\n]+?)__/g, "<strong>$1</strong>")),
+        .replace(window.JIHANKI_REGEX.markdown.strongAsterisk, "<strong>$1</strong>")
+        .replace(window.JIHANKI_REGEX.markdown.strongUnderscore, "<strong>$1</strong>")),
       (l = l
-        .replace(/\*([^*\n]+?)\*/g, "<em>$1</em>")
-        .replace(/_([^_\n]+?)_/g, "<em>$1</em>")),
+        .replace(window.JIHANKI_REGEX.markdown.emphasisAsterisk, "<em>$1</em>")
+        .replace(window.JIHANKI_REGEX.markdown.emphasisUnderscore, "<em>$1</em>")),
       l.replace(/@@JH(\d+)@@/g, (t, e) => s[Number(e)])
     );
   }
