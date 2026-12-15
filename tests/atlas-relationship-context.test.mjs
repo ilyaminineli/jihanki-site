@@ -12,6 +12,14 @@ const atlasSource = await readFile(
   new URL("../js/atlas.js", import.meta.url),
   "utf8",
 );
+const sharedRegexSource = await readFile(
+  new URL("../js/shared/regex.js", import.meta.url),
+  "utf8",
+);
+const sharedTextSource = await readFile(
+  new URL("../js/shared/text.js", import.meta.url),
+  "utf8",
+);
 
 function loadArchiveContext() {
   const records = [
