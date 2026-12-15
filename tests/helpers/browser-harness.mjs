@@ -38,10 +38,27 @@ export function createBrowserHarness({
   globals = {},
 } = {}) {
   const context = vm.createContext({ ...globals, window, localStorage });
+  let sharedUtilitiesPromise = null;
+  async function ensureSharedUtilities() {
+    if (!sharedUtilitiesPromise) {
+      sharedUtilitiesPromise = (async () => {
+        for (const relativePath of ["js/shared/regex.js", "js/shared/text.js"]) {
+          const sharedSource = await readFile(
+            new URL("../../" + relativePath, import.meta.url),
+            "utf8",
+          );
+          vm.runInContext(sharedSource, context, { filename: relativePath });
+        }
+      })();
+    }
+    await sharedUtilitiesPromise;
+  }
+
   return {
     window,
     localStorage,
     async load(relativePath) {
+      await ensureSharedUtilities();
       const source = await readFile(
         new URL("../../" + relativePath, import.meta.url),
         "utf8",
