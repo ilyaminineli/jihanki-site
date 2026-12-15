@@ -3,14 +3,17 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
-const source = await readFile(
-  new URL("../js/temporal.js", import.meta.url),
-  "utf8",
-);
+const [source, sharedRegexSource, sharedTextSource] = await Promise.all([
+  readFile(new URL("../js/temporal.js", import.meta.url), "utf8"),
+  readFile(new URL("../js/shared/regex.js", import.meta.url), "utf8"),
+  readFile(new URL("../js/shared/text.js", import.meta.url), "utf8"),
+]);
 
 function loadTemporal(records) {
   const window = { JIHANKI_ARCHIVE: records };
   const context = vm.createContext({ window });
+  vm.runInContext(sharedRegexSource, context, { filename: "js/shared/regex.js" });
+  vm.runInContext(sharedTextSource, context, { filename: "js/shared/text.js" });
   vm.runInContext(source, context, { filename: "js/temporal.js" });
   return window.JIHANKI_TEMPORAL;
 }
