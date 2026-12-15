@@ -419,7 +419,18 @@ test("the active cabinet host exposes visitor impressions through the physical b
       this.sequences.push(names.slice());
     },
   };
+  const sharedWindow = {};
+  const sharedContext = vm.createContext({ window: sharedWindow });
+  for (const path of ["js/shared/regex.js", "js/shared/text.js"]) {
+    vm.runInContext(
+      await readFile(new URL("../" + path, import.meta.url), "utf8"),
+      sharedContext,
+      { filename: path },
+    );
+  }
   const window = {
+    JIHANKI_REGEX: sharedWindow.JIHANKI_REGEX,
+    JIHANKI_SHARED: sharedWindow.JIHANKI_SHARED,
     JIHANKI_GAME_ENGINE: hostEngineApi,
     JIHANKI_MACHINE: machine,
     JIHANKI_ARCHIVE: [
