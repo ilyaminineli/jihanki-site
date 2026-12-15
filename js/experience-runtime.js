@@ -85,18 +85,7 @@
       "returnContext",
       "view",
     ]),
-    s = (e) =>
-      String(e ?? "").replace(
-        /[&<>"']/g,
-        (e) =>
-          ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;",
-          })[e],
-      );
+    s = e.JIHANKI_SHARED.escapeHTML;
   function c(r = e.JIHANKI_EXPERIENCE_PROFILES) {
     return r && Array.isArray(r.profiles) ? r.profiles : [];
   }
