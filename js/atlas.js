@@ -28,13 +28,7 @@
         description: "Explore authored journeys and ordered visit sequences.",
       },
     ]),
-    a = (t) =>
-      String(t ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
+    a = window.JIHANKI_SHARED.escapeHTML;
   function s() {
     return (
       window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() || window.JIHANKI_ARCHIVE || []
