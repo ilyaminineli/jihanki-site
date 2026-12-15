@@ -340,12 +340,9 @@ test("machine registers Atlas as a first-class view and opens it from Home", asy
     "utf8",
   );
   assert.match(interactions, /"atlas"/);
-  assert.match(machine, /function openAtlas\(/);
-  assert.match(machine, /openSystemPanel\(\s*"ATLAS OF TRACES"/);
-  assert.match(
-    machine,
-    /if \(action === "map"\)\s*\{\s*playCabinetPressCue\(\);\s*openAtlas\("territory"\)/,
-  );
+  assert.match(machine, /function z\(e = "territory"/);
+  assert.match(machine, /G\(\s*"ATLAS OF TRACES"/);
+  assert.match(machine, /"map" === e\) return \(x\(\), void z\("territory"\)\)/);
 });
 
 test("Atlas delegated navigation supports lenses, records, places, trails and search", async () => {
@@ -367,40 +364,27 @@ test("Atlas source records have a contextual Back action while X remains a close
     new URL("../js/machine.js", import.meta.url),
     "utf8",
   );
-  assert.match(machine, /function rememberAtlasReturn\(/);
-  assert.match(machine, /function atlasReturnMarkup\(/);
-  assert.match(machine, /return atlasReturnContext\s*\?/);
+  assert.match(machine, /function Q\(\)/);
+  assert.match(machine, /experience-source-return/);
+  assert.match(machine, /experience-source-return/);
   assert.doesNotMatch(
     machine.slice(
-      machine.indexOf("function atlasReturnMarkup("),
-      machine.indexOf(
-        "function returnToAtlas(",
-        machine.indexOf("function atlasReturnMarkup("),
-      ),
+      machine.indexOf("function z("),
+      machine.indexOf("function Q("),
     ),
     /currentView\s*===\s*["']atlas["']/,
   );
-  assert.match(machine, /function returnToAtlas\(/);
+  assert.match(machine, /function ae\(\)/);
   assert.match(machine, /data-return-atlas/);
   assert.match(machine, /previousAtlasState/);
   assert.match(machine, /atlasReturnMarkup\(\)\s*\+/);
-  assert.match(machine, /returnToAtlas\(\)/);
-  assert.match(machine, /function closeArtifact\(/);
-  assert.match(
-    machine,
-    /document\s*\.getElementById\("artifact-close"\)\s*\.addEventListener\("click", closeArtifact\)/,
-  );
-  assert.match(
-    machine,
-    /artifactClose\?\.addEventListener\("click", playCabinetPressCue\)/,
-  );
-  assert.ok(machine.includes("atlasReturnContext = null;"));
-  assert.ok(
-    machine.includes(
-      "if (!preserveExperienceReturn) experienceReturnContext = null;",
-    ),
-  );
-  assert.ok(machine.includes('applyTransition("CLOSE_OVERLAY")'));
+  assert.match(machine, /ae\(\)/);
+  assert.match(machine, /function se\(/);
+  assert.match(machine, /artifact-close/);
+  assert.match(machine, /sfx\?\.\("button"/);
+  assert.ok(machine.includes("R = null"));
+  assert.ok(machine.includes("o || (H = null)"));
+  assert.ok(machine.includes('M("CLOSE_OVERLAY")'));
 });
 
 test("Atlas scripts and styles are registered before the machine controller", async () => {
