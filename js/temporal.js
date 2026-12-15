@@ -14,20 +14,8 @@
       "November",
       "December",
     ],
-    t = /\.(?:jpe?g|png|webp|gif|svg)$/i;
-  function r(e) {
-    return String(null == e ? "" : e).replace(
-      /[&<>"']/g,
-      (e) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;",
-        })[e],
-    );
-  }
+    t = /\.(?:jpe?g|png|webp|gif|svg)$/i,
+    r = window.JIHANKI_SHARED.escapeHTML;
   function a(e) {
     const r = String(
       e?.image || (t.test(String(e?.file || "")) ? e.file : "") || "",
