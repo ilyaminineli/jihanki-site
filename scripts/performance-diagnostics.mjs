@@ -28,6 +28,86 @@ function sortStrings(values) {
 }
 
 /**
+ * Summarise elapsed-time samples using nearest-rank percentiles. Accepts
+ * numbers or objects with a durationMs property; invalid samples are ignored.
+ */
+export function summarizeDurationSamples(samples = []) {
+  const values = samples
+    .map((sample) =>
+      typeof sample === "number" ? sample : Number(sample?.durationMs),
+    )
+    .filter((value) => Number.isFinite(value) && value >= 0)
+    .sort((a, b) => a - b);
+  const percentile = (fraction) =>
+    values.length
+      ? values[Math.max(0, Math.ceil(values.length * fraction) - 1)]
+      : null;
+  return {
+    sampleCount: values.length,
+    minMs: values.length ? values[0] : null,
+    p50Ms: percentile(0.5),
+    p95Ms: percentile(0.95),
+    maxMs: values.length ? values[values.length - 1] : null,
+  };
+}
+
+/**
+ * Group measured browser operations without mixing owners or operation names.
+ * Wall time includes the awaited UI-state condition; callback deltas are a
+ * separate synchronous JavaScript attribution signal.
+ */
+export function summarizeModuleOperationSamples(samples = []) {
+  const groups = new Map();
+  for (const sample of samples) {
+    const owner = String(sample?.owner || "unknown");
+    const operation = String(sample?.operation || "unnamed");
+    const key = owner + "|" + operation;
+    const group = groups.get(key) || {
+      owner,
+      operation,
+      wallDurations: [],
+      longTaskCount: 0,
+      longTaskDurationMs: 0,
+      callbackInvocationCount: 0,
+      callbackDurationMs: 0,
+      frameIntervals: [],
+      lateFrameCount: 0,
+    };
+    if (Number.isFinite(Number(sample?.wallDurationMs))) {
+      group.wallDurations.push(Number(sample.wallDurationMs));
+    }
+    group.longTaskCount += Number(sample?.longTaskDelta?.count || 0);
+    group.longTaskDurationMs += Number(sample?.longTaskDelta?.durationMs || 0);
+    for (const metric of Object.values(sample?.callbackDelta || {})) {
+      group.callbackInvocationCount += Number(metric?.count || 0);
+      group.callbackDurationMs += Number(metric?.totalMs || 0);
+    }
+    for (const interval of sample?.frameSample?.intervalsMs || []) {
+      if (Number.isFinite(Number(interval))) group.frameIntervals.push(Number(interval));
+    }
+    group.lateFrameCount += Number(sample?.frameSample?.lateFrameCount || 0);
+    groups.set(key, group);
+  }
+  return [...groups.values()]
+    .map((group) => ({
+      owner: group.owner,
+      operation: group.operation,
+      wallTime: summarizeDurationSamples(group.wallDurations),
+      longTaskCount: group.longTaskCount,
+      longTaskDurationMs: Math.round(group.longTaskDurationMs * 100) / 100,
+      callbackInvocationCount: group.callbackInvocationCount,
+      callbackDurationMs: Math.round(group.callbackDurationMs * 100) / 100,
+      frameInterval: summarizeDurationSamples(group.frameIntervals),
+      lateFrameCount: group.lateFrameCount,
+    }))
+    .sort(
+      (a, b) =>
+        a.owner.localeCompare(b.owner) ||
+        a.operation.localeCompare(b.operation),
+    );
+}
+
+/**
  * Aggregate exact resource URLs while retaining the page checkpoint and
  * document-reload boundaries that produced each Resource Timing entry.
  *

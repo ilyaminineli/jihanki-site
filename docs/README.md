@@ -42,7 +42,6 @@ This directory is organised by the purpose of each document. **Keep the document
 
 ## Implementation and verification
 
-- [Runtime Profiling — M44](RUNTIME_PROFILING_M44.md) — browser measurement plan for the machine controller, integrated cabinet host, and acoustic-field runtime; profiling gate before further module extraction.
 - [Runtime and Visitor Experience Map](implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md) — canonical current map of production boot, visitor routes, state owners, return semantics and runtime divergence.
 - [Machine Integration Contract](project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md) — binding cabinet-host and physical-control rules.
 - [Front-End Ownership Map](implementation/FRONTEND_OWNERSHIP_MAP.md) — CSS/JavaScript responsibilities, service-worker ownership and staged controller extraction.
