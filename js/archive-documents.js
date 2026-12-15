@@ -1,12 +1,6 @@
 !(function () {
   "use strict";
-  const e = (e) =>
-      String(e ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;"),
+  const e = window.JIHANKI_SHARED.escapeHTML,
     t = new Map(),
     n = new Map(),
     r = new Map(),
@@ -29,7 +23,7 @@
         const t = "@@JHDOC" + r.length + "@@";
         return (r.push(e), t);
       };
-    n = n.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (t, n, r) =>
+    n = n.replace(window.JIHANKI_REGEX.markdown.inlineLink, (t, n, r) =>
       a(
         '<a class="markdown-link" href="' +
           e(o(r)) +
@@ -38,16 +32,15 @@
           "</a>",
       ),
     );
-    const i = String.fromCharCode(96),
-      s = new RegExp(i + "([^" + i + "]+)" + i, "g");
+    const s = window.JIHANKI_REGEX.markdown.inlineCode;
     return (
       (n = n.replace(s, (e, t) => a("<code>" + t + "</code>"))),
       (n = n
-        .replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>")
-        .replace(/__([^_\n]+?)__/g, "<strong>$1</strong>")),
+        .replace(window.JIHANKI_REGEX.markdown.strongAsterisk, "<strong>$1</strong>")
+        .replace(window.JIHANKI_REGEX.markdown.strongUnderscore, "<strong>$1</strong>")),
       (n = n
-        .replace(/\*([^*\n]+?)\*/g, "<em>$1</em>")
-        .replace(/_([^_\n]+?)_/g, "<em>$1</em>")),
+        .replace(window.JIHANKI_REGEX.markdown.emphasisAsterisk, "<em>$1</em>")
+        .replace(window.JIHANKI_REGEX.markdown.emphasisUnderscore, "<em>$1</em>")),
       (n = n.replace(/\n/g, "<br>")),
       n.replace(/@@JHDOC(\d+)@@/g, (e, t) => r[Number(t)])
     );
