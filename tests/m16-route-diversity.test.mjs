@@ -12,6 +12,10 @@ async function loadArchiveRoutes() {
   };
   const context = vm.createContext({ window });
 
+  for (const path of ["js/shared/regex.js", "js/shared/text.js"]) {
+    vm.runInContext(await read(path), context, { filename: path });
+  }
+
   for (const path of [
     "data/archive/collections/photos.js",
     "data/archive/collections/notes.js",
