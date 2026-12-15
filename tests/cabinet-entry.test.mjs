@@ -38,12 +38,12 @@ test("the canonical cabinet host creates its engine through the exported factory
   );
   assert.match(
     engineSource,
-    /root\.JIHANKI_GAME_ENGINE\s*=\s*Object\.freeze\(\{\s*API_VERSION:\s*1,\s*create,\s*validateDefinition,/s,
+    /e\.JIHANKI_GAME_ENGINE\s*=\s*Object\.freeze\(\{\s*API_VERSION:\s*1,\s*create:\s*function,\s*validateDefinition:/s,
     "the public engine global must expose API_VERSION 1 and create()",
   );
   assert.match(
     hostSource,
-    /engine\s*=\s*window\.JIHANKI_GAME_ENGINE\.create\(\{\s*world,\s*objects:\s*world\.objects,\s*quests:\s*world\.quests,/s,
+    /A\s*=\s*window\.JIHANKI_GAME_ENGINE\.create\(\{\s*world:\s*T,\s*objects:\s*T\.objects,\s*quests:\s*T\.quests,/s,
     "the active CRT host must instantiate its world through the public factory",
   );
 });
