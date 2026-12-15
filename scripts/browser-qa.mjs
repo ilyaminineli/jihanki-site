@@ -1483,6 +1483,23 @@ async function runViewport(browser, spec) {
     }
   }
 
+  await measureModuleOperation(
+    page,
+    moduleOperationSamples,
+    "soundscape",
+    "instrument-view-entry",
+    async () => {
+      await activate(page.locator('[data-sound-view="instrument"]'));
+      await page.waitForFunction(
+        () =>
+          document
+            .querySelector('[data-sound-view="instrument"]')
+            ?.getAttribute("aria-pressed") === "true",
+        null,
+        { timeout: 5000 },
+      );
+    },
+  );
   const layerRows = page.locator("[data-sound-layer-row]");
   for (let repetition = 1; repetition <= 5; repetition += 1) {
     const previousLayerCount = await layerRows.count();
