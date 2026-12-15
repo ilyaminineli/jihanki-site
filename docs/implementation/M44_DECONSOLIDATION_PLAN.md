@@ -10,7 +10,7 @@ Reduce accidental coupling across the three runtime owners without replacing the
 
 ## Machine controller — js/machine.js
 
-Extract one boundary at a time in the existing ownership order: (1) shared artifact-window lifecycle and focus/return management; (2) archive presentation and navigation; (3) transaction/dispense coordination; (4) maintenance orchestration; (5) thin public JIHANKI_MACHINE façade. Preserve public APIs, event ordering, focus, audio suppression, pending-transaction arbitration and physical-control ownership. Do not move game engine or game-save state into the machine controller.
+Extract one boundary at a time in the existing ownership order: (1) shared artifact-window lifecycle and focus/return management; (2) machine-owned navigation orchestration and return context; (3) transaction/dispense coordination; (4) maintenance orchestration; (5) thin public JIHANKI_MACHINE façade. Do not absorb existing renderers into the controller: Atlas markup is owned by js/atlas.js and its Chronicle lens delegates to js/temporal.js. Preserve public APIs, event ordering, focus, audio suppression, pending-transaction arbitration and physical-control ownership. Do not move game engine or game-save state into the machine controller.
 
 ## Cabinet host — js/game/cabinet-host.mjs
 
@@ -33,7 +33,7 @@ Every change stays on game-design, identifies state ownership before moving code
 | Candidate | Evidence required | Decision |
 |---|---|---|
 | Machine artifact lifecycle | open/close p50/p95, focus/return correctness, repeated-cycle lifecycle growth | Pending measurements |
-| Machine archive navigation | category/search/Atlas/Chronicle distributions and slow trace attribution | Pending measurements |
+| Machine navigation + Atlas/Temporal renderer boundary | separate machine navigation duration from js/atlas.js render/currentViewMarkup and js/temporal.js render duration | Next profiling refinement |
 | Cabinet host observers | callback count and total/p95/max duration, refresh work, retained lifecycle | Pending measurements |
 | Cabinet host render/action projection | scene/panel duration and DOM/frame deltas | Pending measurements |
 | Soundscape read model/field renderer | initial render, location filter and relationship render distributions | Pending measurements |
@@ -45,4 +45,4 @@ Only refactor for a stable responsibility or measured user impact. Do not invent
 
 ## First profile decision
 
-The first desktop/mobile measurements are recorded in [M44 First Desktop/Mobile Profiling Results](../implementation/M44_PROFILE_RESULTS_2026-12-16.md). Prioritise tracing the machine Atlas render/view pipeline (nine samples per viewport), then investigate cabinet panel return and observer lifecycle; repeat source-rich Soundscape field/filter/layer-add measurements before selecting its extraction seam. These priorities are investigations, not confirmed CPU bottlenecks.
+The first desktop/mobile measurements are recorded in [M44 First Desktop/Mobile Profiling Results](../implementation/M44_PROFILE_RESULTS_2026-12-16.md). Prioritise tracing the machine → Atlas/Temporal navigation/render boundary (nine interaction samples per viewport), then investigate cabinet panel return and observer lifecycle; repeat source-rich Soundscape field/filter/layer-add measurements before selecting its extraction seam. These priorities are investigations, not confirmed CPU bottlenecks.

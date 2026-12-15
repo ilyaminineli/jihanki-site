@@ -39,9 +39,9 @@ All timings are milliseconds. Each cell is **p50 / p95**.
 
 ## First evidence-based interpretation
 
-### 1. Machine — Atlas view switching is the clearest repeated hotspot
+### 1. Atlas navigation — highest repeated interaction timing, renderer ownership still to be attributed
 
-The nine-sample distributions are the strongest current signal: p95 is 120.8 ms on desktop and 131.4 ms on mobile. Archive record opening is lower (47.2 / 63.1 ms p95). The next investigation is the Atlas render/view pipeline: identify repeated archive/relationship/geography projections, DOM replacement, and forced style/layout in the Chromium traces. Do not split the machine coordinator yet; first attribute this cost to render work versus state derivation and the Playwright visible-state wait.
+The nine-sample distributions are the strongest current signal: p95 is 120.8 ms on desktop and 131.4 ms on mobile. Archive record opening is lower (47.2 / 63.1 ms p95). Important ownership correction: machine.js initiates Atlas navigation and calls JIHANKI_ATLAS.render(), but the four-lens markup renderer is already owned by js/atlas.js; its Chronicle lens delegates to js/temporal.js. Therefore this 131 ms interaction is not evidence that machine.js itself is the CPU bottleneck. The next profiling refinement must separately time the Atlas and Temporal render APIs and correlate them with the Chromium trace. Preserve the current machine coordinator → Atlas renderer boundary; do not move the Atlas renderer into machine.js or split machine.js based on this aggregate number.
 
 ### 2. Cabinet host — scene transitions are comparatively stable; panel return is the stronger secondary candidate
 
@@ -53,7 +53,7 @@ View switching has five samples (34.0 / 51.3 ms p95). Initial field render, loca
 
 ## M44 extraction order — updated by evidence
 
-1. **Machine: Atlas render/view seam first for profiling and design**, because it has the highest repeated wall-time distribution. Keep state and navigation ownership intact while separating measurable render/projection work from state derivation.
+1. **Atlas navigation/render boundary first for deeper profiling**, because it has the highest repeated wall-time distribution. Keep machine-owned navigation/return orchestration in machine.js and the existing renderer in js/atlas.js (with Chronicle delegated to js/temporal.js). Attribute actual render API duration before choosing an extraction.
 2. **Cabinet host: inspect panel return and observer callback totals next.** Keep the scene/action bank and exact return/focus semantics integrated; do not split the host into a second app.
 3. **Soundscape: repeat/trace Field render, location filter and layer-add before choosing its first extraction.** Candidate read-model/render separation remains plausible, but the data does not yet justify choosing one over the other.
 4. **Legacy ESM retirement remains a separate compatibility gate.** No legacy engine or renderer file should be deleted before the import graph and legacy-save migration dependencies are established.
@@ -69,4 +69,4 @@ No production module extraction has been made as a result of this first measurem
 
 ## Next measurement refinement
 
-The next browser-profiling pass should increase to at least five samples for Soundscape initial render, location filter/reset, layer-add and playback-start, include an explicit multi-layer state if safely achievable, and add repeated machine Atlas open/close cycles. Preserve Long Task, callback-owner, frame, DOM, heap and active-media captures. Compare trace event breakdown before proposing CPU, render, caching or lifecycle optimisations.
+The next browser-profiling pass should add direct synchronous timing around JIHANKI_ATLAS.render/currentViewMarkup and JIHANKI_TEMPORAL.render so machine navigation latency can be separated from the already-modular renderers. Increase to at least five samples for Soundscape initial render, location filter/reset, layer-add and playback-start, include an explicit multi-layer state if safely achievable, and add repeated Atlas open/close cycles. Preserve Long Task, callback-owner, frame, DOM, heap and active-media captures. Compare trace event breakdown before proposing CPU, render, caching or lifecycle optimisations.
