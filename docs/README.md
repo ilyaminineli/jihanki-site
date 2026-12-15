@@ -42,6 +42,8 @@ This directory is organised by the purpose of each document. **Keep the document
 
 ## Implementation and verification
 
+- [M44 Refactoring and Deconsolidation Plan](implementation/M44_DECONSOLIDATION_PLAN.md) — staged extraction and legacy ESM retirement gates.
+- [Runtime Profiling — M44](RUNTIME_PROFILING_M44.md) — browser profiling protocol and desktop/mobile measurements.
 - [Runtime and Visitor Experience Map](implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md) — canonical current map of production boot, visitor routes, state owners, return semantics and runtime divergence.
 - [Machine Integration Contract](project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md) — binding cabinet-host and physical-control rules.
 - [Front-End Ownership Map](implementation/FRONTEND_OWNERSHIP_MAP.md) — CSS/JavaScript responsibilities, service-worker ownership and staged controller extraction.

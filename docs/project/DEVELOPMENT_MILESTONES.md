@@ -332,6 +332,10 @@ This is browser-test instrumentation, not a production media change: canonical i
 - Accessibility, local privacy, source integrity and return behavior are verified.
 - Automated, browser, device, assistive-technology, human and owner acceptance are reported as separate evidence classes.
 
+## M44 — Runtime profiling and deconsolidation
+
+Profile js/machine.js, js/game/cabinet-host.mjs and js/soundscape.js on desktop and mobile through the existing Playwright journey. Capture repeated operation p50/p95/max, source-owner callback cost, document-wide Long Tasks, frame intervals, DOM/memory/media observations and representative Chromium traces. Use evidence to sequence extraction; do not split modules by line count. See [Runtime Profiling — M44](../RUNTIME_PROFILING_M44.md) and [M44 Refactoring and Deconsolidation Plan](../implementation/M44_DECONSOLIDATION_PLAN.md).
+
 ## 5. Execution order and hold points
 
 **Current execution priority — owner direction, 9 December 2026:** prioritise **M14 → M15 → M16** as the primary mechanics delivery track. Run **M11 → M12 → M13** in parallel as the archive-trust, event/place-model and catalogue-authoring track. M17 visitor acceptance remains a mandatory cross-cutting gate before expansion or release.

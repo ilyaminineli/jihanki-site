@@ -173,8 +173,13 @@ test("keeps module operation distributions isolated by owner and operation", () 
     wallTime: { sampleCount: 2, minMs: 20, p50Ms: 20, p95Ms: 40, maxMs: 40 },
     longTaskCount: 1,
     longTaskDurationMs: 54,
-    callbackInvocationCount: 3,
-    callbackDurationMs: 5,
+    callbackByOwner: {
+      machine: {
+        eventListener: { count: 3, totalMs: 5 },
+        mutationObserver: { count: 0, totalMs: 0 },
+        timer: { count: 0, totalMs: 0 },
+      },
+    },
     frameInterval: { sampleCount: 3, minMs: 16, p50Ms: 16, p95Ms: 17, maxMs: 17 },
     lateFrameCount: 0,
   });

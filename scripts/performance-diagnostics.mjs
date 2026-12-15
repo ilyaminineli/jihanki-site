@@ -68,8 +68,7 @@ export function summarizeModuleOperationSamples(samples = []) {
       wallDurations: [],
       longTaskCount: 0,
       longTaskDurationMs: 0,
-      callbackInvocationCount: 0,
-      callbackDurationMs: 0,
+      callbackByOwner: {},
       frameIntervals: [],
       lateFrameCount: 0,
     };
@@ -78,9 +77,18 @@ export function summarizeModuleOperationSamples(samples = []) {
     }
     group.longTaskCount += Number(sample?.longTaskDelta?.count || 0);
     group.longTaskDurationMs += Number(sample?.longTaskDelta?.durationMs || 0);
-    for (const metric of Object.values(sample?.callbackDelta || {})) {
-      group.callbackInvocationCount += Number(metric?.count || 0);
-      group.callbackDurationMs += Number(metric?.totalMs || 0);
+    for (const [callbackOwner, metrics] of Object.entries(sample?.callbackDelta || {})) {
+      const ownerTotals = (group.callbackByOwner[callbackOwner] ||= {
+        eventListener: { count: 0, totalMs: 0 },
+        mutationObserver: { count: 0, totalMs: 0 },
+        timer: { count: 0, totalMs: 0 },
+      });
+      for (const [kind, metric] of Object.entries(metrics || {})) {
+        const key = kind === "event-listener" ? "eventListener"
+          : kind === "mutation-observer" ? "mutationObserver" : "timer";
+        ownerTotals[key].count += Number(metric?.count || 0);
+        ownerTotals[key].totalMs += Number(metric?.totalMs || 0);
+      }
     }
     for (const interval of sample?.frameSample?.intervalsMs || []) {
       if (Number.isFinite(Number(interval))) group.frameIntervals.push(Number(interval));
@@ -95,8 +103,17 @@ export function summarizeModuleOperationSamples(samples = []) {
       wallTime: summarizeDurationSamples(group.wallDurations),
       longTaskCount: group.longTaskCount,
       longTaskDurationMs: Math.round(group.longTaskDurationMs * 100) / 100,
-      callbackInvocationCount: group.callbackInvocationCount,
-      callbackDurationMs: Math.round(group.callbackDurationMs * 100) / 100,
+      callbackByOwner: Object.fromEntries(
+        Object.entries(group.callbackByOwner).map(([owner, metrics]) => [
+          owner,
+          Object.fromEntries(
+            Object.entries(metrics).map(([kind, values]) => [
+              kind,
+              { count: values.count, totalMs: Math.round(values.totalMs * 100) / 100 },
+            ]),
+          ),
+        ]),
+      ),
       frameInterval: summarizeDurationSamples(group.frameIntervals),
       lateFrameCount: group.lateFrameCount,
     }))
