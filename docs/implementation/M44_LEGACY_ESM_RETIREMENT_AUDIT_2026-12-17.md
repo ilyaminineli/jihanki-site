@@ -48,7 +48,7 @@ Relevant source identities at the audited head:
 | `js/game-engine.js` | `aceb7fc0a2be977ce105d39448bb9363cea3d52c` | Active classic engine |
 | `js/game/cabinet-host.mjs` | `d0ff3e5cd2aa5c4206facad6cceda977dd57f08d` | Active integrated CRT host |
 | `js/game/action-map.mjs` | `754f57d68f799101f4b808437ca068c6709d23e4` | Active host dependency |
-| `sw-shell.js` | `<current generated shell at audited head>` | Includes only the active host/action-map modules from this ESM area |
+| `sw-shell.js` | `2ee06f9d2e50ddce3d33d6105a9acaa250747856` | Includes only the active host/action-map modules from this ESM area |
 
 ## 2. Legacy ESM application graph and remaining references
 
