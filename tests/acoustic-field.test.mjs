@@ -321,9 +321,11 @@ test("Sound Lab mobile stylesheet provides 44px targets and removes nested recor
     /min-height:\s*46px/,
     "instrument buttons retain comfortable touch targets",
   );
+  const fieldNodeRule = compact.match(/\.sound-field-node\{[^}]+\}/)?.[0] || "";
   assert.ok(
-    compact.includes(".sound-field-node{position:absolute") &&
-      compact.includes("width:44px;height:44px"),
+    fieldNodeRule.includes("position:absolute") &&
+      fieldNodeRule.includes("width:44px") &&
+      fieldNodeRule.includes("height:44px"),
     "relationship nodes retain 44px touch targets",
   );
 });
