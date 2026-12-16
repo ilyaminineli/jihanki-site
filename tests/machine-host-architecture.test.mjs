@@ -237,6 +237,53 @@ test("index.html loads the public game engine before the cabinet host adapter", 
   );
 });
 
+test("the legacy standalone ESM engine is absent from the production graph and offline shell", async () => {
+  const html = await readProjectFile("index.html");
+  const moduleGraph = await integratedGameModules();
+  const shellSource = await readProjectFile("sw-shell.js");
+  const shellMatch = shellSource.match(
+    /self\\.JIHANKI_SHELL\\s*=\\s*Object\\.freeze\\(([\\s\\S]*?)\\);/,
+  );
+  assert.ok(shellMatch, "the generated offline shell must expose its dependency list");
+  const shellUrls = JSON.parse(shellMatch[1]);
+  const legacyModules = [
+    "js/game/app.mjs",
+    "js/game/core.mjs",
+    "js/game/save.mjs",
+    "js/game/entry.mjs",
+  ];
+
+  for (const path of legacyModules) {
+    assert.equal(
+      html.includes(path),
+      false,
+      path + " must not be loaded by the canonical entry document",
+    );
+    assert.equal(
+      moduleGraph.includes("MODULE: " + path),
+      false,
+      path + " must not be reachable from the active ESM host graph",
+    );
+    assert.equal(
+      shellUrls.includes("./" + path),
+      false,
+      path + " must not be precached as a production shell dependency",
+    );
+  }
+
+  assert.ok(
+    html.includes("js/game/cabinet-host.mjs"),
+    "the integrated CRT host remains the production ESM entry",
+  );
+  assert.ok(
+    html.includes("js/game/action-map.mjs") ||
+      moduleGraph.includes("MODULE: js/game/action-map.mjs"),
+    "the shared action map remains part of the active host graph",
+  );
+  assert.ok(shellUrls.includes("./js/game/cabinet-host.mjs"));
+  assert.ok(shellUrls.includes("./js/game/action-map.mjs"));
+});
+
 test("the archive and machine runtime remain loaded by the canonical entry point", async () => {
   const html = await readProjectFile("index.html");
 
