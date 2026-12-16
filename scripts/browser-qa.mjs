@@ -2798,12 +2798,37 @@ async function runViewport(browser, spec) {
       callbackDelta[owner][kind] = {
         count: Math.max(0, Number(afterMetric.count || 0) - Number(beforeMetric.count || 0)),
         totalMs: Math.max(0, Number(afterMetric.totalMs || 0) - Number(beforeMetric.totalMs || 0)),
-        maxMs: Number(afterMetric.maxMs || 0),
       };
     }
   }
+  const focusRestored =
+    panelReturnBefore.focusedElement?.id === panelReturnAfter.focusedElement?.id &&
+    panelReturnBefore.focusedTraceSlot?.label === panelReturnAfter.focusedTraceSlot?.label &&
+    panelReturnBefore.focusedTraceSlot?.action === panelReturnAfter.focusedTraceSlot?.action;
+  const scrollRestored =
+    panelReturnBefore.windowScroll?.x === panelReturnAfter.windowScroll?.x &&
+    panelReturnBefore.windowScroll?.y === panelReturnAfter.windowScroll?.y &&
+    panelReturnBefore.screenScrollTop === panelReturnAfter.screenScrollTop;
+  const sceneRestored =
+    panelReturnBefore.sceneText === panelReturnAfter.sceneText &&
+    JSON.stringify(panelReturnBefore.traceSlots) === JSON.stringify(panelReturnAfter.traceSlots) &&
+    panelReturnBefore.actionBankHidden === panelReturnAfter.actionBankHidden;
+  const panelReturnPassed =
+    !panelReturnAfter.artifactOpen &&
+    !panelReturnAfter.actionBankHidden &&
+    panelReturnAfter.traceSlots.length === 8 &&
+    panelReturnAfter.traceSlots[0]?.action === "photo-two" &&
+    panelReturnAfter.traceSlots[0]?.label === "PHOTO-02" &&
+    panelReturnAfter.traceSlots[1]?.action === "forecourt-hum" &&
+    focusRestored &&
+    scrollRestored &&
+    sceneRestored;
   const panelReturnProbe = {
     viewport: spec.name,
+    passed: panelReturnPassed,
+    focusRestored,
+    scrollRestored,
+    sceneRestored,
     before: panelReturnBefore,
     after: panelReturnAfter,
     callbackDelta,
@@ -2811,18 +2836,11 @@ async function runViewport(browser, spec) {
   };
   report.cabinetHostPanelReturnProbe.push(panelReturnProbe);
   moduleTraceCaptures.push(panelReturnTrace);
-  if (
-    panelReturnAfter.artifactOpen ||
-    panelReturnAfter.actionBankHidden ||
-    panelReturnAfter.traceSlots.length !== 8 ||
-    panelReturnAfter.traceSlots[0]?.action !== "photo-two" ||
-    panelReturnAfter.traceSlots[0]?.label !== "PHOTO-02" ||
-    panelReturnAfter.traceSlots[1]?.action !== "forecourt-hum"
-  ) {
+  if (!panelReturnPassed) {
     fail(
       spec.name +
-        ": dedicated panel-return trace did not restore the canonical trace/action-bank state. " +
-        JSON.stringify(panelReturnAfter),
+        ": dedicated panel-return trace did not restore exact focus/scroll/scene/action-bank state. " +
+        JSON.stringify(panelReturnProbe),
     );
   }
 
