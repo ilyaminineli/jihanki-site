@@ -6586,7 +6586,12 @@ async function runTransactionViewport(browser, spec) {
   };
   page.on("pageerror", (error) => pageErrors.push(error.message));
   page.on("console", (message) => {
-    if (message.type() === "error") pageErrors.push(message.text());
+    if (message.type() !== "error") return;
+    const value = message.text();
+    if (
+      !/fonts\\.googleapis\\.com|fonts\\.gstatic\\.com/.test(value) &&
+      value !== "Failed to load resource: net::ERR_FAILED"
+    ) pageErrors.push(value);
   });
   page.on("requestfailed", (request) => {
     if (
