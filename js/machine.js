@@ -1691,19 +1691,27 @@
       },
       !0,
     ),
+    const navigationController = window.JIHANKI_MACHINE_NAVIGATION_CONTROLLER.create({
+      navigation,
+      captureAtlasReturn: Q,
+      resolveRecord: d,
+      openRecord: de,
+      renderAtlas: z,
+      notify: J,
+      getMachineView: () => h,
+      getArchiveRecords: () => window.JIHANKI_ARCHIVE || [],
+      returnMap: ae,
+      windowScroller: n,
+      contentScroller: a,
+      restoreMapSnapshot: (snapshot) => window.JIHANKI_MAP?.restore?.(a, snapshot),
+      signalAtlasReturn: (state) =>
+        window.JIHANKI_BOOT_STATUS?.signal("atlas", {
+          view: state.view,
+          returned: !0,
+        }),
+    });
     a.addEventListener("click", (e) => {
-      if (e.target.closest("[data-return-experience-record]"))
-        return void (function () {
-          const sourceReturn = navigation.getExperienceReturn();
-          if (!sourceReturn) return !1;
-          const e = d(sourceReturn.recordId);
-          e
-            ? Q() &&
-              (de(e),
-              J("RETURNED TO SOURCE RECORD: " + (e.title || e.id) + "."))
-            : (navigation.clearExperienceReturn(),
-              J("THE SOURCE RECORD IS NO LONGER AVAILABLE."));
-        })();
+      if (navigationController.handleClick(e.target)) return;
       const t = e.target.closest("[data-experience-action]");
       if (t) {
         const e = window.JIHANKI_EXPERIENCE?.execute?.(
@@ -1716,67 +1724,6 @@
             ? "OPENED SOURCE CONNECTIONS IN ATLAS."
             : e?.message || "THIS CONTEXTUAL ACTION IS NOT AVAILABLE.",
         );
-      }
-      if (e.target.closest("[data-return-atlas]")) {
-        const atlasReturn = navigation.consumeAtlasReturn();
-        if (!atlasReturn) return;
-        const { previousAtlasState, mapSnapshot, windowScrollTop, contentScrollTop } =
-          atlasReturn;
-        z(previousAtlasState.view, previousAtlasState);
-        if (n) n.scrollTop = windowScrollTop;
-        a.scrollTop = contentScrollTop;
-        if (previousAtlasState.view === "territory" && mapSnapshot) {
-          window.JIHANKI_MAP?.restore?.(a, mapSnapshot);
-        }
-        window.JIHANKI_BOOT_STATUS?.signal("atlas", {
-          view: previousAtlasState.view,
-          returned: !0,
-        });
-        J("BACK IN THE ATLAS. YOUR PREVIOUS VIEW HAS BEEN RESTORED.");
-        return;
-      }
-      const o = e.target.closest("[data-atlas-view]");
-      if (o) {
-        const e = navigation.getAtlasState();
-        return (
-          o.hasAttribute("data-atlas-clear-record") &&
-            ((e.recordId = null), (e.focusRecordId = null)),
-          o.hasAttribute("data-atlas-clear-place") && (e.place = null),
-          o.hasAttribute("data-atlas-clear-trail") && (e.trailId = null),
-          void z(o.dataset.atlasView, e)
-        );
-      }
-      const i = e.target.closest("[data-atlas-record]");
-      if (i) {
-        const e = i.dataset.atlasRecord;
-        return void z("constellations", {
-          ...navigation.getAtlasState(),
-          recordId: e,
-          focusRecordId: e,
-        });
-      }
-      const r = e.target.closest("[data-atlas-place]");
-      if (r) return void z("territory", { ...navigation.getAtlasState(), place: r.dataset.atlasPlace });
-      const s = e.target.closest("[data-atlas-trail]");
-      if (s)
-        return void z("trajectories", { ...navigation.getAtlasState(), trailId: s.dataset.atlasTrail });
-      const c = e.target.closest("[data-atlas-open-record]");
-      if (c) {
-        const e = d(c.dataset.atlasOpenRecord);
-        return void (e && (Q(), de(e)));
-      }
-      const l = e.target.closest("[data-open-atlas]");
-      if (l) return void z(l.dataset.openAtlas || "territory");
-      if (e.target.closest("[data-return-map]")) return void ae();
-      if (e.target.closest("[data-temporal-random]")) {
-        const e = window.JIHANKI_ARCHIVE || [],
-          t = e.length ? e[Math.floor(Math.random() * e.length)] : null;
-        return void (t && ("atlas" === h && Q(), de(t)));
-      }
-      const u = e.target.closest("[data-temporal-open]");
-      if (u) {
-        const e = d(u.dataset.temporalOpen);
-        return void (e && ("atlas" === h && Q(), de(e)));
       }
       const m = e.target.closest("[data-museum-tab]");
       if (m) return void Ee(m.dataset.museumTab);
