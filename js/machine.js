@@ -2103,7 +2103,7 @@
           maintenanceController.isActive() ? window.JIHANKI_MAINTENANCE.render("ambient") : E || q());
       }
     }),
-    (window.JIHANKI_MACHINE = {
+    (window.JIHANKI_MACHINE = window.JIHANKI_MACHINE_API.create({
       openItem: de,
       purchase: ue,
       dispense: me,
@@ -2219,7 +2219,7 @@
         navigation: navigation.snapshot(),
         ambient: window.JIHANKI_AUDIO.getState(),
       }),
-    }),
+    })),
     window.JIHANKI_EVENTS.record("machine-booted", { items: l().length }),
     k(),
     q());
