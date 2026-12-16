@@ -222,7 +222,7 @@ test("machine host adapts the public purchase API and the controller loads befor
   assert.match(machine, /JIHANKI_MACHINE_TRANSACTION_CONTROLLER\.create\(/);
   assert.match(machine, /return transactionController\.purchase\(e\)/);
   const purchaseStart = machine.indexOf("function ue(e)");
-  const purchaseEnd = machine.indexOf("\\n  function me()", purchaseStart);
+  const purchaseEnd = machine.indexOf("\n  function me()", purchaseStart);
   assert.ok(purchaseStart >= 0 && purchaseEnd > purchaseStart);
   const adapter = machine.slice(purchaseStart, purchaseEnd);
   assert.match(adapter, /transactionController\.purchase/);
