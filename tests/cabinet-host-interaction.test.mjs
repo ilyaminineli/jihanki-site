@@ -1131,7 +1131,8 @@ test("the CRT is a trace reader and leaves scene-specific actions on the physica
   assert.match(css, /crt-notice-marquee/);
   assert.match(
     css,
-    /\.crt-game-scene \.crt-game-main\s*\{[^}]*overflow-y:\s*auto/s,
+    /#screen-content \.crt-game\s*\{[^}]*overflow:\s*hidden auto/s,
+    "the CRT shell owns vertical scrolling for the active scene and panels",
   );
   assert.doesNotMatch(host, /crt-game-notice-panel/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
@@ -1365,7 +1366,7 @@ test("Sound Lab uses a full-viewport machine workspace and exits through the art
   );
   assert.match(
     machine,
-    /D\(!0\);[\s\S]*?suppressForPanel/,
+    /D\(!0\)[\s\S]*?suppressForPanel/,
   );
   assert.match(html, /id="artifact-close"[\s\S]*?aria-label="Close"/);
   assert.ok(
