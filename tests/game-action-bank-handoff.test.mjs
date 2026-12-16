@@ -282,12 +282,9 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
     "pocket",
     "notebook",
     "relay",
-    "pipe",
     "pulseCycle",
-    "slip",
     "coolingFan",
     "compare",
-    "map",
     "bookmark",
   ];
   const glyphNames = expectedGlyphNames
@@ -298,7 +295,7 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
   const svgTemplates = [
     ...glyphBlock.matchAll(/'(<svg\b[\s\S]*?<\/svg>)'/g),
   ].map((match) => match[1]);
-  assert.equal(svgTemplates.length, 15);
+  assert.equal(svgTemplates.length, 12);
   for (const svg of svgTemplates) {
     assert.match(svg, /class="game-action-glyph"/);
     assert.match(svg, /viewBox="0 0 24 24"/);
@@ -324,13 +321,10 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
     assert.ok(actionMap.includes(label + " — " + description));
   }
   assert.doesNotMatch(host, /GAME_ACTIONS_BY_SCENE/);
-  assert.match(host, /button\.setAttribute\("aria-labelledby", caption\.id\)/);
-  assert.match(
-    host,
-    /button\.setAttribute\("aria-describedby", description\.id\)/,
-  );
-  assert.match(host, /button\.querySelector\("\[data-game-action-icon\]"\)/);
-  assert.match(host, /button\.querySelector\("\[data-game-action-label\]"\)/);
+  assert.match(host, /o\.setAttribute\("aria-labelledby", d\.id\)/);
+  assert.match(host, /o\.setAttribute\("aria-describedby", p\.id\)/);
+  assert.match(host, /o\.querySelector\("\[data-game-action-icon\]"\)/);
+  assert.match(host, /o\.querySelector\("\[data-game-action-label\]"\)/);
 });
 
 test("compact CRT panels route long-form content through the machine-owned game dialog", async () => {
