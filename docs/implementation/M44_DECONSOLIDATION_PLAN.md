@@ -1,7 +1,7 @@
 # M44 — Refactoring and Deconsolidation Plan
 
 **Branch:** game-design  
-**Status:** Second profiling pass completed; artifact-window lifecycle and machine navigation routing now have separate production helpers. Exact-head behavioral and aggregate acceptance remain gated.  
+**Status:** Artifact-window, navigation behavior and purchase/dispense orchestration now have separate production helpers. M17.1 browser acceptance passed 14/14; the new transaction extraction has a focused test gate and exact-head desktop/mobile verification in progress. The unrelated aggregate Cabinet Forecourt regression remains separately red.  
 **Companion:** [Runtime Profiling — M44](../RUNTIME_PROFILING_M44.md)
 
 ## Objective
@@ -63,6 +63,25 @@ The next deconsolidation separates the route-decision/event-dispatch layer from 
 - `js/machine.js` wires the controller to the existing machine-owned record resolver/opener, Atlas renderer adapter, map snapshot/restore API, status announcements and scroll containers. The experience-profile executor and Museum/Collection/Search/transaction/maintenance handlers remain with their current owners.
 - `index.html` loads the behavior controller after the state coordinator and before the machine host. The offline shell includes both helpers.
 
-Focused behavior tests cover lens/focus changes, exact caller capture, one-shot BACK, map/scroll restoration, contextual source recovery, Chronicle-only return capture, missing records and non-navigation fall-through. The dedicated CI gate now includes these tests and the Atlas navigation suite. Browser acceptance must pass the same desktop/mobile scenarios before this extraction is called behaviorally verified. This is an ownership refactor only; it adds no player-facing controls or navigation semantics.
+Focused behavior tests cover lens/focus changes, exact caller capture, one-shot BACK, map/scroll restoration, contextual source recovery, Chronicle-only return capture, missing records and non-navigation fall-through. The dedicated CI gate passed 32/32 coordinator/controller/Atlas tests. Browser run [#3051](https://github.com/ilyaminineli/jihanki-site/actions/runs/49698945246) passed all 14 desktop/mobile scenario executions with zero failures; the offline shell was also validated. M17.1 is behaviorally accepted on its measured head. This is an ownership refactor only; it adds no player-facing controls or navigation semantics.
 
-Atlas/Temporal renderer ownership and the Soundscape/audio boundary are unchanged. Transaction/dispense coordination remains the next machine candidate, but must wait until this integrated boundary passes its tests, archive/offline-shell checks and desktop/mobile browser run.
+Atlas/Temporal renderer ownership and the Soundscape/audio boundary are unchanged.
+
+
+## Third production boundary — purchase/dispense orchestration
+
+The purchase sequence is now delegated to `js/machine/transaction-controller.js`. It owns orchestration only:
+
+- It verifies the selected record against the live machine catalogue and asks the existing inventory owner for stock status/availability.
+- It asks `JIHANKI_INTERACTION` through the machine adapter to reserve a credit and begin the pending transaction.
+- It preserves the established order: refresh credit display, remember the last dispensed item, create the receipt, add the record to Collection, transition the matching transaction to dispensed, play the existing dispense sequence, journal the event, and open the canonical record with its receipt.
+- On commit failure it requests the existing abort transition, refreshes the credit display only when that abort/refund is accepted, journals the failure/refund result and delegates the established feedback.
+
+Ownership that remains outside this module:
+
+- `js/interaction-model.js` owns all mutable credit and transaction state plus transition validation, including pending reservation, receipt matching, abort/refund and HOME recovery.
+- `js/inventory.js` owns stock status and availability; `js/receipts.js` owns receipt identity, persistence, print and download; Collection owns collected records.
+- `js/machine.js` remains the public machine API/host adapter and owns COIN presentation, the credit display, user feedback, shared audio coordination, receipt-event DOM bridging, selection/dispense mode and physical controls.
+- No second transaction state, inventory cache, receipt store, collection path or audio owner is introduced.
+
+`ue()` now forwards to the transaction controller. The module is loaded before `js/machine.js` and included in the service-worker shell. Dedicated tests cover success ordering, blocked and non-live items, commit failure/refund, rejected completion, null input and the machine adapter boundary; the interaction-model transition suite runs alongside them. Exact-head CI and browser acceptance remain required before M44 extraction 3 is marked complete.
