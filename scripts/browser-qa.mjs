@@ -31,6 +31,7 @@ const report = {
   errors: [],
   warnings: [],
   transactionAcceptance: [],
+  maintenanceAcceptance: [],
 };
 const fail = (message) => report.errors.push(message);
 const warn = (message) => report.warnings.push(message);
@@ -6753,6 +6754,164 @@ async function runTransactionViewport(browser, spec) {
   }
 }
 
+async function runMaintenanceViewport(browser, spec) {
+  const context = await browser.newContext({
+    viewport: { width: spec.width, height: spec.height },
+    deviceScaleFactor: 1,
+    isMobile: Boolean(spec.mobile),
+    hasTouch: Boolean(spec.mobile),
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  const failedLocalRequests = [];
+  const activate = async (locator) => {
+    if (spec.mobile) await locator.tap({ timeout: 10000 });
+    else await locator.click({ timeout: 10000 });
+  };
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() !== "error") return;
+    const value = message.text();
+    if (
+      !/fonts\\.googleapis\\.com|fonts\\.gstatic\\.com/.test(value) &&
+      value !== "Failed to load resource: net::ERR_FAILED"
+    ) pageErrors.push(value);
+  });
+  page.on("requestfailed", (request) => {
+    if (
+      request.resourceType() === "media" &&
+      request.failure()?.errorText === "net::ERR_ABORTED"
+    ) return;
+    if (new URL(request.url()).origin === new URL(baseUrl).origin) {
+      failedLocalRequests.push(
+        request.url() + " — " + (request.failure()?.errorText || "failed"),
+      );
+    }
+  });
+  page.on("response", (response) => {
+    if (
+      new URL(response.url()).origin === new URL(baseUrl).origin &&
+      response.status() >= 400
+    ) failedLocalRequests.push(response.status() + " " + response.url());
+  });
+  await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
+  await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
+
+  try {
+    await page.goto(new URL("/", baseUrl).toString(), {
+      waitUntil: "domcontentloaded",
+    });
+    await page.locator("#memory-button").waitFor({
+      state: "visible",
+      timeout: 15000,
+    });
+    await page.waitForFunction(
+      () => Boolean(window.JIHANKI_MACHINE && window.JIHANKI_INTERACTION),
+      null,
+      { timeout: 15000 },
+    );
+    await page.evaluate(() => {
+      if (window.JIHANKI_ANOMALIES)
+        window.JIHANKI_ANOMALIES.maybe = () => false;
+      window.__maintenanceMemoryClickCount = 0;
+      document.getElementById("memory-button").addEventListener("click", () => {
+        window.__maintenanceMemoryClickCount += 1;
+      });
+    });
+
+    for (let i = 0; i < 3; i++) {
+      await activate(page.locator("#home-button"));
+    }
+    for (let i = 0; i < 2; i++) {
+      await activate(page.locator("#coin-button"));
+    }
+    await page.waitForFunction(
+      () =>
+        document.getElementById("machine-announcer")?.textContent
+          ?.includes("SERVICE SEQUENCE READY"),
+      null,
+      { timeout: 8000 },
+    );
+
+    const memory = page.locator("#memory-button");
+    const bounds = await memory.boundingBox();
+    if (!bounds) throw new Error("Physical Memory / Pick Up control is not measurable.");
+    await page.mouse.move(
+      bounds.x + bounds.width / 2,
+      bounds.y + bounds.height / 2,
+    );
+    await page.mouse.down();
+    await page.waitForTimeout(2700);
+    await page.mouse.up();
+
+    await page.waitForFunction(
+      () => window.JIHANKI_MACHINE?.getState?.().maintenanceActive === true,
+      null,
+      { timeout: 8000 },
+    );
+    const clickCount = await page.evaluate(
+      () => window.__maintenanceMemoryClickCount || 0,
+    );
+    // Mouse-up normally emits the first click and consumes suppression. In
+    // browsers that omit that compatibility click, explicitly consume it.
+    if (clickCount === 0) await activate(memory);
+    const stillInService = await page.evaluate(
+      () => window.JIHANKI_MACHINE.getState().maintenanceActive,
+    );
+    if (!stillInService) {
+      throw new Error("The held Memory click was not suppressed after service entry.");
+    }
+
+    await activate(memory);
+    await page.waitForFunction(
+      () => {
+        const state = window.JIHANKI_MACHINE?.getState?.();
+        return state?.maintenanceActive === false && state.currentView === "idle";
+      },
+      null,
+      { timeout: 8000 },
+    );
+
+    const result = await page.evaluate(() => ({
+      view: window.JIHANKI_MACHINE.getState().currentView,
+      maintenanceActive: window.JIHANKI_MACHINE.getState().maintenanceActive,
+      memoryClicks: window.__maintenanceMemoryClickCount,
+      credits: window.JIHANKI_MACHINE.getState().credits,
+      announcement: document.getElementById("machine-announcer")?.textContent || "",
+    }));
+    const passed =
+      result.view === "idle" &&
+      result.maintenanceActive === false &&
+      result.memoryClicks >= 2 &&
+      pageErrors.length === 0 &&
+      failedLocalRequests.length === 0;
+    if (!passed) {
+      fail(spec.name + ": maintenance access/exit browser acceptance failed. " +
+        JSON.stringify(result));
+    }
+    report.maintenanceAcceptance.push({
+      viewport: spec.name,
+      passed,
+      ...result,
+      pageErrors,
+      failedLocalRequests,
+    });
+  } catch (error) {
+    fail(spec.name + ": maintenance access browser sequence failed: " +
+      String(error?.message || error));
+    report.maintenanceAcceptance.push({
+      viewport: spec.name,
+      passed: false,
+      error: String(error?.message || error),
+      pageErrors,
+      failedLocalRequests,
+    });
+  } finally {
+    await context.close();
+  }
+}
+
 async function runResponsiveLayoutViewport(browser, spec) {
   const context = await browser.newContext({
     viewport: { width: spec.width, height: spec.height },
@@ -6896,6 +7055,17 @@ try {
   });
   await runTransactionViewport(browser, {
     name: "transaction-mobile",
+    width: 390,
+    height: 844,
+    mobile: true,
+  });
+  await runMaintenanceViewport(browser, {
+    name: "maintenance-desktop",
+    width: 1440,
+    height: 960,
+  });
+  await runMaintenanceViewport(browser, {
+    name: "maintenance-mobile",
     width: 390,
     height: 844,
     mobile: true,
@@ -7061,6 +7231,7 @@ console.log(
       errors: report.errors,
       warnings: report.warnings,
       transactionAcceptance: report.transactionAcceptance,
+      maintenanceAcceptance: report.maintenanceAcceptance,
       artifactDirectory: "artifacts/browser-qa/",
       modulePerformance: operationComparisons.map((item) => ({
         owner: item.owner,
