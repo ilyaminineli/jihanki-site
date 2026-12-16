@@ -218,7 +218,11 @@ async function installSoundscapeLayerAddProbe(page, recordId) {
     Map.prototype.get = function (key) {
       const startedAt = now(), value = originalMapGet.call(this, key), finishedAt = now();
       if (probe.active && key === targetId && value === record) {
-        probe.lookupStartAt ??= startedAt; probe.lookupEndAt = finishedAt; probe.lookupCount += 1;
+        probe.lookupCount += 1;
+        if (probe.lookupStartAt === null) {
+          probe.lookupStartAt = startedAt;
+          probe.lookupEndAt = finishedAt;
+        }
       }
       return value;
     };
@@ -1751,6 +1755,24 @@ async function runViewport(browser, spec) {
         await page.evaluate(() => { const probe = window.__jihankiSoundscapeLayerAddProbe; if (probe) probe.visibleAt = performance.now(); });
       }, { repetition, cacheCondition: condition.name, cacheDisabled: condition.cacheDisabled, recordId: layerAddRecordId });
       const attribution = await finishSoundscapeLayerAddProbe(page);
+      const requiredLayerAddPhases = [
+        "clickToSourceLookup", "sourceLookup", "lookupToAudioCreation",
+        "audioElementToSourceAssignment", "sourceAssignmentToAudioBankInsertion",
+        "audioProcessorSetup", "audioBankInsertionToLayerState",
+        "layerStateToDomInsertion", "domInsertionToLayoutRead", "clickToVisibleState",
+      ];
+      const missingLayerAddPhases = requiredLayerAddPhases.filter(
+        (phase) => !Number.isFinite(attribution.phaseMs?.[phase]),
+      );
+      if (!attribution.captured || missingLayerAddPhases.length)
+        fail(spec.name + ": layer-add " + condition.name + " sample " + repetition +
+          " has an incomplete phase probe (" + missingLayerAddPhases.join(", ") + ").");
+      if (!["loadedmetadata", "ready-before-wait"].includes(attribution.mediaReadiness))
+        fail(spec.name + ": layer-add " + condition.name + " sample " + repetition +
+          " did not reach media metadata readiness (" + attribution.mediaReadiness + ").");
+      if (!attribution.mediaResource)
+        warn(spec.name + ": layer-add " + condition.name + " sample " + repetition +
+          " has no matching Resource Timing entry.");
       sample.attribution = attribution; layerAddAttributionSamples.push(sample);
       const layerSample = moduleOperationSamples.at(-1);
       if (layerSample?.operation === 'layer-add') layerSample.phaseAttribution = attribution;
@@ -1782,8 +1804,8 @@ async function runViewport(browser, spec) {
       await page.waitForFunction((id) => document.querySelector('[data-sound-record="' + id + '"]')?.getAttribute('aria-pressed') === 'true', recordId, { timeout: 5000 });
     }, { repetition, recordId });
   }
-  // Five add/remove samples finish at zero layers. Create an independent
-  // source for the playback loop and the Chromium layer-add trace.
+  // Ten controlled add/remove samples finish at zero layers. Create an
+  // independent source for the playback loop and the Chromium layer-add trace.
   await activate(page.locator('[data-sound-view="field"]'));
   await page.waitForFunction(
     () =>
@@ -7119,6 +7141,52 @@ async function runViewport(browser, spec) {
       wallDurationMs: sample.durationMs,
     })),
   );
+  const layerAddCacheGroups = {
+    cold: layerAddAttributionSamples.filter((sample) => sample.cacheCondition === "cold"),
+    warm: layerAddAttributionSamples.filter((sample) => sample.cacheCondition === "warm"),
+  };
+  const layerAddRequiredPhases = [
+    "clickToSourceLookup", "sourceLookup", "lookupToAudioCreation",
+    "audioElementToSourceAssignment", "sourceAssignmentToAudioBankInsertion",
+    "audioProcessorSetup", "audioBankInsertionToLayerState",
+    "layerStateToDomInsertion", "domInsertionToLayoutRead", "clickToVisibleState",
+  ];
+  const layerAddAttributionAudit = {
+    sampleCount: layerAddAttributionSamples.length,
+    coldSampleCount: layerAddCacheGroups.cold.length,
+    warmSampleCount: layerAddCacheGroups.warm.length,
+    capturedProbeCount: layerAddAttributionSamples.filter((sample) => sample.attribution?.captured).length,
+    completePhaseProbeCount: layerAddAttributionSamples.filter((sample) =>
+      sample.attribution?.captured &&
+      layerAddRequiredPhases.every((phase) => Number.isFinite(sample.attribution.phaseMs?.[phase]))
+    ).length,
+    mediaReadyCount: layerAddAttributionSamples.filter((sample) =>
+      ["loadedmetadata", "ready-before-wait"].includes(sample.attribution?.mediaReadiness)
+    ).length,
+    coldNetworkTransferCount: layerAddCacheGroups.cold.filter((sample) =>
+      Number(sample.attribution?.mediaResource?.transferSize || 0) > 0
+    ).length,
+    warmCacheHitCount: layerAddCacheGroups.warm.filter((sample) =>
+      sample.attribution?.mediaResource &&
+      Number(sample.attribution.mediaResource.transferSize || 0) === 0
+    ).length,
+    warmupReady: layerAddCacheWarmup.readiness === "loadedmetadata",
+    cacheComparisonValid:
+      layerAddCacheGroups.cold.length === 5 &&
+      layerAddCacheGroups.warm.length === 5 &&
+      layerAddAttributionSamples.length === 10 &&
+      layerAddAttributionSamples.every((sample) =>
+        sample.attribution?.captured &&
+        layerAddRequiredPhases.every((phase) => Number.isFinite(sample.attribution.phaseMs?.[phase])) &&
+        ["loadedmetadata", "ready-before-wait"].includes(sample.attribution.mediaReadiness) &&
+        Boolean(sample.attribution.mediaResource)
+      ) &&
+      layerAddCacheWarmup.readiness === "loadedmetadata" &&
+      layerAddCacheGroups.cold.every((sample) => Number(sample.attribution.mediaResource.transferSize || 0) > 0) &&
+      layerAddCacheGroups.warm.every((sample) => Number(sample.attribution.mediaResource.transferSize || 0) === 0),
+  };
+  if (!layerAddAttributionAudit.cacheComparisonValid)
+    warn(spec.name + ": Soundscape cold/warm cache comparison is incomplete or lacks the expected Resource Timing transfer pattern.");
   const modulePerformanceProfile = {
     schemaVersion: 1,
     viewport: {
@@ -7154,6 +7222,7 @@ async function runViewport(browser, spec) {
     operationSamples: moduleOperationSamples,
     layerAddAttribution: layerAddAttributionSamples,
     layerAddCacheWarmup,
+    layerAddAttributionAudit,
     renderApiSummary,
     renderApiSamples,
     callbackProfile: moduleProfileCallbacks,

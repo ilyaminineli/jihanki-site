@@ -30,7 +30,7 @@ All monkey-patches and observers exist only for one QA sample and are restored b
 
 Each viewport performs ten controlled layer-add/remove cycles using the same initially selected archive source. Five cold samples clear and disable Chromium's HTTP cache before the add. Five warm samples follow a metadata preload with the HTTP cache enabled. Each trial stores its cache condition, phase timestamps/durations, media readiness, and Resource Timing transfer/encoded/decoded byte data. Every add is followed by the existing full layer removal check. The five record-selection probes run separately, so their preview-media request cannot contaminate the cold-cache group.
 
-The browser service worker is deliberately left enabled to preserve the normal page request path. A zero Resource Timing transfer size is treated as evidence of a memory/service-worker/cache response, not proof that the media was never requested. Network throttling is not introduced, so this remains a controlled Chromium comparison rather than a physical-device latency claim.
+The browser service worker is deliberately left enabled to preserve the normal page request path. A zero Resource Timing transfer size is treated as evidence of a memory/service-worker/cache response, not proof that the media was never requested. The cache-comparison audit requires positive transfer sizes for all five cold samples and zero transfer size for all five warm samples; otherwise the phase data remains useful but the cold/warm comparison is explicitly invalid. Network throttling is not introduced, so this remains a controlled Chromium comparison rather than a physical-device latency claim.
 
 ## Acceptance gate
 
