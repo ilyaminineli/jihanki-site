@@ -24,11 +24,6 @@
     I = m.selectedId,
     E = null,
     w = null,
-    A = !1,
-    v = 0,
-    f = null,
-    N = !1,
-    g = [],
     h = m.view,
     b = null;
   function S() {
@@ -126,6 +121,35 @@
         "PLEASE TRY AGAIN",
       ),
   });
+  const maintenanceController = window.JIHANKI_MACHINE_MAINTENANCE_CONTROLLER.create({
+    now: () => Date.now(),
+    setTimer: (callback, delay) => setTimeout(callback, delay),
+    clearTimer: (timer) => clearTimeout(timer),
+    isServiceActive: () => "service" === m.view,
+    onSequenceArmed: () => {
+      F("SERVICE SEQUENCE READY", "HOLD / PICK UP", "INTERNAL SERVICE");
+      window.JIHANKI_EVENTS.record("service-sequence-armed", {});
+    },
+    enterService: () => {
+      se();
+      const transition = M("ENTER_SERVICE");
+      if (!transition.accepted) return false;
+      window.JIHANKI_EVENTS.record("maintenance-opened", {});
+      window.JIHANKI_AUDIO.setState("service");
+      window.JIHANKI_AUDIO.sfx("home");
+      window.JIHANKI_MAINTENANCE.render("overview");
+      J("Internal service terminal.");
+      return true;
+    },
+    exitService: () => {
+      const transition = M("EXIT_SERVICE");
+      if (!transition.accepted) return false;
+      E = null;
+      q();
+      window.JIHANKI_EVENTS.record("maintenance-closed", {});
+      return true;
+    },
+  });
   function D(e) {
     document.body.classList.toggle("sound-lab-open", Boolean(e));
   }
@@ -212,7 +236,7 @@
       })(t));
   }
   function P() {
-    return A || "service" === h
+    return maintenanceController.isActive() || "service" === h
       ? "service"
       : {
           category: "browsing",
@@ -313,13 +337,13 @@
           source: e || "physical",
         }),
         !1)
-      : (ve("COIN"),
+      : (maintenanceController.recordPhysicalInput("COIN"),
         !(
           !M("INSERT_CREDIT", { source: e || "physical" }).accepted ||
           (window.JIHANKI_AUDIO?.eventCue?.("coinDrop"),
           k(),
           window.JIHANKI_AUDIO.setState("dispensing", 850),
-          Date.now() < v
+          maintenanceController.isAuthorized()
             ? a
               ? j("SERVICE SEQUENCE READY. HOLD / PICK UP")
               : F(
@@ -529,7 +553,7 @@
       n = d(o);
     if (!n || String(b?.item?.id || "") !== o)
       return { available: !1, reason: "source-record-not-open" };
-    if (A) return { available: !1, reason: "machine-in-service" };
+    if (maintenanceController.isActive()) return { available: !1, reason: "machine-in-service" };
     if (m.purchasePending || "pending" === m.transaction.status)
       return { available: !1, reason: "transaction-busy" };
     if (!(window.JIHANKI_ATLAS?.views?.().map((e) => e.id) || []).includes(e))
@@ -1586,35 +1610,6 @@
       "museum",
     );
   }
-  function ve(e) {
-    const t = Date.now();
-    ((g = g.filter((e) => t - e.at < 7e3)),
-      g.push({ key: e, at: t }),
-      (g = g.slice(-5)),
-      "HOME,HOME,HOME,COIN,COIN" === g.map((e) => e.key).join(",") &&
-        ((v = t + 8e3),
-        F("SERVICE SEQUENCE READY", "HOLD / PICK UP", "INTERNAL SERVICE"),
-        window.JIHANKI_EVENTS.record("service-sequence-armed", {})));
-  }
-  function fe() {
-    ((v = 0),
-      (A = !0),
-      (N = !0),
-      se(),
-      M("ENTER_SERVICE"),
-      window.JIHANKI_EVENTS.record("maintenance-opened", {}),
-      window.JIHANKI_AUDIO.setState("service"),
-      window.JIHANKI_AUDIO.sfx("home"),
-      window.JIHANKI_MAINTENANCE.render("overview"),
-      J("Internal service terminal."));
-  }
-  function Ne() {
-    ((A = !1),
-      M("EXIT_SERVICE"),
-      (E = null),
-      q(),
-      window.JIHANKI_EVENTS.record("maintenance-closed", {}));
-  }
   (le && ce(le),
     window.addEventListener("jihanki:event", (e) => {
       "field-impression-awarded" === e.detail?.type &&
@@ -1624,7 +1619,7 @@
       e.addEventListener("click", () => {
         (window.JIHANKI_AUDIO.start(),
           window.JIHANKI_AUDIO.sfx("button"),
-          A && Ne());
+          maintenanceController.isActive() && maintenanceController.exit());
         const t = e.dataset.category;
         "sound" === t ? ne() : re(t);
       });
@@ -1635,9 +1630,9 @@
     document.getElementById("home-button").addEventListener("click", () => {
       (window.JIHANKI_AUDIO.start(),
         window.JIHANKI_AUDIO.sfx("home"),
-        ve("HOME"),
-        A
-          ? Ne()
+        maintenanceController.recordPhysicalInput("HOME"),
+        maintenanceController.isActive()
+          ? maintenanceController.exit()
           : (se(),
             (E = null),
             q(),
@@ -1646,16 +1641,13 @@
     }));
   const ge = document.getElementById("memory-button");
   (ge.addEventListener("pointerdown", () => {
-    Date.now() >= v || (clearTimeout(f), (f = setTimeout(fe, 2600)));
+    maintenanceController.startHold();
   }),
-    window.addEventListener("pointerup", () => clearTimeout(f)),
-    window.addEventListener("pointercancel", () => clearTimeout(f)),
+    window.addEventListener("pointerup", () => maintenanceController.cancelHold()),
+    window.addEventListener("pointercancel", () => maintenanceController.cancelHold()),
     ge.addEventListener("click", () => {
-      N
-        ? (N = !1)
-        : A
-          ? Ne()
-          : (window.JIHANKI_AUDIO.start(),
+      maintenanceController.handleMemoryClick() ||
+        (window.JIHANKI_AUDIO.start(),
             window.JIHANKI_AUDIO.sfx("button"),
             me(),
             window.JIHANKI_ARTIFACT_WINDOW.isOpen() ||
@@ -2050,7 +2042,7 @@
         );
       }
       const i = t.target.closest("[data-maint-collection-action]");
-      if (i && A)
+      if (i && maintenanceController.isActive())
         return (
           "export" === i.dataset.maintCollectionAction
             ? window.JIHANKI_COLLECTION.exportFile()
@@ -2062,16 +2054,16 @@
           void window.JIHANKI_MAINTENANCE.render("collection")
         );
       const r = t.target.closest("[data-maint-section]");
-      if (r && A)
+      if (r && maintenanceController.isActive())
         return void window.JIHANKI_MAINTENANCE.render(r.dataset.maintSection);
-      if (t.target.closest("[data-maint-exit]")) return void Ne();
+      if (t.target.closest("[data-maint-exit]")) return void maintenanceController.exit();
       const s = t.target.closest("[data-service-item]");
-      if (s && A) {
+      if (s && maintenanceController.isActive()) {
         const e = d(s.dataset.serviceItem);
         return void (e && de(e));
       }
       const c = t.target.closest("[data-maint-place]");
-      if (c && A) return void pe(c.dataset.maintPlace);
+      if (c && maintenanceController.isActive()) return void pe(c.dataset.maintPlace);
       const l = t.target.closest(".archive-item[data-archive-id]");
       if (!l) return;
       const u = d(l.dataset.archiveId);
@@ -2108,7 +2100,7 @@
           muted,
           source: "keyboard",
         }),
-          A ? window.JIHANKI_MAINTENANCE.render("ambient") : E || q());
+          maintenanceController.isActive() ? window.JIHANKI_MAINTENANCE.render("ambient") : E || q());
       }
     }),
     (window.JIHANKI_MACHINE = {
@@ -2119,7 +2111,7 @@
       showLocation: pe,
       showCollection: we,
       enterGameMode: function () {
-        if (A) return { accepted: !1, reason: "machine-in-service" };
+        if (maintenanceController.isActive()) return { accepted: !1, reason: "machine-in-service" };
         if (m.purchasePending || "pending" === m.transaction.status)
           return { accepted: !1, reason: "transaction-busy" };
         window.JIHANKI_ARTIFACT_WINDOW.isOpen() && se();
@@ -2222,7 +2214,7 @@
         transaction: { ...m.transaction },
         purchasePending: m.purchasePending,
         interactionRevision: m.revision,
-        maintenanceActive: A,
+        maintenanceActive: maintenanceController.isActive(),
         activeGameDialogId: K,
         navigation: navigation.snapshot(),
         ambient: window.JIHANKI_AUDIO.getState(),
