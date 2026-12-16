@@ -1548,14 +1548,33 @@ async function runViewport(browser, spec) {
             { timeout: 5000 },
           );
         }
-        const recordButtons = page.locator(
+        const records = page.locator(
           ".sound-record-strip [data-sound-record]",
         );
-        const recordCount = await recordButtons.count();
+        const recordCount = await records.count();
         if (!recordCount)
           throw new Error("Soundscape Field did not expose its record strip.");
-        await activate(
-          recordButtons.nth(Math.min(repetition - 1, recordCount - 1)),
+        const selectedRecord = records.nth(
+          Math.min(repetition - 1, recordCount - 1),
+        );
+        const recordId = await selectedRecord.getAttribute("data-sound-record");
+        await measureModuleOperation(
+          page,
+          moduleOperationSamples,
+          "soundscape",
+          "record-selection",
+          async () => {
+            await activate(selectedRecord);
+            await page.waitForFunction(
+              (id) =>
+                document
+                  .querySelector('[data-sound-record="' + id + '"]')
+                  ?.getAttribute("aria-pressed") === "true",
+              recordId,
+              { timeout: 5000 },
+            );
+          },
+          { repetition, recordId },
         );
         await activate(page.locator("[data-sound-add-layer]"));
         await page.waitForFunction(
@@ -1571,17 +1590,43 @@ async function runViewport(browser, spec) {
       },
       { repetition, previousLayerCount },
     );
-    if (repetition < 5) {
-      await activate(page.locator(".sound-layer-remove").last());
-      await page.waitForFunction(
-        (count) =>
-          document.querySelectorAll("[data-sound-layer-row]").length === count,
-        previousLayerCount,
-        { timeout: 5000 },
-      );
-    }
+    const layerId = await page
+      .locator("[data-sound-layer-row]")
+      .last()
+      .getAttribute("data-sound-layer-row");
+    await measureModuleOperation(
+      page,
+      moduleOperationSamples,
+      "soundscape",
+      "layer-remove",
+      async () => {
+        await activate(
+          page.locator('[data-sound-layer-remove="' + layerId + '"]'),
+        );
+        await page.waitForFunction(
+          (expectedCount) => {
+            const root = document.querySelector("#artifact .sound-installation");
+            const state = window.JIHANKI_SOUNDSCAPE?.getState?.(root);
+            const bank = document.querySelector("[data-sound-audio-bank]");
+            const mediaCount = bank
+              ? [...bank.querySelectorAll("audio")].filter(
+                  (media) => !media.hasAttribute("data-sound-preview"),
+                ).length
+              : 0;
+            return (
+              document.querySelectorAll("[data-sound-layer-row]").length ===
+                expectedCount &&
+              state?.layerIds?.length === expectedCount &&
+              mediaCount === expectedCount
+            );
+          },
+          previousLayerCount,
+          { timeout: 5000 },
+        );
+      },
+      { repetition, layerId, previousLayerCount },
+    );
   }
-  await layerRows.waitFor({ state: "visible", timeout: 10000 });
   const instrumentAudit = await page.evaluate(() => {
     const visible = (element) => {
       const rect = element.getBoundingClientRect();
@@ -1705,14 +1750,26 @@ async function runViewport(browser, spec) {
 
     const stopButton = page.locator("[data-sound-layer-play]").first();
     if ((await stopButton.getAttribute("aria-pressed")) === "true") {
-      await activate(stopButton);
-      await page.waitForFunction(
-        () =>
-          document
-            .querySelector("[data-sound-layer-play]")
-            ?.getAttribute("aria-pressed") !== "true",
-        null,
-        { timeout: 5000 },
+      await measureModuleOperation(
+        page,
+        moduleOperationSamples,
+        "soundscape",
+        "layer-playback-stop",
+        async () => {
+          await activate(stopButton);
+          await page.waitForFunction(
+            () =>
+              document
+                .querySelector("[data-sound-layer-play]")
+                ?.getAttribute("aria-pressed") !== "true" &&
+              [...document.querySelectorAll(
+                "[data-sound-audio-bank] audio:not([data-sound-preview])",
+              )].every((media) => media.paused),
+            null,
+            { timeout: 5000 },
+          );
+        },
+        { repetition, afterSustain: repetition === 5 },
       );
     }
   }
@@ -1808,16 +1865,245 @@ async function runViewport(browser, spec) {
       },
     ),
   );
+  // Dedicated single-source fixture for local trace save/restore acceptance.
+  await activate(page.locator('[data-sound-view="field"]'));
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('[data-sound-view="field"]')
+        ?.getAttribute("aria-pressed") === "true",
+    null,
+    { timeout: 5000 },
+  );
+  const traceRecord = page.locator(".sound-record-strip [data-sound-record]").first();
+  const traceSourceId = await traceRecord.getAttribute("data-sound-record");
+  await activate(traceRecord);
+  await activate(page.locator("[data-sound-add-layer]"));
+  await page.waitForFunction(
+    (id) =>
+      Boolean(document.querySelector('[data-sound-layer-row="' + id + '"]')) &&
+      document
+        .querySelector('[data-sound-view="instrument"]')
+        ?.getAttribute("aria-pressed") === "true",
+    traceSourceId,
+    { timeout: 10000 },
+  );
+  const traceLayer = page.locator('[data-sound-layer-row="' + traceSourceId + '"]');
+  await activate(traceLayer.locator("[data-sound-layer-loop]"));
+  await traceLayer.locator('[data-sound-layer-volume]').fill("61");
+  await traceLayer.locator('[data-sound-layer-rate]').selectOption("1.25");
   await activate(page.locator('[data-sound-view="trace"]'));
   await page.locator("[data-sound-trace-form]").waitFor({
     state: "visible",
     timeout: 5000,
   });
+  const traceName = "M44.7 lifecycle " + spec.name;
+  await page.locator("[data-sound-trace-form] input[name='name']").fill(traceName);
+  const beforeTraceSave = await page.evaluate((id) => {
+    const root = document.querySelector("#artifact .sound-installation");
+    const state = window.JIHANKI_SOUNDSCAPE?.getState?.(root);
+    const row = document.querySelector('[data-sound-layer-row="' + id + '"]');
+    return {
+      layerIds: state?.layerIds || [],
+      settings: row
+        ? {
+            id,
+            loop: row.querySelector("[data-sound-layer-loop]")?.getAttribute("aria-pressed") || "false",
+            echo: row.querySelector("[data-sound-layer-echo]")?.getAttribute("aria-pressed") || "false",
+            reversed: row.querySelector("[data-sound-layer-reverse]")?.getAttribute("aria-pressed") || "false",
+            rate: row.querySelector("[data-sound-layer-rate]")?.value || null,
+            volume: row.querySelector("[data-sound-layer-volume]")?.value || null,
+            pan: row.querySelector("[data-sound-layer-pan]")?.value || null,
+          }
+        : null,
+    };
+  }, traceSourceId);
+  if (
+    beforeTraceSave.layerIds.length !== 1 ||
+    beforeTraceSave.layerIds[0] !== traceSourceId ||
+    !beforeTraceSave.settings
+  )
+    fail(spec.name + ": trace round-trip precondition failed.");
+
+  await measureModuleOperation(
+    page,
+    moduleOperationSamples,
+    "soundscape",
+    "trace-preserve",
+    async () => {
+      await page.locator("[data-sound-trace-form] button[type='submit']").click();
+      await page.waitForFunction(
+        (name) =>
+          [...document.querySelectorAll(".sound-saved-trace")].some(
+            (card) => card.innerText.includes(name),
+          ),
+        traceName,
+        { timeout: 5000 },
+      );
+    },
+    { layerCount: 1 },
+  );
+  const savedTrace = await page.evaluate((name) => {
+    const traces = JSON.parse(
+      localStorage.getItem("jihanki.acoustic-field.traces.v1") || "[]",
+    );
+    return traces.find((item) => item.name === name) || null;
+  }, traceName);
+  if (
+    !savedTrace ||
+    savedTrace.sources.length !== 1 ||
+    savedTrace.sources[0].id !== traceSourceId
+  )
+    fail(spec.name + ": saved trace did not retain the source identity.");
+
+  await measureModuleOperation(
+    page,
+    moduleOperationSamples,
+    "soundscape",
+    "trace-restore",
+    async () => {
+      await activate(
+        page.locator('[data-sound-trace-restore="' + savedTrace.id + '"]'),
+      );
+      await page.waitForFunction(
+        (ids) => {
+          const root = document.querySelector("#artifact .sound-installation");
+          const state = window.JIHANKI_SOUNDSCAPE?.getState?.(root);
+          return (
+            state?.view === "instrument" &&
+            JSON.stringify(state.layerIds) === JSON.stringify(ids)
+          );
+        },
+        savedTrace.sources.map((source) => source.id),
+        { timeout: 10000 },
+      );
+    },
+    { layerCount: savedTrace.sources.length },
+  );
+  const afterTraceRestore = await page.evaluate(() => {
+    const root = document.querySelector("#artifact .sound-installation");
+    const state = window.JIHANKI_SOUNDSCAPE?.getState?.(root);
+    const bank = document.querySelector("[data-sound-audio-bank]");
+    const mediaCount = bank
+      ? [...bank.querySelectorAll("audio")].filter(
+          (media) => !media.hasAttribute("data-sound-preview"),
+        ).length
+      : 0;
+    const row = document.querySelector("[data-sound-layer-row]");
+    return {
+      layerIds: state?.layerIds || [],
+      mediaCount,
+      settings: row
+        ? {
+            id: row.getAttribute("data-sound-layer-row"),
+            loop: row.querySelector("[data-sound-layer-loop]")?.getAttribute("aria-pressed") || "false",
+            echo: row.querySelector("[data-sound-layer-echo]")?.getAttribute("aria-pressed") || "false",
+            reversed: row.querySelector("[data-sound-layer-reverse]")?.getAttribute("aria-pressed") || "false",
+            rate: row.querySelector("[data-sound-layer-rate]")?.value || null,
+            volume: row.querySelector("[data-sound-layer-volume]")?.value || null,
+            pan: row.querySelector("[data-sound-layer-pan]")?.value || null,
+          }
+        : null,
+    };
+  });
+  const restoredSource = savedTrace.sources[0];
+  const expectedSettings = restoredSource
+    ? {
+        id: restoredSource.id,
+        loop: String(Boolean(restoredSource.loop)),
+        echo: String(Boolean(restoredSource.echo)),
+        reversed: String(Boolean(restoredSource.reversed)),
+        rate: String(restoredSource.speed ?? 1),
+        volume: String(Math.round((restoredSource.volume ?? 0.72) * 100)),
+        pan: String(Math.round((restoredSource.pan ?? 0) * 100)),
+      }
+    : null;
+  const traceRestored =
+    JSON.stringify(afterTraceRestore.layerIds) ===
+      JSON.stringify(savedTrace.sources.map((source) => source.id)) &&
+    afterTraceRestore.mediaCount === savedTrace.sources.length &&
+    JSON.stringify(afterTraceRestore.settings) === JSON.stringify(expectedSettings);
+  if (!traceRestored)
+    fail(spec.name + ": trace restore source/settings parity failed.");
+  const traceRestoreAudit = {
+    attempted: true,
+    restored: traceRestored,
+    sourceIds: afterTraceRestore.layerIds,
+    expectedSettings,
+    actualSettings: afterTraceRestore.settings,
+  };
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-sound-trace.png"),
     fullPage: false,
     animations: "disabled",
   });
+
+  const layerDisposeAudit = {
+    attempted: true,
+    disposed: false,
+    remainingLayerIds: [],
+    remainingLayerMedia: null,
+    playingMedia: null,
+  };
+  await measureModuleOperation(
+    page,
+    moduleOperationSamples,
+    "soundscape",
+    "layer-dispose",
+    async () => {
+      await page.evaluate(() => {
+        const root = document.querySelector("#artifact .sound-installation");
+        window.JIHANKI_SOUNDSCAPE?.dispose?.(root);
+      });
+      await page.waitForFunction(() => {
+        const root = document.querySelector("#artifact .sound-installation");
+        const state = window.JIHANKI_SOUNDSCAPE?.getState?.(root);
+        const bank = document.querySelector("[data-sound-audio-bank]");
+        const media = bank
+          ? [...bank.querySelectorAll("audio")].filter(
+              (item) => !item.hasAttribute("data-sound-preview"),
+            )
+          : [];
+        return (
+          state?.layerIds?.length === 0 &&
+          media.length === 0 &&
+          ![...document.querySelectorAll("audio,video")].some(
+            (item) => !item.paused,
+          )
+        );
+      }, null, { timeout: 5000 });
+    },
+    { layerCount: savedTrace.sources.length, via: "JIHANKI_SOUNDSCAPE.dispose" },
+  );
+  Object.assign(
+    layerDisposeAudit,
+    await page.evaluate(() => {
+      const root = document.querySelector("#artifact .sound-installation");
+      const state = window.JIHANKI_SOUNDSCAPE?.getState?.(root);
+      const bank = document.querySelector("[data-sound-audio-bank]");
+      const media = bank
+        ? [...bank.querySelectorAll("audio")].filter(
+            (item) => !item.hasAttribute("data-sound-preview"),
+          )
+        : [];
+      const playingMedia = [...document.querySelectorAll("audio,video")].filter(
+        (item) => !item.paused,
+      ).length;
+      return {
+        disposed:
+          state?.layerIds?.length === 0 &&
+          media.length === 0 &&
+          playingMedia === 0,
+        remainingLayerIds: state?.layerIds || [],
+        remainingLayerMedia: media.length,
+        playingMedia,
+      };
+    }),
+  );
+  if (!layerDisposeAudit.disposed)
+    fail(spec.name + ": dispose retained Soundscape media or active playback.");
+  soundPlaybackAudit.traceRestore = traceRestoreAudit;
+  soundPlaybackAudit.layerDispose = layerDisposeAudit;
   await activate(page.locator("#artifact-close"));
   await page.waitForFunction(
     () => !document.getElementById("artifact")?.classList.contains("open"),

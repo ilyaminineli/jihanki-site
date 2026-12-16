@@ -35,3 +35,10 @@ Callback attribution is by **registration owner**. Its measured duration include
 The second desktop/mobile run is #2999 (measured commit `8e8683920bfd8642ae0ff0a0991148f4d591e47e`). Direct Chronicle render timings are about 15 ms p50; the full Atlas view-switch is 132.2 / 166.4 ms p95 desktop/mobile. The delegated machine click callback is registration-owner inclusive time and can include downstream Atlas work. The Soundscape layer-add trace shows individual main-thread tasks below 10 ms despite higher Playwright wall time. Full distributions, trace inspection and callback-owner totals are recorded in [M44 profiling results](implementation/M44_PROFILE_RESULTS_2026-12-16.md).
 
 The first production extraction moved only artifact DOM/focus mechanics into `js/machine/artifact-window.js`. Audio suppression/media cleanup, overlay state, machine return context and Escape's machine close callback remain in `js/machine.js`. The helper is loaded immediately before the machine coordinator and is listed in the generated offline shell.
+
+
+## M44.7 lifecycle profiling — instrumentation prepared, run pending
+
+The QA-only Soundscape profile adds five-sample record-selection, layer-removal and playback-stop timings beside the existing Field render, location filter/reset, layer-add and playback-start measurements. A dedicated one-source fixture checks local trace preservation/restoration with exact source/settings parity, then measures public lifecycle disposal and verifies that layer state, layer media and active playback are cleared. Production Soundscape and shared audio ownership remain unchanged.
+
+The measurement contract is recorded in [M44 Soundscape lifecycle profiling](implementation/M44_SOUNDscape_LIFECYCLE_PROFILE_2026-12-17.md). M44.7 is not accepted until the exact-head desktop/mobile Chromium run and raw trace review are complete.

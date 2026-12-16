@@ -124,3 +124,10 @@ Exact-head run [#3135](https://github.com/ilyaminineli/jihanki-site/actions/runs
 ## Next evidence-led milestone — M44.7 Soundscape lifecycle profiling
 
 Repeat five-sample measurements for Field render, place filtering, record selection, layer add/remove, playback start/sustain/stop/disposal, and trace restore on desktop and mobile. Keep `js/audio.js` as the shared audio/mute owner. Do not extract a Soundscape module until repeated source-attributed traces establish a stable owner or measurable user impact.
+
+
+## M44.7 — Soundscape lifecycle profiling — instrumentation prepared, acceptance pending
+
+The browser QA harness now measures five repetitions of record selection, layer add/remove and playback start/stop; the fifth playback cycle retains the five-second sustain observation. A dedicated one-source trace exercises local preservation/restoration, source/settings parity, and final media disposal. See [M44 Soundscape lifecycle profiling](M44_SOUNDscape_LIFECYCLE_PROFILE_2026-12-17.md).
+
+No production audio code, ownership or interface styling changed. Keep `js/audio.js` as the shared media/mute owner. Do not extract Soundscape until the exact-head workflows and traces provide evidence of a stable boundary or real performance issue. M44.7 remains open pending that verification.
