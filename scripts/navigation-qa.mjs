@@ -73,7 +73,8 @@ try {
       const homeAtlas = page.locator('[data-home-action="map"]');
       await homeAtlas.waitFor({ state: "visible" });
       await homeAtlas.click();
-      await waitForAtlas(view);
+      await waitForAtlas("territory");
+      if (view !== "territory") await switchAtlasView(view);
     }
 
     async function waitForAtlas(view) {
@@ -187,6 +188,15 @@ try {
     }
 
     async function pressMachineHome() {
+      const artifactOpen = await page
+        .locator("#artifact")
+        .evaluate((root) => root.classList.contains("open"));
+      if (artifactOpen) {
+        await page.keyboard.press("Escape");
+        await page.waitForFunction(
+          () => !document.querySelector("#artifact")?.classList.contains("open"),
+        );
+      }
       await page.locator("#home-button").click();
       await page.waitForFunction(
         () =>
