@@ -349,29 +349,39 @@ test("machine registers Atlas as a first-class view and opens it from Home", asy
 });
 
 test("Atlas delegated navigation supports lenses, records, places, trails and search", async () => {
-  const machine = await readFile(
-    new URL("../js/machine.js", import.meta.url),
-    "utf8",
-  );
-  assert.match(machine, /data-atlas-view/);
-  assert.match(machine, /data-atlas-record/);
-  assert.match(machine, /data-atlas-place/);
-  assert.match(machine, /data-atlas-trail/);
+  const [machine, controller] = await Promise.all([
+    readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
+    readFile(
+      new URL("../js/machine/navigation-controller.js", import.meta.url),
+      "utf8",
+    ),
+  ]);
+  for (const selector of [
+    "data-atlas-view",
+    "data-atlas-record",
+    "data-atlas-place",
+    "data-atlas-trail",
+    "data-atlas-open-record",
+  ]) {
+    assert.ok(controller.includes(selector), "navigation controller owns " + selector);
+  }
   assert.match(machine, /data-atlas-search-form/);
-  assert.match(machine, /data-atlas-open-record/);
   assert.match(machine, /window\.JIHANKI_ATLAS\.render/);
 });
 
 test("Atlas source records have a contextual Back action while X remains a close action", async () => {
-  const machine = await readFile(
-    new URL("../js/machine.js", import.meta.url),
-    "utf8",
-  );
+  const [machine, controller] = await Promise.all([
+    readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
+    readFile(
+      new URL("../js/machine/navigation-controller.js", import.meta.url),
+      "utf8",
+    ),
+  ]);
   assert.match(machine, /function Q\(\)/);
   assert.match(machine, /experience-source-return/);
   assert.match(machine, /data-return-atlas/);
   assert.match(machine, /navigation\.captureAtlasReturn\(\)/);
-  assert.match(machine, /navigation\.consumeAtlasReturn\(\)/);
+  assert.match(controller, /navigation\.consumeAtlasReturn\(\)/);
   assert.match(machine, /navigation\.clearReturnContexts/);
   assert.match(machine, /function se\(/);
   assert.match(machine, /artifact-close/);
@@ -390,13 +400,16 @@ test("Atlas source records have a contextual Back action while X remains a close
 });
 
 test("Home exposes Atlas as the archive entry and removes the duplicate timeline button", async () => {
-  const machine = await readFile(
-    new URL("../js/machine.js", import.meta.url),
-    "utf8",
-  );
+  const [machine, controller] = await Promise.all([
+    readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
+    readFile(
+      new URL("../js/machine/navigation-controller.js", import.meta.url),
+      "utf8",
+    ),
+  ]);
   assert.match(machine, /data-home-action="map"/);
   assert.doesNotMatch(machine, /data-home-action="temporal"/);
-  assert.match(machine, /data-temporal-open/);
+  assert.match(controller, /data-temporal-open/);
   assert.match(machine, /function z\(e = "territory"/);
   assert.match(machine, /"map" === e\) return \(x\(\), void z\("territory"\)\)/);
 });test("Atlas controls use the cabinet press cue and closing a trace restarts ambient audio", async () => {
