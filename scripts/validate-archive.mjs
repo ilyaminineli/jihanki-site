@@ -1954,9 +1954,9 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
           );
         }
         if (
-          !acousticField.includes('item?.type === "audio"') ||
-          !acousticField.includes('item.category === "sound"') ||
-          /!item\.metadata\?\.eventId/.test(acousticField) ||
+          !acousticField.includes("window.JIHANKI_ARCHIVE_CATALOGUE?.all?.()") ||
+          !acousticField.includes('"audio" === t?.type') ||
+          !acousticField.includes('"sound" === t.category') ||
           acousticField.includes("eventCollectionMarkup")
         ) {
           report(
