@@ -53,6 +53,25 @@
     getMachineScrollTop: () => n?.scrollTop || 0,
     getContentScrollTop: () => a.scrollTop || 0,
   });
+  const navigationController = window.JIHANKI_MACHINE_NAVIGATION_CONTROLLER.create({
+    navigation,
+    captureAtlasReturn: Q,
+    resolveRecord: d,
+    openRecord: de,
+    renderAtlas: z,
+    notify: J,
+    getMachineView: () => h,
+    getArchiveRecords: () => window.JIHANKI_ARCHIVE || [],
+    returnMap: ae,
+    windowScroller: n,
+    contentScroller: a,
+    restoreMapSnapshot: (snapshot) => window.JIHANKI_MAP?.restore?.(a, snapshot),
+    signalAtlasReturn: (state) =>
+      window.JIHANKI_BOOT_STATUS?.signal("atlas", {
+        view: state.view,
+        returned: !0,
+      }),
+  });
   function D(e) {
     document.body.classList.toggle("sound-lab-open", Boolean(e));
   }
@@ -1691,25 +1710,6 @@
       },
       !0,
     ),
-    const navigationController = window.JIHANKI_MACHINE_NAVIGATION_CONTROLLER.create({
-      navigation,
-      captureAtlasReturn: Q,
-      resolveRecord: d,
-      openRecord: de,
-      renderAtlas: z,
-      notify: J,
-      getMachineView: () => h,
-      getArchiveRecords: () => window.JIHANKI_ARCHIVE || [],
-      returnMap: ae,
-      windowScroller: n,
-      contentScroller: a,
-      restoreMapSnapshot: (snapshot) => window.JIHANKI_MAP?.restore?.(a, snapshot),
-      signalAtlasReturn: (state) =>
-        window.JIHANKI_BOOT_STATUS?.signal("atlas", {
-          view: state.view,
-          returned: !0,
-        }),
-    });
     a.addEventListener("click", (e) => {
       if (navigationController.handleClick(e.target)) return;
       const t = e.target.closest("[data-experience-action]");
