@@ -188,3 +188,16 @@ Exact-head verification on audited baseline `96186f4`: Archive/Browser [#3151](h
 **Next safe implementation order:** add a negative production-entry/shell assertion for legacy runtime modules; migrate or explicitly quarantine the legacy fake-browser/core tests while preserving unmatched invariants; then remove `entry.mjs` and, separately, `app.mjs`/`core.mjs`/`save.mjs` only after their references and test responsibilities are eliminated. Run exact-head full regression, production, shell, archive/interface and desktop/mobile browser gates after each deletion stage.
 
 **M44.12 closes as a read-only retirement audit.** It authorizes no runtime deletion, test removal, save-format change or UI change.
+
+
+## M44.13 — Legacy ESM production-isolation guard — accepted; test-only
+
+A focused architecture regression was added to `tests/machine-host-architecture.test.mjs`. It verifies that `app.mjs`, `core.mjs`, `save.mjs`, and `entry.mjs` are absent from the canonical `index.html`, unreachable from the active ESM host import graph, and absent from the generated offline shell. It also asserts that the live `cabinet-host.mjs` and `action-map.mjs` remain part of the production entry/shell contract.
+
+Exact-head verification on [commit `a1948c7`](https://github.com/ilyaminineli/jihanki-site/commit/a1948c71e37860d98c75aaa2ab493c7d90f4e46e):
+- QA baseline [#1194](https://github.com/ilyaminineli/jihanki-site/actions/runs/49926077896): **348/348** regression tests passed, including the new production-isolation assertion.
+- Archive/Browser [#3158](https://github.com/ilyaminineli/jihanki-site/actions/runs/49926077886): both jobs passed; generated shell, production game, interface, archive/reference and 365-asset media checks passed; desktop/mobile Chromium passed with zero browser errors/warnings; navigation QA **14/14**. Browser artifact: [`jihanki-browser-qa-3158`](https://github.com/ilyaminineli/jihanki-site/actions/runs/49926077886/artifacts/17057352896).
+
+**Scope:** test-only. No production modules, save code, compatibility keys, fixtures, UI, media or service-worker behavior changed. M44.13 proves the legacy runtime remains outside production loading; it does not prove the remaining legacy tests can be removed.
+
+**Next gate:** map the old standalone fake-browser/core test assertions to current production engine/host coverage, preserve unmatched invariants, and retire/quarantine the old harness only after replacement evidence passes. Keep the legacy save format fixtures and the classic migration reader.
