@@ -1656,7 +1656,6 @@ async function runViewport(browser, spec) {
     playbackRecordId,
     { timeout: 10000 },
   );
-  const layerRows = page.locator("[data-sound-layer-row]");
   await layerRows.waitFor({ state: "visible", timeout: 10000 });
 
   const instrumentAudit = await page.evaluate(() => {
