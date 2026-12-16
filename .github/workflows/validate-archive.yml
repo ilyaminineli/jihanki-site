@@ -68,7 +68,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for source in js/*.js js/game/*.mjs projects/aokigahara/*.js sw.js sw-shell.js scripts/*.mjs; do
+          for source in js/*.js js/machine/*.js js/game/*.mjs projects/aokigahara/*.js sw.js sw-shell.js scripts/*.mjs; do
             node --check "$source"
           done
 
@@ -80,7 +80,7 @@ jobs:
 
       - name: Verify M17.1 machine navigation ownership
         run: |
-          node --test tests/machine-navigation-ownership.test.mjs tests/atlas-navigation.test.mjs
+          node --test tests/machine-navigation-ownership.test.mjs tests/machine-navigation-controller.test.mjs tests/atlas-navigation.test.mjs
 
       - name: Validate Cabinet Forecourt world, experience profiles and production tests
         run: |
