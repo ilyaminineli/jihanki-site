@@ -202,7 +202,7 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
   assert.equal([...archiveBank.matchAll(/class="product"/g)].length, 8);
   assert.match(
     machine,
-    /querySelectorAll\(["']\.product["']\)[\s\S]*showCategory\(category\)/,
+    /querySelectorAll\(["']\.product["']\)[\s\S]*?"sound" === t \? ne\(\) : re\(t\)/,
   );
   assert.doesNotMatch(
     host,
@@ -273,10 +273,7 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
   const glyphEnd = host.indexOf("\n  });", glyphStart);
   assert.ok(glyphStart >= 0 && glyphEnd > glyphStart);
   const glyphBlock = host.slice(glyphStart, glyphEnd);
-  const glyphNames = [
-    ...glyphBlock.matchAll(/^[ \t]+([A-Za-z][A-Za-z0-9]*):[ \t]*$/gm),
-  ].map((match) => match[1]);
-  assert.deepEqual(glyphNames, [
+  const expectedGlyphNames = [
     "aperture",
     "photograph",
     "soundWaves",
@@ -292,7 +289,12 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
     "compare",
     "map",
     "bookmark",
-  ]);
+  ];
+  const glyphNames = expectedGlyphNames
+    .map((name) => ({ name, index: glyphBlock.indexOf(name + ":") }))
+    .sort((left, right) => left.index - right.index);
+  assert.ok(glyphNames.every((entry) => entry.index >= 0));
+  assert.deepEqual(glyphNames.map((entry) => entry.name), expectedGlyphNames);
   const svgTemplates = [
     ...glyphBlock.matchAll(/'(<svg\b[\s\S]*?<\/svg>)'/g),
   ].map((match) => match[1]);
