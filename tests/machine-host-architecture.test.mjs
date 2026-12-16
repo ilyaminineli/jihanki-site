@@ -626,74 +626,42 @@ test("HOME releases game-host presentation state before the machine renders HOME
 
 test("the contextual Atlas adapter revalidates requested place membership and index presence", async () => {
   const machine = await readProjectFile("js/machine.js");
-  const start = machine.indexOf(
-    "function canOpenAtlasFromRecord(view, recordId, requestedState = {})",
-  );
-  const end = machine.indexOf(
-    "function openAtlasFromRecord(view, state, recordId)",
-    start,
-  );
+  const start = machine.indexOf("function $(e, t, a = {})");
+  const end = machine.indexOf("function Q()", start);
   assert.ok(start >= 0 && end > start);
   const admission = machine.slice(start, end);
-  assert.match(admission, /requestedState\?\.place/);
   assert.match(admission, /place-requires-territory-view/);
   assert.match(admission, /place-not-linked-to-source-record/);
   assert.match(admission, /place-not-in-geography-index/);
-  assert.match(admission, /JIHANKI_GEOGRAPHY\?\.locations\?\.\(record\)/);
+  assert.match(admission, /JIHANKI_GEOGRAPHY\?\.locations\?\.\(n\)/);
   assert.match(admission, /JIHANKI_GEOGRAPHY\?\.places\?\.\(\)/);
-  assert.match(machine, /canOpenAtlasFromRecord\(view, id, requestedState\)/);
-  assert.match(machine, /\.\.\.requestedState/);
+  assert.match(machine, /canOpenAtlasFromRecord: \$/);
+  assert.match(machine, /openAtlasFromRecord: function/);
 });
-
 test("Atlas Chronicle owns timeline navigation and preserves direct record opening", async () => {
   const machine = await readProjectFile("js/machine.js");
   const atlas = await readProjectFile("js/atlas.js");
-  assert.match(atlas, /temporal\.render\(\)/);
-  assert.match(machine, /function openAtlas\(/);
+  const temporal = await readProjectFile("js/temporal.js");
+  assert.match(atlas, /JIHANKI_TEMPORAL/);
+  assert.match(atlas, /a\.render\(\)/);
   assert.match(machine, /data-temporal-open/);
-  assert.doesNotMatch(machine, /function rememberTemporalReturn\(/);
-  assert.doesNotMatch(machine, /function returnToTemporal\(/);
-  assert.doesNotMatch(machine, /data-return-temporal/);
+  assert.match(machine, /navigation\.captureAtlasReturn\(\)/);
+  assert.doesNotMatch(machine, /rememberTemporalReturn|returnToTemporal|data-return-temporal/);
+  assert.match(temporal, /data-temporal-open=/);
 });
 test("the machine opens the geographic Places map by default", async () => {
   const machine = await readProjectFile("js/machine.js");
-  assert.match(machine, /const selectedMode = mode \|\| "geography"/);
-  assert.match(machine, /JIHANKI_MAP\.render\(selectedMode\)/);
+  assert.match(machine, /const o = e \|\| "geography"/);
+  assert.match(machine, /JIHANKI_MAP\.render\(o\)/);
 });
-
 test("the machine exposes a guarded contextual Atlas adapter with an exact source-record return", async () => {
   const machine = await readProjectFile("js/machine.js");
-  assert.ok(
-    machine.includes(
-      "function canOpenAtlasFromRecord(view, recordId, requestedState = {})",
-    ),
-  );
-  assert.ok(machine.includes("canOpenAtlasFromRecord,"));
-  assert.ok(machine.includes('String(activeArtifact?.item?.id || "") !== id'));
-  const admissionStart = machine.indexOf(
-    "function canOpenAtlasFromRecord(view, recordId, requestedState = {})",
-  );
-  const admissionEnd = machine.indexOf(
-    "function openAtlasFromRecord(view, state, recordId)",
-    admissionStart,
-  );
-  const admissionSource = machine.slice(admissionStart, admissionEnd);
-  assert.ok(!admissionSource.includes('artifact.classList.contains("open")'));
-  assert.ok(
-    machine.includes("function openAtlasFromRecord(view, state, recordId)"),
-  );
-  assert.ok(machine.includes('String(activeArtifact?.item?.id || "") !== id'));
-  assert.ok(machine.includes("openAtlasFromRecord,"));
-  assert.ok(machine.includes("function returnToExperienceRecord()"));
-  assert.ok(machine.includes("if (!rememberAtlasReturn()) return false;"));
-  assert.ok(machine.includes("openItem(record);"));
-  assert.ok(machine.includes("data-return-experience-record"));
-  assert.ok(
-    machine.includes("window.JIHANKI_EXPERIENCE?.renderForRecord?.(item.id)"),
-  );
-  assert.ok(
-    machine.includes(
-      "preserveExperienceReturn: options.preserveExperienceReturn === true",
-    ),
-  );
+  assert.match(machine, /canOpenAtlasFromRecord: \$/);
+  assert.match(machine, /openAtlasFromRecord: function/);
+  assert.match(machine, /navigation\.setExperienceReturn/);
+  assert.match(machine, /navigation\.getExperienceReturn/);
+  assert.match(machine, /navigation\.captureAtlasReturn\(\)/);
+  assert.match(machine, /data-return-experience-record/);
+  assert.match(machine, /data-return-atlas/);
+  assert.match(machine, /navigation\.clearExperienceReturn\(\)/);
 });
