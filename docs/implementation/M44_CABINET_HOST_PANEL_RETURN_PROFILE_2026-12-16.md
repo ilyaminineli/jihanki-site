@@ -4,7 +4,7 @@
 **Branch:** `game-design`  
 **Baseline source:** workflow run [#3093](https://github.com/ilyaminineli/jihanki-site/actions/runs/49702196340), commit `2df03403942f8235b1fcf0dad0219dad300e0a1d`  
 **Artifact:** `jihanki-browser-qa-3093`, generated at `2026-12-16T02:31:35.255Z`  
-**Status:** first attribution pass complete; panel-return-specific Chrome trace pending in the current QA revision.
+**Status:** dedicated panel-return trace complete on run [#3135](https://github.com/ilyaminineli/jihanki-site/actions/runs/49898977120); exact focus/scroll/scene/B1–B8 restoration passed on desktop and mobile emulation. No observer or panel-return production extraction is justified by the measured trace.
 
 ## Scope
 
@@ -105,15 +105,25 @@ The current harness revision adds explicit equality checks for focus, scroll, sc
 3. The extra cost is likely outside the measured synchronous callbacks, but this remains a hypothesis until the panel-return Chrome trace identifies browser work, rendering/layout, scheduling or other non-callback activity.
 4. Existing source structure has two observer owners in this module: one observer tracks the artifact container and its open class; the other tracks changes beneath the CRT screen-content root. Current aggregate callback attribution does not separate those instances.
 
-## Next diagnostic pass
+## Final decision — no Cabinet Host extraction warranted
 
-The browser harness is being extended with one additional, unmeasured trace per viewport after the five timed repetitions. That trace records before/after:
+The dedicated desktop/mobile panel-return trace and exact before/after state snapshot passed in workflow run [#3135](https://github.com/ilyaminineli/jihanki-site/actions/runs/49898977120). The timed five-sample close/return p95 is **63.6 ms desktop / 80.9 ms mobile** (p50 63.0 / 78.5 ms).
 
-- active element and focused trace slot;
-- page and screen-content scroll positions;
-- scene text and exact B1–B8 action/label identity;
-- artifact-open state and action-bank visibility;
-- owner callback totals and long-task counters;
-- the representative Chromium trace for panel open → canonical reader → BACK TO TRACE.
+| Trace measure | Desktop | Mobile touch-emulated |
+| --- | ---: | ---: |
+| Click EventTiming, first / second | 20.79 / 22.56 ms | 35.54 / 36.03 ms |
+| Click EventDispatch, first / second | 5.83 / 3.03 ms | 5.62 / 2.89 ms |
+| Largest main-thread RunTask | 7.77 ms | 6.74 ms |
+| Layout-tree update + Layout + PrePaint + Paint inclusive event sum | 9.58 ms | 9.58 ms |
+| MutationObserver deliveries / inclusive time | 5 / 1.20 ms | 5 / 1.00 ms |
+| New Long Tasks during trace | 0 | 0 |
 
-The unmeasured trace must not be added to the five-sample latency distribution. After inspecting its Main/Renderer timeline, decide whether a narrower diagnostic is warranted. An observer-isolated control is justified only if the trace or new per-observer metrics show meaningful observer cost. No M44.6 production extraction is approved by this first pass.
+EventTiming includes input queueing and presentation, not only application JavaScript. The mobile-emulated clicks had approximately 15.4–15.6 ms between event timestamp and enqueue to the main thread; desktop was below 0.1 ms. Processing began about 0.8–1.1 ms after enqueue on both. This is Playwright mobile emulation, not physical-device latency evidence.
+
+Before and after the trace, both viewports restored the exact same state: focused element B1 #video (PHOTO-02), focused trace slot, B1–B8 action/label identities and order, Cabinet Forecourt scene text, page scroll (0, 0), screen-content scroll 0, artifact closed, fixed action bank visible, and the same counts (331 document elements, 20 screen-content elements, 101 artifact-content elements).
+
+Mobile had one 50 ms Long Task already present before the trace; its count and cumulative duration did not increase during the diagnostic. Desktop had zero before and after. No Long Task was attributed to panel return.
+
+**Decision:** the measured observer cost is approximately 1 ms total in the dedicated trace and 0.3–0.4 ms per timed return. The event callbacks and main-thread tasks do not account for the full wall interval; mobile input queueing/presentation scheduling is a visible contributor. No observer-driven bottleneck or independent panel-return module boundary has been demonstrated. Do not extract or modify production observers, add another host module, or move the B1–B8 bank. Preserve the single integrated host, exact return/focus stack and classic engine ownership.
+
+The stricter exact-state assertion is now part of the passing browser harness. M44.6.1 profiling is closed as a negative extraction result; M44.6.2 Forecourt production-test stabilization and M44.6.3 architecture/interface regression reconciliation are accepted in the same exact-head archive/browser run.
