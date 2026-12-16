@@ -382,6 +382,8 @@ async function finishSoundscapeLayerAddProbe(page) {
         layerStateToDomInsertion: elapsed(probe.stateCreatedAt, probe.domInsertedAt),
         domInsertionToLayoutRead: elapsed(probe.domInsertedAt, probe.layoutReadAt),
         clickToVisibleState: elapsed(probe.startedAt, probe.visibleAt),
+        audioBankInsertionToMetadata: elapsed(probe.audioAppendedAt, probe.metadataReadyAt),
+        clickToMetadata: elapsed(probe.startedAt, probe.metadataReadyAt),
       },
       frameBoundaryMs: {
         mutationToRafCallback: elapsed(probe.domInsertedAt, probe.rafCallbackAt),
@@ -401,8 +403,6 @@ async function finishSoundscapeLayerAddProbe(page) {
         nextRafRequestedAt: round(probe.nextRafRequestedAt),
         nextRafCallbackAt: round(probe.nextRafCallbackAt),
         nextRafCallbackTimestamp: round(probe.nextRafCallbackTimestamp),
-        audioBankInsertionToMetadata: elapsed(probe.audioAppendedAt, probe.metadataReadyAt),
-        clickToMetadata: elapsed(probe.startedAt, probe.metadataReadyAt),
       },
       marks: { startedAt: round(probe.startedAt), sourceLookupStartedAt: round(probe.lookupStartAt),
         sourceLookupFinishedAt: round(probe.lookupEndAt), audioCreatedAt: round(probe.audioCreatedAt),
