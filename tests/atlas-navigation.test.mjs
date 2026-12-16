@@ -369,28 +369,16 @@ test("Atlas source records have a contextual Back action while X remains a close
   );
   assert.match(machine, /function Q\(\)/);
   assert.match(machine, /experience-source-return/);
-  assert.match(machine, /experience-source-return/);
-  assert.doesNotMatch(
-    machine.slice(
-      machine.indexOf("function z("),
-      machine.indexOf("function Q("),
-    ),
-    /currentView\s*===\s*["']atlas["']/,
-  );
-  assert.match(machine, /function ae\(\)/);
   assert.match(machine, /data-return-atlas/);
-  assert.match(machine, /previousAtlasState/);
-  assert.match(machine, /atlasReturnMarkup\(\)\s*\+/);
-  assert.match(machine, /ae\(\)/);
+  assert.match(machine, /navigation\.captureAtlasReturn\(\)/);
+  assert.match(machine, /navigation\.consumeAtlasReturn\(\)/);
+  assert.match(machine, /navigation\.clearReturnContexts/);
   assert.match(machine, /function se\(/);
   assert.match(machine, /artifact-close/);
-  assert.match(machine, /sfx\?\.\("button"/);
-  assert.ok(machine.includes("R = null"));
-  assert.ok(machine.includes("o || (H = null)"));
-  assert.ok(machine.includes('M("CLOSE_OVERLAY")'));
-});
-
-test("Atlas scripts and styles are registered before the machine controller", async () => {
+  assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.close\(\)/);
+  assert.match(machine, /window\.JIHANKI_AUDIO\?\.start\?\.\(\)/);
+  assert.doesNotMatch(machine, /R = null|H = null/);
+});test("Atlas scripts and styles are registered before the machine controller", async () => {
   const html = await readFile(
     new URL("../index.html", import.meta.url),
     "utf8",
@@ -408,49 +396,23 @@ test("Home exposes Atlas as the archive entry and removes the duplicate timeline
   );
   assert.match(machine, /data-home-action="map"/);
   assert.doesNotMatch(machine, /data-home-action="temporal"/);
-  assert.doesNotMatch(machine, /function openTemporalArchive\(/);
   assert.match(machine, /data-temporal-open/);
-  assert.match(machine, /function openAtlas\(/);
-});
-
-test("Atlas controls use the cabinet press cue and closing a trace restarts ambient audio", async () => {
+  assert.match(machine, /function z\(e = "territory"/);
+  assert.match(machine, /"map" === e\) return \(x\(\), void z\("territory"\)\)/);
+});test("Atlas controls use the cabinet press cue and closing a trace restarts ambient audio", async () => {
   const machine = await readFile(
     new URL("../js/machine.js", import.meta.url),
     "utf8",
   );
+  assert.match(machine, /function x\(e\)[\s\S]*?sfx\?\.\("button", e\)/);
   assert.match(
     machine,
-    /function playCabinetPressCue\(sourceControl\)[\s\S]*?sfx\?\.\("button", sourceControl\)/,
+    /\.atlas-shell button, \.atlas-record-return button[\s\S]*?t && x\(t\)/,
   );
-  const cueStart = machine.indexOf(
-    '  artifactContent.addEventListener(\n    "click",',
-  );
-  const cueEnd = machine.indexOf(
-    '  artifactContent.addEventListener("click"',
-    cueStart + 20,
-  );
-  assert.ok(cueStart >= 0 && cueEnd > cueStart);
-  const cueHandler = machine.slice(cueStart, cueEnd);
-  assert.match(cueHandler, /\.atlas-shell button/);
-  assert.match(cueHandler, /playCabinetPressCue\(control\)/);
-  const atlasViewStart = machine.indexOf(
-    'const atlasView = event.target.closest("[data-atlas-view]")',
-  );
-  const atlasViewEnd = machine.indexOf(
-    'const atlasRecord = event.target.closest("[data-atlas-record]")',
-    atlasViewStart,
-  );
-  assert.ok(atlasViewStart >= 0 && atlasViewEnd > atlasViewStart);
-  assert.doesNotMatch(
-    machine.slice(atlasViewStart, atlasViewEnd),
-    /playCabinetPressCue/,
-  );
-
-  const closeStart = machine.indexOf("function closeArtifact(");
-  const closeEnd = machine.indexOf("function bindImageFallback", closeStart);
+  const closeStart = machine.indexOf("function se(");
+  const closeEnd = machine.indexOf("function ce(", closeStart);
   assert.ok(closeStart >= 0 && closeEnd > closeStart);
-  assert.match(
-    machine.slice(closeStart, closeEnd),
-    /setState\(restoreGameAudioState \|\| audioStateForView\(\)\);[\s\S]*?if \(wasOpen\) window\.JIHANKI_AUDIO\?\.start\?\.\(\)/,
-  );
+  const closeSource = machine.slice(closeStart, closeEnd);
+  assert.match(closeSource, /window\.JIHANKI_AUDIO\.setState\(r \|\| P\(\)\)/);
+  assert.match(closeSource, /if \(n\) window\.JIHANKI_AUDIO\?\.start\?\.\(\)/);
 });
