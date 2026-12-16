@@ -2141,7 +2141,7 @@
           return { accepted: !1, reason: "invalid-dialog-id" };
         if (!n || "string" != typeof i || !i.trim())
           return { accepted: !1, reason: "invalid-dialog-content" };
-        if (A) return { accepted: !1, reason: "machine-in-service" };
+        if (maintenanceController.isActive()) return { accepted: !1, reason: "machine-in-service" };
         if (m.purchasePending || "pending" === m.transaction.status)
           return { accepted: !1, reason: "transaction-busy" };
         if ("game" !== h) return { accepted: !1, reason: "not-in-game-mode" };
