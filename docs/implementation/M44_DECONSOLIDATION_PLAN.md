@@ -1,7 +1,7 @@
 # M44 — Refactoring and Deconsolidation Plan
 
 **Branch:** game-design  
-**Status:** Artifact-window, navigation behavior and purchase/dispense orchestration now have separate production helpers. M17.1 browser acceptance passed 14/14; the new transaction extraction has a focused test gate and exact-head desktop/mobile verification in progress. The unrelated aggregate Cabinet Forecourt regression remains separately red.  
+**Status:** Artifact-window, navigation behavior and purchase/dispense orchestration now have separate production helpers. M17.1 browser acceptance passed 14/14; M44.3 transaction behavior passed focused tests and desktop/mobile purchase acceptance on run #3065 (head `909ddd6`). Syntax and offline-shell checks passed. The unrelated aggregate Cabinet Forecourt regression remains separately red.  
 **Companion:** [Runtime Profiling — M44](../RUNTIME_PROFILING_M44.md)
 
 ## Objective
@@ -84,4 +84,10 @@ Ownership that remains outside this module:
 - `js/machine.js` remains the public machine API/host adapter and owns COIN presentation, the credit display, user feedback, shared audio coordination, receipt-event DOM bridging, selection/dispense mode and physical controls.
 - No second transaction state, inventory cache, receipt store, collection path or audio owner is introduced.
 
-`ue()` now forwards to the transaction controller. The module is loaded before `js/machine.js` and included in the service-worker shell. Dedicated tests cover success ordering, blocked and non-live items, commit failure/refund, rejected completion, null input and the machine adapter boundary; the interaction-model transition suite runs alongside them. Exact-head CI and browser acceptance remain required before M44 extraction 3 is marked complete.
+`ue()` now forwards to the transaction controller. The module is loaded before `js/machine.js` and included in the service-worker shell. Dedicated tests cover success ordering, blocked and non-live items, commit failure/refund, rejected completion, null input and the machine adapter boundary; the interaction-model transition suite runs alongside them. The focused orchestration/model gate passed 15/15. On workflow run [#3065](https://github.com/ilyaminineli/jihanki-site/actions/runs/49700047232), desktop and mobile purchase journeys both passed: transaction status `dispensed`, no pending reservation, zero remaining credits, matching persisted/visible receipt, Collection mutation, no page errors and no failed local requests. The same run's deterministic navigation QA passed 14/14 across both viewports. Syntax and offline-shell regeneration/check passed. M44 extraction 3 is behaviorally accepted; the broader archive job remains blocked later by the existing Cabinet Forecourt production-test failures.
+
+## Fourth production boundary — maintenance access and lifecycle orchestration
+
+Next, extract the hidden service-access protocol and maintenance enter/exit choreography without moving the service terminal renderer or its data domains. The seam includes the HOME/HOME/HOME/COIN/COIN unlock sequence, its seven-second rolling window and eight-second authorization, the memory-button hold gesture and one-click suppression after entry, plus validated ENTER_SERVICE/EXIT_SERVICE transitions and the existing journal/audio/home-reset effects.
+
+Keep `js/maintenance.js` as the renderer; keep Inventory, Receipts, Collection, Events, Atlas and audio as their current owners. Keep the interaction model as the only owner of the machine's `service` view. The new controller should own only the transient unlock/hold protocol and call narrow machine adapters for accepted enter/exit effects. Its tests must cover valid/expired/out-of-order unlocks, held-button cancellation, exactly-once entry/exit, HOME/COIN ordering, suppressed click handling and preservation of ordinary Memory/PICK UP behavior. No player-facing affordance or hidden sequence changes are approved.
