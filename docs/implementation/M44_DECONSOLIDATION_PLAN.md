@@ -1,7 +1,7 @@
 # M44 — Refactoring and Deconsolidation Plan
 
 **Branch:** game-design  
-**Status:** Second profiling pass completed; first production owner (artifact-window DOM/focus lifecycle) extracted. Remaining boundaries remain measurement-led.  
+**Status:** Second profiling pass completed; artifact-window lifecycle and machine navigation routing now have separate production helpers. Exact-head behavioral and aggregate acceptance remain gated.  
 **Companion:** [Runtime Profiling — M44](../RUNTIME_PROFILING_M44.md)
 
 ## Objective
@@ -10,7 +10,7 @@ Reduce accidental coupling across the three runtime owners without replacing the
 
 ## Machine controller — js/machine.js
 
-Continue one boundary at a time: (1) shared artifact-window DOM/focus lifecycle is extracted to `js/machine/artifact-window.js`; (2) machine-owned navigation orchestration and return context remain in `js/machine.js`; (3) transaction/dispense coordination; (4) maintenance orchestration; (5) thin public JIHANKI_MACHINE façade. Do not absorb existing renderers into the controller: Atlas markup is owned by js/atlas.js and its Chronicle lens delegates to js/temporal.js. Preserve public APIs, event ordering, focus, audio suppression, pending-transaction arbitration and physical-control ownership. Do not move game engine or game-save state into the machine controller.
+Continue one boundary at a time: (1) shared artifact-window DOM/focus lifecycle is extracted to `js/machine/artifact-window.js`; (2) machine navigation is split between the state-only `js/machine/navigation-coordinator.js` and the event-routing `js/machine/navigation-controller.js`, with `js/machine.js` supplying narrow machine callbacks; (3) transaction/dispense coordination; (4) maintenance orchestration; (5) thin public JIHANKI_MACHINE façade. Do not absorb existing renderers into either navigation helper: Atlas markup is owned by js/atlas.js and its Chronicle lens delegates to js/temporal.js. Preserve public APIs, event ordering, focus, audio suppression, pending-transaction arbitration and physical-control ownership. Do not move game engine or game-save state into the machine controller.
 
 ## Cabinet host — js/game/cabinet-host.mjs
 
@@ -33,7 +33,7 @@ Every change stays on game-design, identifies state ownership before moving code
 | Candidate | Evidence required | Decision |
 |---|---|---|
 | Machine artifact lifecycle | Focus capture/restore, ARIA/open state, Tab/Escape behavior and shared audio/return contract | DOM/focus owner extracted; seven isolated tests pass; desktop/mobile browser validation is running on the exact commit |
-| Machine navigation + Atlas/Temporal renderer boundary | Direct API timing plus machine navigation UI samples and renderer traces | Direct timing complete; renderer remains in js/atlas.js/js/temporal.js. Inclusive machine-registered click time is not exclusive machine CPU attribution |
+| Machine navigation + Atlas/Temporal renderer boundary | Direct API timing plus machine navigation UI samples and renderer traces | State lifetime remains in navigation-coordinator; behavior routing is in navigation-controller. Renderers remain in js/atlas.js/js/temporal.js. Inclusive machine-registered click time is not exclusive machine CPU attribution |
 | Cabinet host observers | callback count and total/p95/max duration, refresh work, retained lifecycle | Pending measurements |
 | Cabinet host render/action projection | scene/panel duration and DOM/frame deltas | Pending measurements |
 | Soundscape read model/field renderer | Five-repeat field/filter/layer-add distributions and dedicated layer-add trace | No >10 ms main-thread task in layer-add trace; investigate selection/layer lifecycle, not a proven CPU hotspot |
@@ -54,4 +54,15 @@ Run #2999 passed desktop/mobile Chromium on measured commit `8e8683920bfd8642ae0
 
 The first production extraction is now implemented in `js/machine/artifact-window.js`. It owns the artifact root's open/closed state, ARIA state/name, focus-return target, initial Close-button focus, Tab wrapping and Escape delegation. It does not own machine overlay state, map/experience return stacks, game-dialog identity, boot-status flush, media pause/disposal, `JIHANKI_AUDIO` suppression/state restoration/start, transaction gating or event journal semantics. `machine.js` remains the machine coordinator and passes its close callback to the window helper. The module is loaded immediately before `machine.js`; `sw-shell.js` includes the dependency. Seven isolated lifecycle tests pass. The broader suite remains at 257 pass / 45 fail / 302 total, with the failures in pre-existing Soundscape, Atlas and cabinet-host/game-action-bank areas. Desktop/mobile Chromium QA passed on run #3003 on the exact documentation-updated head. The wider archive/production regression remains red and is reported separately.
 
-The next production boundary to consider is machine navigation/return orchestration, preceded by a dedicated mutable-state map and focused behavior tests. Do not extract Atlas/Temporal renderers or Soundscape responsibilities solely on the basis of wall-time samples.
+## Second production boundary — machine navigation behavior
+
+The next deconsolidation separates the route-decision/event-dispatch layer from the machine host while preserving one machine-owned state coordinator:
+
+- `js/machine/navigation-coordinator.js` remains the sole owner of Atlas lens/focus state and one-shot Atlas/experience return contexts.
+- `js/machine/navigation-controller.js` owns the finite delegated-click routing for Atlas view/focus, canonical-record openings, Chronicle record openings, caller returns, and the existing map-return action. It contains no renderer, archive store, save system, DOM renderer, audio owner or persistent state.
+- `js/machine.js` wires the controller to the existing machine-owned record resolver/opener, Atlas renderer adapter, map snapshot/restore API, status announcements and scroll containers. The experience-profile executor and Museum/Collection/Search/transaction/maintenance handlers remain with their current owners.
+- `index.html` loads the behavior controller after the state coordinator and before the machine host. The offline shell includes both helpers.
+
+Focused behavior tests cover lens/focus changes, exact caller capture, one-shot BACK, map/scroll restoration, contextual source recovery, Chronicle-only return capture, missing records and non-navigation fall-through. The dedicated CI gate now includes these tests and the Atlas navigation suite. Browser acceptance must pass the same desktop/mobile scenarios before this extraction is called behaviorally verified. This is an ownership refactor only; it adds no player-facing controls or navigation semantics.
+
+Atlas/Temporal renderer ownership and the Soundscape/audio boundary are unchanged. Transaction/dispense coordination remains the next machine candidate, but must wait until this integrated boundary passes its tests, archive/offline-shell checks and desktop/mobile browser run.
