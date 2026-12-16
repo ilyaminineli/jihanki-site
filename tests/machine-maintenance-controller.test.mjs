@@ -275,6 +275,9 @@ test("machine service-state truth remains owned by the interaction model", async
   assert.equal(state.view, "service");
   assert.equal(controller.isActive(), true);
   assert.equal(controller.handleMemoryClick(), true);
+  assert.equal(state.view, "service", "the entry click is suppressed, not treated as an exit");
+  assert.equal(controller.isActive(), true);
+  assert.equal(controller.handleMemoryClick(), true);
   assert.equal(state.view, "idle");
   assert.equal(controller.isActive(), false);
 });
