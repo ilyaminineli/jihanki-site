@@ -38,7 +38,7 @@ test("the canonical cabinet host creates its engine through the exported factory
   );
   assert.match(
     engineSource,
-    /e\.JIHANKI_GAME_ENGINE\s*=\s*Object\.freeze\(\{\s*API_VERSION:\s*1,\s*create:\s*function,\s*validateDefinition:/s,
+    /e\.JIHANKI_GAME_ENGINE\s*=\s*Object\.freeze\(\{\s*API_VERSION:\s*1,\s*create:\s*function\s*\(\s*validateDefinition:/s,
     "the public engine global must expose API_VERSION 1 and create()",
   );
   assert.match(
