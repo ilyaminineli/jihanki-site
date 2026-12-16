@@ -206,7 +206,7 @@ test("machine controller delegates navigation lifecycle to the extracted coordin
     "data-temporal-open",
   ]) {
     assert.equal(
-      machine.includes('closest("[${selector}]")'),
+      machine.includes(`closest("[${selector}]")`),
       false,
       "navigation selector must be owned by navigation-controller: " + selector,
     );
