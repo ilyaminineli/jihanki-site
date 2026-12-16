@@ -178,8 +178,8 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
     "a(s.id, G())",
     'o.querySelector("[data-game-action-icon]")',
     'o.querySelector("[data-game-action-label]")',
-    'button.setAttribute("aria-labelledby", d.id)',
-    'button.setAttribute("aria-describedby", p.id)',
+    'o.setAttribute("aria-labelledby", d.id)',
+    'o.setAttribute("aria-describedby", p.id)',
   ])
     assert.ok(sync.includes(contract), "missing current action-bank sync contract " + contract);
   assert.match(sync, /"unavailable" === r\.kind/);
