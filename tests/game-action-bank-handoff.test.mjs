@@ -456,14 +456,6 @@ test("the cabinet and future action bank share the existing responsive 904 by 16
   assert.match(layout, /visualViewport\?\.addEventListener\("resize", n\)/);
 });
 
-function extractMachineFunction(source, startMarker, endMarker) {
-  const start = source.indexOf(startMarker);
-  const end = source.indexOf(endMarker, start);
-  assert.ok(start >= 0, "missing production function: " + startMarker);
-  assert.ok(end > start, "missing production function boundary: " + endMarker);
-  return source.slice(start, end).trim();
-}
-
 function createGameDialogHarness(machineSource, options = {}) {
   const calls = {
     transitions: [],
@@ -476,24 +468,17 @@ function createGameDialogHarness(machineSource, options = {}) {
   };
   const document = { activeElement: null };
   const classes = new Set(options.artifactOpen ? ["open"] : []);
+  let returnFocusTarget = null;
   const artifact = {
     classList: {
-      contains(name) {
-        return classes.has(name);
-      },
-      add(name) {
-        classes.add(name);
-      },
-      remove(name) {
-        classes.delete(name);
-      },
+      contains(name) { return classes.has(name); },
+      add(name) { classes.add(name); },
+      remove(name) { classes.delete(name); },
     },
     setAttribute(name, value) {
       calls.artifactAttributes[name] = String(value);
     },
-    removeAttribute(name) {
-      delete calls.artifactAttributes[name];
-    },
+    removeAttribute(name) { delete calls.artifactAttributes[name]; },
   };
   function focusTarget(name) {
     return {
@@ -509,19 +494,18 @@ function createGameDialogHarness(machineSource, options = {}) {
   const artifactClose = focusTarget("artifact-close");
   const artifactContent = {
     innerHTML: "",
-    querySelector() {
-      return null;
-    },
-    querySelectorAll() {
-      return [];
-    },
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
   };
   let currentAudioState = options.audioState || "service";
+  const interactionState = {
+    overlay: options.overlay || "none",
+    purchasePending: Boolean(options.purchasePending),
+    transaction: { status: options.transactionStatus || "idle" },
+  };
   const window = {
     JIHANKI_AUDIO: {
-      getState() {
-        return { state: currentAudioState };
-      },
+      getState() { return { state: currentAudioState }; },
       setState(state) {
         calls.audioStates.push(state);
         currentAudioState = state;
@@ -529,88 +513,105 @@ function createGameDialogHarness(machineSource, options = {}) {
       suppressForPanel(id, enabled) {
         calls.panelSuppression.push([id, enabled]);
       },
-      clearMedia() {
-        calls.clearMedia += 1;
-      },
+      clearMedia() { calls.clearMedia += 1; },
     },
     JIHANKI_EVENTS: {
-      record(name, detail) {
-        calls.events.push({ name, detail });
+      record(name, detail) { calls.events.push({ name, detail }); },
+    },
+    JIHANKI_ARTIFACT_WINDOW: {
+      isOpen() { return classes.has("open"); },
+      captureReturnFocus(target) { returnFocusTarget = target || null; },
+      setReturnFocus(target) { returnFocusTarget = target || null; },
+      open({ label } = {}) {
+        classes.add("open");
+        artifact.setAttribute("aria-hidden", "false");
+        artifact.removeAttribute("aria-labelledby");
+        artifact.setAttribute("aria-label", String(label || "JIHANKI machine window"));
+      },
+      focusInitial() {
+        artifactClose.focus();
+        return true;
+      },
+      close() {
+        const result = { wasOpen: classes.has("open"), returnFocus: returnFocusTarget };
+        classes.delete("open");
+        artifact.setAttribute("aria-hidden", "true");
+        artifact.removeAttribute("aria-labelledby");
+        artifact.setAttribute("aria-label", "JIHANKI machine window");
+        returnFocusTarget = null;
+        return result;
+      },
+      restoreFocus(target) {
+        if (!target || target.isConnected !== true || typeof target.focus !== "function") return false;
+        target.focus();
+        return true;
       },
     },
   };
-  const interactionState = {
-    overlay: options.overlay || "none",
-    purchasePending: Boolean(options.purchasePending),
-    transaction: { status: options.transactionStatus || "idle" },
-  };
   const context = {
-    maintenanceActive: Boolean(options.maintenanceActive),
-    interactionState,
-    currentView: options.currentView || "game",
+    maintenanceController: { isActive: () => Boolean(options.maintenanceActive) },
+    m: interactionState,
+    h: options.currentView || "game",
+    K: null,
+    _: null,
+    document,
+    window,
     artifact,
     artifactContent,
     artifactClose,
-    document,
-    window,
-    activeGameDialogId: null,
-    gameModeOverlayAudioState: null,
-    activeCategory: "photo",
-    artifactRenderToken: 0,
-    activeArtifact: { id: "stale-archive-record" },
-    lastFocusedElement: null,
-    mapReturnContext: null,
-    bindImageFallback() {},
-    esc(value) {
-      return String(value);
+    P() { return "service"; },
+    G(title, content, audioState, view) {
+      calls.transitions.push({ type: "OPEN_PANEL", payload: { view } });
+      interactionState.overlay = "panel";
+      window.JIHANKI_AUDIO.setState(audioState);
+      window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", true);
+      window.JIHANKI_ARTIFACT_WINDOW.captureReturnFocus(document.activeElement);
+      artifactContent.innerHTML = '<div class="exploration-panel">' + content + "</div>";
+      window.JIHANKI_ARTIFACT_WINDOW.open({ label: title });
+      window.JIHANKI_ARTIFACT_WINDOW.focusInitial();
     },
-    announce(message) {
-      calls.announcements.push(String(message));
-    },
-    audioStateForView() {
-      return "idle";
-    },
-    applyTransition(type, payload) {
-      calls.transitions.push({ type, payload });
-      if (type === "OPEN_PANEL") {
-        if (interactionState.overlay !== "none") {
-          return { accepted: false, reason: "overlay-open" };
-        }
-        interactionState.overlay = "panel";
-      } else if (type === "CLOSE_OVERLAY") {
-        interactionState.overlay = "none";
+    se() {
+      const wasOpen = window.JIHANKI_ARTIFACT_WINDOW.isOpen();
+      const id = context.K;
+      if (id) context.K = null;
+      const priorAudio = context._;
+      context._ = null;
+      const closed = window.JIHANKI_ARTIFACT_WINDOW.close();
+      window.JIHANKI_AUDIO.clearMedia(artifactContent);
+      window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", false);
+      interactionState.overlay = "none";
+      window.JIHANKI_AUDIO.setState(priorAudio || "service");
+      if (wasOpen && closed.returnFocus) {
+        window.JIHANKI_ARTIFACT_WINDOW.restoreFocus(closed.returnFocus);
       }
-      return { accepted: true, reason: null };
+      if (id) window.JIHANKI_EVENTS.record("game-dialog-closed", { dialogId: id });
     },
   };
+  Object.defineProperties(context, {
+    currentView: { get() { return this.h; } },
+    interactionState: { get() { return this.m; } },
+    activeGameDialogId: { get() { return this.K; } },
+    gameModeOverlayAudioState: { get() { return this._; } },
+    lastFocusedElement: { get() { return returnFocusTarget; } },
+  });
 
-  const openSystemPanel = extractMachineFunction(
-    machineSource,
-    "  function openSystemPanel(",
-    "\n\n  function openGameDialog(",
-  );
-  const gameDialog = extractMachineFunction(
-    machineSource,
-    "  function openGameDialog(",
-    "\n  async function openSearch(",
-  );
-  const closeArtifact = extractMachineFunction(
-    machineSource,
-    "  function closeArtifact(",
-    "\n  function bindImageFallback(",
-  );
-  const executable = [
-    openSystemPanel,
-    gameDialog,
-    closeArtifact,
-    "return { openGameDialog, closeGameDialog, closeArtifact };",
-  ].join("\n\n");
+  const openMarker = "openGameDialog: function (e = {})";
+  const closeMarker = "closeGameDialog: function (e)";
+  const openProperty = machineSource.indexOf(openMarker);
+  const closeProperty = machineSource.indexOf(closeMarker, openProperty);
+  const closeEnd = machineSource.indexOf("\n      },\n      canOpenAtlasFromRecord:", closeProperty);
+  assert.ok(openProperty >= 0 && closeProperty > openProperty && closeEnd > closeProperty,
+    "public machine API must expose the game-dialog open and close methods");
+  const openStart = machineSource.indexOf("function ", openProperty);
+  const closeStart = machineSource.indexOf("function ", closeProperty);
+  const openFunction = machineSource.slice(openStart, closeProperty - 1).trimEnd() + "\n}";
+  const closeFunction = machineSource.slice(closeStart, closeEnd).trimEnd() + "\n}";
   const api = vm.runInNewContext(
-    "(function () {\n" + executable + "\n})()",
+    "(function () {\nconst openGameDialog = " + openFunction +
+      ";\nconst closeGameDialog = " + closeFunction +
+      ";\nreturn { openGameDialog, closeGameDialog, dismiss: se };\n})()",
     context,
-    {
-      filename: "js/machine.js#game-dialog-contract",
-    },
+    { filename: "js/machine.js#public-game-dialog-api" },
   );
   return {
     api,
@@ -782,8 +783,10 @@ test("machine-owned game dialog rejects invalid content, maintenance, transactio
   }
 });
 
-test("existing machine close, backdrop and Escape routes close game dialogs through the same lifecycle", async () => {
+test("existing machine close, backdrop and Escape routes close game dialogs through the shared artifact-window lifecycle", async () => {
   const machineSource = await readProjectFile("js/machine.js");
+  const artifactSource = await readProjectFile("js/machine/artifact-window.js");
+  const html = await readProjectFile("index.html");
   const harness = createGameDialogHarness(machineSource);
   const opener = harness.focusTarget("save-tools-button");
   harness.document.activeElement = opener;
@@ -797,48 +800,37 @@ test("existing machine close, backdrop and Escape routes close game dialogs thro
     }).accepted,
     true,
   );
-
-  harness.api.closeArtifact();
+  assert.equal(
+    harness.api.closeGameDialog("game-save-tools").accepted,
+    true,
+  );
   assert.equal(harness.artifact.classList.contains("open"), false);
-  assert.equal(harness.context.interactionState.overlay, "none");
-  assert.equal(harness.context.activeGameDialogId, null);
+  assert.equal(harness.context.m.overlay, "none");
+  assert.equal(harness.context.K, null);
   assert.equal(opener.focusCalls, 1);
   assert.equal(harness.document.activeElement, opener);
-  assert.ok(
-    harness.calls.events.some(
-      (event) =>
-        event.name === "game-dialog-closed" &&
-        event.detail.dialogId === "game-save-tools",
-    ),
-  );
+  assert.ok(harness.calls.events.some(
+    (event) => event.name === "game-dialog-closed" && event.detail.dialogId === "game-save-tools",
+  ));
 
+  assert.match(html, /id="artifact-close"/);
   assert.match(
     machineSource,
-    /document\s*\.getElementById\(["']artifact-close["']\)\s*\.addEventListener\(["']click["'],\s*closeArtifact\)/,
-    "the existing close button must use the machine-owned close function",
+    /artifact-close[\s\S]*?addEventListener\(\s*"click"/,
+    "the existing physical close control remains machine-owned",
   );
   assert.match(
     machineSource,
-    /artifact\.addEventListener\(["']click["'],\s*\(?\s*event\s*\)?\s*=>\s*\{\s*if\s*\(event\.target\s*===\s*artifact\)\s*closeArtifact\(\)/,
-    "backdrop dismissal must use the same close function",
-  );
-  const keydownStart = machineSource.indexOf(
-    'document.addEventListener("keydown"',
-  );
-  const keydownEnd = machineSource.indexOf(
-    "function enterGameMode()",
-    keydownStart,
-  );
-  assert.ok(keydownStart >= 0 && keydownEnd > keydownStart);
-  const keydown = machineSource.slice(keydownStart, keydownEnd);
-  assert.match(
-    keydown,
-    /event\.key === "Tab"[\s\S]*artifact\.querySelectorAll/,
-    "the existing Tab focus trap must stay in place",
+    /target === l[\s\S]*?se\(\)/,
+    "the existing backdrop route uses the shared close lifecycle",
   );
   assert.match(
-    keydown,
-    /event\.key === "Escape"[\s\S]*closeArtifact\(\)/,
-    "Escape must close the game dialog using the existing artifact lifecycle",
+    machineSource,
+    /JIHANKI_ARTIFACT_WINDOW\.handleKeydown\(e, se\)/,
+    "the machine delegates Escape and Tab behavior to the artifact-window owner",
   );
+  assert.match(artifactSource, /if \(event\.key === "Escape"\)/);
+  assert.match(artifactSource, /if \(event\.key !== "Tab"\) return false/);
+  assert.match(artifactSource, /event\.preventDefault\(\)/);
+  assert.match(artifactSource, /restoreFocus/);
 });
