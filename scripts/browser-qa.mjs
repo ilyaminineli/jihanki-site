@@ -2783,12 +2783,31 @@ async function runViewport(browser, spec) {
     },
   );
   const panelReturnAfter = await captureCabinetReturnState();
+  const callbackDelta = {};
+  for (const owner of new Set([
+    ...Object.keys(panelReturnBefore.callbackTotals || {}),
+    ...Object.keys(panelReturnAfter.callbackTotals || {}),
+  ])) {
+    callbackDelta[owner] = {};
+    for (const kind of new Set([
+      ...Object.keys(panelReturnBefore.callbackTotals?.[owner] || {}),
+      ...Object.keys(panelReturnAfter.callbackTotals?.[owner] || {}),
+    ])) {
+      const beforeMetric = panelReturnBefore.callbackTotals?.[owner]?.[kind] || {};
+      const afterMetric = panelReturnAfter.callbackTotals?.[owner]?.[kind] || {};
+      callbackDelta[owner][kind] = {
+        count: Math.max(0, Number(afterMetric.count || 0) - Number(beforeMetric.count || 0)),
+        totalMs: Math.max(0, Number(afterMetric.totalMs || 0) - Number(beforeMetric.totalMs || 0)),
+        maxMs: Number(afterMetric.maxMs || 0),
+      };
+    }
+  }
   const panelReturnProbe = {
     viewport: spec.name,
     before: panelReturnBefore,
     after: panelReturnAfter,
-    traceFile: panelReturnTrace.traceFile || null,
-    traceBytes: panelReturnTrace.bytes || null,
+    callbackDelta,
+    trace: panelReturnTrace,
   };
   report.cabinetHostPanelReturnProbe.push(panelReturnProbe);
   moduleTraceCaptures.push(panelReturnTrace);
