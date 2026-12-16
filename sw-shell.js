@@ -1,5 +1,5 @@
 /* Generated from index.html and local CSS/audio dependencies. */
-self.JIHANKI_SHELL_VERSION = "v-2217a56c";
+self.JIHANKI_SHELL_VERSION = "v-1d7ff852";
 self.JIHANKI_SHELL = Object.freeze([
   "./",
   "./assets/jihanki_main.png",
@@ -69,6 +69,7 @@ self.JIHANKI_SHELL = Object.freeze([
   "./js/machine/artifact-window.js",
   "./js/machine/navigation-controller.js",
   "./js/machine/navigation-coordinator.js",
+  "./js/machine/transaction-controller.js",
   "./js/maintenance.js",
   "./js/map.js",
   "./js/markdown.js",
