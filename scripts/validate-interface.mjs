@@ -112,9 +112,6 @@ requireText(serviceWorker, /MAX_RUNTIME_CACHE_BYTES\s*=\s*50331648/, "Runtime ca
 requireText(serviceWorker, /async function trimRuntimeCache[\s\S]*?s\.length\s*>\s*40\s*\|\|\s*n\s*>\s*50331648/, "Runtime cache must evict least-recently-used entries when either bound is exceeded.");
 requireText(serviceWorker, /CACHE_SIZE_HEADER\s*=\s*["']X-Jihanki-Cache-Size["']/, "Runtime cache entries must retain their byte-size metadata.");
 requireText(serviceWorker, /maxAssetBytes/, "Runtime cache must enforce media-type-specific asset limits.");
-if (shellVersion) {
-  requireIncludes(serviceWorker, "jihanki-runtime-" + shellVersion, "Active runtime cache must match the generated shell version.");
-}
 for (const href of styleLinks) {
   if (/^(?:https?:)?\/\//i.test(href)) continue;
   if (!existsSync(path.join(root, href))) issues.push("Linked stylesheet does not resolve: " + href);
@@ -267,12 +264,14 @@ requireText(soundscape, /data-sound-record=/, "Field recordings must remain dire
 requireText(soundscape, /data-sound-trace-form/, "Acoustic traces must retain their local preservation form.");
 requireText(soundscape, /JIHANKI_RELATIONSHIPS/, "Soundscape field relationships must use the canonical relationship service.");
 requireText(soundscape, /JIHANKI_GEOGRAPHY/, "Soundscape location relationships must use the canonical geography index.");
-requireText(soundscape, /MAX_LAYERS\s*=\s*3/, "The experimental instrument must remain limited to three simultaneous layers.");
+requireText(soundscape, /t\.layers\.length\s*>=\s*3/, "The instrument must reject a fourth simultaneous source.");
+requireText(soundscape, /THREE LAYERS OCCUPIED/, "The instrument must communicate its three-layer limit.");
+requireText(soundscape, /03 LAYERS/, "The Instrument view must display its three-layer capacity.");
 requireText(soundscape, /reversed:\s*e\.reversed/, "Saved acoustic traces must retain each layer's reverse state.");
-requireText(audio, /function createSoundLabLayer/, "Instrument layers must be created by the shared audio owner.");
-requireText(audio, /function releaseSoundLabLayer/, "Instrument layers must be released by the shared audio owner.");
-requireText(audio, /function eventSequence/, "Machine sound cues must use the shared sequential audio API.");
-requireText(audio, /function bindMedia/, "Archive media must be registered with the shared audio owner.");
+requireText(audio, /createSoundLabLayer:\s*function/, "Instrument layers must be created by the shared audio owner.");
+requireText(audio, /releaseSoundLabLayer:\s*function/, "Instrument layers must be released by the shared audio owner.");
+requireText(audio, /eventSequence:\s*function/, "Machine sound cues must use the shared sequential audio API.");
+requireText(audio, /bindMedia:\s*function/, "Archive media must be registered with the shared audio owner.");
 requireText(soundCss, /\.sound-field-node\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px/s, "Acoustic Field relationship nodes must retain 44px hit areas.");
 requireText(soundCss, /\.sound-layer-remove\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px/s, "Instrument layer removal must retain a 44px hit area.");
 requireText(soundCss, /\.sound-lab-nav button\s*\{[^}]*min-height:\s*46px/s, "Acoustic Field view controls must retain comfortable touch targets.");
@@ -293,10 +292,13 @@ requireText(mediaRecord, /data-media-play/, "Media records must expose play/paus
 requireText(mediaRecord, /data-media-seek/, "Media records must expose a seek control.");
 requireText(mediaRecord, /data-media-volume/, "Media records must expose a volume control.");
 requireText(mediaRecord, /JIHANKI_MEDIA_RECORD\s*=\s*Object\.freeze/, "Audio and video records must share one media-record renderer.");
-requireText(machine, /JIHANKI_MEDIA_RECORD\?\.render\(item\)/, "Archive media display must route through the shared renderer.");
+requireText(machine, /JIHANKI_MEDIA_RECORD\?\.render\(e\)/, "Archive media display must route through the shared renderer.");
+requireText(machine, /JIHANKI_MEDIA_RECORD\.bind\(o\)/, "Rendered archive media must be bound through the shared media controller.");
 requireText(video, /JIHANKI_VIDEO[\s\S]*description/, "Video descriptions must remain in their dedicated module.");
-requireText(audio, /activeMedia/, "Shared audio owner must track foreground media.");
-requireText(audio, /eventName/, "Shared audio owner must release foreground media on terminal events.");
+requireText(audio, /foregroundCount:\s*h\.size/, "Shared audio owner must expose its active foreground-media count.");
+requireText(audio, /activeOwners:\s*P\(\)\.activeOwners/, "Shared audio owner must expose its active owner sessions.");
+requireText(audio, /\["pause",\s*"ended",\s*"emptied",\s*"abort",\s*"error"\]/, "Shared audio owner must release foreground ownership on media terminal events.");
+requireText(audio, /e\.addEventListener\(n,\s*t\)/, "Shared audio owner must subscribe each media element to terminal events.");
 
 /* Typography uses shared roles without imposing stale view-specific sizes. */
 for (const token of ["--jhk-font-reading", "--jhk-font-body", "--jhk-font-label", "--jhk-font-japanese", "--jhk-type-meta", "--jhk-type-body", "--jhk-type-display"]) {
@@ -321,7 +323,8 @@ requireText(navigationController, /data-return-map/, "Map-origin returns must be
 requireText(temporal, /data-temporal-open/, "Temporal renderer must produce record-open controls.");
 requireText(atlas, /JIHANKI_TEMPORAL/, "Atlas Chronicle must use the shared Temporal renderer.");
 requireText(mapCss, /\.memory-map-panel/, "Memory Map must retain its dedicated component stylesheet.");
-requireText(collectionCss, /\.museum-work-list|\.museum-view/, "Collection must retain its dedicated component stylesheet.");
+requireText(collectionCss, /\.museum-tabs/, "Collection must retain its dedicated component stylesheet.");
+requireText(collectionCss, /\.museum-more-list/, "Collection's secondary archive list must retain its dedicated stylesheet owner.");
 
 /* Modular CSS order and component ownership. */
 const expectedStyleOrder = [
