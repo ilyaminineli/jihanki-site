@@ -165,7 +165,7 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
   assert.doesNotMatch(host, /GAME_ACTIONS_BY_SCENE/);
   assert.match(host, /CABINET_GAME_ACTIONS as e/);
   assert.match(host, /const s = e\[i\]/);
-  assert.match(host, /a\(s\.id, G\(\)\)/);
+  assert.match(host, /a\(s\.id, n\)/);
   const syncStart = host.indexOf("function Y()");
   const syncEnd = host.indexOf("\nfunction ", syncStart + 12);
   assert.ok(syncStart >= 0 && syncEnd > syncStart);
@@ -232,7 +232,7 @@ test("physical round-button activation uses one shared button cue and dispatches
   const resolve = handler.indexOf("a(e, G())");
   assert.ok(accepted >= 0 && cue > accepted && resolve > cue);
   assert.match(handler, /t\.stopImmediatePropagation\(\)/);
-  assert.match(handler, /const i = e\[o\]/);
+  assert.match(handler, /i = e\[o\]/);
   assert.match(handler, /"hotspot" === n\.kind/);
   assert.match(handler, /"archive-record" === n\.kind/);
   assert.match(handler, /"panel" === n\.kind/);
@@ -274,7 +274,7 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
   assert.ok(glyphStart >= 0 && glyphEnd > glyphStart);
   const glyphBlock = host.slice(glyphStart, glyphEnd);
   const glyphNames = [
-    ...glyphBlock.matchAll(/^\s{2}([A-Za-z][A-Za-z0-9]*):\s*(?:\n\s*)?'/gm),
+    ...glyphBlock.matchAll(/^[ \t]+([A-Za-z][A-Za-z0-9]*):[ \t]*$/gm),
   ].map((match) => match[1]);
   assert.deepEqual(glyphNames, [
     "aperture",
@@ -821,7 +821,7 @@ test("existing machine close, backdrop and Escape routes close game dialogs thro
   );
   assert.match(
     machineSource,
-    /target === l[\s\S]*?se\(\)/,
+    /e\.target === t[\s\S]*?se\(\)/,
     "the existing backdrop route uses the shared close lifecycle",
   );
   assert.match(
