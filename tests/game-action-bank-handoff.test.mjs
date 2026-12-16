@@ -244,9 +244,9 @@ test("physical round-button activation uses one shared button cue and dispatches
   assert.match(hotspot, /A\.performAction\(e\)/);
   assert.match(hotspot, /"operate" === o\.action && o\.flagId/);
   assert.match(hotspot, /const acceptedFlagValue = Boolean\(V\(\)\.flags\?\.\[o\.flagId\]\)/);
-  const accepted = hotspot.indexOf("A.performAction(e)");
+  const actionResult = hotspot.indexOf("A.performAction(e)");
   const operationCue = hotspot.indexOf('window.JIHANKI_AUDIO?.sfx?.("button")');
-  assert.ok(accepted >= 0 && operationCue > accepted);
+  assert.ok(actionResult >= 0 && operationCue > actionResult);
 });
 
 test("the eight round controls use stable accessible verbs and decorative SVG glyphs", async () => {
