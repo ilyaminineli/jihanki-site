@@ -201,3 +201,14 @@ Exact-head verification on [commit `a1948c7`](https://github.com/ilyaminineli/ji
 **Scope:** test-only. No production modules, save code, compatibility keys, fixtures, UI, media or service-worker behavior changed. M44.13 proves the legacy runtime remains outside production loading; it does not prove the remaining legacy tests can be removed.
 
 **Next gate:** map the old standalone fake-browser/core test assertions to current production engine/host coverage, preserve unmatched invariants, and retire/quarantine the old harness only after replacement evidence passes. Keep the legacy save format fixtures and the classic migration reader.
+
+
+## M44.14 — Remove a stale legacy-core dependency from the action-bank test — accepted
+
+`tests/game-action-bank-handoff.test.mjs` no longer reads `js/game/core.mjs` to assert the absence of the obsolete WAIT action. The same test continues to verify the active world entries, current schema action enum, and classic production `js/game-engine.js`. The removed assertion only inspected the retired standalone ESM implementation and did not describe the production runtime.
+
+Exact-head commit [`5048f2d`](https://github.com/ilyaminineli/jihanki-site/commit/5048f2d40e984662a373bac480b3829a9ad151a3) passed QA baseline [#1197](https://github.com/ilyaminineli/jihanki-site/actions/runs/49927023836) and Archive/Browser [#3161](https://github.com/ilyaminineli/jihanki-site/actions/runs/49927023929). The full regression suite remained **348/348**; production game tests **71/71**, focused game validations **6/6**, interface and offline-shell checks, 384 runtime archive records and 365 media assets all passed. Desktop/mobile Chromium reported zero errors/warnings and navigation QA **14/14**. Browser artifact: [`jihanki-browser-qa-3161`](https://github.com/ilyaminineli/jihanki-site/actions/runs/49927023929/artifacts/17057439848).
+
+**Scope:** test-only. No production files, ESM modules, legacy save fixtures, migration code, storage keys or UI changed. The old `core.mjs` is still referenced by `app.mjs` and `tests/game-core.test.mjs`; the old `app.mjs` remains loaded by the legacy fake-browser integration test. This change removes one obsolete reference, not the entire legacy dependency graph.
+
+**Next gate:** reconcile `tests/game-core.test.mjs` and the old fake-browser flow against current production engine/host coverage. Map each legacy-only invariant before quarantining or removing those tests; preserve the production migration fixtures and classic legacy-save reader.
