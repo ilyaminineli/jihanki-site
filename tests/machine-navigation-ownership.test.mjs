@@ -171,9 +171,12 @@ test("HOME reset clears L, R and H without touching renderer modules", async () 
   assert.equal(navigation.getAtlasState().mapSnapshot, undefined);
 });
 
-test("machine controller delegates navigation lifecycle to the extracted coordinator", async () => {
-  const machine = await read("js/machine.js");
-  const html = await read("index.html");
+test("machine and behavior controller delegate navigation lifecycle to the extracted coordinator", async () => {
+  const [machine, controller, html] = await Promise.all([
+    read("js/machine.js"),
+    read("js/machine/navigation-controller.js"),
+    read("index.html"),
+  ]);
 
   assert.match(html, /js\/machine\/navigation-coordinator\.js/);
   assert.ok(
@@ -214,7 +217,6 @@ test("machine controller delegates navigation lifecycle to the extracted coordin
     "setAtlasState",
     "getAtlasState",
     "captureAtlasReturn",
-    "consumeAtlasReturn",
     "setExperienceReturn",
     "getExperienceReturn",
     "clearReturnContexts",
@@ -228,6 +230,8 @@ test("machine controller delegates navigation lifecycle to the extracted coordin
   assert.doesNotMatch(machine, /R = null|H = null|L = \{ view:/);
   assert.match(machine, /data-return-atlas/);
   assert.match(machine, /data-return-experience-record/);
+  assert.match(controller, /navigation\.consumeAtlasReturn\(\)/);
+  assert.match(controller, /navigation\.getExperienceReturn\(\)/);
 });
 
 test("Atlas and Temporal retain renderer/domain ownership", async () => {
