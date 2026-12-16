@@ -182,6 +182,35 @@ test("machine controller delegates navigation lifecycle to the extracted coordin
     "the coordinator must load before the machine controller",
   );
   assert.match(machine, /JIHANKI_MACHINE_NAVIGATION\.create/);
+  assert.match(html, /js\\/machine\\/navigation-controller\\.js/);
+  assert.ok(
+    html.indexOf("js/machine/navigation-coordinator.js") <
+      html.indexOf("js/machine/navigation-controller.js") &&
+      html.indexOf("js/machine/navigation-controller.js") <
+        html.indexOf("js/machine.js"),
+    "the behavior controller must load after the state coordinator and before machine.js",
+  );
+  assert.match(machine, /JIHANKI_MACHINE_NAVIGATION_CONTROLLER\.create/);
+  assert.match(machine, /navigationController\.handleClick\(e\.target\)/);
+  for (const selector of [
+    "data-return-experience-record",
+    "data-return-atlas",
+    "data-atlas-view",
+    "data-atlas-record",
+    "data-atlas-place",
+    "data-atlas-trail",
+    "data-atlas-open-record",
+    "data-open-atlas",
+    "data-return-map",
+    "data-temporal-random",
+    "data-temporal-open",
+  ]) {
+    assert.doesNotMatch(
+      machine,
+      new RegExp('closest\\(["\\']\\[' + selector + '\\]'),
+      "navigation selector must be owned by navigation-controller: " + selector,
+    );
+  }
   for (const method of [
     "setAtlasState",
     "getAtlasState",
