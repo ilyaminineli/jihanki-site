@@ -305,10 +305,16 @@ The new focused test suite covers transaction ordering, live and non-live record
 
 The focused maintenance/interaction-model gate passed 20/20. Workflow run [#3083](https://github.com/ilyaminineli/jihanki-site/actions/runs/49701497576) passed the real maintenance sequence on desktop and mobile, including suppressed entry click and explicit exit; both ended idle with zero page errors or failed local requests. Purchase desktop/mobile and M17.1 navigation 14/14 passed in the same Chromium run. Syntax and 94-dependency offline-shell validation passed. The unrelated Cabinet Forecourt test gate remains 62/71 and prevents aggregate workflow acceptance.
 
-## M44.5 — Thin public machine API façade
+## M44.5 — Thin public machine API façade — accepted
 
-`js/machine/public-api.js` now owns the fixed, frozen public method contract for `window.JIHANKI_MACHINE`. Its declared surface contains 18 operations in the existing order. Construction rejects missing/non-function methods and copies only declared operations; extra host internals cannot leak into the public object.
+`js/machine/public-api.js` defines the fixed, frozen public method contract for `window.JIHANKI_MACHINE`: 18 operations in their existing order. It rejects missing/non-function methods and copies only declared operations, preventing internal host keys from leaking.
 
-`js/machine.js` continues to implement every operation through its existing closures and passes those references to the façade. The façade owns no interaction state, DOM, rendering, event listeners, audio or persistence. This is a contract/assembly boundary, not a second machine controller.
+`js/machine.js` continues to implement the operations through its existing closures and passes those references to the façade. The façade has no interaction state, DOM, rendering, event, audio or persistence ownership.
 
-Six focused tests cover method names/order, reference identity, completeness/type validation, unknown-key exclusion, script order and ownership boundaries. The module is loaded immediately before `machine.js` and included in the offline shell. Exact-head verification is pending.
+Six contract tests passed. Workflow run [#3093](https://github.com/ilyaminineli/jihanki-site/actions/runs/49702196340) on `2df03403942f8235b1fcf0dad0219dad300e0a1d` passed the façade gate, syntax check and 95-dependency offline-shell regeneration/check. Desktop/mobile Chromium passed the full visitor journey, including both purchase paths, both maintenance paths and 14/14 navigation scenarios. The broader Cabinet Forecourt gate remains separately red at 62/71. M44.5 is behaviorally accepted.
+
+## M44.6 — Cabinet Host panel-return and observer lifecycle profiling — next
+
+The next evidence target is `js/game/cabinet-host.mjs`, not a presumed production extraction. Existing five-sample panel close/return p95 is 63.2 ms desktop / 80.2 ms mobile, while scene transitions remain below 52 ms p95. Profiling must determine whether the return/focus path, observer-triggered refreshes, or their interaction accounts for the difference.
+
+Collect at least five repeated desktop/mobile traces for contextual panel open → close → exact trace return; observer callback counts, source owner and cumulative cost; DOM mutation totals; focus/scroll/selected-bay identity; frame intervals, Long Tasks and representative Chrome traces. Compare observer-on with a diagnostic observer-isolated control without changing production behavior. Then choose a small return-stack or subscription-lifecycle owner only if the evidence supports it. Preserve the integrated CRT host, physical B1–B8 action bank, engine state and existing visitor behavior.
