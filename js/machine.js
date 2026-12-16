@@ -40,8 +40,7 @@
         e.setAttribute("aria-pressed", String(E === t));
       });
   }
-  let T = null,
-    O = 0,
+  let O = 0,
     C = "overview",
     y = null,
     R = null,
@@ -207,7 +206,7 @@
   function j(e) {
     let o = a.querySelector(".artifact-feedback");
     (!o &&
-      t.classList.contains("open") &&
+      window.JIHANKI_ARTIFACT_WINDOW.isOpen() &&
       ((o = document.createElement("div")),
       (o.className = "artifact-feedback"),
       o.setAttribute("role", "status"),
@@ -217,13 +216,13 @@
       e && J(e));
   }
   function B(e, a, o) {
-    if (t.classList.contains("open"))
+    if (window.JIHANKI_ARTIFACT_WINDOW.isOpen())
       return (j([e, a, o].filter(Boolean).join(". ")), void V());
     F(e, a, o);
   }
   function Y(e) {
     window.JIHANKI_AUDIO.start();
-    const a = "artifact" === e || t.classList.contains("open");
+    const a = "artifact" === e || window.JIHANKI_ARTIFACT_WINDOW.isOpen();
     return p >= u.LIMITS.credits
       ? (M("INSERT_CREDIT", { source: e || "physical" }),
         a
@@ -353,7 +352,7 @@
       k());
   }
   function G(e, i, r, s, c = {}) {
-    (t.classList.contains("open") &&
+    (window.JIHANKI_ARTIFACT_WINDOW.isOpen() &&
       se({ preserveExperienceReturn: !0 === c.preserveExperienceReturn }),
       M("OPEN_PANEL", { view: s || "exploration" }),
       (E = null),
@@ -361,20 +360,13 @@
       window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", !0),
       (O += 1),
       (b = null),
-      (T = document.activeElement),
+      window.JIHANKI_ARTIFACT_WINDOW.captureReturnFocus(document.activeElement),
       (a.innerHTML = '<div class="exploration-panel">' + i + "</div>"),
       void 0 !== n && n && (n.scrollTop = 0),
       a && (a.scrollTop = 0),
       a.querySelectorAll("img").forEach(ce),
-      t.classList.add("open"),
-      t.setAttribute("aria-hidden", "false"),
-      t.removeAttribute("aria-labelledby"),
-      t.setAttribute("aria-label", String(e || "JIHANKI machine window")));
-    try {
-      o?.focus({ preventScroll: !0 });
-    } catch (e) {
-      o?.focus();
-    }
+      window.JIHANKI_ARTIFACT_WINDOW.open({ label: e }));
+    window.JIHANKI_ARTIFACT_WINDOW.focusInitial();
     J(e + " opened.");
   }
   async function W(e) {
@@ -410,7 +402,7 @@
       )
         ? e
         : "territory",
-      r = "atlas" === h && t.classList.contains("open"),
+      r = "atlas" === h && window.JIHANKI_ARTIFACT_WINDOW.isOpen(),
       c = { ...(r ? L : {}), ...(o && "object" == typeof o ? o : {}) };
     L = window.JIHANKI_ATLAS?.normalizeState?.(i, c) || { ...c, view: i };
     const l = !0 === n.preserveExperienceReturn || (r && Boolean(H));
@@ -461,7 +453,7 @@
     return { available: !0, reason: null };
   }
   function Q() {
-    if ("atlas" !== h || !t.classList.contains("open")) return !1;
+    if ("atlas" !== h || !window.JIHANKI_ARTIFACT_WINDOW.isOpen()) return !1;
     const e = { ...L };
     return (
       (R = {
@@ -522,7 +514,7 @@
     );
   }
   function re(a) {
-    (K && t.classList.contains("open") && se(),
+    (K && window.JIHANKI_ARTIFACT_WINDOW.isOpen() && se(),
       M("BROWSE_CATEGORY"),
       window.JIHANKI_AUDIO.setState("browsing"),
       (E = "text-index" === a ? "notes" : a),
@@ -584,46 +576,37 @@
     preserveMapReturn: e = !1,
     preserveExperienceReturn: o = !1,
   } = {}) {
-    const n = t.classList.contains("open"),
+    const n = window.JIHANKI_ARTIFACT_WINDOW.isOpen(),
       i = n ? K : null,
       r = n && "game" === h ? _ : null;
-    if (
-      (i && (K = null),
-      n && (_ = null),
-      (O += 1),
-      t.classList.remove("open"),
-      window.JIHANKI_BOOT_STATUS?.flush?.(),
-      t.setAttribute("aria-hidden", "true"),
-      t.removeAttribute("aria-labelledby"),
-      t.setAttribute("aria-label", "JIHANKI machine window"),
-      a.querySelector(".sound-installation") &&
-        (D(!1), window.JIHANKI_SOUNDSCAPE.dispose(a)),
-      a.querySelectorAll("audio,video").forEach((e) => {
-        try {
-          e.pause();
-        } catch (e) {}
-      }),
-      window.JIHANKI_AUDIO.clearMedia(a),
-      window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", !1),
-      (b = null),
-      n &&
-        (!e && a.querySelector(".memory-map-panel") && (y = null),
-        (R = null),
-        o || (H = null),
-        M("CLOSE_OVERLAY")),
-      window.JIHANKI_AUDIO.setState(r || P()),
-      n && window.JIHANKI_AUDIO?.start?.(),
-      n && T && T.isConnected)
-    )
-      try {
-        T.focus({ preventScroll: !0 });
-      } catch (e) {
-        T.focus();
-      }
-    ((T = null),
-      n && J("Closed record. Returned to " + h + "."),
-      i &&
-        window.JIHANKI_EVENTS?.record("game-dialog-closed", { dialogId: i }));
+    if (i) K = null;
+    if (n) _ = null;
+    O += 1;
+    const focusReturn = window.JIHANKI_ARTIFACT_WINDOW.close();
+    window.JIHANKI_BOOT_STATUS?.flush?.();
+    if (a.querySelector(".sound-installation")) {
+      D(!1);
+      window.JIHANKI_SOUNDSCAPE.dispose(a);
+    }
+    a.querySelectorAll("audio,video").forEach((e) => {
+      try { e.pause(); } catch (e) {}
+    });
+    window.JIHANKI_AUDIO.clearMedia(a);
+    window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", !1);
+    b = null;
+    if (n) {
+      if (!e && a.querySelector(".memory-map-panel")) y = null;
+      R = null;
+      if (!o) H = null;
+      M("CLOSE_OVERLAY");
+    }
+    window.JIHANKI_AUDIO.setState(r || P());
+    if (n) window.JIHANKI_AUDIO?.start?.();
+    if (n && focusReturn.returnFocus) {
+      window.JIHANKI_ARTIFACT_WINDOW.restoreFocus(focusReturn.returnFocus);
+    }
+    if (n) J("Closed record. Returned to " + h + ".");
+    if (i) window.JIHANKI_EVENTS?.record("game-dialog-closed", { dialogId: i });
   }
   function ce(e) {
     if (!e || "1" === e.dataset.imageFallbackBound) return;
@@ -687,7 +670,7 @@
           reason: "replaced-by-record",
         }));
     }
-    (t.classList.contains("open")
+    (window.JIHANKI_ARTIFACT_WINDOW.isOpen()
       ? (a.querySelectorAll("audio,video").forEach((e) => {
           try {
             e.pause();
@@ -709,7 +692,7 @@
             );
           })(e),
         ))
-      : (T = document.activeElement),
+      : window.JIHANKI_ARTIFACT_WINDOW.captureReturnFocus(document.activeElement),
       (b = { item: e, receipt: i || null }));
     const r = ++O;
     (window.JIHANKI_AUDIO.start(),
@@ -872,8 +855,7 @@
       '<div class="artifact-feedback" role="status" aria-live="polite"></div><div class="artifact-actions"></div>'),
       void 0 !== n && n && (n.scrollTop = 0),
       a && (a.scrollTop = 0),
-      t.classList.add("open"),
-      t.setAttribute("aria-hidden", "false"),
+      window.JIHANKI_ARTIFACT_WINDOW.open(),
       V());
     try {
       o?.focus({ preventScroll: !0 });
@@ -936,7 +918,7 @@
         if (e.documentId) {
           await (window.JIHANKI_DOCUMENTS_READY || Promise.resolve(!1));
           const n = await window.JIHANKI_DOCUMENTS?.load?.(e.documentId);
-          if (a !== O || !t.classList.contains("open")) return;
+          if (a !== O || !window.JIHANKI_ARTIFACT_WINDOW.isOpen()) return;
           const i = (n && window.JIHANKI_DOCUMENTS?.render(e.documentId)) || "";
           return i
             ? ((o.innerHTML =
@@ -987,7 +969,7 @@
             const e = await fetch(i, { cache: "no-cache" });
             if (!e.ok) throw new Error("HTTP " + e.status);
             const n = await e.text();
-            if (a !== O || !t.classList.contains("open")) return;
+            if (a !== O || !window.JIHANKI_ARTIFACT_WINDOW.isOpen()) return;
             const r = new URL("./", new URL(i, location.href)).href;
             return (
               (o.innerHTML =
@@ -999,7 +981,7 @@
               void window.JIHANKI_AUDIO.bindMedia(o)
             );
           } catch (e) {
-            if (a !== O || !t.classList.contains("open")) return;
+            if (a !== O || !window.JIHANKI_ARTIFACT_WINDOW.isOpen()) return;
             return void (o.innerHTML =
               '<div class="artifact-text"><strong>RECORD COULD NOT BE READ.</strong><br><br>' +
               s(i) +
@@ -1025,7 +1007,7 @@
     if (!i.accepted)
       return (
         "no-credit" === i.reason
-          ? t.classList.contains("open")
+          ? window.JIHANKI_ARTIFACT_WINDOW.isOpen()
             ? (j("NO CREDIT — INSERT A COIN BEFORE DISPENSING"), V())
             : F("NO CREDIT", "INSERT A COIN FIRST", "ONE COIN / ONE ITEM")
           : "transaction-busy" === i.reason
@@ -1671,7 +1653,7 @@
           : (window.JIHANKI_AUDIO.start(),
             window.JIHANKI_AUDIO.sfx("button"),
             me(),
-            t.classList.contains("open") ||
+            window.JIHANKI_ARTIFACT_WINDOW.isOpen() ||
               window.JIHANKI_ANOMALIES.maybe("pickup"));
     }),
     o?.addEventListener("click", x),
@@ -2176,53 +2158,18 @@
         J("Receipt print dialog opened: " + t + "."));
     }),
     document.addEventListener("keydown", (e) => {
-      if (t.classList.contains("open") && "Tab" === e.key) {
-        const a = [
-          ...t.querySelectorAll(
-            [
-              "a[href]",
-              "area[href]",
-              "button:not([disabled])",
-              'input:not([disabled]):not([type="hidden"])',
-              "select:not([disabled])",
-              "textarea:not([disabled])",
-              "audio[controls]",
-              "video[controls]",
-              '[contenteditable="true"]',
-              '[tabindex]:not([tabindex="-1"])',
-            ].join(","),
-          ),
-        ].filter(
-          (e) =>
-            e.getClientRects().length > 0 &&
-            "hidden" !== getComputedStyle(e).visibility &&
-            !e.closest("[inert]") &&
-            "true" !== e.getAttribute("aria-hidden"),
-        );
-        if (a.length) {
-          const o = a[0],
-            n = a[a.length - 1];
-          !e.shiftKey ||
-          (document.activeElement !== o && t.contains(document.activeElement))
-            ? e.shiftKey ||
-              (document.activeElement !== n &&
-                t.contains(document.activeElement)) ||
-              (e.preventDefault(), o.focus())
-            : (e.preventDefault(), n.focus());
-        }
-      }
-      if ("Escape" === e.key && t.classList.contains("open")) se();
-      else if (!(
+      if (window.JIHANKI_ARTIFACT_WINDOW.handleKeydown(e, se)) return;
+      if (!(
         "m" !== e.key.toLowerCase() ||
         e.ctrlKey ||
         e.metaKey ||
         e.altKey ||
-        t.classList.contains("open") ||
+        window.JIHANKI_ARTIFACT_WINDOW.isOpen() ||
         ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)
       )) {
-        const e = window.JIHANKI_AUDIO.toggleMute();
+        const muted = window.JIHANKI_AUDIO.toggleMute();
         (window.JIHANKI_EVENTS.record("ambient-control", {
-          muted: e,
+          muted,
           source: "keyboard",
         }),
           A ? window.JIHANKI_MAINTENANCE.render("ambient") : E || q());
@@ -2239,7 +2186,7 @@
         if (A) return { accepted: !1, reason: "machine-in-service" };
         if (m.purchasePending || "pending" === m.transaction.status)
           return { accepted: !1, reason: "transaction-busy" };
-        t.classList.contains("open") && se();
+        window.JIHANKI_ARTIFACT_WINDOW.isOpen() && se();
         const e = M("ENTER_GAME_MODE");
         return (
           e.accepted &&
@@ -2250,7 +2197,7 @@
       exitGameMode: function () {
         const e = M("EXIT_GAME_MODE");
         return e.accepted
-          ? (t.classList.contains("open") && se(),
+          ? (window.JIHANKI_ARTIFACT_WINDOW.isOpen() && se(),
             (E = null),
             (y = null),
             q(),
@@ -2270,7 +2217,7 @@
         if (m.purchasePending || "pending" === m.transaction.status)
           return { accepted: !1, reason: "transaction-busy" };
         if ("game" !== h) return { accepted: !1, reason: "not-in-game-mode" };
-        if ("none" !== m.overlay || t.classList.contains("open"))
+        if ("none" !== m.overlay || window.JIHANKI_ARTIFACT_WINDOW.isOpen())
           return { accepted: !1, reason: "overlay-open" };
         const r = a.returnFocus,
           s =
@@ -2280,10 +2227,10 @@
           c = window.JIHANKI_AUDIO.getState?.().state || P();
         return (
           G(n, i, "browsing", "game"),
-          t.classList.contains("open") && "game" === h && "panel" === m.overlay
+          window.JIHANKI_ARTIFACT_WINDOW.isOpen() && "game" === h && "panel" === m.overlay
             ? ((K = o),
               (_ = c),
-              (T = s),
+              window.JIHANKI_ARTIFACT_WINDOW.setReturnFocus(s),
               window.JIHANKI_EVENTS?.record("game-dialog-opened", {
                 dialogId: o,
               }),
@@ -2296,7 +2243,7 @@
         return K &&
           a &&
           a === K &&
-          t.classList.contains("open") &&
+          window.JIHANKI_ARTIFACT_WINDOW.isOpen() &&
           "game" === h &&
           "panel" === m.overlay
           ? (se(), { accepted: !0, reason: null, dialogId: a })
@@ -2316,7 +2263,7 @@
             { ...i, recordId: n, focusRecordId: n },
             { preserveExperienceReturn: !0 },
           ),
-          t.classList.contains("open") && "atlas" === h
+          window.JIHANKI_ARTIFACT_WINDOW.isOpen() && "atlas" === h
             ? { accepted: !0, reason: null }
             : ((H = null), { accepted: !1, reason: "atlas-open-failed" })
         );

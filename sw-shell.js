@@ -1,5 +1,6 @@
-((self.JIHANKI_SHELL_VERSION = "v-aaffe1cb"),
-  (self.JIHANKI_SHELL = Object.freeze([
+/* Generated from index.html and local CSS/audio dependencies. */
+self.JIHANKI_SHELL_VERSION = "v-69d24960";
+self.JIHANKI_SHELL = Object.freeze([
   "./",
   "./assets/jihanki_main.png",
   "./assets/maps/japan-prefectures.svg",
@@ -65,6 +66,7 @@
   "./js/inventory.js",
   "./js/machine-layout.js",
   "./js/machine.js",
+  "./js/machine/artifact-window.js",
   "./js/maintenance.js",
   "./js/map.js",
   "./js/markdown.js",
@@ -89,4 +91,4 @@
   "./media/sound/jihanki-sfx/entering-money.opus",
   "./media/sound/jihanki-sfx/homebutton.opus",
   "./media/sound/jihanki-sfx/jihanki-music-loop.opus"
-])));
+]);
