@@ -261,6 +261,9 @@ try {
       await pressMachineHome();
       await openAtlas("territory");
 
+      const beforeZoom = await page.evaluate(() =>
+        window.JIHANKI_MAP.snapshot(document.getElementById("artifact-content")),
+      );
       const zoomIn = page.locator('#artifact-content [data-map-zoom="in"]').first();
       if (await zoomIn.count()) {
         await zoomIn.click();
@@ -270,7 +273,11 @@ try {
         window.JIHANKI_MAP.snapshot(document.getElementById("artifact-content")),
       );
       assert.ok(initialMap, "Territory must expose a map viewport snapshot");
-      assert.ok(initialMap.scale > 1, "the map zoom interaction must change scale");
+      assert.notEqual(
+        initialMap.scale,
+        beforeZoom?.scale,
+        "the map zoom interaction must change scale relative to the viewport's own baseline",
+      );
 
       const candidatePlaces = await page.evaluate(() => {
         const buttons = [
