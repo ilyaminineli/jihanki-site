@@ -1096,7 +1096,7 @@ test("the CRT is a trace reader and leaves scene-specific actions on the physica
   assert.match(host, /resolveCabinetTraceActions/);
   assert.match(host, /function he\(/);
   assert.match(host, /m = document\.getElementById\("home-button"\)/);
-  assert.match(host, /m &&\s*m\.addEventListener\("click"/);
+  assert.match(host, /m\s*&&\s*m\.addEventListener\(\s*"click"/);
   assert.doesNotMatch(
     host,
     /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/,
@@ -1198,7 +1198,8 @@ test("CRT status keeps A4 inside the integrated reader frame and omits duplicate
     host.indexOf('class="crt-game-main"') <
       host.indexOf('class="crt-game-status"'),
   );
-  assert.match(machine, /screen\?\.querySelector\("\.crt-game-scene"\)/);
+  assert.match(machine, /e\?\.querySelector\("\.crt-game-scene"\)/);
+  assert.match(machine, /new window\.CustomEvent\("jihanki:machine-notice"/);
   assert.match(machine, /jihanki:machine-notice/);
   assert.match(styles, /\.crt-game-reader/);
   assert.match(
@@ -1257,7 +1258,8 @@ test("Memory Weave exposes all documentary and relationship entries in its eight
       ),
   );
   assert.match(host, /data-game-hotspot/);
-  assert.match(host, /performHotspot\(spotId\)/);
+  assert.match(host, /function Ee\(e\)/);
+  assert.match(host, /Ee\(a\.dataset\.gameHotspot\)/);
   assert.doesNotMatch(host, /openArchiveEndpoint/);
 });
 
@@ -1314,7 +1316,7 @@ test("Sound Lab uses a full-viewport machine workspace and exits through the art
   assert.doesNotMatch(wideCss, /artifact-window--wide|artifact-width-toggle/);
   assert.match(
     soundCss,
-    /#artifact:has\(\.sound-installation\)\s*\{[^}]*align-items: stretch;[^}]*justify-content: stretch;[^}]*padding: 0;/s,
+    /#artifact:has\(\.sound-installation\)\s*\{[^}]*justify-content: stretch;[^}]*align-items: stretch;[^}]*padding: 0;/s,
   );
   assert.match(
     soundCss,
@@ -1322,11 +1324,11 @@ test("Sound Lab uses a full-viewport machine workspace and exits through the art
   );
   assert.match(
     soundCss,
-    /@media \(max-width: 760px\)[\s\S]*?#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*width: 100%;[^}]*height: 100dvh;[^}]*max-height: 100dvh;/s,
+    /@media \(width<=760px\)[\s\S]*?#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*width: 100%;[^}]*height: 100dvh;[^}]*max-height: 100dvh;/s,
   );
   assert.doesNotMatch(soundCss, /width: min\(1240px, calc\(100vw - 48px\)\)/);
   assert.doesNotMatch(soundCss, /height: (?:90|92)dvh;/);
-  assert.ok(soundCss.includes("overflow-y: auto;"));
+  assert.ok(soundCss.includes("overflow: hidden auto;"));
   assert.ok(soundCss.includes("background: transparent;"));
   assert.match(
     soundCss,
@@ -1340,7 +1342,7 @@ test("Sound Lab uses a full-viewport machine workspace and exits through the art
   assert.match(machine, /function D\(e\)\s*\{\s*document\.body\.classList\.toggle\("sound-lab-open", Boolean\(e\)\)/);
   assert.match(
     machine,
-    /document\.body\.classList\.toggle\("sound-lab-open", Boolean\(enabled\)\)/,
+    /document\.body\.classList\.toggle\("sound-lab-open", Boolean\(e\)\)/,
   );
   assert.match(
     machine,
@@ -1362,7 +1364,7 @@ test("Sound Lab is a full-viewport close-only workspace with inert cabinet backg
     readFile(new URL("../css/sound-lab.css", import.meta.url), "utf8"),
     readFile(new URL("../css/artifact.css", import.meta.url), "utf8"),
   ]);
-  assert.match(machine, /function setSoundLabBackgroundIsolation\(enabled\)/);
+  assert.match(machine, /function D\(e\)\s*\{/);
   assert.match(machine, /D\(!0\)/);
   assert.match(machine, /D\(!1\)/);
   assert.match(
@@ -1389,7 +1391,7 @@ test("Sound Lab remains behind the physical SOUND slot and uses a distinct works
   );
   assert.match(
     machine,
-    /openSystemPanel\(\s*"ACOUSTIC FIELD",\s*window\.JIHANKI_SOUNDSCAPE\.render\(\)/,
+    /function ne\(\)[\s\S]*?G\("ACOUSTIC FIELD", window\.JIHANKI_SOUNDSCAPE\.render\(\)/,
   );
   assert.match(soundscape, /SOUND LAB/);
   assert.match(machine, /class="home-audio-icon"/);
