@@ -1,77 +1,223 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import vm from "node:vm";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
 
-test("machine navigation owns caller snapshots and explicit return restoration", async () => {
+async function createNavigationHarness({
+  machineView = "atlas",
+  artifactOpen = true,
+  mapSnapshot = { mode: "geography", x: -120, y: 45, scale: 1.4 },
+} = {}) {
+  const source = await read("js/machine/navigation-coordinator.js");
+  const window = {
+    JIHANKI_ATLAS: {
+      normalizeState(view, state = {}) {
+        return {
+          ...state,
+          view,
+          focusRecordId: state.focusRecordId || null,
+          recordId: view === "constellations" ? state.recordId || null : null,
+          place: view === "territory" ? state.place || null : null,
+          trailId: view === "trajectories" ? state.trailId || null : null,
+        };
+      },
+    },
+  };
+  vm.runInNewContext(source, vm.createContext({ window }));
+  const navigation = window.JIHANKI_MACHINE_NAVIGATION.create({
+    atlas: window.JIHANKI_ATLAS,
+    getMachineView: () => machineView,
+    isArtifactOpen: () => artifactOpen,
+    captureMapSnapshot: () => mapSnapshot,
+    getMachineScrollTop: () => 72,
+    getContentScrollTop: () => 118,
+  });
+  return { navigation, window };
+}
+
+test("machine navigation owns three independent, clone-safe state domains", async () => {
+  const { navigation } = await createNavigationHarness();
+
+  navigation.setAtlasState("chronicle", {
+    focusRecordId: "photo-251",
+    recordId: "photo-251",
+  });
+  navigation.setExperienceReturn({
+    recordId: "photo-251",
+    title: "Uno-Misaki Tunnel — named portal",
+  });
+
+  const state = navigation.snapshot();
+  assert.equal(state.atlasState.view, "chronicle");
+  assert.equal(state.atlasState.focusRecordId, "photo-251");
+  assert.equal(state.experienceReturn.recordId, "photo-251");
+  assert.equal(state.atlasReturn, null);
+
+  state.atlasState.view = "territory";
+  state.experienceReturn.recordId = "mutated";
+  const reread = navigation.snapshot();
+  assert.equal(reread.atlasState.view, "chronicle");
+  assert.equal(reread.experienceReturn.recordId, "photo-251");
+});
+
+test("R is a one-shot caller snapshot and repeated record opens replace it deterministically", async () => {
+  const { navigation } = await createNavigationHarness();
+
+  navigation.setAtlasState("chronicle", {
+    focusRecordId: "photo-251",
+    mapSnapshot: null,
+  });
+  const first = navigation.captureAtlasReturn();
+  assert.equal(first.previousAtlasState.view, "chronicle");
+  assert.equal(first.windowScrollTop, 72);
+  assert.equal(first.contentScrollTop, 118);
+  assert.deepEqual(first.mapSnapshot, {
+    mode: "geography",
+    x: -120,
+    y: 45,
+    scale: 1.4,
+  });
+
+  navigation.consumeAtlasReturn();
+  assert.equal(navigation.getAtlasReturn(), null);
+
+  navigation.setAtlasState("territory", {
+    place: "Uno-Misaki Tunnel",
+    mapSnapshot: { mode: "geography", x: 90, y: -34, scale: 1.8 },
+  });
+  const second = navigation.captureAtlasReturn();
+  assert.equal(second.previousAtlasState.view, "territory");
+  assert.equal(second.previousAtlasState.place, "Uno-Misaki Tunnel");
+  assert.equal(second.mapSnapshot.x, 90);
+
+  const consumed = navigation.consumeAtlasReturn();
+  assert.equal(consumed.previousAtlasState.place, "Uno-Misaki Tunnel");
+  assert.equal(navigation.consumeAtlasReturn(), null);
+});
+
+test("H survives a consumed R and explicit caller preservation, but ordinary close invalidates it", async () => {
+  const { navigation } = await createNavigationHarness();
+
+  navigation.setAtlasState("chronicle", { focusRecordId: "photo-251" });
+  navigation.setExperienceReturn({
+    recordId: "photo-251",
+    title: "Uno-Misaki Tunnel — named portal",
+  });
+  navigation.captureAtlasReturn();
+  navigation.consumeAtlasReturn();
+
+  assert.equal(navigation.getExperienceReturn().recordId, "photo-251");
+  navigation.clearReturnContexts({ preserveExperienceReturn: true });
+  assert.equal(navigation.getAtlasReturn(), null);
+  assert.equal(navigation.getExperienceReturn().recordId, "photo-251");
+
+  navigation.captureAtlasReturn();
+  navigation.clearReturnContexts();
+  assert.equal(navigation.getAtlasReturn(), null);
+  assert.equal(navigation.getExperienceReturn(), null);
+});
+
+test("return capture refuses unrelated machine views and closed artifact windows", async () => {
+  const closed = await createNavigationHarness({
+    machineView: "atlas",
+    artifactOpen: false,
+  });
+  assert.equal(closed.navigation.captureAtlasReturn(), null);
+  assert.equal(closed.navigation.getAtlasReturn(), null);
+
+  const wrongView = await createNavigationHarness({
+    machineView: "idle",
+    artifactOpen: true,
+  });
+  assert.equal(wrongView.navigation.captureAtlasReturn(), null);
+  assert.equal(wrongView.navigation.getAtlasReturn(), null);
+});
+
+test("HOME reset clears L, R and H without touching renderer modules", async () => {
+  const { navigation } = await createNavigationHarness();
+
+  navigation.setAtlasState("territory", {
+    place: "Uno-Misaki Tunnel",
+    mapSnapshot: { mode: "geography", x: 10, y: -20, scale: 1.6 },
+  });
+  navigation.setExperienceReturn({ recordId: "photo-251" });
+  navigation.captureAtlasReturn();
+
+  navigation.reset();
+  assert.equal(navigation.getAtlasReturn(), null);
+  assert.equal(navigation.getExperienceReturn(), null);
+  assert.equal(navigation.getAtlasState().view, "territory");
+  assert.equal(navigation.getAtlasState().place, null);
+  assert.equal(navigation.getAtlasState().mapSnapshot, undefined);
+});
+
+test("machine controller delegates navigation lifecycle to the extracted coordinator", async () => {
   const machine = await read("js/machine.js");
+  const html = await read("index.html");
 
-  assert.match(machine, /let O = 0,[\s\S]*?L = \{ view: "territory" \},[\s\S]*?R = null/);
-  assert.match(machine, /function Q\(\)[\s\S]*?previousAtlasState:[\s\S]*?mapSnapshot:[\s\S]*?windowScrollTop:[\s\S]*?contentScrollTop:/);
+  assert.match(html, /js\/machine\/navigation-coordinator\.js/);
+  assert.ok(
+    html.indexOf("js/machine/navigation-coordinator.js") <
+      html.indexOf("js/machine.js"),
+    "the coordinator must load before the machine controller",
+  );
+  assert.match(machine, /JIHANKI_MACHINE_NAVIGATION\.create/);
+  for (const method of [
+    "setAtlasState",
+    "getAtlasState",
+    "captureAtlasReturn",
+    "consumeAtlasReturn",
+    "setExperienceReturn",
+    "getExperienceReturn",
+    "clearReturnContexts",
+    "reset",
+  ]) {
+    assert.ok(
+      machine.includes("navigation." + method),
+      "machine controller must delegate " + method,
+    );
+  }
+  assert.doesNotMatch(machine, /R = null|H = null|L = \{ view:/);
   assert.match(machine, /data-return-atlas/);
-  assert.match(machine, /z\(e\.previousAtlasState\.view, e\.previousAtlasState\)/);
-  assert.match(machine, /window\.JIHANKI_MAP\?\.restore\?\.\(a, e\.mapSnapshot\)/);
+  assert.match(machine, /data-return-experience-record/);
 });
 
-test("Atlas normalizes lens state and does not acquire machine return-stack ownership", async () => {
-  const atlas = await read("js/atlas.js");
-
-  assert.match(atlas, /function p\(t, a = \{\}\)/);
-  assert.match(atlas, /normalizeState: p/);
-  assert.match(atlas, /currentViewMarkup: E/);
-  assert.doesNotMatch(atlas, /previousAtlasState|returnStack|history\.pushState/);
-});
-
-test("Temporal owns chronology rendering and exposes record IDs, not machine navigation", async () => {
-  const temporal = await read("js/temporal.js");
-
-  assert.match(temporal, /data-temporal-open=/);
-  assert.match(temporal, /parseDate: n/);
-  assert.match(temporal, /stats\(\)/);
-  assert.doesNotMatch(temporal, /JIHANKI_MACHINE|data-return-atlas|history\.pushState/);
-});
-
-test("Atlas Chronicle composes Temporal while leaving direct source activation to the machine", async () => {
-  const [atlas, machine] = await Promise.all([
+test("Atlas and Temporal retain renderer/domain ownership", async () => {
+  const [atlas, temporal, coordinator] = await Promise.all([
     read("js/atlas.js"),
-    read("js/machine.js"),
+    read("js/temporal.js"),
+    read("js/machine/navigation-coordinator.js"),
   ]);
 
+  assert.match(atlas, /normalizeState: p/);
+  assert.match(atlas, /currentViewMarkup: E/);
   assert.match(atlas, /JIHANKI_TEMPORAL/);
-  assert.match(atlas, /a\.render\(\)/);
-  assert.match(machine, /data-temporal-open/);
-  assert.match(machine, /const [A-Za-z_$]+ = d\(u\.dataset\.temporalOpen\)/);
-  assert.match(machine, /e && \("atlas" === h && Q\(\), de\(e\)\)/);
+  assert.match(temporal, /data-temporal-open=/);
+  assert.match(temporal, /parseDate: n/);
+  assert.doesNotMatch(atlas, /JIHANKI_MACHINE_NAVIGATION/);
+  assert.doesNotMatch(temporal, /JIHANKI_MACHINE_NAVIGATION|JIHANKI_MACHINE/);
+  assert.doesNotMatch(coordinator, /render\(|innerHTML|data-temporal-open/);
 });
 
-test("closing an archive source invalidates the Atlas return snapshot", async () => {
-  const machine = await read("js/machine.js");
-  const closeStart = machine.indexOf("function se(");
-  const closeEnd = machine.indexOf("function ce(", closeStart);
-  assert.ok(closeStart >= 0 && closeEnd > closeStart);
-  const closeSource = machine.slice(closeStart, closeEnd);
+test("Territory map snapshots remain in Atlas state across place details and record returns", async () => {
+  const [machine, coordinator, map] = await Promise.all([
+    read("js/machine.js"),
+    read("js/machine/navigation-coordinator.js"),
+    read("js/map.js"),
+  ]);
 
-  assert.match(closeSource, /R = null/);
-  assert.match(closeSource, /!o\) H = null/);
-  assert.match(closeSource, /M\("CLOSE_OVERLAY"\)/);
+  assert.match(machine, /currentState\.view === "territory"/);
+  assert.match(machine, /currentState\.mapSnapshot/);
+  assert.match(machine, /atlasState\.mapSnapshot/);
+  assert.match(coordinator, /atlasState\.mapSnapshot \|\| null/);
+  assert.match(map, /snapshot: function/);
+  assert.match(map, /restore: function/);
 });
 
-test("HOME is machine-owned and reaches the ordinary home renderer", async () => {
-  const machine = await read("js/machine.js");
-  const homeStart = machine.indexOf("function q()");
-  const homeEnd = machine.indexOf("function F(", homeStart);
-  assert.ok(homeStart >= 0 && homeEnd > homeStart);
-
-  const homeSource = machine.slice(homeStart, homeEnd);
-  assert.match(homeSource, /M\("NAVIGATE_HOME"\)/);
-  assert.match(homeSource, /JIHANKI home/);
-  assert.match(homeSource, /data-home-action="map"/);
-  assert.doesNotMatch(homeSource, /rememberTemporalReturn|previousTemporalState/);
-});
-
-test("Soundscape remains an independent machine-hosted installation renderer", async () => {
+test("Soundscape remains independent and unchanged by the navigation extraction", async () => {
   const [machine, soundscape] = await Promise.all([
     read("js/machine.js"),
     read("js/soundscape.js"),
@@ -80,5 +226,5 @@ test("Soundscape remains an independent machine-hosted installation renderer", a
   assert.match(machine, /JIHANKI_SOUNDSCAPE\.render\(\)/);
   assert.match(machine, /JIHANKI_SOUNDSCAPE\.dispose\(a\)/);
   assert.match(soundscape, /JIHANKI_SOUNDSCAPE/);
-  assert.doesNotMatch(soundscape, /JIHANKI_ATLAS|JIHANKI_TEMPORAL/);
+  assert.doesNotMatch(soundscape, /JIHANKI_MACHINE_NAVIGATION|JIHANKI_ATLAS|JIHANKI_TEMPORAL/);
 });
