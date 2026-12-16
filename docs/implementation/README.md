@@ -10,6 +10,11 @@ This directory contains the current source-ownership map, machine integration ru
 - [Owner-Correction Briefs](owner-correction-briefs/README.md) — canonical owner decisions and required acceptance evidence.
 - [Historical first implementation](archive/CABINET_FORECOURT_IMPLEMENTATION_HISTORICAL.md) — retained technical record of the superseded standalone-page first pass.
 
+- [M44 Deconsolidation Plan](M44_DECONSOLIDATION_PLAN.md) — staged extraction order, measured decisions and legacy ESM retirement gates.
+- [M44.10 Cache and Frame-Boundary Validation](M44_SOUNDscape_CACHE_FRAME_VALIDATION_2026-12-17.md) — QA-only CacheStorage provenance and frame/layout attribution.
+- [M44.11 Range-aware Media Cache Decision](M44_RANGE_AWARE_MEDIA_CACHE_DECISION_2026-12-17.md) — product requirement deferred; existing Range bypass retained.
+- [M44.12 Legacy ESM Retirement Audit](M44_LEGACY_ESM_RETIREMENT_AUDIT_2026-12-17.md) — current production/import graph, remaining legacy test dependencies and save-migration compatibility boundary.
+
 ## Superseded source reports
 
 The former Integration Audit, Integration Reconciliation Report and Game Engine / Machine Integration guide have been reduced to compatibility notes at their original paths. Their current runtime, visitor-route and state-boundary facts are consolidated in the Runtime and Visitor Experience Map. The Work Board and Feature Registry remain the only task and feature status records.
