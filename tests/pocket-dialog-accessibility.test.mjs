@@ -3,8 +3,13 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const read = (name) => readFile(new URL("../" + name, import.meta.url), "utf8");
 function luminance(hex) {
-  const rgb = hex
-    .replace("#", "")
+  const raw = hex.replace("#", "");
+  const normalized =
+    raw.length === 3 ? [...raw].map((channel) => channel + channel).join("") : raw;
+  if (!/^[0-9a-f]{6}$/i.test(normalized)) {
+    throw new TypeError("Expected a three- or six-digit hexadecimal color.");
+  }
+  const rgb = normalized
     .match(/.{2}/g)
     .map((v) => parseInt(v, 16) / 255);
   const linear = rgb.map((v) =>

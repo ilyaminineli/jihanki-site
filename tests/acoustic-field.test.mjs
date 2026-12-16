@@ -311,10 +311,14 @@ test("Sound Lab mobile stylesheet provides 44px targets and removes nested recor
     ),
     "narrow containers reflow the instrument controls",
   );
-  assert.ok(
-    compact.includes(
-      ".sound-layer-controls>button{min-width:0;min-height:46px",
-    ),
+  const layerButtonRule = css.match(
+    /\.sound-layer-controls\s*>\s*button\s*\{([^}]+)\}/,
+  )?.[1];
+  assert.ok(layerButtonRule, "instrument button rule exists");
+  assert.match(layerButtonRule, /min-width:\s*0/);
+  assert.match(
+    layerButtonRule,
+    /min-height:\s*46px/,
     "instrument buttons retain comfortable touch targets",
   );
   assert.ok(

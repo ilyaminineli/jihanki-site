@@ -230,11 +230,13 @@ test("Sound Lab view tabs use the shared document-level cabinet press cue withou
   assert.doesNotMatch(source, /data-jihanki-sfx="custom" data-sound-view=/);
   assert.match(
     source,
-    /const view = event\.target\.closest\?\.\("\[data-sound-view\]"\);\s*if \(view\) return setView/,
+    /const s = e\.target\.closest\?\.\("\[data-sound-view\]"\);\s*if \(s\) return O\(t, a, s\.dataset\.soundView\)/,
+    "view buttons route through the Soundscape-owned view transition",
   );
   assert.doesNotMatch(
     source,
-    /const view = event\.target\.closest\?\.\("\[data-sound-view\]"\);[\s\S]{0,160}JIHANKI_AUDIO\?\.sfx/,
+    /e\.target\.closest\?\.\("\[data-sound-view\]"\)[\s\S]{0,180}JIHANKI_AUDIO\?\.sfx/,
+    "view navigation does not add a second local sound-effect handler",
   );
 });
 
@@ -510,19 +512,25 @@ test("cabinet host emits exactly one button cue only for accepted flagged operat
       ? { accepted: true, result: { response: "ACTION ACCEPTED." } }
       : { accepted: false, reason };
     const context = {
-      snapshot() {
+      V() {
         return state;
       },
-      currentPanel: null,
-      focusedHotspotId: null,
-      focusedRecordId: null,
-      engine: {
+      A: {
+        getSnapshot() {
+          return state;
+        },
         performAction(id) {
           actionCalls.push(id);
           timeline.push("performAction");
           return result;
         },
       },
+      C: null,
+      b: null,
+      le() {
+        renderCalls += 1;
+      },
+      O: "",
       window: {
         JIHANKI_AUDIO: {
           sfx(name) {
@@ -531,13 +539,9 @@ test("cabinet host emits exactly one button cue only for accepted flagged operat
           },
         },
       },
-      renderGame() {
-        renderCalls += 1;
-      },
       recordById() {
         return null;
       },
-      notice: "",
     };
     const performHotspot = vm.runInNewContext(
       "(" + productionFunction + ")",
@@ -552,7 +556,7 @@ test("cabinet host emits exactly one button cue only for accepted flagged operat
       actionCalls,
       timeline,
       renderCalls,
-      notice: context.notice,
+      notice: context.O,
     };
   }
 
