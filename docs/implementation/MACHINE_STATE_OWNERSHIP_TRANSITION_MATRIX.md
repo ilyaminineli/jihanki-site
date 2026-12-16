@@ -267,6 +267,7 @@ The retained map snapshot contains the map mode, pan offsets and zoom scale. The
 | Chronicle → record → Escape / X / backdrop | Each close route closes the artifact window and clears Atlas and experience return contexts. |
 | Territory → place record → BACK | Restores the prior place detail, map mode/pan/zoom snapshot, machine-window scroll and artifact-content scroll; clearing the place restores the full map viewport. |
 | Atlas → physical HOME → reopen Atlas | HOME resets Atlas focus/place/trail plus both return contexts; reopening starts at the ordinary Territory entry. |
+| Constellations / Trajectories → canonical source → BACK | A record opened from a selected Constellations record or authored trajectory evidence returns to that exact lens and its selected record/trail state. |
 | Contextual Atlas from an existing experience record | The exact source record is retained; BACK TO SOURCE RECORD and BACK TO ATLAS work repeatedly without overwriting the source identity. |
 | Repeated Atlas lens changes and canonical record round-trips | Territory, Constellations, Chronicle and Trajectories can be revisited without a stale return context or lens state mismatch. |
 
@@ -281,4 +282,4 @@ The harness writes `artifacts/browser-qa/navigation-qa.json` for the CI artifact
 
 ### Acceptance gate
 
-The extraction is implemented, but M17.1 is not marked behaviorally accepted until all six browser scenarios pass at both viewports. Existing aggregate game/host tests have unrelated failures against pre-existing cabinet/game assertions; these are tracked separately and must not be presented as successful navigation verification. The navigation harness must still pass independently, and the offline shell must validate with the coordinator present.
+The extraction is implemented, but M17.1 is not marked behaviorally accepted until all seven browser scenario groups pass at both viewports. Existing aggregate game/host tests have unrelated failures against pre-existing cabinet/game assertions; these are tracked separately and must not be presented as successful navigation verification. The navigation harness must still pass independently, and the offline shell must validate with the coordinator present.
