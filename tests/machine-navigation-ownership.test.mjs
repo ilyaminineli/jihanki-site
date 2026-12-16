@@ -74,12 +74,15 @@ test("R is a one-shot caller snapshot and repeated record opens replace it deter
   assert.equal(first.previousAtlasState.view, "chronicle");
   assert.equal(first.windowScrollTop, 72);
   assert.equal(first.contentScrollTop, 118);
-  assert.deepEqual(first.mapSnapshot, {
-    mode: "geography",
-    x: -120,
-    y: 45,
-    scale: 1.4,
-  });
+  assert.equal(
+    JSON.stringify(first.mapSnapshot),
+    JSON.stringify({
+      mode: "geography",
+      x: -120,
+      y: 45,
+      scale: 1.4,
+    }),
+  );
 
   navigation.consumeAtlasReturn();
   assert.equal(navigation.getAtlasReturn(), null);
