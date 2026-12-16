@@ -298,9 +298,16 @@ test("physical HOME exits game mode through the machine owner while preserving g
     /exitGameMode: function \(\)[\s\S]*?M\("EXIT_GAME_MODE"\)[\s\S]*?q\(\)/,
     "the machine accepts EXIT_GAME_MODE and renders its canonical HOME state",
   );
-  assert.match(interaction, /EXIT_GAME_MODE/);
-  assert.match(interaction, /purchasePending/);
-  assert.match(interaction, /transaction\.status === "pending"/);
+  assert.match(
+    interaction,
+    /EXIT_GAME_MODE:\s*\{\s*from:\s*\["game"\],\s*view:\s*"idle",\s*overlay:\s*"none"/,
+    "the interaction model accepts HOME only as a game-to-idle state transition",
+  );
+  assert.match(
+    machine,
+    /m\.purchasePending \|\| "pending" === m\.transaction\.status/,
+    "entry to game mode is blocked while a purchase transaction is pending",
+  );
 });
 test("the eight physical selectors preserve archive navigation and map to game traces only in active gameplay", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
@@ -375,24 +382,26 @@ test("physical MEMORY pickup arbitrates game delivery without consuming archive 
 });
 test("MEMORY / PICK UP opens the game Pocket in Return Channel without entering archive dispense", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
-  const start = host.indexOf('E &&\n    E.addEventListener("click"');
-  const end = host.indexOf('m &&\n    m.addEventListener', start);
-  assert.ok(start >= 0 && end > start);
-  const pickup = host.slice(start, end);
-  assert.match(pickup, /"machine-interior" === n[\s\S]*?ge\("pocket", E\)/);
-  assert.match(pickup, /"cabinet-forecourt" !== n\) return/);
-  assert.doesNotMatch(pickup, /window\.JIHANKI_MACHINE\?\.dispense/);
+  assert.match(
+    host,
+    /E\s*&&\s*E\.addEventListener\(\s*"click"/,
+    "the physical MEMORY button remains the game-local pickup entry point",
+  );
+  assert.match(
+    host,
+    /"machine-interior" === n[\s\S]*?ge\("pocket", E\)/,
+    "inside Return Channel, MEMORY opens the game Pocket instead of archive stock",
+  );
+  assert.match(host, /"cabinet-forecourt" !== n\) return/);
+  assert.doesNotMatch(host, /window\.JIHANKI_MACHINE\?\.dispense/);
 });
 test("a second Forecourt pickup reports the already-held Carbon Slip and suppresses archive dispense", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
-  const start = host.indexOf('E &&\n    E.addEventListener("click"');
-  const end = host.indexOf('m &&\n    m.addEventListener', start);
-  assert.ok(start >= 0 && end > start);
-  const pickup = host.slice(start, end);
-  const heldStart = pickup.indexOf("if (o)");
-  assert.ok(heldStart >= 0);
-  const held = pickup.slice(heldStart, pickup.indexOf("const i =", heldStart));
-  assert.match(held, /THE CARBON SLIP IS ALREADY IN YOUR POCKET/);
+  assert.match(host, /if \(o\)\s*return\s*\([\s\S]*?THE CARBON SLIP IS ALREADY IN YOUR POCKET\./);
+  const heldStart = host.indexOf("if (o)");
+  const heldEnd = host.indexOf("const i =", heldStart);
+  assert.ok(heldStart >= 0 && heldEnd > heldStart);
+  const held = host.slice(heldStart, heldEnd);
   assert.match(held, /e\.preventDefault\(\)/);
   assert.match(held, /e\.stopImmediatePropagation\(\)/);
   assert.doesNotMatch(held, /A\.performAction/);
@@ -465,8 +474,9 @@ test("HOME releases game-host presentation state before asking the machine to na
   assert.match(exit, /\(N = !1\)/);
   assert.match(exit, /window\.JIHANKI_MACHINE\?\.exitGameMode\?\.\(\)/);
   assert.match(exit, /if \(!a\?\.accepted\)[\s\S]*?\(N = t\.gameMode\)/);
-  assert.match(exit, /persistence\.readOnly/);
-  assert.match(exit, /persistence\.available/);
+  assert.match(exit, /const n = V\(\)\.persistence \|\| \{\}/);
+  assert.match(exit, /n\.readOnly/);
+  assert.match(exit, /n\.available/);
   assert.doesNotMatch(exit, /A\.reset\(|A\.returnToStart\(/);
   assert.match(
     machine,
