@@ -43,7 +43,9 @@
 
       atlasReturn = {
         previousAtlasState: getAtlasState(),
-        mapSnapshot: clone(options.captureMapSnapshot?.() || null),
+        mapSnapshot: clone(
+          options.captureMapSnapshot?.() || atlasState.mapSnapshot || null,
+        ),
         windowScrollTop: Number(options.getMachineScrollTop?.() || 0),
         contentScrollTop: Number(options.getContentScrollTop?.() || 0),
       };
