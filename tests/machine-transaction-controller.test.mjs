@@ -195,3 +195,45 @@ test("construction rejects a missing machine adapter rather than silently skippi
     /requires getLiveRecords\(\)/,
   );
 });
+
+test("machine host adapts the public purchase API and the controller loads before it", async () => {
+  const [machine, html, controllerSource] = await Promise.all([
+    readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(
+      new URL("../js/machine/transaction-controller.js", import.meta.url),
+      "utf8",
+    ),
+  ]);
+  const coordinatorScript = html.indexOf(
+      'src="js/machine/navigation-controller.js"',
+    ),
+    transactionScript = html.indexOf(
+      'src="js/machine/transaction-controller.js"',
+    ),
+    machineScript = html.indexOf('src="js/machine.js"');
+
+  assert.ok(
+    coordinatorScript >= 0 &&
+      transactionScript > coordinatorScript &&
+      machineScript > transactionScript,
+    "transaction controller must load before the machine host",
+  );
+  assert.match(machine, /JIHANKI_MACHINE_TRANSACTION_CONTROLLER\.create\(/);
+  assert.match(machine, /return transactionController\.purchase\(e\)/);
+  const purchaseStart = machine.indexOf("function ue(e)");
+  const purchaseEnd = machine.indexOf("\\n  function me()", purchaseStart);
+  assert.ok(purchaseStart >= 0 && purchaseEnd > purchaseStart);
+  const adapter = machine.slice(purchaseStart, purchaseEnd);
+  assert.match(adapter, /transactionController\.purchase/);
+  assert.doesNotMatch(
+    adapter,
+    /PURCHASE_ATTEMPT|PURCHASE_COMPLETE|PURCHASE_ABORT|JIHANKI_RECEIPTS|JIHANKI_COLLECTION/,
+    "purchase transition and commit order must live in the extracted controller",
+  );
+  assert.doesNotMatch(
+    controllerSource,
+    /document\.|innerHTML|addEventListener|JIHANKI_AUDIO\.setState/,
+    "transaction orchestration must not own rendering, listeners or global audio state",
+  );
+});
