@@ -190,10 +190,11 @@ test("canonical Atlas record open captures the exact caller before opening the r
 });
 
 test("BACK consumes the Atlas caller once and restores lens, map and both scroll positions", async () => {
-  const { controller, navigation, events, windowScroller, contentScroller } =
+  const { controller, navigation, events, windowScroller, contentScroller, setMapSnapshot } =
     await harness();
 
   const map = { mode: "geography", x: 88, y: -34, scale: 1.8 };
+  setMapSnapshot(map);
   navigation.setAtlasState("territory", {
     place: "Uno-Misaki Tunnel",
     mapSnapshot: map,
