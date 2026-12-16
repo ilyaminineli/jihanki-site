@@ -555,6 +555,8 @@ function createSoundscapeNetworkCapture(session, sourceUrl) {
       mimeType: response.mimeType || null, protocol: response.protocol || null,
       fromServiceWorker: Boolean(response.fromServiceWorker), fromDiskCache: Boolean(response.fromDiskCache),
       fromPrefetchCache: Boolean(response.fromPrefetchCache),
+      serviceWorkerResponseSource: response.serviceWorkerResponseSource || null,
+      serviceWorkerRouterInfo: response.serviceWorkerRouterInfo || null,
       contentLength: header(headers, 'content-length'),
       cacheSizeHeader: header(headers, 'x-jihanki-cache-size'),
       contentType: header(headers, 'content-type'), cacheControl: header(headers, 'cache-control'),
@@ -2016,7 +2018,7 @@ async function runViewport(browser, spec) {
       const probeSetup = await installSoundscapeLayerAddProbe(page, layerAddRecordId);
       if (!probeSetup.installed) throw new Error('Soundscape layer-add attribution probe did not install.');
       const sample = { viewport: spec.name, cacheCondition: condition.name,
-        browserHttpCacheDisabled: true, recordId: layerAddRecordId,
+        repetition, browserHttpCacheDisabled: true, recordId: layerAddRecordId,
         cacheBefore, instrumentation: probeSetup.instrumentation };
       layerAddNetworkCapture.begin(condition.name + '-layer-add-' + repetition);
       await measureModuleOperation(page, moduleOperationSamples, 'soundscape', 'layer-add', async () => {
@@ -2088,11 +2090,19 @@ async function runViewport(browser, spec) {
       warmRuntimeCacheResponses: layerAddCacheGroups.warm.filter((sample) => sample.network.runtimeCacheResponseCount > 0).length,
       warmRangeRequestSamples: layerAddCacheGroups.warm.filter((sample) => sample.network.rangeRequestCount > 0).length,
       warmNetworkFallbackSamples: layerAddCacheGroups.warm.filter((sample) => sample.cachePath !== 'jihanki-runtime-cache-response').length,
-      coldCacheComparisonValid: layerAddCacheGroups.cold.length === 5 && layerAddCacheGroups.cold.every((sample) =>
+      coldCachePreconditionValid: layerAddCacheGroups.cold.length === 5 && layerAddCacheGroups.cold.every((sample) =>
         sample.cacheBefore.supported && sample.cacheBefore.controlled && !sample.cacheBefore.entryAfter?.present &&
         sample.network.requestCount > 0 && sample.attribution?.captured),
-      warmCacheComparisonValid: layerAddCacheGroups.warm.length === 5 && layerAddCacheGroups.warm.every((sample) =>
+      warmCachePreconditionValid: layerAddCacheGroups.warm.length === 5 && layerAddCacheGroups.warm.every((sample) =>
         sample.cacheBefore.entryPresent && sample.network.requestCount > 0 && sample.attribution?.captured),
+      warmRangeBypassCount: layerAddCacheGroups.warm.filter((sample) => sample.cachePath === 'range-request-bypasses-service-worker').length,
+      warmNonCacheMediaRequestCount: layerAddCacheGroups.warm.filter((sample) => sample.cachePath !== 'jihanki-runtime-cache-response').length,
+      coldEncodedTransferBytes: layerAddCacheGroups.cold.reduce((total, sample) => total + Number(sample.network.encodedTransferBytes || 0), 0),
+      warmEncodedTransferBytes: layerAddCacheGroups.warm.reduce((total, sample) => total + Number(sample.network.encodedTransferBytes || 0), 0),
+      requestPathCounts: {
+        cold: Object.fromEntries([...new Set(layerAddCacheGroups.cold.map((sample) => sample.cachePath))].map((path) => [path, layerAddCacheGroups.cold.filter((sample) => sample.cachePath === path).length])),
+        warm: Object.fromEntries([...new Set(layerAddCacheGroups.warm.map((sample) => sample.cachePath))].map((path) => [path, layerAddCacheGroups.warm.filter((sample) => sample.cachePath === path).length])),
+      },
     },
   };
   await layerAddNetworkSession.detach();
@@ -7503,8 +7513,8 @@ async function runViewport(browser, spec) {
     fail(spec.name + ": M44.10 requires ten complete, ordered, media-ready phase probes.");
   if (!layerAddServiceWorkerCacheAudit?.serviceWorker?.controlled)
     fail(spec.name + ": M44.10 did not run under an active JIHANKI service-worker controller.");
-  if (!layerAddServiceWorkerCacheAudit?.summary?.warmCacheComparisonValid)
-    warn(spec.name + ": M44.10 warm CacheStorage comparison could not be established; inspect request Range and worker response provenance.");
+  if (!layerAddServiceWorkerCacheAudit?.summary?.warmCachePreconditionValid)
+    warn(spec.name + ": M44.10 could not establish a populated CacheStorage entry before every warm media request.");
   const modulePerformanceProfile = {
     schemaVersion: 1,
     viewport: {
