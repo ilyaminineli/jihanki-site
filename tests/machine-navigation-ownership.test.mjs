@@ -27,15 +27,22 @@ async function createNavigationHarness({
     },
   };
   vm.runInNewContext(source, vm.createContext({ window }));
+  let currentMapSnapshot = mapSnapshot;
   const navigation = window.JIHANKI_MACHINE_NAVIGATION.create({
     atlas: window.JIHANKI_ATLAS,
     getMachineView: () => machineView,
     isArtifactOpen: () => artifactOpen,
-    captureMapSnapshot: () => mapSnapshot,
+    captureMapSnapshot: () => currentMapSnapshot,
     getMachineScrollTop: () => 72,
     getContentScrollTop: () => 118,
   });
-  return { navigation, window };
+  return {
+    navigation,
+    window,
+    setMapSnapshot(snapshot) {
+      currentMapSnapshot = snapshot;
+    },
+  };
 }
 
 test("machine navigation owns three independent, clone-safe state domains", async () => {
@@ -64,7 +71,7 @@ test("machine navigation owns three independent, clone-safe state domains", asyn
 });
 
 test("R is a one-shot caller snapshot and repeated record opens replace it deterministically", async () => {
-  const { navigation } = await createNavigationHarness();
+  const { navigation, setMapSnapshot } = await createNavigationHarness();
 
   navigation.setAtlasState("chronicle", {
     focusRecordId: "photo-251",
@@ -87,9 +94,16 @@ test("R is a one-shot caller snapshot and repeated record opens replace it deter
   navigation.consumeAtlasReturn();
   assert.equal(navigation.getAtlasReturn(), null);
 
+  const secondMapSnapshot = {
+    mode: "geography",
+    x: 90,
+    y: -34,
+    scale: 1.8,
+  };
+  setMapSnapshot(secondMapSnapshot);
   navigation.setAtlasState("territory", {
     place: "Uno-Misaki Tunnel",
-    mapSnapshot: { mode: "geography", x: 90, y: -34, scale: 1.8 },
+    mapSnapshot: secondMapSnapshot,
   });
   const second = navigation.captureAtlasReturn();
   assert.equal(second.previousAtlasState.view, "territory");
