@@ -295,7 +295,7 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
   const svgTemplates = [
     ...glyphBlock.matchAll(/'(<svg\b[\s\S]*?<\/svg>)'/g),
   ].map((match) => match[1]);
-  assert.equal(svgTemplates.length, 12);
+  assert.equal(svgTemplates.length, 15);
   for (const svg of svgTemplates) {
     assert.match(svg, /class="game-action-glyph"/);
     assert.match(svg, /viewBox="0 0 24 24"/);
