@@ -313,8 +313,10 @@ The focused maintenance/interaction-model gate passed 20/20. Workflow run [#3083
 
 Six contract tests passed. Workflow run [#3093](https://github.com/ilyaminineli/jihanki-site/actions/runs/49702196340) on `2df03403942f8235b1fcf0dad0219dad300e0a1d` passed the façade gate, syntax check and 95-dependency offline-shell regeneration/check. Desktop/mobile Chromium passed the full visitor journey, including both purchase paths, both maintenance paths and 14/14 navigation scenarios. The broader Cabinet Forecourt gate remains separately red at 62/71. M44.5 is behaviorally accepted.
 
-## M44.6 — Cabinet Host panel-return and observer lifecycle profiling — next
+## M44.6 — Cabinet Host panel-return and observer lifecycle profiling — in progress
 
-The next evidence target is `js/game/cabinet-host.mjs`, not a presumed production extraction. Existing five-sample panel close/return p95 is 63.2 ms desktop / 80.2 ms mobile, while scene transitions remain below 52 ms p95. Profiling must determine whether the return/focus path, observer-triggered refreshes, or their interaction accounts for the difference.
+The first five-sample attribution pass is documented in [`M44_CABINET_HOST_PANEL_RETURN_PROFILE_2026-12-16.md`](M44_CABINET_HOST_PANEL_RETURN_PROFILE_2026-12-16.md), using workflow run #3093. Panel close/return is p95 64.0 ms desktop / 79.3 ms mobile, versus panel-open p95 47.4 / 63.7 ms and scene-transition p95 below 52 ms.
 
-Collect at least five repeated desktop/mobile traces for contextual panel open → close → exact trace return; observer callback counts, source owner and cumulative cost; DOM mutation totals; focus/scroll/selected-bay identity; frame intervals, Long Tasks and representative Chrome traces. Compare observer-on with a diagnostic observer-isolated control without changing production behavior. Then choose a small return-stack or subscription-lifecycle owner only if the evidence supports it. Preserve the integrated CRT host, physical B1–B8 action bank, engine state and existing visitor behavior.
+Cabinet Host observer callbacks account for two callbacks and 0.3–0.4 ms per close/return sample; zero Long Tasks and stable DOM counts were recorded. This is not evidence for disabling or extracting the observers. A new unmeasured panel-return Chromium trace is being added per viewport, outside the five-sample distribution, with focus, scroll, exact B1–B8 identity, callback totals and artifact/action-bank state snapshots.
+
+Inspect the Main/Renderer trace before deciding whether any panel-return/focus-stack helper is warranted. An observer-isolated control is conditional on evidence of significant observer cost. Preserve the integrated CRT host, physical B1–B8 bank, scene engine state and visitor behavior.
