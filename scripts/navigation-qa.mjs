@@ -37,6 +37,8 @@ try {
       deviceScaleFactor: viewport.isMobile ? 2 : 1,
     });
     const page = await context.newPage();
+    page.setDefaultTimeout(12000);
+    page.setDefaultNavigationTimeout(20000);
     const pageErrors = [];
     page.on("pageerror", (error) => pageErrors.push(String(error?.stack || error)));
     const results = [];
@@ -332,6 +334,10 @@ try {
       }));
       assert.equal(restoredScroll.windowScrollTop, scrollValues.windowScrollTop);
       assert.equal(restoredScroll.contentScrollTop, scrollValues.contentScrollTop);
+      assert.ok(
+        scrollValues.windowScrollTop > 0 || scrollValues.contentScrollTop > 0,
+        "the return test must exercise a non-zero scroll position",
+      );
 
       await page.locator('#artifact-content [data-atlas-clear-place]').click();
       await waitForAtlas("territory");
