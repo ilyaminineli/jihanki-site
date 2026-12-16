@@ -30,6 +30,7 @@ const report = {
   modulePerformance: null,
   errors: [],
   warnings: [],
+  transactionAcceptance: [],
 };
 const fail = (message) => report.errors.push(message);
 const warn = (message) => report.warnings.push(message);
@@ -6568,6 +6569,185 @@ async function runViewport(browser, spec) {
   await context.close();
 }
 
+async function runTransactionViewport(browser, spec) {
+  const context = await browser.newContext({
+    viewport: { width: spec.width, height: spec.height },
+    deviceScaleFactor: 1,
+    isMobile: Boolean(spec.mobile),
+    hasTouch: Boolean(spec.mobile),
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  const failedLocalRequests = [];
+  const activate = async (locator) => {
+    if (spec.mobile) await locator.tap({ timeout: 10000 });
+    else await locator.click({ timeout: 10000 });
+  };
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") pageErrors.push(message.text());
+  });
+  page.on("requestfailed", (request) => {
+    if (
+      request.resourceType() === "media" &&
+      request.failure()?.errorText === "net::ERR_ABORTED"
+    ) return;
+    if (new URL(request.url()).origin === new URL(baseUrl).origin) {
+      failedLocalRequests.push(
+        request.url() + " — " + (request.failure()?.errorText || "failed"),
+      );
+    }
+  });
+  page.on("response", (response) => {
+    if (
+      new URL(response.url()).origin === new URL(baseUrl).origin &&
+      response.status() >= 400
+    ) failedLocalRequests.push(response.status() + " " + response.url());
+  });
+  await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
+  await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
+
+  try {
+    await page.goto(new URL("/", baseUrl).toString(), {
+      waitUntil: "domcontentloaded",
+    });
+    await page.locator("#machine-image").waitFor({
+      state: "visible",
+      timeout: 15000,
+    });
+    await page.waitForFunction(
+      () => Boolean(
+        window.JIHANKI_MACHINE &&
+        window.JIHANKI_ARCHIVE_CATALOGUE?.all &&
+        window.JIHANKI_INVENTORY &&
+        window.JIHANKI_RECEIPTS &&
+        window.JIHANKI_COLLECTION,
+      ),
+      null,
+      { timeout: 15000 },
+    );
+
+    const fixture = await page.evaluate(() => {
+      window.JIHANKI_ANOMALIES && (window.JIHANKI_ANOMALIES.maybe = () => false);
+      const item = window.JIHANKI_INVENTORY.available(
+        window.JIHANKI_ARCHIVE_CATALOGUE.all(),
+      )[0];
+      if (!item) throw new Error("No available live archive item for purchase QA.");
+      const before = {
+        itemId: item.id,
+        receiptCount: window.JIHANKI_RECEIPTS.all().length,
+        collection: localStorage.getItem("jihanki.collection.v1"),
+      };
+      window.JIHANKI_MACHINE.openItem(item);
+      return before;
+    });
+
+    await page.locator("#artifact.open .artifact-actions [data-action='insert-credit-current']")
+      .waitFor({ state: "visible", timeout: 10000 });
+    await activate(
+      page.locator("#artifact.open .artifact-actions [data-action='insert-credit-current']"),
+    );
+    await page.locator("#artifact.open .artifact-actions [data-action='purchase-current']")
+      .waitFor({ state: "visible", timeout: 10000 });
+    await activate(
+      page.locator("#artifact.open .artifact-actions [data-action='purchase-current']"),
+    );
+
+    await page.waitForFunction(
+      (expected) => {
+        const state = window.JIHANKI_MACHINE?.getState?.();
+        return Boolean(
+          state &&
+          state.transaction?.status === "dispensed" &&
+          String(state.transaction.itemId) === String(expected.itemId) &&
+          state.transaction.receiptCode &&
+          !state.purchasePending &&
+          window.JIHANKI_RECEIPTS.all().length === expected.receiptCount + 1 &&
+          localStorage.getItem("jihanki.collection.v1") !== expected.collection
+        );
+      },
+      fixture,
+      { timeout: 10000 },
+    );
+
+    const result = await page.evaluate((expected) => {
+      const state = window.JIHANKI_MACHINE.getState();
+      const receipt = window.JIHANKI_RECEIPTS.get(state.transaction.receiptCode);
+      const visibleReceiptCode =
+        document.querySelector("#artifact-content .receipt-ticket .receipt-code")
+          ?.textContent?.trim() || null;
+      return {
+        itemId: expected.itemId,
+        credits: state.credits,
+        transaction: state.transaction,
+        purchasePending: state.purchasePending,
+        receiptFound: Boolean(receipt),
+        receiptMatchesItem: receipt?.itemId === expected.itemId,
+        visibleReceiptMatches:
+          visibleReceiptCode === state.transaction.receiptCode,
+        receiptCount: window.JIHANKI_RECEIPTS.all().length,
+        collectionChanged:
+          localStorage.getItem("jihanki.collection.v1") !== expected.collection,
+        artifactOpen: document.querySelector("#artifact.open") !== null,
+      };
+    }, fixture);
+
+    if (
+      result.credits !== 0 ||
+      result.purchasePending ||
+      result.transaction.status !== "dispensed" ||
+      !result.transaction.receiptCode ||
+      !result.receiptFound ||
+      !result.receiptMatchesItem ||
+      !result.visibleReceiptMatches ||
+      !result.collectionChanged ||
+      !result.artifactOpen
+    ) {
+      fail(spec.name + ": archive purchase did not complete its receipt/Collection transaction. " +
+        JSON.stringify(result));
+    }
+
+    if (pageErrors.length) {
+      fail(spec.name + ": transaction browser errors: " + pageErrors.join(" | "));
+    }
+    if (failedLocalRequests.length) {
+      fail(spec.name + ": transaction failed local requests: " +
+        failedLocalRequests.join(" | "));
+    }
+
+    report.transactionAcceptance.push({
+      viewport: spec.name,
+      passed: result.credits === 0 &&
+        !result.purchasePending &&
+        result.transaction.status === "dispensed" &&
+        Boolean(result.transaction.receiptCode) &&
+        result.receiptFound &&
+        result.receiptMatchesItem &&
+        result.visibleReceiptMatches &&
+        result.collectionChanged &&
+        result.artifactOpen &&
+        pageErrors.length === 0 &&
+        failedLocalRequests.length === 0,
+      ...result,
+      pageErrors,
+      failedLocalRequests,
+    });
+  } catch (error) {
+    fail(spec.name + ": transaction acceptance sequence failed: " +
+      String(error?.message || error));
+    report.transactionAcceptance.push({
+      viewport: spec.name,
+      passed: false,
+      error: String(error?.message || error),
+      pageErrors,
+      failedLocalRequests,
+    });
+  } finally {
+    await context.close();
+  }
+}
+
 async function runResponsiveLayoutViewport(browser, spec) {
   const context = await browser.newContext({
     viewport: { width: spec.width, height: spec.height },
@@ -6700,6 +6880,17 @@ try {
   await runViewport(browser, { name: "desktop", width: 1440, height: 960 });
   await runViewport(browser, {
     name: "mobile",
+    width: 390,
+    height: 844,
+    mobile: true,
+  });
+  await runTransactionViewport(browser, {
+    name: "transaction-desktop",
+    width: 1440,
+    height: 960,
+  });
+  await runTransactionViewport(browser, {
+    name: "transaction-mobile",
     width: 390,
     height: 844,
     mobile: true,
@@ -6864,6 +7055,7 @@ console.log(
       viewports: report.viewports.length,
       errors: report.errors,
       warnings: report.warnings,
+      transactionAcceptance: report.transactionAcceptance,
       artifactDirectory: "artifacts/browser-qa/",
       modulePerformance: operationComparisons.map((item) => ({
         owner: item.owner,
