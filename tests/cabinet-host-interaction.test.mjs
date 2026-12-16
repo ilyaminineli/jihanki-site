@@ -17,7 +17,11 @@ test("home navigation does not duplicate the SOUND slot with a separate Sound La
     homeRenderer,
     /data-home-action="installation"|SOUND LAB/,
   );
-  assert.match(source, /"sound" === E/);
+  assert.match(source, /"sound" === t \? ne\(\) : re\(t\)/);
+  assert.match(
+    source,
+    /function ne\(\)[\s\S]*?JIHANKI_SOUNDSCAPE\.render\(\)[\s\S]*?JIHANKI_SOUNDSCAPE\.bind/,
+  );
   assert.match(source, /function ne\(\)/);
 });
 
@@ -1091,7 +1095,8 @@ test("the CRT is a trace reader and leaves scene-specific actions on the physica
   assert.doesNotMatch(host, /A4 \/ MACHINE NOTICE|crt-game-notice-label/);
   assert.match(host, /resolveCabinetTraceActions/);
   assert.match(host, /function he\(/);
-  assert.match(host, /homeButton\.addEventListener/);
+  assert.match(host, /m = document\.getElementById\("home-button"\)/);
+  assert.match(host, /m &&\s*m\.addEventListener\("click"/);
   assert.doesNotMatch(
     host,
     /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/,
@@ -1147,7 +1152,23 @@ test("scene trace actions are mapped to the eight cabinet bays while fixed round
   assert.ok(host.includes("d.addEventListener"));
   assert.ok(host.includes("function Ee(e)"));
   assert.ok(host.includes("RETURN TO YOUR TRACE"));
-  assert.match(host, /symbol \? symbol \+ " " \+ visibleLabel/);
+  assert.match(host, /resolveCabinetTraceLabel as i/);
+  assert.match(host, /resolveCabinetTraceSymbol as s/);
+  const {
+    resolveCabinetTraceActions,
+    resolveCabinetTraceLabel,
+    resolveCabinetTraceSymbol,
+  } = await import("../js/game/action-map.mjs");
+  const trace = resolveCabinetTraceActions({
+    spots: [
+      { id: "later", traceOrder: 2, shortLabel: "Later", symbol: "↗" },
+      { id: "first", traceOrder: 0, shortLabel: "First", symbol: "↩" },
+      { id: "middle", traceOrder: 1, shortLabel: "Middle", symbol: "" },
+    ],
+  });
+  assert.deepEqual(trace.map((spot) => spot.id), ["first", "middle", "later"]);
+  assert.equal(resolveCabinetTraceLabel(trace[0]), "FIRST");
+  assert.equal(resolveCabinetTraceSymbol(trace[0]), "↩");
   assert.doesNotMatch(
     host,
     /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/,
@@ -1172,7 +1193,7 @@ test("CRT status keeps A4 inside the integrated reader frame and omits duplicate
     /crt-game-notice" tabindex="0" role="status" aria-live="polite"/,
   );
   assert.doesNotMatch(host, /crt-game-notice-panel/);
-  assert.match(host, /'<section class="crt-game-reader"/);
+  assert.match(host, /<section class="crt-game-reader"/);
   assert.ok(
     host.indexOf('class="crt-game-main"') <
       host.indexOf('class="crt-game-status"'),
@@ -1224,7 +1245,7 @@ test("Memory Weave exposes all documentary and relationship entries in its eight
     "return-from-memory-weave",
   ]);
   assert.doesNotMatch(actionMap, /SCENE_TRACE_ACTION_PRIORITY/);
-  assert.match(actionMap, /spot\\?\.traceOrder/);
+  assert.match(actionMap, /Number\.isInteger\(e\?\.traceOrder\)/);
   assert.match(host, /resolveCabinetTraceActions/);
   assert.ok(
     world.scenes
@@ -1289,7 +1310,7 @@ test("Sound Lab uses a full-viewport machine workspace and exits through the art
     machine,
     /artifactWidthToggle|ARTIFACT_WIDTH_MODE_KEY|setArtifactWideMode/,
   );
-  assert.ok(artifactCss.includes("width: min(1240px, calc(100vw - 48px))"));
+  assert.ok(artifactCss.includes("width: min(1240px, 100vw - 48px)"));
   assert.doesNotMatch(wideCss, /artifact-window--wide|artifact-width-toggle/);
   assert.match(
     soundCss,
@@ -1316,18 +1337,18 @@ test("Sound Lab uses a full-viewport machine workspace and exits through the art
     machine,
     /soundLabHomeControlSnapshot|toolbar\.insertBefore\(home/,
   );
-  assert.match(machine, /function setSoundLabBackgroundIsolation\(enabled\)/);
+  assert.match(machine, /function D\(e\)\s*\{\s*document\.body\.classList\.toggle\("sound-lab-open", Boolean\(e\)\)/);
   assert.match(
     machine,
     /document\.body\.classList\.toggle\("sound-lab-open", Boolean\(enabled\)\)/,
   );
   assert.match(
     machine,
-    /setSoundLabBackgroundIsolation\(false\);[\s\S]*?JIHANKI_SOUNDSCAPE\.dispose/,
+    /D\(!1\);[\s\S]*?JIHANKI_SOUNDSCAPE\.dispose/,
   );
   assert.match(
     machine,
-    /setSoundLabBackgroundIsolation\(true\);[\s\S]*?suppressForPanel/,
+    /D\(!0\);[\s\S]*?suppressForPanel/,
   );
   assert.match(html, /id="artifact-close"[\s\S]*?aria-label="Close"/);
   assert.ok(
@@ -1342,8 +1363,8 @@ test("Sound Lab is a full-viewport close-only workspace with inert cabinet backg
     readFile(new URL("../css/artifact.css", import.meta.url), "utf8"),
   ]);
   assert.match(machine, /function setSoundLabBackgroundIsolation\(enabled\)/);
-  assert.match(machine, /setSoundLabBackgroundIsolation\(true\)/);
-  assert.match(machine, /setSoundLabBackgroundIsolation\(false\)/);
+  assert.match(machine, /D\(!0\)/);
+  assert.match(machine, /D\(!1\)/);
   assert.match(
     soundCss,
     /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*width: 100%;[^}]*max-width: none;[^}]*height: 100dvh;[^}]*max-height: 100dvh;/s,
@@ -1361,7 +1382,11 @@ test("Sound Lab remains behind the physical SOUND slot and uses a distinct works
     readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
     readFile(new URL("../js/soundscape.js", import.meta.url), "utf8"),
   ]);
-  assert.ok(machine.includes('if (category === "sound") openSoundscape()'));
+  assert.ok(machine.includes('"sound" === t ? ne() : re(t)'));
+  assert.match(
+    machine,
+    /function ne\(\)[\s\S]*?JIHANKI_SOUNDSCAPE\.render\(\)[\s\S]*?JIHANKI_SOUNDSCAPE\.bind/,
+  );
   assert.match(
     machine,
     /openSystemPanel\(\s*"ACOUSTIC FIELD",\s*window\.JIHANKI_SOUNDSCAPE\.render\(\)/,
