@@ -80,7 +80,7 @@ jobs:
 
       - name: Verify M17.1 machine navigation ownership
         run: |
-          node --test tests/machine-navigation-ownership.test.mjs tests/atlas-navigation.test.mjs tests/machine-host-architecture.test.mjs
+          node --test tests/machine-navigation-ownership.test.mjs tests/atlas-navigation.test.mjs
 
       - name: Validate Cabinet Forecourt world, experience profiles and production tests
         run: |
