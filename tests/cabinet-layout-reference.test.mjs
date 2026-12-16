@@ -102,7 +102,7 @@ test("the eight original rectangular archive bays remain plain category-navigati
   assert.match(common, /pointer-events: auto/);
   assert.match(
     machine,
-    /setAttribute\(\s*"aria-pressed"\s*,\s*String\(activeCategory === category\)\s*,?\s*\)/,
+    /setAttribute\(\s*"aria-pressed"\s*,\s*String\(E === t\)\s*,?\s*\)/,
   );
   assert.doesNotMatch(machine, /memory-ticket-status|is-empty/);
 });
@@ -121,7 +121,9 @@ test("round physical buttons remain a separate game-only action bank", async () 
   assert.match(bank, /aria-hidden="true"/);
   assert.match(bank, /hidden/);
   assert.equal((html.match(/class="product"/g) || []).length, 8);
-  assert.match(host, /gameActionBank\.hidden = !visible/);
+  assert.match(host, /g\.hidden = !t/);
+  assert.match(host, /g\.setAttribute\("aria-hidden", String\(!t\)\)/);
+  assert.match(host, /const t = Boolean\(A && N && h && !J\(\)/);
   assert.doesNotMatch(host, /productSelectorBank/);
   const first = cssRule(controls, "#game-action-1");
   assert.equal(px(first, "left"), 126);
@@ -164,8 +166,23 @@ test("game scene is a readable CRT reader while trace actions live in the physic
     assert.ok(styles.includes("." + cls), "game stylesheet owns " + cls);
   }
   assert.ok(host.includes("resolveCabinetTraceActions"));
-  assert.ok(host.includes("products.addEventListener"));
-  assert.ok(host.includes("performHotspot(spotId)"));
+  assert.match(
+    host,
+    /c &&\s*c\.addEventListener\(\s*"click"/,
+    "the Cabinet Host owns the capture-phase physical slot arbitration while the game view is active",
+  );
+  assert.match(
+    host,
+    /if \(!t \|\| !N \|\| !A \|\| J\(\)\) return/,
+    "physical archive slot interception is gated to an active, non-maintenance game session",
+  );
+  assert.match(host, /e\.preventDefault\(\)/);
+  assert.match(host, /e\.stopImmediatePropagation\(\)/);
+  assert.match(
+    host,
+    /const a = String\(t\.dataset\.gameHotspot \|\| ""\);[\s\S]*?Ee\(a\)/,
+    "a physical slot dispatches the mapped scene hotspot through the Cabinet Host",
+  );
   assert.ok(host.includes("RETURN TO YOUR TRACE"));
   assert.doesNotMatch(
     host,
