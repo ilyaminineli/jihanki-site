@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ELI LAB STUDIO — Git repository audit and maintenance
+# eli_lab STUDIO — Git repository audit and maintenance
 # Designed for Git Bash on Windows, macOS, and Linux.
 # Routine options do not delete working files or rewrite commit history.
 
@@ -340,7 +340,7 @@ compact_history() {
 main_menu() {
   require_repo || exit 1
   while true; do
-    header "ELI LAB STUDIO — REPOSITORY TOOLKIT"
+    header "eli_lab STUDIO — REPOSITORY TOOLKIT"
     printf 'Repository: %s\n' "$(repo_root)"
     printf '\n'
     printf '  1) Full audit (read-only diagnostics except fetch/prune and filter-repo analysis)\n'
