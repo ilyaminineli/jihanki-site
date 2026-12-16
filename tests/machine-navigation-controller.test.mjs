@@ -115,7 +115,7 @@ async function harness({ initialView = "chronicle" } = {}) {
   };
 }
 
-test("Atlas lens buttons update the requested view and clear only explicitly cleared focus", async () => {
+test("Atlas lens buttons apply explicit clears before lens-specific state normalization", async () => {
   const { controller, navigation, events } = await harness({
     initialView: "constellations",
   });
@@ -138,7 +138,7 @@ test("Atlas lens buttons update the requested view and clear only explicitly cle
   assert.equal(events[0][2].recordId, null);
   assert.equal(events[0][2].focusRecordId, null);
   assert.equal(events[0][2].place, null);
-  assert.equal(events[0][2].trailId, "trail-1");
+  assert.equal(events[0][2].trailId, null);
   assert.equal(navigation.getAtlasState().view, "territory");
 });
 
