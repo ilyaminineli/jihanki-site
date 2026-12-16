@@ -410,9 +410,16 @@
       replacingAtlas =
         "atlas" === h && window.JIHANKI_ARTIFACT_WINDOW.isOpen(),
       currentState = navigation.getAtlasState(),
+      capturedMapSnapshot =
+        replacingAtlas && currentState.view === "territory"
+          ? window.JIHANKI_MAP?.snapshot?.(a) ||
+            currentState.mapSnapshot ||
+            null
+          : currentState.mapSnapshot || null,
       requestedState = {
         ...(replacingAtlas ? currentState : {}),
         ...(o && typeof o === "object" ? o : {}),
+        ...(capturedMapSnapshot ? { mapSnapshot: capturedMapSnapshot } : {}),
       },
       atlasState = navigation.setAtlasState(view, requestedState),
       experienceReturn = navigation.getExperienceReturn(),
@@ -433,7 +440,12 @@
       "atlas",
       { preserveExperienceReturn },
     );
-    if ("territory" === view) window.JIHANKI_MAP?.bind?.(a);
+    if ("territory" === view) {
+      window.JIHANKI_MAP?.bind?.(a);
+      if (atlasState.mapSnapshot) {
+        window.JIHANKI_MAP?.restore?.(a, atlasState.mapSnapshot);
+      }
+    }
     window.JIHANKI_BOOT_STATUS?.signal("atlas", {
       view,
       focusRecordId: atlasState.focusRecordId || null,
