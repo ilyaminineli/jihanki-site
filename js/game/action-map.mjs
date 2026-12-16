@@ -406,7 +406,7 @@ export function resolveCabinetTraceActions(e = {}) {
 }
 export function resolveCabinetTraceLabel(e = {}) {
   const n = e.shortLabel || e.label || e.id || "TRACE";
-  return String(n).trim().replace(/\\s+/g, " ").toUpperCase();
+  return String(n).trim().replace(/\s+/g, " ").toUpperCase();
 }
 export function resolveCabinetTraceSymbol(e = {}) {
   return "string" == typeof e.symbol ? e.symbol : "";
