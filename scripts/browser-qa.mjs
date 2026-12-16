@@ -18,7 +18,7 @@ const axeSource = await readFile(
   require.resolve("axe-core/axe.min.js"),
   "utf8",
 );
-const baseUrl = process.env.JIHANKI_BASE_URL || "http://127.0.0.1:4173/";
+const baseUrl = process.env.JIHANKI_BASE_URL || "http://localhost:4173/";
 const outputDir = resolve(process.cwd(), "artifacts/browser-qa");
 await mkdir(outputDir, { recursive: true });
 
@@ -212,6 +212,9 @@ async function installSoundscapeLayerAddProbe(page, recordId) {
       audioCreatedAt: null, sourceAssignedAt: null, audioAppendedAt: null,
       processorStartedAt: null, processorFinishedAt: null, stateCreatedAt: null,
       domInsertedAt: null, layoutReadAt: null, visibleAt: null,
+      rafRequestedAt: null, rafCallbackAt: null, rafCallbackTimestamp: null,
+      geometryReadStartedAt: null, geometryReadFinishedAt: null, geometryRead: null,
+      nextRafRequestedAt: null, nextRafCallbackAt: null, nextRafCallbackTimestamp: null,
       metadataReadyAt: null, mediaErrorAt: null, audio: null, restore: [], observer: null,
     };
     const originalMapGet = Map.prototype.get;
@@ -310,9 +313,27 @@ async function installSoundscapeLayerAddProbe(page, recordId) {
       const row = [...stage.querySelectorAll('[data-sound-layer-row]')].find((item) => item.getAttribute('data-sound-layer-row') === targetId);
       if (!row) return;
       probe.domInsertedAt = now();
-      requestAnimationFrame(() => {
+      probe.rafRequestedAt = now();
+      performance.mark("jihanki-soundscape-layer-add-dom-inserted");
+      performance.mark("jihanki-soundscape-layer-add-raf-requested");
+      requestAnimationFrame((rafTimestamp) => {
+        probe.rafCallbackAt = now();
+        probe.rafCallbackTimestamp = Number.isFinite(rafTimestamp) ? rafTimestamp : null;
+        performance.mark("jihanki-soundscape-layer-add-raf-callback");
         const currentRow = [...stage.querySelectorAll('[data-sound-layer-row]')].find((item) => item.getAttribute('data-sound-layer-row') === targetId);
-        currentRow?.getBoundingClientRect(); probe.layoutReadAt = now();
+        probe.geometryReadStartedAt = now();
+        const rect = currentRow?.getBoundingClientRect() || null;
+        probe.geometryReadFinishedAt = now();
+        probe.geometryRead = rect ? { width: rect.width, height: rect.height } : null;
+        probe.layoutReadAt = probe.geometryReadFinishedAt;
+        performance.mark("jihanki-soundscape-layer-add-geometry-read-start");
+        performance.mark("jihanki-soundscape-layer-add-geometry-read-end");
+        probe.nextRafRequestedAt = now();
+        requestAnimationFrame((nextRafTimestamp) => {
+          probe.nextRafCallbackAt = now();
+          probe.nextRafCallbackTimestamp = Number.isFinite(nextRafTimestamp) ? nextRafTimestamp : null;
+          performance.mark("jihanki-soundscape-layer-add-next-raf-callback");
+        });
       });
     });
     probe.observer.observe(stage, { childList: true, subtree: true });
@@ -361,6 +382,25 @@ async function finishSoundscapeLayerAddProbe(page) {
         layerStateToDomInsertion: elapsed(probe.stateCreatedAt, probe.domInsertedAt),
         domInsertionToLayoutRead: elapsed(probe.domInsertedAt, probe.layoutReadAt),
         clickToVisibleState: elapsed(probe.startedAt, probe.visibleAt),
+      },
+      frameBoundaryMs: {
+        mutationToRafCallback: elapsed(probe.domInsertedAt, probe.rafCallbackAt),
+        rafCallbackToGeometryRead: elapsed(probe.rafCallbackAt, probe.geometryReadStartedAt),
+        synchronousGeometryRead: elapsed(probe.geometryReadStartedAt, probe.geometryReadFinishedAt),
+        geometryReadToNextRaf: elapsed(probe.geometryReadFinishedAt, probe.nextRafCallbackAt),
+        mutationToNextRaf: elapsed(probe.domInsertedAt, probe.nextRafCallbackAt),
+      },
+      frameBoundaryMarks: {
+        domInsertedAt: round(probe.domInsertedAt),
+        rafRequestedAt: round(probe.rafRequestedAt),
+        rafCallbackAt: round(probe.rafCallbackAt),
+        rafCallbackTimestamp: round(probe.rafCallbackTimestamp),
+        geometryReadStartedAt: round(probe.geometryReadStartedAt),
+        geometryReadFinishedAt: round(probe.geometryReadFinishedAt),
+        geometryRead: probe.geometryRead,
+        nextRafRequestedAt: round(probe.nextRafRequestedAt),
+        nextRafCallbackAt: round(probe.nextRafCallbackAt),
+        nextRafCallbackTimestamp: round(probe.nextRafCallbackTimestamp),
         audioBankInsertionToMetadata: elapsed(probe.audioAppendedAt, probe.metadataReadyAt),
         clickToMetadata: elapsed(probe.startedAt, probe.metadataReadyAt),
       },
@@ -371,9 +411,21 @@ async function finishSoundscapeLayerAddProbe(page) {
         layerStateCreatedAt: round(probe.stateCreatedAt), domInsertedAt: round(probe.domInsertedAt),
         layoutReadAt: round(probe.layoutReadAt), visibleAt: round(probe.visibleAt),
         metadataReadyAt: round(probe.metadataReadyAt), mediaErrorAt: round(probe.mediaErrorAt) },
-      mediaResource: resource ? { initiatorType: resource.initiatorType || null,
-        durationMs: round(resource.duration), transferSize: Number(resource.transferSize || 0),
-        encodedBodySize: Number(resource.encodedBodySize || 0), decodedBodySize: Number(resource.decodedBodySize || 0) } : null,
+      mediaResource: resource ? {
+        initiatorType: resource.initiatorType || null,
+        durationMs: round(resource.duration),
+        transferSize: Number(resource.transferSize || 0),
+        encodedBodySize: Number(resource.encodedBodySize || 0),
+        decodedBodySize: Number(resource.decodedBodySize || 0),
+        workerStartMs: round(resource.workerStart),
+        fetchStartMs: round(resource.fetchStart),
+        requestStartMs: round(resource.requestStart),
+        responseStartMs: round(resource.responseStart),
+        responseEndMs: round(resource.responseEnd),
+        nextHopProtocol: resource.nextHopProtocol || null,
+        responseStatus: Number(resource.responseStatus || 0),
+        deliveryType: resource.deliveryType || null,
+      } : null,
       timestampOrderValid:
         Number.isFinite(probe.startedAt) &&
         Number.isFinite(probe.lookupStartAt) &&
@@ -410,6 +462,142 @@ async function warmSoundscapeMediaCache(page, sourceUrl) {
     audio.pause(); audio.removeAttribute('src'); audio.load();
     return result;
   }, sourceUrl);
+}
+async function inspectSoundscapeServiceWorkerCache(page, sourceUrl, clearEntry = false) {
+  return page.evaluate(async ({ url, shouldClear }) => {
+    const supported = 'serviceWorker' in navigator && 'caches' in window;
+    if (!supported) return { supported: false, controlled: false, entryPresent: false };
+    const registrations = await navigator.serviceWorker.getRegistrations().catch(() => []);
+    const registration = registrations.find((item) => location.href.startsWith(item.scope)) || registrations[0] || null;
+    const cacheNamesBefore = await caches.keys();
+    const shellName = cacheNamesBefore.find((name) => name.startsWith('jihanki-shell-')) || null;
+    const existingRuntime = cacheNamesBefore.filter((name) => name.startsWith('jihanki-runtime-')).sort().at(-1) || null;
+    const version = shellName ? shellName.slice('jihanki-shell-'.length) : null;
+    const runtimeCacheName = existingRuntime || (version ? 'jihanki-runtime-' + version : null);
+    if (!runtimeCacheName) return { supported, controlled: Boolean(navigator.serviceWorker.controller),
+      controllerScriptURL: navigator.serviceWorker.controller?.scriptURL || null,
+      activeWorkerState: registration?.active?.state || null, registrationScope: registration?.scope || null,
+      cacheNames: cacheNamesBefore, runtimeCacheName: null, entryPresent: false, cacheUnavailable: true };
+    const cache = await caches.open(runtimeCacheName);
+    const describe = async (response) => response ? {
+      present: true, status: response.status, type: response.type,
+      contentLength: Number(response.headers.get('content-length') || 0),
+      cacheSizeHeader: response.headers.get('x-jihanki-cache-size') || null,
+      contentType: response.headers.get('content-type') || null,
+      cacheControl: response.headers.get('cache-control') || null,
+      url: response.url || null,
+    } : { present: false };
+    const before = await cache.match(url);
+    const deleted = shouldClear ? await cache.delete(url) : false;
+    const after = await cache.match(url);
+    return {
+      supported, controlled: Boolean(navigator.serviceWorker.controller),
+      controllerScriptURL: navigator.serviceWorker.controller?.scriptURL || null,
+      activeWorkerState: registration?.active?.state || null,
+      waitingWorkerState: registration?.waiting?.state || null,
+      installingWorkerState: registration?.installing?.state || null,
+      registrationScope: registration?.scope || null,
+      cacheNames: await caches.keys(), runtimeCacheName,
+      entryBefore: await describe(before), deleted, entryAfter: await describe(after),
+      entryPresent: Boolean(after), cacheUnavailable: false,
+    };
+  }, { url: sourceUrl, shouldClear: clearEntry });
+}
+
+async function primeSoundscapeServiceWorkerCache(page, sourceUrl) {
+  return page.evaluate(async (url) => {
+    try {
+      const response = await fetch(url, { method: 'GET' });
+      const body = await response.arrayBuffer();
+      return { ok: response.ok, status: response.status, type: response.type,
+        bytesRead: body.byteLength, contentLength: Number(response.headers.get('content-length') || 0),
+        cacheSizeHeader: response.headers.get('x-jihanki-cache-size') || null,
+        contentType: response.headers.get('content-type') || null,
+        cacheControl: response.headers.get('cache-control') || null };
+    } catch (error) { return { ok: false, error: String(error?.message || error) }; }
+  }, sourceUrl);
+}
+
+async function clearSoundscapePreviewSource(page, sourceUrl) {
+  return page.evaluate((url) => {
+    const preview = document.querySelector('#artifact .sound-installation [data-sound-preview]');
+    if (!preview) return { found: false, cleared: false };
+    let current = '';
+    try { current = new URL(preview.currentSrc || preview.src || '', location.href).href; } catch (_) {}
+    if (current !== url) return { found: true, cleared: false, currentUrl: current || null };
+    preview.pause(); preview.removeAttribute('src'); delete preview.dataset.recordId; preview.load();
+    return { found: true, cleared: true, currentUrl: current };
+  }, sourceUrl);
+}
+
+function createSoundscapeNetworkCapture(session, sourceUrl) {
+  let active = null;
+  const normalize = (value) => { try { return new URL(value).href; } catch (_) { return String(value || ''); } };
+  const header = (headers, name) => {
+    const entry = Object.entries(headers || {}).find(([key]) => key.toLowerCase() === name.toLowerCase());
+    return entry ? String(entry[1]) : null;
+  };
+  session.on('Network.requestWillBeSent', (event) => {
+    if (!active || normalize(event.request?.url) !== sourceUrl) return;
+    const requestHeaders = event.request?.headers || {};
+    const record = { requestId: event.requestId, method: event.request?.method || null,
+      url: event.request?.url || null, initiatorType: event.initiator?.type || null,
+      hasRange: Boolean(header(requestHeaders, 'range')), range: header(requestHeaders, 'range'),
+      requestCacheControl: header(requestHeaders, 'cache-control'),
+      requestHeaders: { accept: header(requestHeaders, 'accept'), secFetchDest: header(requestHeaders, 'sec-fetch-dest') },
+      servedFromCacheEvent: false, response: null, responseExtraInfo: null, loadingFinished: null, loadingFailed: null };
+    active.requests.push(record); active.byRequestId.set(event.requestId, record);
+  });
+  session.on('Network.responseReceived', (event) => {
+    const record = active?.byRequestId.get(event.requestId); if (!record) return;
+    const response = event.response || {}; const headers = response.headers || {};
+    record.response = { status: response.status, statusText: response.statusText || null,
+      mimeType: response.mimeType || null, protocol: response.protocol || null,
+      fromServiceWorker: Boolean(response.fromServiceWorker), fromDiskCache: Boolean(response.fromDiskCache),
+      fromPrefetchCache: Boolean(response.fromPrefetchCache),
+      contentLength: header(headers, 'content-length'),
+      cacheSizeHeader: header(headers, 'x-jihanki-cache-size'),
+      contentType: header(headers, 'content-type'), cacheControl: header(headers, 'cache-control'),
+      acceptRanges: header(headers, 'accept-ranges'), contentRange: header(headers, 'content-range') };
+  });
+  session.on('Network.responseReceivedExtraInfo', (event) => {
+    const record = active?.byRequestId.get(event.requestId); if (!record) return;
+    const headers = event.headers || {};
+    record.responseExtraInfo = { statusCode: event.statusCode || null,
+      cacheSizeHeader: header(headers, 'x-jihanki-cache-size'),
+      contentLength: header(headers, 'content-length'), contentRange: header(headers, 'content-range') };
+  });
+  session.on('Network.requestServedFromCache', (event) => {
+    const record = active?.byRequestId.get(event.requestId); if (record) record.servedFromCacheEvent = true;
+  });
+  session.on('Network.loadingFinished', (event) => {
+    const record = active?.byRequestId.get(event.requestId);
+    if (record) record.loadingFinished = { encodedDataLength: Number(event.encodedDataLength || 0), timestamp: event.timestamp || null };
+  });
+  session.on('Network.loadingFailed', (event) => {
+    const record = active?.byRequestId.get(event.requestId);
+    if (record) record.loadingFailed = { errorText: event.errorText || null, canceled: Boolean(event.canceled) };
+  });
+  return {
+    begin(label) { active = { label, requests: [], byRequestId: new Map() }; },
+    finish() {
+      if (!active) return { label: null, requests: [] };
+      const result = { label: active.label, requests: active.requests }; active = null; return result;
+    },
+  };
+}
+
+function classifySoundscapeMediaRequest(networkCapture, serviceWorkerControlled) {
+  const requests = networkCapture?.requests || [];
+  if (!requests.length) return 'no-matching-network-request-observed';
+  const request = requests.at(-1);
+  if (request.hasRange) return 'range-request-bypasses-service-worker';
+  if (!serviceWorkerControlled) return 'service-worker-not-controlling-page';
+  if (request.response?.fromServiceWorker && request.response.cacheSizeHeader)
+    return 'jihanki-runtime-cache-response';
+  if (request.response?.fromServiceWorker) return 'service-worker-network-fallback-or-cache-miss';
+  if (request.response?.fromDiskCache || request.servedFromCacheEvent) return 'browser-http-cache-response';
+  return 'network-response-without-service-worker-interception';
 }
 async function captureChromiumPerformanceTrace(page, label, action) {
   const session = await page.context().newCDPSession(page);
@@ -645,6 +833,8 @@ async function runViewport(browser, spec) {
   const performanceCheckpoints = [];
   const moduleOperationSamples = [];
   const layerAddAttributionSamples = [];
+  let layerAddServiceWorkerCacheAudit = null;
+  let frameBoundaryTraceProbe = null;
   const renderApiSamples = [];
   const moduleTraceCaptures = [];
   let soundPlaybackAudit = {
@@ -1751,19 +1941,72 @@ async function runViewport(browser, spec) {
   if (!layerAddRecordId) throw new Error('Soundscape has no initially selected archive record for layer-add attribution.');
   const layerAddRecord = await page.evaluate((id) => window.JIHANKI_ARCHIVE_CATALOGUE?.get?.(id)?.file || null, layerAddRecordId);
   if (!layerAddRecord) throw new Error('Soundscape selected archive record has no source file.');
+  const layerAddSourceUrl = await page.evaluate((file) => new URL(file, location.href).href, layerAddRecord);
+  try {
+    await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller), null, { timeout: 10000 });
+  } catch (_) {
+    fail(spec.name + ': QA origin did not become controlled by the JIHANKI service worker; CacheStorage attribution is unavailable.');
+  }
+  const serviceWorkerState = await page.evaluate(async () => {
+    const supported = 'serviceWorker' in navigator;
+    const registrations = supported ? await navigator.serviceWorker.getRegistrations().catch(() => []) : [];
+    const registration = registrations.find((item) => location.href.startsWith(item.scope)) || registrations[0] || null;
+    return { supported, controlled: Boolean(navigator.serviceWorker?.controller),
+      controllerScriptURL: navigator.serviceWorker?.controller?.scriptURL || null,
+      activeState: registration?.active?.state || null, scope: registration?.scope || null,
+      secureContext: Boolean(window.isSecureContext), origin: location.origin };
+  });
+  if (!serviceWorkerState.supported || !serviceWorkerState.controlled || serviceWorkerState.activeState !== 'activated')
+    fail(spec.name + ': service worker control state is not active/controlled: ' + JSON.stringify(serviceWorkerState));
   const layerAddNetworkSession = await context.newCDPSession(page);
   await layerAddNetworkSession.send('Network.enable');
+  // Disable Chromium's HTTP cache for every sample. The test now isolates
+  // JIHANKI CacheStorage and records the actual request headers/response path.
+  await layerAddNetworkSession.send('Network.setCacheDisabled', { cacheDisabled: true });
+  const layerAddNetworkCapture = createSoundscapeNetworkCapture(layerAddNetworkSession, layerAddSourceUrl);
+  const layerAddCacheGroups = { cold: [], warm: [] };
   let layerAddCacheWarmup = { attempted: false, readiness: 'not-run' };
+  let layerAddCachePrime = { attempted: false, ok: false, reason: 'not-run' };
+  let layerAddWarmupNetwork = { label: 'not-run', requests: [] };
+  let layerAddPrimeNetwork = { label: 'not-run', requests: [] };
+  let layerAddCacheAfterAudioWarmup = null;
+  let layerAddCacheAfterPrime = null;
+  const layerAddServiceWorkerCacheStart = await inspectSoundscapeServiceWorkerCache(page, layerAddSourceUrl, false);
   for (const condition of [
     { name: 'cold', cacheDisabled: true, repeat: 5 },
-    { name: 'warm', cacheDisabled: false, repeat: 5 },
+    { name: 'warm', cacheDisabled: true, repeat: 5 },
   ]) {
-    await layerAddNetworkSession.send('Network.setCacheDisabled', { cacheDisabled: condition.cacheDisabled });
     if (condition.name === 'warm') {
+      // Reproduce the old detached-Audio prewarm, then inspect whether it
+      // actually populated the worker's runtime CacheStorage entry.
+      await inspectSoundscapeServiceWorkerCache(page, layerAddSourceUrl, true);
+      await clearSoundscapePreviewSource(page, layerAddSourceUrl);
+      layerAddNetworkCapture.begin('legacy-audio-element-prewarm');
       layerAddCacheWarmup = { attempted: true, ...(await warmSoundscapeMediaCache(page, layerAddRecord)) };
+      await page.waitForTimeout(50);
+      layerAddWarmupNetwork = layerAddNetworkCapture.finish();
+      layerAddCacheAfterAudioWarmup = await inspectSoundscapeServiceWorkerCache(page, layerAddSourceUrl, false);
+      // Also prime through an ordinary same-origin GET (no Range header).
+      // This distinguishes a media Range bypass from a failure to store an
+      // otherwise eligible response in the worker runtime cache.
+      if (!layerAddCacheAfterAudioWarmup.entryPresent) {
+        layerAddNetworkCapture.begin('explicit-no-range-fetch-prime');
+        layerAddCachePrime = { attempted: true, ...(await primeSoundscapeServiceWorkerCache(page, layerAddSourceUrl)) };
+        await page.waitForTimeout(50);
+        layerAddPrimeNetwork = layerAddNetworkCapture.finish();
+      } else {
+        layerAddCachePrime = { attempted: false, ok: true, reason: 'legacy-audio-preload-populated-runtime-cache' };
+      }
+      layerAddCacheAfterPrime = await inspectSoundscapeServiceWorkerCache(page, layerAddSourceUrl, false);
+      if (!layerAddCacheAfterPrime.entryPresent)
+        warn(spec.name + ': a same-origin no-Range fetch did not produce a JIHANKI runtime-cache entry for the Soundscape source.');
     }
     for (let repetition = 1; repetition <= condition.repeat; repetition += 1) {
-      if (condition.cacheDisabled) await layerAddNetworkSession.send('Network.clearBrowserCache');
+      await layerAddNetworkSession.send('Network.clearBrowserCache');
+      await clearSoundscapePreviewSource(page, layerAddSourceUrl);
+      const cacheBefore = await inspectSoundscapeServiceWorkerCache(
+        page, layerAddSourceUrl, condition.name === 'cold',
+      );
       await page.evaluate(() => performance.clearResourceTimings());
       if (repetition > 1 || condition.name === 'warm') {
         await activate(page.locator('[data-sound-view="field"]'));
@@ -1772,9 +2015,10 @@ async function runViewport(browser, spec) {
       const beforeLayerCount = await layerRows.count();
       const probeSetup = await installSoundscapeLayerAddProbe(page, layerAddRecordId);
       if (!probeSetup.installed) throw new Error('Soundscape layer-add attribution probe did not install.');
-      const sample = { viewport: spec.name, cacheCondition: condition.name, cacheDisabled: condition.cacheDisabled,
-        repetition, recordId: layerAddRecordId, instrumentation: probeSetup.instrumentation,
-        cacheWarmup: condition.name === 'warm' ? layerAddCacheWarmup : null };
+      const sample = { viewport: spec.name, cacheCondition: condition.name,
+        browserHttpCacheDisabled: true, recordId: layerAddRecordId,
+        cacheBefore, instrumentation: probeSetup.instrumentation };
+      layerAddNetworkCapture.begin(condition.name + '-layer-add-' + repetition);
       await measureModuleOperation(page, moduleOperationSamples, 'soundscape', 'layer-add', async () => {
         await activate(page.locator('[data-sound-add-layer]'));
         await page.waitForFunction(({ count, id }) => {
@@ -1783,29 +2027,36 @@ async function runViewport(browser, spec) {
             document.querySelector('[data-sound-view="instrument"]')?.getAttribute('aria-pressed') === 'true';
         }, { count: beforeLayerCount, id: layerAddRecordId }, { timeout: 10000 });
         await page.evaluate(() => { const probe = window.__jihankiSoundscapeLayerAddProbe; if (probe) probe.visibleAt = performance.now(); });
-      }, { repetition, cacheCondition: condition.name, cacheDisabled: condition.cacheDisabled, recordId: layerAddRecordId });
+      }, { repetition, cacheCondition: condition.name, browserHttpCacheDisabled: true, recordId: layerAddRecordId });
       const attribution = await finishSoundscapeLayerAddProbe(page);
-      const requiredLayerAddPhases = [
-        "clickToSourceLookup", "sourceLookup", "lookupToAudioCreation",
-        "audioElementToSourceAssignment", "sourceAssignmentToAudioBankInsertion",
-        "audioProcessorSetup", "audioBankInsertionToLayerState",
-        "layerStateToDomInsertion", "domInsertionToLayoutRead", "clickToVisibleState",
-      ];
-      const missingLayerAddPhases = requiredLayerAddPhases.filter(
-        (phase) => !Number.isFinite(attribution.phaseMs?.[phase]),
-      );
-      if (!attribution.captured || missingLayerAddPhases.length || !attribution.timestampOrderValid)
-        fail(spec.name + ": layer-add " + condition.name + " sample " + repetition +
-          " has an incomplete or out-of-order phase probe (" + missingLayerAddPhases.join(", ") + ").");
-      if (!["loadedmetadata", "ready-before-wait"].includes(attribution.mediaReadiness))
-        fail(spec.name + ": layer-add " + condition.name + " sample " + repetition +
-          " did not reach media metadata readiness (" + attribution.mediaReadiness + ").");
-      if (!attribution.mediaResource)
-        warn(spec.name + ": layer-add " + condition.name + " sample " + repetition +
-          " has no matching Resource Timing entry.");
-      sample.attribution = attribution; layerAddAttributionSamples.push(sample);
+      await page.waitForTimeout(50);
+      sample.network = layerAddNetworkCapture.finish();
+      sample.cacheAfter = await inspectSoundscapeServiceWorkerCache(page, layerAddSourceUrl, false);
+      sample.cachePath = classifySoundscapeMediaRequest(sample.network, serviceWorkerState.controlled);
+      sample.network.requestCount = sample.network.requests.length;
+      sample.network.rangeRequestCount = sample.network.requests.filter((request) => request.hasRange).length;
+      sample.network.serviceWorkerResponseCount = sample.network.requests.filter((request) => request.response?.fromServiceWorker).length;
+      sample.network.runtimeCacheResponseCount = sample.network.requests.filter((request) => request.response?.cacheSizeHeader).length;
+      sample.network.encodedTransferBytes = sample.network.requests.reduce((total, request) => total + Number(request.loadingFinished?.encodedDataLength || 0), 0);
+      sample.attribution = attribution;
+      layerAddAttributionSamples.push(sample);
+      layerAddCacheGroups[condition.name].push(sample);
       const layerSample = moduleOperationSamples.at(-1);
       if (layerSample?.operation === 'layer-add') layerSample.phaseAttribution = attribution;
+      const missingLayerAddPhases = [
+        'clickToSourceLookup', 'sourceLookup', 'lookupToAudioCreation',
+        'audioElementToSourceAssignment', 'sourceAssignmentToAudioBankInsertion',
+        'audioProcessorSetup', 'audioBankInsertionToLayerState',
+        'layerStateToDomInsertion', 'domInsertionToLayoutRead', 'clickToVisibleState',
+      ].filter((phase) => !Number.isFinite(attribution.phaseMs?.[phase]));
+      if (!attribution.captured || missingLayerAddPhases.length || !attribution.timestampOrderValid)
+        fail(spec.name + ': layer-add ' + condition.name + ' sample ' + repetition +
+          ' has an incomplete or out-of-order phase probe (' + missingLayerAddPhases.join(', ') + ').');
+      if (!['loadedmetadata', 'ready-before-wait'].includes(attribution.mediaReadiness))
+        fail(spec.name + ': layer-add ' + condition.name + ' sample ' + repetition +
+          ' did not reach media metadata readiness (' + attribution.mediaReadiness + ').');
+      if (!sample.network.requestCount)
+        warn(spec.name + ': no CDP request was observed for the layer-add source in ' + condition.name + ' sample ' + repetition + '.');
       const layerId = await page.locator('[data-sound-layer-row]').last().getAttribute('data-sound-layer-row');
       await measureModuleOperation(page, moduleOperationSamples, 'soundscape', 'layer-remove', async () => {
         await activate(page.locator('[data-sound-layer-remove="' + layerId + '"]'));
@@ -1819,7 +2070,33 @@ async function runViewport(browser, spec) {
       }, { repetition, cacheCondition: condition.name, layerId, beforeLayerCount });
     }
   }
+  layerAddServiceWorkerCacheAudit = {
+    serviceWorker: serviceWorkerState,
+    sourceUrl: layerAddSourceUrl,
+    runtimeCacheAtStart: layerAddServiceWorkerCacheStart,
+    legacyAudioElementPrewarm: { result: layerAddCacheWarmup, network: layerAddWarmupNetwork,
+      cacheAfter: layerAddCacheAfterAudioWarmup },
+    explicitNoRangePrime: { result: layerAddCachePrime, network: layerAddPrimeNetwork,
+      cacheAfter: layerAddCacheAfterPrime },
+    coldSamples: layerAddCacheGroups.cold,
+    warmSamples: layerAddCacheGroups.warm,
+    summary: {
+      coldSamples: layerAddCacheGroups.cold.length, warmSamples: layerAddCacheGroups.warm.length,
+      coldCacheEntryAbsentBefore: layerAddCacheGroups.cold.filter((sample) => !sample.cacheBefore.entryAfter?.present).length,
+      coldCacheEntryPresentAfter: layerAddCacheGroups.cold.filter((sample) => sample.cacheAfter.entryPresent).length,
+      warmCacheEntryPresentBefore: layerAddCacheGroups.warm.filter((sample) => sample.cacheBefore.entryPresent).length,
+      warmRuntimeCacheResponses: layerAddCacheGroups.warm.filter((sample) => sample.network.runtimeCacheResponseCount > 0).length,
+      warmRangeRequestSamples: layerAddCacheGroups.warm.filter((sample) => sample.network.rangeRequestCount > 0).length,
+      warmNetworkFallbackSamples: layerAddCacheGroups.warm.filter((sample) => sample.cachePath !== 'jihanki-runtime-cache-response').length,
+      coldCacheComparisonValid: layerAddCacheGroups.cold.length === 5 && layerAddCacheGroups.cold.every((sample) =>
+        sample.cacheBefore.supported && sample.cacheBefore.controlled && !sample.cacheBefore.entryAfter?.present &&
+        sample.network.requestCount > 0 && sample.attribution?.captured),
+      warmCacheComparisonValid: layerAddCacheGroups.warm.length === 5 && layerAddCacheGroups.warm.every((sample) =>
+        sample.cacheBefore.entryPresent && sample.network.requestCount > 0 && sample.attribution?.captured),
+    },
+  };
   await layerAddNetworkSession.detach();
+
   // Record-selection samples are measured separately after layer-add.
   await activate(page.locator('[data-sound-view="field"]'));
   await page.waitForFunction(() => document.querySelector('[data-sound-view="field"]')?.getAttribute('aria-pressed') === 'true' && Boolean(document.querySelector('.sound-record-strip')), null, { timeout: 5000 });
@@ -2037,17 +2314,28 @@ async function runViewport(browser, spec) {
           throw new Error(
             "Soundscape Field did not expose its record strip for trace capture.",
           );
-        await activate(recordButtons.first());
+        const traceRecord = recordButtons.first();
+        const traceRecordId = await traceRecord.getAttribute("data-sound-record");
+        await activate(traceRecord);
+        const traceProbeSetup = await installSoundscapeLayerAddProbe(page, traceRecordId);
         await activate(page.locator("[data-sound-add-layer]"));
         await page.waitForFunction(
-          () =>
+          (id) =>
             document.querySelectorAll("[data-sound-layer-row]").length >= 2 &&
+            Boolean(document.querySelector('[data-sound-layer-row="' + id + '"]')) &&
             document
               .querySelector('[data-sound-view="instrument"]')
               ?.getAttribute("aria-pressed") === "true",
-          null,
+          traceRecordId,
           { timeout: 10000 },
         );
+        await page.evaluate(() => {
+          const probe = window.__jihankiSoundscapeLayerAddProbe;
+          if (probe) probe.visibleAt = performance.now();
+        });
+        frameBoundaryTraceProbe = await finishSoundscapeLayerAddProbe(page);
+        if (!traceProbeSetup.installed || !frameBoundaryTraceProbe.timestampOrderValid)
+          fail(spec.name + ": frame-boundary trace probe did not produce monotonic source/DOM marks.");
       },
     ),
   );
@@ -7171,10 +7459,6 @@ async function runViewport(browser, spec) {
       wallDurationMs: sample.durationMs,
     })),
   );
-  const layerAddCacheGroups = {
-    cold: layerAddAttributionSamples.filter((sample) => sample.cacheCondition === "cold"),
-    warm: layerAddAttributionSamples.filter((sample) => sample.cacheCondition === "warm"),
-  };
   const layerAddRequiredPhases = [
     "clickToSourceLookup", "sourceLookup", "lookupToAudioCreation",
     "audioElementToSourceAssignment", "sourceAssignmentToAudioBankInsertion",
@@ -7183,8 +7467,6 @@ async function runViewport(browser, spec) {
   ];
   const layerAddAttributionAudit = {
     sampleCount: layerAddAttributionSamples.length,
-    coldSampleCount: layerAddCacheGroups.cold.length,
-    warmSampleCount: layerAddCacheGroups.warm.length,
     capturedProbeCount: layerAddAttributionSamples.filter((sample) => sample.attribution?.captured).length,
     completePhaseProbeCount: layerAddAttributionSamples.filter((sample) =>
       sample.attribution?.captured &&
@@ -7193,30 +7475,36 @@ async function runViewport(browser, spec) {
     mediaReadyCount: layerAddAttributionSamples.filter((sample) =>
       ["loadedmetadata", "ready-before-wait"].includes(sample.attribution?.mediaReadiness)
     ).length,
-    coldNetworkTransferCount: layerAddCacheGroups.cold.filter((sample) =>
-      Number(sample.attribution?.mediaResource?.transferSize || 0) > 0
-    ).length,
-    warmCacheHitCount: layerAddCacheGroups.warm.filter((sample) =>
-      sample.attribution?.mediaResource &&
-      Number(sample.attribution.mediaResource.transferSize || 0) === 0
-    ).length,
-    warmupReady: layerAddCacheWarmup.readiness === "loadedmetadata",
-    cacheComparisonValid:
-      layerAddCacheGroups.cold.length === 5 &&
-      layerAddCacheGroups.warm.length === 5 &&
-      layerAddAttributionSamples.length === 10 &&
-      layerAddAttributionSamples.every((sample) =>
-        sample.attribution?.captured &&
-        layerAddRequiredPhases.every((phase) => Number.isFinite(sample.attribution.phaseMs?.[phase])) &&
-        ["loadedmetadata", "ready-before-wait"].includes(sample.attribution.mediaReadiness) &&
-        Boolean(sample.attribution.mediaResource)
-      ) &&
-      layerAddCacheWarmup.readiness === "loadedmetadata" &&
-      layerAddCacheGroups.cold.every((sample) => Number(sample.attribution.mediaResource.transferSize || 0) > 0) &&
-      layerAddCacheGroups.warm.every((sample) => Number(sample.attribution.mediaResource.transferSize || 0) === 0),
+    timestampOrderValidCount: layerAddAttributionSamples.filter((sample) => sample.attribution?.timestampOrderValid).length,
   };
-  if (!layerAddAttributionAudit.cacheComparisonValid)
-    warn(spec.name + ": Soundscape cold/warm cache comparison is incomplete or lacks the expected Resource Timing transfer pattern.");
+  const summarizeFrameValues = (samples, key) => {
+    const values = samples.map((sample) => sample.attribution?.frameBoundaryMs?.[key])
+      .filter((value) => Number.isFinite(value)).sort((a, b) => a - b);
+    const quantile = (fraction) => values.length ? values[Math.max(0, Math.ceil(values.length * fraction) - 1)] : null;
+    return { sampleCount: values.length,
+      p50Ms: quantile(0.5) === null ? null : Math.round(quantile(0.5) * 100) / 100,
+      p95Ms: quantile(0.95) === null ? null : Math.round(quantile(0.95) * 100) / 100,
+      maxMs: values.length ? Math.round(values[values.length - 1] * 100) / 100 : null };
+  };
+  const frameBoundaryKeys = [
+    "mutationToRafCallback", "rafCallbackToGeometryRead",
+    "synchronousGeometryRead", "geometryReadToNextRaf", "mutationToNextRaf",
+  ];
+  const frameBoundarySummary = {
+    all: Object.fromEntries(frameBoundaryKeys.map((key) => [key, summarizeFrameValues(layerAddAttributionSamples, key)])),
+    cold: Object.fromEntries(frameBoundaryKeys.map((key) => [key, summarizeFrameValues(layerAddAttributionSamples.filter((sample) => sample.cacheCondition === "cold"), key)])),
+    warm: Object.fromEntries(frameBoundaryKeys.map((key) => [key, summarizeFrameValues(layerAddAttributionSamples.filter((sample) => sample.cacheCondition === "warm"), key)])),
+    traceProbe: frameBoundaryTraceProbe?.frameBoundaryMs || null,
+  };
+  if (layerAddAttributionAudit.sampleCount !== 10 ||
+      layerAddAttributionAudit.completePhaseProbeCount !== 10 ||
+      layerAddAttributionAudit.mediaReadyCount !== 10 ||
+      layerAddAttributionAudit.timestampOrderValidCount !== 10)
+    fail(spec.name + ": M44.10 requires ten complete, ordered, media-ready phase probes.");
+  if (!layerAddServiceWorkerCacheAudit?.serviceWorker?.controlled)
+    fail(spec.name + ": M44.10 did not run under an active JIHANKI service-worker controller.");
+  if (!layerAddServiceWorkerCacheAudit?.summary?.warmCacheComparisonValid)
+    warn(spec.name + ": M44.10 warm CacheStorage comparison could not be established; inspect request Range and worker response provenance.");
   const modulePerformanceProfile = {
     schemaVersion: 1,
     viewport: {
@@ -7238,7 +7526,11 @@ async function runViewport(browser, spec) {
       wallTime:
         "Measured from before the user action through the visible-state wait; includes automation/browser wait and is not CPU-only.",
       layerAddPhases:
-        "QA-only Chromium probe: archive Map lookup, audio element/source assignment, audio-bank insertion, Sound Lab processor setup, layer-state event, Instrument DOM mutation/layout, visible-state settlement and loadedmetadata. Five cold-cache and five prewarmed-cache samples per viewport. Service-worker behavior remains enabled and is inspected through Resource Timing.",
+        "QA-only Chromium probe: archive lookup, audio/source/processor setup, state and DOM insertion, requestAnimationFrame scheduling, synchronous geometry read, next-frame arrival and media readiness. Ten samples per viewport.",
+      serviceWorkerCache:
+        "The CI origin is localhost so the existing production registration guard activates the JIHANKI service worker. Chromium's HTTP cache is disabled for all samples. The test separately observes legacy detached-Audio prewarm, an explicit no-Range fetch prime, exact CacheStorage match/delete state, request Range headers, CDP fromServiceWorker and X-Jihanki-Cache-Size response markers.",
+      frameBoundary:
+        "requestAnimationFrame request-to-callback delay, synchronous getBoundingClientRect duration and the following frame interval are recorded separately. UserTiming marks are included in the representative Chrome trace; Layout/UpdateLayoutTree durations remain trace-derived CPU evidence.",
       longTasks:
         "Document-wide Long Tasks; not falsely attributed to individual modules.",
       frames:
@@ -7252,7 +7544,10 @@ async function runViewport(browser, spec) {
     operationSamples: moduleOperationSamples,
     layerAddAttribution: layerAddAttributionSamples,
     layerAddCacheWarmup,
+    layerAddServiceWorkerCacheAudit,
     layerAddAttributionAudit,
+    frameBoundarySummary,
+    frameBoundaryTraceProbe,
     renderApiSummary,
     renderApiSamples,
     callbackProfile: moduleProfileCallbacks,

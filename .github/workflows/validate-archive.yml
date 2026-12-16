@@ -145,10 +145,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/jihanki-http.log 2>&1 &
+          python3 -m http.server 4173 --bind localhost > /tmp/jihanki-http.log 2>&1 &
           echo $! > /tmp/jihanki-http.pid
           for attempt in {1..30}; do
-            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then
+            if curl --fail --silent http://localhost:4173/ >/dev/null; then
               exit 0
             fi
             sleep 1
@@ -158,7 +158,7 @@ jobs:
 
       - name: Run real desktop and mobile browser QA
         env:
-          JIHANKI_BASE_URL: http://127.0.0.1:4173/
+          JIHANKI_BASE_URL: http://localhost:4173/
         run: |
           node scripts/browser-qa.mjs
           node scripts/navigation-qa.mjs
