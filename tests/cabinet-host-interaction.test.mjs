@@ -1109,8 +1109,16 @@ test("the CRT is a trace reader and leaves scene-specific actions on the physica
     /crt-game-notice" tabindex="0" role="status" aria-live="polite"/,
   );
   assert.match(host, /crt-game-reader/);
-  assert.match(host, /syncSceneNoticeTicker/);
-  assert.match(host, /jihanki:machine-notice/);
+  assert.match(
+    host,
+    /function _\(e\)[\s\S]*?\.crt-game-notice-copy[\s\S]*?e\.title = O/,
+    "the Cabinet Host owns the live notice ticker projection",
+  );
+  assert.match(
+    host,
+    /window\.addEventListener\("jihanki:machine-notice",\s*\(e\)\s*=>\s*\{[\s\S]*?_\(t\)/,
+    "the machine notice event is forwarded into the host-owned ticker",
+  );
   const css = await readFile(
     new URL("../css/crt-game.css", import.meta.url),
     "utf8",
@@ -1329,7 +1337,14 @@ test("Sound Lab uses a full-viewport machine workspace and exits through the art
   assert.doesNotMatch(soundCss, /width: min\(1240px, calc\(100vw - 48px\)\)/);
   assert.doesNotMatch(soundCss, /height: (?:90|92)dvh;/);
   assert.ok(soundCss.includes("overflow: hidden auto;"));
-  assert.ok(soundCss.includes("background: transparent;"));
+  const soundOverlay = soundCss.match(
+    /#artifact:has\(\.sound-installation\)\s*\{([^}]+)\}/,
+  )?.[1] || "";
+  assert.match(
+    soundOverlay,
+    /background:\s*0 0/,
+    "the full-screen Sound Lab artifact shell remains transparent",
+  );
   assert.match(
     soundCss,
     /body\.sound-lab-open #viewport,[\s\S]*?#viewport \*\s*\{[^}]*pointer-events: none !important;/,
