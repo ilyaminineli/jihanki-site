@@ -131,7 +131,12 @@ test("round physical buttons remain a separate game-only action bank", async () 
   const common = cssRule(controls, ".game-action-button");
   assert.equal(px(common, "width"), 62.76);
   assert.equal(px(common, "height"), 60.24);
-  assert.equal((bank.match(/disabled/g) || []).length, 8);
+  const physicalButtons = [...bank.matchAll(/<button\b[^>]*data-game-control="button_[1-8]"[^>]*>/g)];
+  assert.equal(physicalButtons.length, 8);
+  assert.ok(
+    physicalButtons.every((match) => /\bdisabled(?:="disabled")?/.test(match[0])),
+    "all eight physical game controls begin disabled until the game host admits them",
+  );
 });
 
 test("speculative Figma controls are not inserted into the production cabinet", async () => {
@@ -192,7 +197,11 @@ test("game scene is a readable CRT reader while trace actions live in the physic
   assert.match(host, /A2 and A3 \/ Expanded scene reader/);
   assert.match(host, /aria-label="Machine notice ticker"/);
   assert.doesNotMatch(host, /A4 \/ MACHINE NOTICE|crt-game-notice-label/);
-  assert.match(styles, /\.crt-game-main[\s\S]*overflow-y:\s*auto/);
+  assert.match(
+    styles,
+    /#screen-content \.crt-game\s*\{[^}]*overflow:\s*hidden auto/s,
+    "the CRT host shell retains the scrollable reader surface",
+  );
   assert.match(
     styles,
     /\.crt-game-reader\s*\{[\s\S]*?grid-template-rows:\s*minmax\(0,\s*1fr\)\s+24px/,
