@@ -32,9 +32,10 @@
     let authorizationExpiresAt = 0;
     let holdTimer = null;
     let suppressNextMemoryClick = false;
+    let enteringService = false;
 
     function isServiceActive() {
-      return Boolean(options.isServiceActive());
+      return enteringService || Boolean(options.isServiceActive());
     }
 
     function isAuthorized() {
@@ -79,7 +80,13 @@
         if (isServiceActive()) return;
 
         suppressNextMemoryClick = true;
-        const result = options.enterService();
+        enteringService = true;
+        let result;
+        try {
+          result = options.enterService();
+        } finally {
+          enteringService = false;
+        }
         if (result === false) suppressNextMemoryClick = false;
       }, HOLD_DURATION_MS);
       return true;
