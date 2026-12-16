@@ -72,6 +72,60 @@
         returned: !0,
       }),
   });
+  const transactionController = window.JIHANKI_MACHINE_TRANSACTION_CONTROLLER.create({
+    getLiveRecords: l,
+    getInventory: () => window.JIHANKI_INVENTORY,
+    transition: M,
+    getCredits: () => p,
+    isArtifactOpen: () => window.JIHANKI_ARTIFACT_WINDOW.isOpen(),
+    refreshCredits: k,
+    setLastDispensedId: (id) => {
+      w = id;
+    },
+    createReceipt: (item) => window.JIHANKI_RECEIPTS.create(item),
+    addToCollection: (item, receipt) =>
+      window.JIHANKI_COLLECTION.add(item, receipt),
+    playDispenseSequence: () =>
+      window.JIHANKI_AUDIO?.eventSequence?.([
+        "ticket",
+        "takeOff",
+        "pickupClose",
+      ]),
+    recordEvent: (name, detail) => window.JIHANKI_EVENTS.record(name, detail),
+    openItem: de,
+    feedbackBlocked: ({ reason, item, stockStatus, artifactOpen }) => {
+      if ("no-credit" === reason) {
+        return artifactOpen
+          ? (j("NO CREDIT — INSERT A COIN BEFORE DISPENSING"), V())
+          : F("NO CREDIT", "INSERT A COIN FIRST", "ONE COIN / ONE ITEM");
+      }
+      if ("transaction-busy" === reason) {
+        return B(
+          "TRANSACTION IN PROGRESS",
+          "PLEASE WAIT FOR THE CURRENT TRANSACTION",
+          "NO CREDIT WAS TAKEN",
+        );
+      }
+      if ("not-in-live-catalogue" === reason) {
+        return B(
+          "ARCHIVED RECORD",
+          "NOT AVAILABLE FOR DISPENSING",
+          "TRANSACTION CANCELLED",
+        );
+      }
+      return B(
+        window.JIHANKI_INVENTORY.label(item),
+        window.JIHANKI_INVENTORY.message(item),
+        "ITEM NOT DISPENSED",
+      );
+    },
+    feedbackFailure: () =>
+      B(
+        "TRANSACTION COULD NOT COMPLETE",
+        "YOUR CREDIT HAS BEEN RETURNED",
+        "PLEASE TRY AGAIN",
+      ),
+  });
   function D(e) {
     document.body.classList.toggle("sound-lab-open", Boolean(e));
   }
@@ -1029,92 +1083,7 @@
       })(e, r));
   }
   function ue(e) {
-    if (!e) return !1;
-    const a = l().some((t) => String(t.id) === String(e.id)),
-      o = window.JIHANKI_INVENTORY.status(e),
-      n = a && window.JIHANKI_INVENTORY.isAvailable(e),
-      i = M("PURCHASE_ATTEMPT", {
-        itemId: e.id,
-        live: a,
-        available: n,
-        stockStatus: o,
-        source: "purchase",
-      });
-    if (!i.accepted)
-      return (
-        "no-credit" === i.reason
-          ? window.JIHANKI_ARTIFACT_WINDOW.isOpen()
-            ? (j("NO CREDIT — INSERT A COIN BEFORE DISPENSING"), V())
-            : F("NO CREDIT", "INSERT A COIN FIRST", "ONE COIN / ONE ITEM")
-          : "transaction-busy" === i.reason
-            ? B(
-                "TRANSACTION IN PROGRESS",
-                "PLEASE WAIT FOR THE CURRENT TRANSACTION",
-                "NO CREDIT WAS TAKEN",
-              )
-            : "not-in-live-catalogue" === i.reason
-              ? B(
-                  "ARCHIVED RECORD",
-                  "NOT AVAILABLE FOR DISPENSING",
-                  "TRANSACTION CANCELLED",
-                )
-              : B(
-                  window.JIHANKI_INVENTORY.label(e),
-                  window.JIHANKI_INVENTORY.message(e),
-                  "ITEM NOT DISPENSED",
-                ),
-        window.JIHANKI_EVENTS.record("purchase-blocked", {
-          itemId: e.id,
-          reason: i.reason,
-          status: o,
-          creditsRemaining: p,
-        }),
-        !1
-      );
-    (k(), (w = e.id));
-    try {
-      const t = window.JIHANKI_RECEIPTS.create(e);
-      window.JIHANKI_COLLECTION.add(e, t);
-      const a = M("PURCHASE_COMPLETE", { itemId: e.id, receiptCode: t.code });
-      if (!a.accepted)
-        throw new Error(
-          "Transaction state could not be completed: " + a.reason,
-        );
-      return (
-        window.JIHANKI_AUDIO?.eventSequence?.([
-          "ticket",
-          "takeOff",
-          "pickupClose",
-        ]),
-        window.JIHANKI_EVENTS.record("memory-dispensed", {
-          itemId: e.id,
-          receipt: t.code,
-          creditsRemaining: p,
-        }),
-        de(e, t),
-        !0
-      );
-    } catch (t) {
-      const a = M("PURCHASE_ABORT", {
-        itemId: e.id,
-        reason: "purchase-commit-failed",
-      });
-      return (
-        a.accepted && k(),
-        window.JIHANKI_EVENTS.record("purchase-failed", {
-          itemId: e.id,
-          reason: String(t?.message || t),
-          creditsRemaining: p,
-          refunded: a.accepted,
-        }),
-        B(
-          "TRANSACTION COULD NOT COMPLETE",
-          "YOUR CREDIT HAS BEEN RETURNED",
-          "PLEASE TRY AGAIN",
-        ),
-        !1
-      );
-    }
+    return transactionController.purchase(e);
   }
   function me() {
     if (I && "idle" !== h && b?.item?.id === I) {
