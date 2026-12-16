@@ -232,3 +232,53 @@ These are not interchangeable histories. In particular, the archive item lifecyc
 ### Extraction gate
 
 No machine navigation boundary is ready to extract until M17-N01 through M17-N09 pass in a behavior-level harness and the corresponding browser QA sequence passes at desktop and mobile viewports. If the state object is to be extracted, the first candidate is a machine-owned navigation coordinator that owns only caller snapshots and explicit invalidation, while `JIHANKI_ATLAS` and `JIHANKI_TEMPORAL` remain renderer/domain owners. This is a candidate boundary, not an approved implementation.
+
+
+## M17.1 — Behavioral Navigation Harness
+
+**Date:** 16 December 2026  
+**Implementation:** Coordinator extraction completed; behavioral acceptance is gated by the Chromium scenario run.
+
+### Deconsolidated ownership
+
+The machine-owned lifecycle state is now in `js/machine/navigation-coordinator.js`, loaded before `js/machine.js` by `index.html`. The controller keeps the machine integrations and delegates state lifecycle:
+
+| Domain | Coordinator field | Ownership and lifetime |
+| --- | --- | --- |
+| Atlas current lens and focus | `atlasState` (the former `L`) | Normalized through `JIHANKI_ATLAS.normalizeState()`; persists while navigating Atlas lenses and resets on physical HOME. |
+| Atlas caller snapshot | `atlasReturn` (the former `R`) | Captured for one canonical record open; contains prior Atlas state, map viewport and both machine-window/content scroll offsets. `consumeAtlasReturn()` is one-shot. Explicit close invalidates it. |
+| Experience source caller | `experienceReturn` (the former `H`) | Retains the exact canonical source-record ID/title during contextual Atlas navigation. It survives a BACK TO SOURCE RECORD / BACK TO ATLAS round-trip and is cleared on ordinary close, replacement by a different record, failed contextual open or HOME. |
+
+The controller no longer stores local `R`, `H` or `L` variables. It retains responsibility for the physical HOME/overlay/archive lifecycle and for invoking the coordinator at those boundaries.
+
+### Territory viewport correction
+
+The browser sequence exposed a second state-lifetime requirement: once Territory changes from its map to a place detail, the map DOM no longer exists, so taking a fresh DOM snapshot while opening a record is too late. The controller now captures the live map snapshot before leaving the Territory map and keeps that snapshot in the normalized Atlas state. The coordinator uses the retained state snapshot when a record opens from a place detail. Returning to the place detail preserves the snapshot; returning to the full Territory map restores it after the map controller is rebound.
+
+The retained map snapshot contains the map mode, pan offsets and zoom scale. The archive return snapshot separately contains the artifact-window and artifact-content scroll offsets. No map state is moved into Temporal or Soundscape.
+
+### Behavioral harness
+
+`scripts/navigation-qa.mjs` runs real Chromium interactions at desktop (1440×1000) and mobile (390×844) viewports. It drives the current page controls and checks the machine controller state after each transition.
+
+| Sequence | Behavioral assertions |
+| --- | --- |
+| Chronicle → record A → BACK → record B → BACK | Each record opens through the canonical record lifecycle; each BACK consumes only the latest caller snapshot; the Chronicle lens remains selected. |
+| Chronicle → record → Escape / X / backdrop | Each close route closes the artifact window and clears Atlas and experience return contexts. |
+| Territory → place record → BACK | Restores the prior place detail, map mode/pan/zoom snapshot, machine-window scroll and artifact-content scroll; clearing the place restores the full map viewport. |
+| Atlas → physical HOME → reopen Atlas | HOME resets Atlas focus/place/trail plus both return contexts; reopening starts at the ordinary Territory entry. |
+| Contextual Atlas from an existing experience record | The exact source record is retained; BACK TO SOURCE RECORD and BACK TO ATLAS work repeatedly without overwriting the source identity. |
+| Repeated Atlas lens changes and canonical record round-trips | Territory, Constellations, Chronicle and Trajectories can be revisited without a stale return context or lens state mismatch. |
+
+The harness writes `artifacts/browser-qa/navigation-qa.json` for the CI artifact upload. Coordinator unit tests in `tests/machine-navigation-ownership.test.mjs` verify defensive snapshots, independent `L/R/H` lifetimes, one-shot consumption, guards and HOME reset.
+
+### Ownership preserved
+
+- `JIHANKI_ATLAS` remains the owner of Atlas lens normalization and rendering.
+- `JIHANKI_TEMPORAL` remains the owner of chronology parsing, grouping, ordering and markup. Its record controls emit canonical IDs; the machine owns activation and return.
+- `JIHANKI_SOUNDSCAPE` and `js/soundscape.js` remain intact. Navigation timing is not used to justify a Soundscape split.
+- The coordinator owns no rendering, DOM markup, Temporal data or audio lifecycle.
+
+### Acceptance gate
+
+The extraction is implemented, but M17.1 is not marked behaviorally accepted until all six browser scenarios pass at both viewports. Existing aggregate game/host tests have unrelated failures against pre-existing cabinet/game assertions; these are tracked separately and must not be presented as successful navigation verification. The navigation harness must still pass independently, and the offline shell must validate with the coordinator present.
