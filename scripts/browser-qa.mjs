@@ -32,6 +32,7 @@ const report = {
   warnings: [],
   transactionAcceptance: [],
   maintenanceAcceptance: [],
+  cabinetHostPanelReturnProbe: [],
 };
 const fail = (message) => report.errors.push(message);
 const warn = (message) => report.warnings.push(message);
@@ -2704,6 +2705,105 @@ async function runViewport(browser, spec) {
         });
       },
       { panel: "archive-source-reader", repetition },
+    );
+  }
+
+  // Capture one unmeasured diagnostic return trace after the five timed
+  // repetitions. This preserves the five-sample distribution above.
+  const captureCabinetReturnState = async () =>
+    page.evaluate(() => {
+      const active = document.activeElement;
+      const focusedSlot = active?.closest?.("#products .product");
+      const screen = document.getElementById("screen-content");
+      const scene = screen?.querySelector(".crt-game-scene");
+      const slots = [...document.querySelectorAll("#products .product")];
+      const profile = window.__jihankiModuleProfileSnapshot?.() || null;
+      return {
+        artifactOpen: Boolean(document.querySelector("#artifact.open")),
+        focusedElement: active
+          ? {
+              tag: active.tagName,
+              id: active.id || null,
+              role: active.getAttribute("role"),
+              label:
+                active.getAttribute("aria-label") ||
+                active.textContent?.trim()?.slice(0, 80) ||
+                null,
+            }
+          : null,
+        focusedTraceSlot: focusedSlot
+          ? {
+              label:
+                focusedSlot.querySelector(".product-label")?.textContent?.trim() ||
+                "",
+              action: focusedSlot.dataset.gameHotspot || "",
+            }
+          : null,
+        windowScroll: { x: window.scrollX, y: window.scrollY },
+        screenScrollTop: screen?.scrollTop ?? null,
+        sceneText: scene?.innerText?.slice(0, 500) || null,
+        traceSlots: slots.map((button) => ({
+          label: button.querySelector(".product-label")?.textContent?.trim() || "",
+          action: button.dataset.gameHotspot || "",
+          disabled: Boolean(button.disabled),
+        })),
+        actionBankHidden:
+          document.getElementById("game-action-buttons")?.hidden ?? null,
+        callbackTotals: profile?.callbackTotals || {},
+        longTaskCount: profile?.longTaskCount ?? null,
+        longTaskDurationMs: profile?.longTaskDurationMs ?? null,
+        dom: profile?.dom || null,
+      };
+    });
+
+  const panelReturnBefore = await captureCabinetReturnState();
+  const panelReturnTrace = await captureChromiumPerformanceTrace(
+    page,
+    spec.name + "-cabinet-host-panel-return",
+    async () => {
+      await activate(page.locator("#video"));
+      await page.locator("#artifact.open").waitFor({
+        state: "visible",
+        timeout: 10000,
+      });
+      await page
+        .locator('#artifact-content [data-game-trace-action="back"]')
+        .waitFor({ state: "visible", timeout: 10000 });
+      await activate(
+        page.locator('#artifact-content [data-game-trace-action="back"]'),
+      );
+      await page.locator("#artifact.open").waitFor({
+        state: "hidden",
+        timeout: 10000,
+      });
+      await page.locator("#screen-content .crt-game-scene").waitFor({
+        state: "visible",
+        timeout: 10000,
+      });
+    },
+  );
+  const panelReturnAfter = await captureCabinetReturnState();
+  const panelReturnProbe = {
+    viewport: spec.name,
+    before: panelReturnBefore,
+    after: panelReturnAfter,
+    traceFile: panelReturnTrace.traceFile || null,
+    traceBytes: panelReturnTrace.bytes || null,
+  };
+  report.cabinetHostPanelReturnProbe.push(panelReturnProbe);
+  moduleTraceCaptures.push(panelReturnTrace);
+  if (
+    panelReturnAfter.artifactOpen ||
+    panelReturnAfter.actionBankHidden ||
+    panelReturnAfter.traceSlots.length !== 8 ||
+    panelReturnAfter.traceSlots[0]?.action !== "photo-two" ||
+    panelReturnAfter.traceSlots[0]?.label !== "PHOTO-02" ||
+    panelReturnAfter.traceSlots[1]?.action !== "forecourt-hum"
+  ) {
+    fail(
+      spec.name +
+        ": dedicated panel-return trace did not restore the canonical trace/action-bank state. " +
+        JSON.stringify(panelReturnAfter),
     );
   }
 
@@ -7232,6 +7332,7 @@ console.log(
       warnings: report.warnings,
       transactionAcceptance: report.transactionAcceptance,
       maintenanceAcceptance: report.maintenanceAcceptance,
+      cabinetHostPanelReturnProbe: report.cabinetHostPanelReturnProbe,
       artifactDirectory: "artifacts/browser-qa/",
       modulePerformance: operationComparisons.map((item) => ({
         owner: item.owner,
