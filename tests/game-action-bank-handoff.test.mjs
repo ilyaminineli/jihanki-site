@@ -175,7 +175,7 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
     "g.hidden = !t",
     'g.setAttribute("aria-hidden", String(!t))',
     "const s = e[i]",
-    "a(s.id, G())",
+    "a(s.id, n)",
     'o.querySelector("[data-game-action-icon]")',
     'o.querySelector("[data-game-action-label]")',
     'o.setAttribute("aria-labelledby", d.id)',
@@ -188,7 +188,7 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
   assert.ok(handlerStart >= 0 && handlerEnd > handlerStart);
   const handler = host.slice(handlerStart, handlerEnd);
   assert.match(handler, /!N[\s\S]*!h[\s\S]*J\(\)[\s\S]*classList\.contains\("open"\)/);
-  assert.match(handler, /const i = e\[o\]/);
+  assert.match(handler, /i = e\[o\]/);
   assert.match(handler, /a\(e, G\(\)\)/);
   assert.match(handler, /Ee\(n\.target\)/);
   assert.match(handler, /ge\(n\.panel, t\)/);
@@ -274,7 +274,7 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
   assert.ok(glyphStart >= 0 && glyphEnd > glyphStart);
   const glyphBlock = host.slice(glyphStart, glyphEnd);
   const glyphNames = [
-    ...glyphBlock.matchAll(/^\s{2}([A-Za-z][A-Za-z0-9]*):\s*'<svg\b/gm),
+    ...glyphBlock.matchAll(/^\s{2}([A-Za-z][A-Za-z0-9]*):\s*(?:\n\s*)?'/gm),
   ].map((match) => match[1]);
   assert.deepEqual(glyphNames, [
     "aperture",
@@ -294,9 +294,7 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
     "bookmark",
   ]);
   const svgTemplates = [
-    ...glyphBlock.matchAll(
-      /^\s{2}[A-Za-z][A-Za-z0-9]*:\s*'(<svg[\s\S]*?<\/svg>)',?$/gm,
-    ),
+    ...glyphBlock.matchAll(/'(<svg\b[\s\S]*?<\/svg>)'/g),
   ].map((match) => match[1]);
   assert.equal(svgTemplates.length, 15);
   for (const svg of svgTemplates) {
@@ -368,7 +366,7 @@ test("compact CRT panels route long-form content through the machine-owned game 
   assert.match(host, /me\(t\)/);
   assert.match(css, /\.game-action-caption/);
   assert.match(css, /#screen-content \.crt-game-panel \.crt-game-back\s*\{[^}]*position:\s*static/);
-  assert.match(host, /function syncCabinetSlotIndicators|function \w+\(\)[\s\S]*resolveCabinetTraceActions/);
+  assert.match(host, /resolveCabinetTraceActions as o/);
 });
 test("the existing home CRT and canonical PHOTO record route remain unchanged without a duplicate timeline control", async () => {
   const machine = await readFile(
@@ -381,7 +379,9 @@ test("the existing home CRT and canonical PHOTO record route remain unchanged wi
   assert.match(home, /data-home-action="map"/);
   assert.doesNotMatch(home, /data-home-action="temporal"/);
   assert.match(home, /ATLAS OF TRACES/);
-  assert.match(machine, /data-temporal-open/);
+  const navigationController = await readProjectFile("js/machine/navigation-controller.js");
+  assert.match(navigationController, /closest\(target, "\[data-temporal-open\]"\)/);
+  assert.match(machine, /navigationController\.handleClick\(e\.target\)/);
   assert.match(machine, /function z\(e = "territory"/);
 });
 test("the eight game actions map to the measured existing round cabinet buttons", async () => {
@@ -421,7 +421,7 @@ test("the eight game actions map to the measured existing round cabinet buttons"
   }
   assert.match(
     css,
-    /background:\s*transparent/,
+    /background:\s*0 0/,
     "game actions must overlay the artwork without replacing the existing physical buttons",
   );
   assert.match(
@@ -599,16 +599,16 @@ function createGameDialogHarness(machineSource, options = {}) {
   const closeMarker = "closeGameDialog: function (e)";
   const openProperty = machineSource.indexOf(openMarker);
   const closeProperty = machineSource.indexOf(closeMarker, openProperty);
-  const closeEnd = machineSource.indexOf("\n      },\n      canOpenAtlasFromRecord:", closeProperty);
-  assert.ok(openProperty >= 0 && closeProperty > openProperty && closeEnd > closeProperty,
+  const nextProperty = machineSource.indexOf("\n      canOpenAtlasFromRecord:", closeProperty);
+  assert.ok(openProperty >= 0 && closeProperty > openProperty && nextProperty > closeProperty,
     "public machine API must expose the game-dialog open and close methods");
   const openStart = machineSource.indexOf("function ", openProperty);
   const closeStart = machineSource.indexOf("function ", closeProperty);
-  const openFunction = machineSource.slice(openStart, closeProperty - 1).trimEnd() + "\n}";
-  const closeFunction = machineSource.slice(closeStart, closeEnd).trimEnd() + "\n}";
+  const openExpression = machineSource.slice(openStart, closeProperty).trim().replace(/,\s*$/, "");
+  const closeExpression = machineSource.slice(closeStart, nextProperty).trim().replace(/,\s*$/, "");
   const api = vm.runInNewContext(
-    "(function () {\nconst openGameDialog = " + openFunction +
-      ";\nconst closeGameDialog = " + closeFunction +
+    "(function () {\nconst openGameDialog = " + openExpression +
+      ";\nconst closeGameDialog = " + closeExpression +
       ";\nreturn { openGameDialog, closeGameDialog, dismiss: se };\n})()",
     context,
     { filename: "js/machine.js#public-game-dialog-api" },
