@@ -318,3 +318,20 @@ test("machine host delegates maintenance timing and service view to the maintena
     "machine host must not duplicate maintenance unlock/active state",
   );
 });
+
+test("the machine can present service ambience during entry without owning service state", async () => {
+  const api = await loadController();
+  const h = makeHarness();
+  let controller;
+  let activeDuringEntry = false;
+  h.options.enterService = () => {
+    activeDuringEntry = controller.isActive();
+    return true;
+  };
+  controller = api.create(h.options);
+  await arm(controller);
+  controller.startHold();
+  h.advance(2600);
+  assert.equal(activeDuringEntry, true);
+  assert.equal(controller.isActive(), false);
+});
