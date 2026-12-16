@@ -41,7 +41,7 @@ All timings are milliseconds. Each cell is **p50 / p95**.
 
 ### 1. Atlas navigation — highest repeated interaction timing, renderer ownership still to be attributed
 
-The nine-sample distributions are the strongest current signal: p95 is 120.8 ms on desktop and 131.4 ms on mobile. Archive record opening is lower (47.2 / 63.1 ms p95). Important ownership correction: machine.js initiates Atlas navigation and calls JIHANKI_ATLAS.render(), but the four-lens markup renderer is already owned by js/atlas.js; its Chronicle lens delegates to js/temporal.js. Therefore this 131 ms interaction is not evidence that machine.js itself is the CPU bottleneck. The next profiling refinement must separately time the Atlas and Temporal render APIs and correlate them with the Chromium trace. Preserve the current machine coordinator → Atlas renderer boundary; do not move the Atlas renderer into machine.js or split machine.js based on this aggregate number.
+The nine-sample distributions are the strongest current signal: p95 is 120.8 ms on desktop and 131.4 ms on mobile. Archive record opening is lower (47.2 / 63.1 ms p95). Important ownership correction: machine.js initiates Atlas navigation and calls JIHANKI_ATLAS.render(), but the four-lens markup renderer is already owned by js/atlas.js; its Chronicle lens delegates to js/temporal.js. Therefore this 131 ms interaction is not evidence that machine.js itself is the CPU bottleneck. Direct Atlas and Temporal renderer timings are now included in the second profiling pass below. Chronicle's synchronous renderer is materially faster than the full lens-switch interaction. Preserve the machine coordinator → Atlas renderer → Temporal renderer boundary; do not move renderer code into machine.js or interpret an inclusive delegated callback as exclusive machine CPU.
 
 ### 2. Cabinet host — scene transitions are comparatively stable; panel return is the stronger secondary candidate
 
@@ -49,24 +49,67 @@ Five scene-transition samples remain below 52 ms p95 on both viewports. Panel cl
 
 ### 3. Soundscape — view switching is moderate; source-rich field/layer work needs more repeats
 
-View switching has five samples (34.0 / 51.3 ms p95). Initial field render, location filter and layer add have one sample each; layer add reached 100.6 ms on mobile, making it a trace and repeat candidate, not a stable regression result. Repeat location filter, field render and layer-add under the same data/state with warm-up and at least five samples. The 5-second sustain value is only the explicit wait. Playback-start timing is 39.3 / 41.3 ms, but it does not measure the ongoing mixer CPU cost by itself.
+View switching has five samples (34.0 / 51.3 ms p95). Initial Field render, location filter and layer-add have now been repeated five times per viewport. Mobile layer-add reached 151.6 ms p50 / 203.4 ms p95, but its dedicated Chrome trace did not show an equivalent CPU block or Long Task. Treat it as a UI/state/lifecycle candidate, not a confirmed CPU regression. The 5-second sustain value is only the explicit wait. Playback-start timing is 39.3 / 41.3 ms, but it does not measure the ongoing mixer CPU cost by itself.
 
 ## M44 extraction order — updated by evidence
 
-1. **Atlas navigation/render boundary first for deeper profiling**, because it has the highest repeated wall-time distribution. Keep machine-owned navigation/return orchestration in machine.js and the existing renderer in js/atlas.js (with Chronicle delegated to js/temporal.js). Attribute actual render API duration before choosing an extraction.
+1. **Artifact-window lifecycle first — now extracted.** Its DOM/focus ownership is a stable seam and has been moved without changing machine overlay or shared-audio ownership. Atlas/Temporal renderer ownership stays separate; full lens-switch latency includes more than synchronous markup generation.
 2. **Cabinet host: inspect panel return and observer callback totals next.** Keep the scene/action bank and exact return/focus semantics integrated; do not split the host into a second app.
-3. **Soundscape: repeat/trace Field render, location filter and layer-add before choosing its first extraction.** Candidate read-model/render separation remains plausible, but the data does not yet justify choosing one over the other.
+3. **Soundscape: inspect layer-add as a selection/render/media handoff.** Five-repeat mobile p95 reached 203.4 ms, but trace tasks remained below 10 ms; do not call this a CPU hotspot.
 4. **Legacy ESM retirement remains a separate compatibility gate.** No legacy engine or renderer file should be deleted before the import graph and legacy-save migration dependencies are established.
 
-No production module extraction has been made as a result of this first measurement pass.
+The first production extraction is now implemented: `js/machine/artifact-window.js` owns shared artifact DOM/ARIA/focus/keyboard mechanics; `js/machine.js` retains machine overlay, return, media and audio decisions.
 
 ## Verification status
 
 - Desktop/mobile Chromium QA: **passed** on the measured commit; 106 artifacts uploaded.
 - JavaScript syntax, sitemap and SEO checks, and media manifest: **passed** in the archive-validation workflow before its game/production test stage.
-- Full regression suite at the subsequent fixture-fix commit: **250 passed / 45 failed / 295 total**. The M44 callback aggregation fixture was corrected; the remaining failures are in existing Acoustic Field, Atlas, cabinet/game-action-bank, machine-host, Pocket and Soundscape integration assertions. The broader branch is therefore not green.
+- Full regression suite after artifact-window extraction and cross-realm test correction: **257 passed / 45 failed / 302 total**. All seven new artifact-window lifecycle tests pass; the 45 failures remain in existing Acoustic Field, Atlas, cabinet/game-action-bank, machine-host and Soundscape integration tests. The M44 callback aggregation fixture was corrected; the remaining failures are in existing Acoustic Field, Atlas, cabinet/game-action-bank, machine-host, Pocket and Soundscape integration assertions. The broader branch is therefore not green.
 - The browser measurement code was unchanged between the measured commit and the follow-up test-fixture fix. The measurements remain applicable to the current branch state.
 
-## Next measurement refinement
+## Next deconsolidation boundary
 
-The next browser-profiling pass should add direct synchronous timing around JIHANKI_ATLAS.render/currentViewMarkup and JIHANKI_TEMPORAL.render so machine navigation latency can be separated from the already-modular renderers. Increase to at least five samples for Soundscape initial render, location filter/reset, layer-add and playback-start, include an explicit multi-layer state if safely achievable, and add repeated Atlas open/close cycles. Preserve Long Task, callback-owner, frame, DOM, heap and active-media captures. Compare trace event breakdown before proposing CPU, render, caching or lifecycle optimisations.
+The next extraction candidate is machine navigation/return orchestration, but only after mapping its mutable state and return-stack invariants into focused tests. Do not combine this with a renderer extraction. The second-pass timings establish that Atlas/Temporal are already separate owners; the next task should preserve that boundary and avoid treating registration-owner callback time as exclusive machine CPU.
+
+
+## Second profiling pass — direct renderer timings and repeated Soundscape measurements
+
+A second desktop/mobile Chromium run (#2999; measured commit `8e8683920bfd8642ae0ff0a0991148f4d591e47e`) captured direct synchronous renderer API timings, five-repeat Soundscape operations and dedicated Atlas/Soundscape traces.
+
+**Direct synchronous render timings (p50 / p95, milliseconds; five measured calls per API and view after one warm-up):**
+
+| API | Desktop | Mobile |
+|---|---:|---:|
+| `JIHANKI_ATLAS.render()` / Chronicle | 14.5 / 16.8 | 15.0 / 15.2 |
+| `JIHANKI_ATLAS.currentViewMarkup()` / Chronicle | 14.9 / 15.5 | 15.6 / 18.5 |
+| `JIHANKI_TEMPORAL.render()` | 15.3 / 16.0 | 14.8 / 15.3 |
+| Atlas render / Territory | 1.7 / 2.0 | 1.6 / 1.7 |
+| Atlas render / Constellations | 1.1 / 1.3 | 0.7 / 0.9 |
+| Atlas render / Trajectories | 0.0 / 0.2 | 0.1 / 0.1 |
+
+Chronicle is the expensive lens, but its synchronous renderer remains around 15 ms p50. The nine-sample full Atlas view-switch interaction reached 132.2 ms p95 desktop / 166.4 ms mobile, with five document-wide Long Tasks totalling 398 ms / 369 ms across the sampled view switches. The direct renderer is therefore only one part of the interaction cost. Preserve the machine navigation → Atlas renderer → Temporal renderer boundary; do not treat the delegated listener's inclusive duration as machine-exclusive CPU.
+
+**Repeated Soundscape measurements (p50 / p95 milliseconds; five samples per viewport):**
+
+| Operation | Desktop | Mobile |
+|---|---:|---:|
+| Initial Field render | 54.4 / 56.8 | 70.6 / 79.1 |
+| Location filter | 45.4 / 51.7 | 61.7 / 63.0 |
+| Location filter reset | 33.0 / 44.5 | 49.5 / 65.4 |
+| Add instrument layer | 102.4 / 119.0 | 151.6 / 203.4 |
+| Playback start | 31.6 / 36.0 | 48.0 / 51.4 |
+| View switch | 37.5 / 62.5 | 45.9 / 55.0 |
+
+All five playback attempts started in both viewports; playback remained active at the end of the five-second sustain. The 5,001 ms sustain operation is an intentional wait, not CPU cost.
+
+**Chrome trace examination:** dedicated layer-add traces were captured in both viewports. The largest main-thread task in those traces was 8.79 ms desktop / 9.77 ms mobile; the longest click EventDispatch was 3.00 / 3.88 ms, Layout 4.85 / 3.86 ms, and Paint below 1.2 / 1.0 ms. The higher 102 / 152 ms median wall time includes Playwright action and visible-state waits; the trace does not show an equivalent CPU block or document Long Task during those layer-add operations. This is a lifecycle/rendering candidate, not proof of a CPU hotspot.
+
+Atlas render-cycle traces show a different shape: the longest click EventDispatch was about 70 ms desktop / 70 ms mobile, with nested JavaScript function call about 70 / 69 ms. Layout peaked at 14.51 / 18.47 ms and Paint at 1.93 / 1.35 ms. The instrumented callback is named `wrapped` because QA wraps registered listeners for attribution; the source owner is the module that registered the listener, not necessarily every downstream module called from it.
+
+**Callback-owner data:** over the full journey, the machine-registered delegated click listener accumulated about 933 ms in each viewport (138 calls; maximum single callback 80.7 ms desktop / 85.6 ms mobile). Its Atlas view-switch operation alone includes roughly 428 ms / 403 ms over 171 / 213 calls. This is inclusive callback time, not an exclusive machine CPU budget. The Cabinet Host MutationObserver accumulated about 19 ms in each viewport (76 callbacks; max 0.7 ms). The Soundscape layer-add sample group attributed about 29 ms desktop / 31 ms mobile to Soundscape click callbacks across five cycles.
+
+The first trace pass with `disabled-by-default-v8.cpu_profiler` was not used for CPU attribution because it introduced profiler-start events. Run #2999 traces omit that category. Raw timings, callback distributions and traces are in the workflow artifact [jihanki-browser-qa-2999](https://github.com/ilyaminineli/jihanki-site/actions/runs/49676527815/artifacts/16944346157).
+
+## Artifact-window extraction
+
+The first production deconsolidation is implemented in `js/machine/artifact-window.js`. It owns only the `#artifact` open/closed DOM state, accessible naming, focus return target, initial Close-button focus, Tab wrapping and Escape delegation. `js/machine.js` retains machine overlay transitions, contextual-return state, game-dialog identity, media cleanup and all `JIHANKI_AUDIO` suppression/state/start calls. The helper is loaded immediately before `js/machine.js` and is included in the generated service-worker shell. Seven isolated lifecycle tests pass.

@@ -31,3 +31,10 @@ Soundscape initial Field render, location filter/reset, layer-add and playback-s
 The trace configuration excludes `disabled-by-default-v8.cpu_profiler`: the first trace inspection found that enabling it adds `CpuProfiler::StartProfiling` events that themselves consume tens of milliseconds. The next trace focuses on regular timeline, V8 event and Blink user-timing streams without that startup cost.
 
 Callback attribution is by **registration owner**. Its measured duration includes synchronous downstream work invoked by that callback; it is not exclusive CPU attribution. Direct API timings separate Atlas/Temporal rendering from machine navigation orchestration.
+
+
+## Completed second pass and first extraction
+
+The second desktop/mobile run is #2999 (measured commit `8e8683920bfd8642ae0ff0a0991148f4d591e47e`). Direct Chronicle render timings are about 15 ms p50; the full Atlas view-switch is 132.2 / 166.4 ms p95 desktop/mobile. The delegated machine click callback is registration-owner inclusive time and can include downstream Atlas work. The Soundscape layer-add trace shows individual main-thread tasks below 10 ms despite higher Playwright wall time. Full distributions, trace inspection and callback-owner totals are recorded in [M44 profiling results](implementation/M44_PROFILE_RESULTS_2026-12-16.md).
+
+The first production extraction moved only artifact DOM/focus mechanics into `js/machine/artifact-window.js`. Audio suppression/media cleanup, overlay state, machine return context and Escape's machine close callback remain in `js/machine.js`. The helper is loaded immediately before the machine coordinator and is listed in the generated offline shell.

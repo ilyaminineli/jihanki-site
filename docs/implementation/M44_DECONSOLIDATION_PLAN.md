@@ -1,7 +1,7 @@
 # M44 — Refactoring and Deconsolidation Plan
 
 **Branch:** game-design  
-**Status:** Measurement-led sequence; no production owner has been extracted yet.  
+**Status:** Second profiling pass completed; first production owner (artifact-window DOM/focus lifecycle) extracted. Remaining boundaries remain measurement-led.  
 **Companion:** [Runtime Profiling — M44](../RUNTIME_PROFILING_M44.md)
 
 ## Objective
@@ -10,7 +10,7 @@ Reduce accidental coupling across the three runtime owners without replacing the
 
 ## Machine controller — js/machine.js
 
-Extract one boundary at a time in the existing ownership order: (1) shared artifact-window lifecycle and focus/return management; (2) machine-owned navigation orchestration and return context; (3) transaction/dispense coordination; (4) maintenance orchestration; (5) thin public JIHANKI_MACHINE façade. Do not absorb existing renderers into the controller: Atlas markup is owned by js/atlas.js and its Chronicle lens delegates to js/temporal.js. Preserve public APIs, event ordering, focus, audio suppression, pending-transaction arbitration and physical-control ownership. Do not move game engine or game-save state into the machine controller.
+Continue one boundary at a time: (1) shared artifact-window DOM/focus lifecycle is extracted to `js/machine/artifact-window.js`; (2) machine-owned navigation orchestration and return context remain in `js/machine.js`; (3) transaction/dispense coordination; (4) maintenance orchestration; (5) thin public JIHANKI_MACHINE façade. Do not absorb existing renderers into the controller: Atlas markup is owned by js/atlas.js and its Chronicle lens delegates to js/temporal.js. Preserve public APIs, event ordering, focus, audio suppression, pending-transaction arbitration and physical-control ownership. Do not move game engine or game-save state into the machine controller.
 
 ## Cabinet host — js/game/cabinet-host.mjs
 
@@ -32,11 +32,11 @@ Every change stays on game-design, identifies state ownership before moving code
 
 | Candidate | Evidence required | Decision |
 |---|---|---|
-| Machine artifact lifecycle | open/close p50/p95, focus/return correctness, repeated-cycle lifecycle growth | Pending measurements |
-| Machine navigation + Atlas/Temporal renderer boundary | separate machine navigation duration from js/atlas.js render/currentViewMarkup and js/temporal.js render duration | Next profiling refinement |
+| Machine artifact lifecycle | Focus capture/restore, ARIA/open state, Tab/Escape behavior and shared audio/return contract | DOM/focus owner extracted; seven isolated tests pass; desktop/mobile browser validation is running on the exact commit |
+| Machine navigation + Atlas/Temporal renderer boundary | Direct API timing plus machine navigation UI samples and renderer traces | Direct timing complete; renderer remains in js/atlas.js/js/temporal.js. Inclusive machine-registered click time is not exclusive machine CPU attribution |
 | Cabinet host observers | callback count and total/p95/max duration, refresh work, retained lifecycle | Pending measurements |
 | Cabinet host render/action projection | scene/panel duration and DOM/frame deltas | Pending measurements |
-| Soundscape read model/field renderer | initial render, location filter and relationship render distributions | Pending measurements |
+| Soundscape read model/field renderer | Five-repeat field/filter/layer-add distributions and dedicated layer-add trace | No >10 ms main-thread task in layer-add trace; investigate selection/layer lifecycle, not a proven CPU hotspot |
 | Soundscape audio lifecycle | playback outcome, layer count, sustain, stop/dispose, retained media | Pending measurements |
 | Legacy ESM duplicate | import graph and migration/fixture contract | Separate retirement gate |
 
@@ -46,3 +46,12 @@ Only refactor for a stable responsibility or measured user impact. Do not invent
 ## First profile decision
 
 The first desktop/mobile measurements are recorded in [M44 First Desktop/Mobile Profiling Results](../implementation/M44_PROFILE_RESULTS_2026-12-16.md). Prioritise tracing the machine → Atlas/Temporal navigation/render boundary (nine interaction samples per viewport), then investigate cabinet panel return and observer lifecycle; repeat source-rich Soundscape field/filter/layer-add measurements before selecting its extraction seam. These priorities are investigations, not confirmed CPU bottlenecks.
+
+
+## Second profiling pass and first production extraction
+
+Run #2999 passed desktop/mobile Chromium on measured commit `8e8683920bfd8642ae0ff0a0991148f4d591e47e`. Direct Atlas/Temporal Chronicle rendering is about 15 ms p50, versus 132.2 / 166.4 ms p95 for the full Atlas lens-switch wall-time operation. The machine click callback profile is registration-owner inclusive time and can include downstream Atlas work; it is not an exclusive machine CPU budget. The Atlas trace showed a ~70 ms click/JavaScript path with lower layout and paint. Soundscape layer-add measured 102.4 / 151.6 ms p50 desktop/mobile but its dedicated trace showed no individual main-thread task above 10 ms. Full distributions and limits are in the M44 profiling results report.
+
+The first production extraction is now implemented in `js/machine/artifact-window.js`. It owns the artifact root's open/closed state, ARIA state/name, focus-return target, initial Close-button focus, Tab wrapping and Escape delegation. It does not own machine overlay state, map/experience return stacks, game-dialog identity, boot-status flush, media pause/disposal, `JIHANKI_AUDIO` suppression/state restoration/start, transaction gating or event journal semantics. `machine.js` remains the machine coordinator and passes its close callback to the window helper. The module is loaded immediately before `machine.js`; `sw-shell.js` includes the dependency. Seven isolated lifecycle tests pass. The broader suite remains at 257 pass / 45 fail / 302 total, with the failures in pre-existing Soundscape, Atlas and cabinet-host/game-action-bank areas. Browser validation on the extracted branch is a separate gate.
+
+The next production boundary to consider is machine navigation/return orchestration, preceded by a dedicated mutable-state map and focused behavior tests. Do not extract Atlas/Temporal renderers or Soundscape responsibilities solely on the basis of wall-time samples.
