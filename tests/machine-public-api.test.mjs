@@ -48,7 +48,8 @@ test("construction rejects every missing method instead of publishing a partial 
     delete operations[missing];
     assert.throws(
       () => api.create(operations),
-      new RegExp("requires " + missing.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\(\\)"),
+      (error) => error instanceof TypeError &&
+        error.message.includes("requires " + missing + "()"),
     );
   }
 });
