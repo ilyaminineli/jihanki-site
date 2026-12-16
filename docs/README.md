@@ -42,7 +42,7 @@ This directory is organised by the purpose of each document. **Keep the document
 
 ## Implementation and verification
 
-- [M44 First Desktop/Mobile Profiling Results](M44_PROFILE_RESULTS_2026-12-16.md) — first measured Chromium run, operation distributions, limitations and evidence-based extraction order.
+- [M44 First Desktop/Mobile Profiling Results](implementation/M44_PROFILE_RESULTS_2026-12-16.md) — first measured Chromium run, operation distributions, limitations and evidence-based extraction order.
 - [M44 Refactoring and Deconsolidation Plan](implementation/M44_DECONSOLIDATION_PLAN.md) — staged extraction and legacy ESM retirement gates.
 - [Runtime Profiling — M44](RUNTIME_PROFILING_M44.md) — browser profiling protocol and desktop/mobile measurements.
 - [Runtime and Visitor Experience Map](implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md) — canonical current map of production boot, visitor routes, state owners, return semantics and runtime divergence.

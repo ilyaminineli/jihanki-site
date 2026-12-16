@@ -28,8 +28,10 @@ function checkUniqueLiteralKeys(source, startMarker, endMarker, label) {
     return;
   }
   const keys = [
-    ...source.slice(start, end).matchAll(/^\s*"([^"]+)"\s*:/gm),
-  ].map((match) => match[1]);
+    ...source
+      .slice(start, end)
+      .matchAll(/^\s*(?:"([^"]+)"|([\p{ID_Start}_$][\p{ID_Continue}$]*))\s*:/gmu),
+  ].map((match) => match[1] || match[2]);
   const seen = new Set();
   keys.forEach((key) => {
     if (seen.has(key)) report("Duplicate " + label + " key: " + key);
@@ -52,15 +54,15 @@ const seenArchiveKeys = new Set(archiveTopLevelKeys);
 const geographySource = read("js/geography.js");
 checkUniqueLiteralKeys(
   geographySource,
-  "const PLACE_BY_ID = {",
-  "  const PLACE_ALIASES",
-  "PLACE_BY_ID",
+  "const a = {",
+  "    o = Object.freeze({",
+  "geography record-location map",
 );
 checkUniqueLiteralKeys(
   geographySource,
-  "const PLACES = {",
-  "  function locations",
-  "PLACES",
+  "    n = {",
+  "    t = Object.freeze({",
+  "geography place-description map",
 );
 
 try {
@@ -1312,6 +1314,12 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
         },
       });
       try {
+        vm.runInContext(read("js/shared/regex.js"), documentContext, {
+          filename: "js/shared/regex.js",
+        });
+        vm.runInContext(read("js/shared/text.js"), documentContext, {
+          filename: "js/shared/text.js",
+        });
         vm.runInContext(read("js/archive-documents.js"), documentContext, {
           filename: "js/archive-documents.js",
         });
