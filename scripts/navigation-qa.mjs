@@ -56,6 +56,11 @@ try {
 
     async function boot() {
       await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+      // Random machine anomalies are a separate feature from deterministic navigation QA.
+      await page.evaluate(() => {
+        if (window.JIHANKI_ANOMALIES)
+          window.JIHANKI_ANOMALIES.maybe = () => false;
+      });
       await page.waitForFunction(
         () =>
           Boolean(
