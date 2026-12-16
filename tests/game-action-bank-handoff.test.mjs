@@ -88,7 +88,6 @@ test("the eight round controls retain their measured cabinet positions and fixed
 test("the active world and control grammar contain no inert WAIT action", async () => {
   const world = JSON.parse(await readProjectFile("data/game/world.json"));
   const schema = JSON.parse(await readProjectFile("data/game/schemas.json"));
-  const legacyCore = await readProjectFile("js/game/core.mjs");
   const activeEngine = await readProjectFile("js/game-engine.js");
   assert.ok(
     world.scenes.every((scene) =>
@@ -104,7 +103,6 @@ test("the active world and control grammar contain no inert WAIT action", async 
     schema.$defs.spot.properties.action.enum.includes("wait"),
     false,
   );
-  assert.doesNotMatch(legacyCore, /"wait"|spot\.action === "wait"/);
   assert.doesNotMatch(activeEngine, /"wait"|action === "wait"/);
 });
 
