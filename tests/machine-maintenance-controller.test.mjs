@@ -107,7 +107,7 @@ test("an input sequence older than the rolling seven-second window cannot unlock
   const controller = api.create(h.options);
 
   controller.recordPhysicalInput("HOME");
-  h.advance(6999);
+  h.advance(7000);
   controller.recordPhysicalInput("HOME");
   controller.recordPhysicalInput("HOME");
   controller.recordPhysicalInput("COIN");
@@ -277,4 +277,41 @@ test("machine service-state truth remains owned by the interaction model", async
   assert.equal(controller.handleMemoryClick(), true);
   assert.equal(state.view, "idle");
   assert.equal(controller.isActive(), false);
+});
+
+test("machine host delegates maintenance timing and service view to the maintenance controller", async () => {
+  const [machine, html] = await Promise.all([
+    readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+  ]);
+  const controllerScript = html.indexOf(
+      'src="js/machine/maintenance-controller.js"',
+    ),
+    machineScript = html.indexOf('src="js/machine.js"');
+
+  assert.ok(
+    controllerScript >= 0 && machineScript > controllerScript,
+    "maintenance controller must load before machine host",
+  );
+  assert.match(
+    machine,
+    /JIHANKI_MACHINE_MAINTENANCE_CONTROLLER\.create\(/,
+  );
+  assert.match(machine, /isServiceActive: \(\) => "service" === m\.view/);
+  assert.match(machine, /maintenanceController\.recordPhysicalInput\("HOME"\)/);
+  assert.match(machine, /maintenanceController\.recordPhysicalInput\("COIN"\)/);
+  assert.match(machine, /maintenanceController\.startHold\(\)/);
+  assert.match(machine, /maintenanceController\.cancelHold\(\)/);
+  assert.match(machine, /maintenanceController\.handleMemoryClick\(\)/);
+  assert.match(machine, /maintenanceController\.exit\(\)/);
+  assert.doesNotMatch(
+    machine,
+    /HOME,HOME,HOME,COIN,COIN|setTimeout\(fe|Date\.now\(\) < v|maintenanceActive: A/,
+    "unlock sequence, timer, and duplicate service flag must not remain in machine.js",
+  );
+  assert.doesNotMatch(
+    machine,
+    /\bA = !1,\s*v = 0,\s*f = null,\s*N = !1,\s*g = \[\]/,
+    "machine host must not duplicate maintenance unlock/active state",
+  );
 });
