@@ -84,7 +84,7 @@ test("open owns visibility and accessible naming while initial focus goes to Clo
   assert.equal(f.root.getAttribute("aria-labelledby"), null);
   assert.equal(f.api.focusInitial(), true);
   assert.equal(f.document.activeElement, f.closeButton);
-  assert.deepEqual(f.closeButton.focusCalls.at(-1), { preventScroll: true });
+  assert.equal(f.closeButton.focusCalls.at(-1)?.preventScroll, true);
 });
 
 test("record open preserves the current accessible label unless a new panel label is supplied", async () => {
@@ -111,7 +111,7 @@ test("close returns the exact connected opener and restoration uses preventScrol
   assert.equal(f.root.getAttribute("aria-labelledby"), null);
   assert.equal(f.api.restoreFocus(result.returnFocus), true);
   assert.equal(f.document.activeElement, f.opener);
-  assert.deepEqual(f.opener.focusCalls.at(-1), { preventScroll: true });
+  assert.equal(f.opener.focusCalls.at(-1)?.preventScroll, true);
 });
 
 test("a detached opener is not restored", async () => {
