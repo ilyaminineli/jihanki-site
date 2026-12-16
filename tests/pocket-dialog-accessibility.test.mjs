@@ -19,12 +19,15 @@ function luminance(hex) {
 }
 test("Pocket inspection is selected per game object", async () => {
   const host = await read("js/game/cabinet-host.mjs");
-  assert.match(host, /function renderPocketDetailsDialog\(objectId\)/);
-  assert.match(host, /data-game-object=/);
+  assert.match(host, /function Z\(e\)/);
+  assert.match(host, /data-game-dialog="pocket-details" data-game-object=/);
   assert.match(host, /aria-label="EXAMINE OBJECT: /);
-  assert.match(host, /renderPocketDetailsDialog\(objectId\)/);
-  assert.match(host, /item\.useTargets/);
-  assert.match(host, /item\.inspectText/);
+  assert.match(host, /V\(\)\.inventory[\s\S]*?\.find\(\(t\) => t\.id === e\)/);
+  assert.match(host, /Array\.isArray\(t\.useTargets\)/);
+  assert.match(host, /t\.inspectText/);
+  assert.match(host, /function Q\(e, t, a, n\)/);
+  assert.match(host, /openGameDialog\?\.\(\{/);
+  assert.match(host, /data-game-dialog/);
 });
 test("system panels name the shared dialog without injecting a duplicate visible heading", async () => {
   const machine = await read("js/machine.js"),
@@ -35,18 +38,18 @@ test("system panels name the shared dialog without injecting a duplicate visible
   );
   assert.match(
     machine,
-    /artifactContent\.innerHTML =\s*'<div class="exploration-panel">' \+ content/,
+    /function G\(e, i, r, s, c = \{\}\)[\s\S]*?a\.innerHTML = '<div class="exploration-panel">' \+ i/,
   );
   assert.doesNotMatch(machine, /artifact-dialog-title|exploration-heading/);
-  assert.match(
-    machine,
-    /setAttribute\(\s*"aria-label",\s*String\(title \|\| "JIHANKI machine window"\),?\s*\)/,
-  );
-  assert.match(
-    machine,
-    /setAttribute\("aria-label", "JIHANKI machine window"\)/,
-  );
-  assert.match(machine, /removeAttribute\("aria-labelledby"\)/);
+  assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.open\(\{ label: e \}\)/);
+  assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.focusInitial\(\)/);
+  assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.close\(\)/);
+  const artifactWindow = await read("js/machine/artifact-window.js");
+  assert.match(artifactWindow, /root\.setAttribute\("aria-hidden", "false"\)/);
+  assert.match(artifactWindow, /root\.setAttribute\("aria-hidden", "true"\)/);
+  assert.match(artifactWindow, /root\.removeAttribute\("aria-labelledby"\)/);
+  assert.match(artifactWindow, /function restoreFocus\(target\)/);
+  assert.match(artifactWindow, /function handleKeydown\(event, onEscape\)/);
 });
 test("Pocket truth-layer text meets WCAG AA contrast against the artifact surface", async () => {
   const css = await read("css/game-dialog.css"),
