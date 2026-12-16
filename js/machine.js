@@ -43,11 +43,16 @@
   let O = 0,
     C = "overview",
     y = null,
-    R = null,
-    H = null,
-    L = { view: "territory" },
     K = null,
     _ = null;
+  const navigation = window.JIHANKI_MACHINE_NAVIGATION.create({
+    atlas: window.JIHANKI_ATLAS,
+    getMachineView: () => h,
+    isArtifactOpen: () => window.JIHANKI_ARTIFACT_WINDOW.isOpen(),
+    captureMapSnapshot: () => window.JIHANKI_MAP?.snapshot?.(a) || null,
+    getMachineScrollTop: () => n?.scrollTop || 0,
+    getContentScrollTop: () => a.scrollTop || 0,
+  });
   function D(e) {
     document.body.classList.toggle("sound-lab-open", Boolean(e));
   }
@@ -271,7 +276,8 @@
         ));
   }
   function q() {
-    ((y = null),
+    (navigation.reset(),
+      (y = null),
       (E = null),
       S(),
       M("NAVIGATE_HOME"),
@@ -397,31 +403,41 @@
       t && window.JIHANKI_MAP.restore(a, t));
   }
   function z(e = "territory", o, n = {}) {
-    const i = (window.JIHANKI_ATLAS?.views?.().map((e) => e.id) || []).includes(
-        e,
-      )
-        ? e
-        : "territory",
-      r = "atlas" === h && window.JIHANKI_ARTIFACT_WINDOW.isOpen(),
-      c = { ...(r ? L : {}), ...(o && "object" == typeof o ? o : {}) };
-    L = window.JIHANKI_ATLAS?.normalizeState?.(i, c) || { ...c, view: i };
-    const l = !0 === n.preserveExperienceReturn || (r && Boolean(H));
-    (G(
+    const availableViews = (window.JIHANKI_ATLAS?.views?.() || []).map(
+        (view) => view.id,
+      ),
+      view = availableViews.includes(e) ? e : "territory",
+      replacingAtlas =
+        "atlas" === h && window.JIHANKI_ARTIFACT_WINDOW.isOpen(),
+      currentState = navigation.getAtlasState(),
+      requestedState = {
+        ...(replacingAtlas ? currentState : {}),
+        ...(o && typeof o === "object" ? o : {}),
+      },
+      atlasState = navigation.setAtlasState(view, requestedState),
+      experienceReturn = navigation.getExperienceReturn(),
+      preserveExperienceReturn =
+        n.preserveExperienceReturn === true ||
+        (replacingAtlas && Boolean(experienceReturn)),
+      returnMarkup =
+        preserveExperienceReturn && experienceReturn
+          ? '<div class="experience-source-return"><button type="button" data-return-experience-record>← BACK TO SOURCE RECORD / ' +
+            s(experienceReturn.title || experienceReturn.recordId) +
+            "</button></div>"
+          : "";
+
+    G(
       "ATLAS OF TRACES",
-      (l && H
-        ? '<div class="experience-source-return"><button type="button" data-return-experience-record>← BACK TO SOURCE RECORD / ' +
-          s(H.title || H.recordId) +
-          "</button></div>"
-        : "") + window.JIHANKI_ATLAS.render(i, L),
+      returnMarkup + window.JIHANKI_ATLAS.render(view, atlasState),
       "reading",
       "atlas",
-      { preserveExperienceReturn: l },
-    ),
-      "territory" === i && window.JIHANKI_MAP?.bind?.(a),
-      window.JIHANKI_BOOT_STATUS?.signal("atlas", {
-        view: i,
-        focusRecordId: L.focusRecordId || null,
-      }));
+      { preserveExperienceReturn },
+    );
+    if ("territory" === view) window.JIHANKI_MAP?.bind?.(a);
+    window.JIHANKI_BOOT_STATUS?.signal("atlas", {
+      view,
+      focusRecordId: atlasState.focusRecordId || null,
+    });
   }
   function $(e, t, a = {}) {
     const o = String(t || "").trim(),
@@ -453,17 +469,7 @@
     return { available: !0, reason: null };
   }
   function Q() {
-    if ("atlas" !== h || !window.JIHANKI_ARTIFACT_WINDOW.isOpen()) return !1;
-    const e = { ...L };
-    return (
-      (R = {
-        previousAtlasState: e,
-        mapSnapshot: window.JIHANKI_MAP?.snapshot?.(a) || null,
-        windowScrollTop: n?.scrollTop || 0,
-        contentScrollTop: a.scrollTop || 0,
-      }),
-      !0
-    );
+    return navigation.captureAtlasReturn();
   }
   function Z() {
     const e = window.JIHANKI_MAP?.snapshot(a);
@@ -596,8 +602,7 @@
     b = null;
     if (n) {
       if (!e && a.querySelector(".memory-map-panel")) y = null;
-      R = null;
-      if (!o) H = null;
+      navigation.clearReturnContexts({ preserveExperienceReturn: o });
       M("CLOSE_OVERLAY");
     }
     window.JIHANKI_AUDIO.setState(r || P());
@@ -657,11 +662,14 @@
   const le = document.getElementById("machine-image");
   async function de(e, i) {
     if (!e) return;
+    const experienceReturn = navigation.getExperienceReturn();
     if (
-      (H && String(H.recordId) !== String(e.id) && (H = null),
-      !M("OPEN_RECORD", { itemId: e.id }).accepted)
-    )
-      return;
+      experienceReturn &&
+      String(experienceReturn.recordId) !== String(e.id)
+    ) {
+      navigation.clearExperienceReturn();
+    }
+    if (!M("OPEN_RECORD", { itemId: e.id }).accepted) return;
     if (K) {
       const e = K;
       ((K = null),
@@ -709,12 +717,13 @@
       window.JIHANKI_INVENTORY.status(e));
     const c = !window.JIHANKI_INVENTORY.isAvailable(e),
       l = e.date || "Undated",
-      d = e.author || "ARCHIVE";
+      d = e.author || "ARCHIVE",
+      atlasReturn = navigation.getAtlasReturn();
     ((a.innerHTML =
       te() +
-      (R
+      (atlasReturn
         ? '<div class="atlas-record-return"><button type="button" data-return-atlas>← BACK TO ATLAS / ' +
-          s(String(R.previousAtlasState.view || "territory").toUpperCase()) +
+          s(String(atlasReturn.previousAtlasState.view || "territory").toUpperCase()) +
           "</button></div>"
         : "") +
       (i ? window.JIHANKI_RECEIPTS.markup(i) : "") +
@@ -1673,13 +1682,15 @@
     a.addEventListener("click", (e) => {
       if (e.target.closest("[data-return-experience-record]"))
         return void (function () {
-          if (!H) return !1;
-          const e = d(H.recordId);
+          const sourceReturn = navigation.getExperienceReturn();
+          if (!sourceReturn) return !1;
+          const e = d(sourceReturn.recordId);
           e
             ? Q() &&
               (de(e),
               J("RETURNED TO SOURCE RECORD: " + (e.title || e.id) + "."))
-            : ((H = null), J("THE SOURCE RECORD IS NO LONGER AVAILABLE."));
+            : (navigation.clearExperienceReturn(),
+              J("THE SOURCE RECORD IS NO LONGER AVAILABLE."));
         })();
       const t = e.target.closest("[data-experience-action]");
       if (t) {
@@ -1694,26 +1705,27 @@
             : e?.message || "THIS CONTEXTUAL ACTION IS NOT AVAILABLE.",
         );
       }
-      if (e.target.closest("[data-return-atlas]"))
-        return void (function () {
-          const e = R;
-          e &&
-            ((R = null),
-            z(e.previousAtlasState.view, e.previousAtlasState),
-            n && (n.scrollTop = e.windowScrollTop),
-            (a.scrollTop = e.contentScrollTop),
-            "territory" === e.previousAtlasState.view &&
-              e.mapSnapshot &&
-              window.JIHANKI_MAP?.restore?.(a, e.mapSnapshot),
-            window.JIHANKI_BOOT_STATUS?.signal("atlas", {
-              view: e.previousAtlasState.view,
-              returned: !0,
-            }),
-            J("BACK IN THE ATLAS. YOUR PREVIOUS VIEW HAS BEEN RESTORED."));
-        })();
+      if (e.target.closest("[data-return-atlas]")) {
+        const atlasReturn = navigation.consumeAtlasReturn();
+        if (!atlasReturn) return;
+        const { previousAtlasState, mapSnapshot, windowScrollTop, contentScrollTop } =
+          atlasReturn;
+        z(previousAtlasState.view, previousAtlasState);
+        if (n) n.scrollTop = windowScrollTop;
+        a.scrollTop = contentScrollTop;
+        if (previousAtlasState.view === "territory" && mapSnapshot) {
+          window.JIHANKI_MAP?.restore?.(a, mapSnapshot);
+        }
+        window.JIHANKI_BOOT_STATUS?.signal("atlas", {
+          view: previousAtlasState.view,
+          returned: !0,
+        });
+        J("BACK IN THE ATLAS. YOUR PREVIOUS VIEW HAS BEEN RESTORED.");
+        return;
+      }
       const o = e.target.closest("[data-atlas-view]");
       if (o) {
-        const e = { ...L };
+        const e = navigation.getAtlasState();
         return (
           o.hasAttribute("data-atlas-clear-record") &&
             ((e.recordId = null), (e.focusRecordId = null)),
@@ -1726,16 +1738,16 @@
       if (i) {
         const e = i.dataset.atlasRecord;
         return void z("constellations", {
-          ...L,
+          ...navigation.getAtlasState(),
           recordId: e,
           focusRecordId: e,
         });
       }
       const r = e.target.closest("[data-atlas-place]");
-      if (r) return void z("territory", { ...L, place: r.dataset.atlasPlace });
+      if (r) return void z("territory", { ...navigation.getAtlasState(), place: r.dataset.atlasPlace });
       const s = e.target.closest("[data-atlas-trail]");
       if (s)
-        return void z("trajectories", { ...L, trailId: s.dataset.atlasTrail });
+        return void z("trajectories", { ...navigation.getAtlasState(), trailId: s.dataset.atlasTrail });
       const c = e.target.closest("[data-atlas-open-record]");
       if (c) {
         const e = d(c.dataset.atlasOpenRecord);
@@ -1902,7 +1914,7 @@
       const K = e.target.closest("[data-map-place]");
       if (K)
         return void ("atlas" === h
-          ? z("territory", { ...L, place: K.dataset.mapPlace })
+          ? z("territory", { ...navigation.getAtlasState(), place: K.dataset.mapPlace })
           : ((_ = K.dataset.mapPlace), Z(), pe(_)));
       var _;
       const D = e.target.closest("[data-map-mode]");
@@ -1966,7 +1978,7 @@
       e.preventDefault();
       const t = a.querySelector("#atlas-record-search")?.value || "";
       z("constellations", {
-        ...L,
+        ...navigation.getAtlasState(),
         query: t,
         recordId: null,
         focusRecordId: null,
@@ -2253,7 +2265,10 @@
         if (!r.available) return { accepted: !1, reason: r.reason };
         const s = d(n);
         return (
-          (H = { recordId: n, title: s.title || n }),
+          navigation.setExperienceReturn({
+            recordId: n,
+            title: s.title || n,
+          }),
           z(
             e,
             { ...i, recordId: n, focusRecordId: n },
@@ -2261,7 +2276,8 @@
           ),
           window.JIHANKI_ARTIFACT_WINDOW.isOpen() && "atlas" === h
             ? { accepted: !0, reason: null }
-            : ((H = null), { accepted: !1, reason: "atlas-open-failed" })
+            : (navigation.clearExperienceReturn(),
+              { accepted: !1, reason: "atlas-open-failed" })
         );
       },
       openSearch: W,
@@ -2280,6 +2296,7 @@
         interactionRevision: m.revision,
         maintenanceActive: A,
         activeGameDialogId: K,
+        navigation: navigation.snapshot(),
         ambient: window.JIHANKI_AUDIO.getState(),
       }),
     }),
