@@ -237,7 +237,7 @@ No machine navigation boundary is ready to extract until M17-N01 through M17-N09
 ## M17.1 — Behavioral Navigation Harness
 
 **Date:** 16 December 2026  
-**Implementation:** State coordinator extracted. Navigation behavior routing is now separately extracted under M44; M17.1 browser acceptance remains gated by the desktop/mobile scenario run.
+**Implementation:** State and behavior layers are extracted. M17.1 browser acceptance passed 14/14 desktop/mobile scenario executions on run #3051 (commit `1aeb7d973d0f3c661379feecdfe6f3df1aac000d`); the focused navigation gate passed 32/32 and the offline shell validated. The broader Cabinet Forecourt production regression remains separately open.
 
 ### Deconsolidated ownership
 
@@ -286,4 +286,13 @@ The harness writes `artifacts/browser-qa/navigation-qa.json` for the CI artifact
 
 ### Acceptance gate
 
-The state and behavior extractions are implemented, but M17.1 is not marked behaviorally accepted until all seven browser scenario groups pass at both viewports. A corrected harness run passed 13/14 viewport/scenario executions; the remaining mobile failure was an invalid absolute zoom assumption and has been changed to a before/after scale assertion. The next run must confirm the correction. Existing aggregate game/host tests have unrelated failures against pre-existing cabinet/game assertions; these are tracked separately and must not be presented as successful navigation verification. The focused coordinator/controller/Atlas tests and offline shell must validate at the exact final head.
+M17.1 is behaviorally accepted: all seven scenario groups passed at both desktop (1440×1000) and mobile (390×844) viewports, for 14/14 executions and zero failures on workflow run #3051. The dedicated coordinator/controller/Atlas gate passed 32/32; syntax and offline-shell regeneration/check also passed on that code line. The wider Cabinet Forecourt/Game production gate still fails on unrelated pre-existing integration assertions, and the later aggregate tests in that job are skipped; this does not invalidate the focused navigation evidence. M17.1 acceptance does not imply the entire repository regression suite is green.
+
+
+## M44 — purchase/dispense ownership extraction
+
+`js/machine/transaction-controller.js` now owns the archive purchase orchestration formerly embedded in `ue()`. The machine host supplies adapters for live-catalogue lookup, inventory, validated interaction-model transitions, credits, receipt creation, Collection insertion, dispense audio, event journaling, record opening and visitor feedback.
+
+The controller contains no machine state, DOM rendering/listeners, receipt storage or audio lifecycle. It does not implement a second credit balance or decide whether a transaction may be completed: all state changes still pass through `JIHANKI_INTERACTION`. Inventory, Receipts and Collection retain their existing data ownership. COIN insertion, credit UI and physical controls remain in `js/machine.js`.
+
+The new focused test suite covers transaction ordering, live and non-live records, stock rejection, abort/refund and rejected completion. CI also reruns `tests/interaction-model.test.mjs` to protect the underlying transition owner. The transaction module is loaded before the machine host and present in the generated offline shell. Exact-head acceptance of this extraction is pending; do not interpret the completed M17.1 run as browser verification of the newer transaction module.
