@@ -3,6 +3,27 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
+const EXPECTED_METHODS = [
+  "openItem",
+  "purchase",
+  "dispense",
+  "showCategory",
+  "showLocation",
+  "showCollection",
+  "enterGameMode",
+  "exitGameMode",
+  "openGameDialog",
+  "closeGameDialog",
+  "canOpenAtlasFromRecord",
+  "openAtlasFromRecord",
+  "openSearch",
+  "openMap",
+  "openArchaeology",
+  "openSoundscape",
+  "openMuseum",
+  "getState",
+];
+
 async function loadApi() {
   const source = await readFile(
     new URL("../js/machine/public-api.js", import.meta.url),
@@ -19,36 +40,37 @@ function makeOperations(names) {
 
 test("the public façade exposes the established JIHANKI_MACHINE method contract in stable order", async () => {
   const api = await loadApi();
-  const operations = makeOperations(api.METHOD_NAMES);
+  assert.deepEqual([...api.METHOD_NAMES], EXPECTED_METHODS);
+  const operations = makeOperations(EXPECTED_METHODS);
   const machine = api.create(operations);
 
-  assert.deepEqual(Object.keys(machine), [...api.METHOD_NAMES]);
+  assert.deepEqual(Object.keys(machine), EXPECTED_METHODS);
   assert.deepEqual(
     Object.keys(machine).map((name) => machine[name]()),
-    [...api.METHOD_NAMES],
+    EXPECTED_METHODS,
   );
   assert.equal(Object.isFrozen(machine), true);
-  assert.equal(Object.getPrototypeOf(machine), Object.prototype);
+  assert.equal(Object.prototype.toString.call(machine), "[object Object]");
 });
 
 test("the façade preserves the exact machine-owned operation references", async () => {
   const api = await loadApi();
-  const operations = makeOperations(api.METHOD_NAMES);
+  const operations = makeOperations(EXPECTED_METHODS);
   const machine = api.create(operations);
 
-  for (const name of api.METHOD_NAMES) {
+  for (const name of EXPECTED_METHODS) {
     assert.equal(machine[name], operations[name]);
   }
 });
 
 test("construction rejects every missing method instead of publishing a partial API", async () => {
   const api = await loadApi();
-  for (const missing of api.METHOD_NAMES) {
-    const operations = makeOperations(api.METHOD_NAMES);
+  for (const missing of EXPECTED_METHODS) {
+    const operations = makeOperations(EXPECTED_METHODS);
     delete operations[missing];
     assert.throws(
       () => api.create(operations),
-      (error) => error instanceof TypeError &&
+      (error) => error?.name === "TypeError" &&
         error.message.includes("requires " + missing + "()"),
     );
   }
@@ -56,11 +78,14 @@ test("construction rejects every missing method instead of publishing a partial 
 
 test("non-function methods are rejected and unknown implementation keys do not leak into the public API", async () => {
   const api = await loadApi();
-  const operations = makeOperations(api.METHOD_NAMES);
+  const operations = makeOperations(EXPECTED_METHODS);
   operations.openItem = {};
   operations.internalDebug = () => true;
 
-  assert.throws(() => api.create(operations), /requires openItem\(\)/);
+  assert.throws(
+    () => api.create(operations),
+    (error) => error?.name === "TypeError" && /requires openItem\(\)/.test(error.message),
+  );
 
   operations.openItem = () => "open";
   const machine = api.create(operations);
