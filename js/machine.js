@@ -857,11 +857,7 @@
       a && (a.scrollTop = 0),
       window.JIHANKI_ARTIFACT_WINDOW.open(),
       V());
-    try {
-      o?.focus({ preventScroll: !0 });
-    } catch (e) {
-      o?.focus();
-    }
+    window.JIHANKI_ARTIFACT_WINDOW.focusInitial();
     (J(
       "Opened record: " +
         (e.title || "Untitled") +
