@@ -1,7 +1,7 @@
 # M44 — Refactoring and Deconsolidation Plan
 
 **Branch:** game-design  
-**Status:** Artifact-window, navigation, purchase/dispense and maintenance orchestration now have separate production helpers. M17.1, M44.3 and M44.4 each passed focused tests plus desktop/mobile Chromium acceptance. The M44.5 public API façade is now implemented with a dedicated contract gate; exact-head CI/browser verification is pending. The unrelated Cabinet Forecourt production-test regression remains separately red.  
+**Status:** The machine deconsolidation sequence M44.1–M44.5 is implemented and behaviorally verified on branch `game-design`. M17.1, M44.3, M44.4 and M44.5 passed focused gates and desktop/mobile Chromium. The next evidence-led boundary is Cabinet Host panel return and observer lifecycle profiling; no host extraction is approved until repeated attribution identifies a stable owner. The unrelated Cabinet Forecourt production-test regression remains separately red.  
 **Companion:** [Runtime Profiling — M44](../RUNTIME_PROFILING_M44.md)
 
 ## Objective
@@ -100,4 +100,17 @@ The focused maintenance/interaction-model gate passed 20/20. On workflow run [#3
 
 The façade deliberately copies only its declared method names and ignores internal implementation keys. It keeps the existing plain-object shape, method references, property order and method names, and it fails construction rather than publishing a partially initialized machine API. Consumers continue to use `window.JIHANKI_MACHINE`; no visitor-facing or public method change is intended.
 
-The six dedicated contract tests cover the 18-method surface, stable property order, reference identity, missing/non-function rejection, unknown-key exclusion, host load order and the absence of state/DOM/audio ownership. The module is loaded immediately before the machine host and registered in the offline shell. Exact-head CI, full browser acceptance and generated-shell check remain pending.
+The six dedicated contract tests cover the 18-method surface, stable property order, reference identity, missing/non-function rejection, unknown-key exclusion, host load order and the absence of state/DOM/audio ownership. On workflow run [#3093](https://github.com/ilyaminineli/jihanki-site/actions/runs/49702196340) at commit `2df03403942f8235b1fcf0dad0219dad300e0a1d`, the API gate passed, JavaScript syntax passed, and offline-shell regeneration/check passed with 95 dependencies. Desktop/mobile Chromium passed the complete journey, including transaction/receipt/Collection, maintenance entry/exit, and 14/14 M17.1 navigation scenarios. The archive job remains red only at the separate Cabinet Forecourt gate (62/71); this does not invalidate the public API or browser evidence. M44.5 is behaviorally accepted.
+
+## Sixth production boundary — Cabinet Host panel return and observer lifecycle profiling
+
+The next candidate is `js/game/cabinet-host.mjs`, starting with panel close/return and observer-triggered refresh attribution. Existing five-sample panel close/return p95 is 63.2 ms desktop / 80.2 ms mobile; scene transitions are comparatively stable below 52 ms p95. This is enough to prioritise measurement, not to declare a MutationObserver bottleneck.
+
+Before moving code, add at least five repeated desktop/mobile samples of:
+- physical trace → contextual panel open → close/return to the same trace slot;
+- panel open/close with and without any observer-visible mutation;
+- observer callback count, source owner, refresh work and cumulative callback duration;
+- return/focus restoration, selected trace/bay, scroll and CRT content identity;
+- document-wide Long Tasks, DOM mutation counts, frame intervals and a representative Chromium trace.
+
+Compare the same scenario with observers isolated/disabled only as a diagnostic control, never as a production behavior change. Decide between a panel-return owner, observer/subscription lifecycle owner, or no extraction based on the measured call graph. Preserve the single integrated cabinet host, physical B1–B8 action-bank ownership, exact return/focus stack, scene engine state, and one canonical game runtime. Do not move scene renderers or action-bank state as a generic cleanup.
