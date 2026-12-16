@@ -198,6 +198,185 @@ async function measureModuleOperation(
   }
 }
 
+async function installSoundscapeLayerAddProbe(page, recordId) {
+  return page.evaluate((targetId) => {
+    const root = document.querySelector('#artifact .sound-installation');
+    const stage = root?.querySelector('[data-sound-stage]');
+    const record = window.JIHANKI_ARCHIVE_CATALOGUE?.get?.(targetId);
+    if (!root || !stage || !record?.file)
+      throw new Error('Soundscape layer-add probe could not resolve its root or archive record.');
+    const now = () => performance.now();
+    const probe = {
+      active: true, recordId: targetId, startedAt: null,
+      lookupStartAt: null, lookupEndAt: null, lookupCount: 0,
+      audioCreatedAt: null, sourceAssignedAt: null, audioAppendedAt: null,
+      processorStartedAt: null, processorFinishedAt: null, stateCreatedAt: null,
+      domInsertedAt: null, layoutReadAt: null, visibleAt: null,
+      metadataReadyAt: null, mediaErrorAt: null, audio: null, restore: [], observer: null,
+    };
+    const originalMapGet = Map.prototype.get;
+    Map.prototype.get = function (key) {
+      const startedAt = now(), value = originalMapGet.call(this, key), finishedAt = now();
+      if (probe.active && key === targetId && value === record) {
+        probe.lookupStartAt ??= startedAt; probe.lookupEndAt = finishedAt; probe.lookupCount += 1;
+      }
+      return value;
+    };
+    probe.restore.push(() => { Map.prototype.get = originalMapGet; });
+    const documentPrototype = Document.prototype;
+    const originalCreateElement = documentPrototype.createElement;
+    documentPrototype.createElement = function (name, ...args) {
+      const element = originalCreateElement.call(this, name, ...args);
+      if (probe.active && String(name).toLowerCase() === 'audio') {
+        probe.audio = element; probe.audioCreatedAt = now();
+        element.addEventListener('loadedmetadata', () => { probe.metadataReadyAt ??= now(); }, { once: true });
+        element.addEventListener('error', () => { probe.mediaErrorAt ??= now(); }, { once: true });
+      }
+      return element;
+    };
+    probe.restore.push(() => { documentPrototype.createElement = originalCreateElement; });
+    let srcOwner = window.HTMLMediaElement?.prototype || null;
+    while (srcOwner && !Object.getOwnPropertyDescriptor(srcOwner, 'src')) srcOwner = Object.getPrototypeOf(srcOwner);
+    const srcDescriptor = srcOwner ? Object.getOwnPropertyDescriptor(srcOwner, 'src') : null;
+    if (srcDescriptor?.set) {
+      Object.defineProperty(srcOwner, 'src', {
+        ...srcDescriptor,
+        set(value) {
+          const result = srcDescriptor.set.call(this, value);
+          if (probe.active && this === probe.audio) probe.sourceAssignedAt = now();
+          return result;
+        },
+      });
+      probe.restore.push(() => Object.defineProperty(srcOwner, 'src', srcDescriptor));
+    }
+    const elementPrototype = Element.prototype, originalAppend = elementPrototype.append;
+    if (typeof originalAppend === 'function') {
+      elementPrototype.append = function (...nodes) {
+        const result = originalAppend.apply(this, nodes);
+        if (probe.active && this === root.querySelector('[data-sound-audio-bank]') && nodes.includes(probe.audio))
+          probe.audioAppendedAt = now();
+        return result;
+      };
+      probe.restore.push(() => { elementPrototype.append = originalAppend; });
+    }
+    const audioApi = window.JIHANKI_AUDIO, originalProcessorFactory = audioApi?.createSoundLabLayer;
+    if (typeof originalProcessorFactory === 'function') {
+      audioApi.createSoundLabLayer = function (...args) {
+        if (probe.active && args[0] === probe.audio) probe.processorStartedAt = now();
+        const result = originalProcessorFactory.apply(this, args);
+        if (probe.active && args[0] === probe.audio) probe.processorFinishedAt = now();
+        return result;
+      };
+      probe.restore.push(() => { audioApi.createSoundLabLayer = originalProcessorFactory; });
+    }
+    const events = window.JIHANKI_EVENTS, originalRecord = events?.record;
+    if (typeof originalRecord === 'function') {
+      events.record = function (type, ...args) {
+        if (probe.active && type === 'sound-layer-added') probe.stateCreatedAt = now();
+        return originalRecord.call(this, type, ...args);
+      };
+      probe.restore.push(() => { events.record = originalRecord; });
+    }
+    const clickCapture = (event) => {
+      if (!probe.active || probe.startedAt !== null) return;
+      if (event.target?.closest?.('[data-sound-add-layer]')) probe.startedAt = now();
+    };
+    document.addEventListener('click', clickCapture, true);
+    probe.restore.push(() => document.removeEventListener('click', clickCapture, true));
+    probe.observer = new MutationObserver(() => {
+      if (!probe.active || probe.domInsertedAt !== null) return;
+      const row = [...stage.querySelectorAll('[data-sound-layer-row]')].find((item) => item.getAttribute('data-sound-layer-row') === targetId);
+      if (!row) return;
+      probe.domInsertedAt = now();
+      requestAnimationFrame(() => {
+        const currentRow = [...stage.querySelectorAll('[data-sound-layer-row]')].find((item) => item.getAttribute('data-sound-layer-row') === targetId);
+        currentRow?.getBoundingClientRect(); probe.layoutReadAt = now();
+      });
+    });
+    probe.observer.observe(stage, { childList: true, subtree: true });
+    window.__jihankiSoundscapeLayerAddProbe = probe;
+    return {
+      installed: true, recordId: targetId, sourceUrl: new URL(record.file, location.href).href,
+      instrumentation: { catalogueMapLookup: true, audioElementCreation: true,
+        mediaSourceAssignment: Boolean(srcDescriptor?.set), audioBankInsertion: typeof originalAppend === 'function',
+        audioProcessorSetup: typeof originalProcessorFactory === 'function',
+        layerStateEvent: typeof originalRecord === 'function', domMutationObserver: true },
+    };
+  }, recordId);
+}
+
+async function finishSoundscapeLayerAddProbe(page) {
+  return page.evaluate(async () => {
+    const probe = window.__jihankiSoundscapeLayerAddProbe;
+    if (!probe) return { captured: false, error: 'Layer-add probe was not installed.' };
+    const audio = probe.audio;
+    let mediaReadiness = audio?.readyState >= 1 ? 'ready-before-wait' : probe.mediaErrorAt !== null ? 'error' : 'pending';
+    if (audio && mediaReadiness === 'pending') {
+      mediaReadiness = await Promise.race([
+        new Promise((resolve) => {
+          audio.addEventListener('loadedmetadata', () => resolve('loadedmetadata'), { once: true });
+          audio.addEventListener('error', () => resolve('error'), { once: true });
+        }),
+        new Promise((resolve) => setTimeout(() => resolve('timeout'), 8000)),
+      ]);
+    }
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const round = (value) => Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
+    const elapsed = (start, end) => Number.isFinite(start) && Number.isFinite(end) ? round(end - start) : null;
+    const mediaUrl = audio ? (audio.currentSrc || audio.src || '') : '';
+    const absoluteUrl = mediaUrl ? new URL(mediaUrl, location.href).href : '';
+    const resource = absoluteUrl ? performance.getEntriesByName(absoluteUrl, 'resource').at(-1) || null : null;
+    const result = {
+      recordId: probe.recordId, mediaReadiness, lookupCount: probe.lookupCount,
+      phaseMs: {
+        clickToSourceLookup: elapsed(probe.startedAt, probe.lookupStartAt),
+        sourceLookup: elapsed(probe.lookupStartAt, probe.lookupEndAt),
+        lookupToAudioCreation: elapsed(probe.lookupEndAt, probe.audioCreatedAt),
+        audioElementToSourceAssignment: elapsed(probe.audioCreatedAt, probe.sourceAssignedAt),
+        sourceAssignmentToAudioBankInsertion: elapsed(probe.sourceAssignedAt, probe.audioAppendedAt),
+        audioProcessorSetup: elapsed(probe.processorStartedAt, probe.processorFinishedAt),
+        audioBankInsertionToLayerState: elapsed(probe.audioAppendedAt, probe.stateCreatedAt),
+        layerStateToDomInsertion: elapsed(probe.stateCreatedAt, probe.domInsertedAt),
+        domInsertionToLayoutRead: elapsed(probe.domInsertedAt, probe.layoutReadAt),
+        clickToVisibleState: elapsed(probe.startedAt, probe.visibleAt),
+        audioBankInsertionToMetadata: elapsed(probe.audioAppendedAt, probe.metadataReadyAt),
+        clickToMetadata: elapsed(probe.startedAt, probe.metadataReadyAt),
+      },
+      marks: { startedAt: round(probe.startedAt), sourceLookupStartedAt: round(probe.lookupStartAt),
+        sourceLookupFinishedAt: round(probe.lookupEndAt), audioCreatedAt: round(probe.audioCreatedAt),
+        sourceAssignedAt: round(probe.sourceAssignedAt), audioAppendedAt: round(probe.audioAppendedAt),
+        processorStartedAt: round(probe.processorStartedAt), processorFinishedAt: round(probe.processorFinishedAt),
+        layerStateCreatedAt: round(probe.stateCreatedAt), domInsertedAt: round(probe.domInsertedAt),
+        layoutReadAt: round(probe.layoutReadAt), visibleAt: round(probe.visibleAt),
+        metadataReadyAt: round(probe.metadataReadyAt), mediaErrorAt: round(probe.mediaErrorAt) },
+      mediaResource: resource ? { initiatorType: resource.initiatorType || null,
+        durationMs: round(resource.duration), transferSize: Number(resource.transferSize || 0),
+        encodedBodySize: Number(resource.encodedBodySize || 0), decodedBodySize: Number(resource.decodedBodySize || 0) } : null,
+      mediaErrorCode: audio?.error?.code || null,
+    };
+    probe.active = false; probe.observer?.disconnect();
+    for (const restore of probe.restore.slice().reverse()) { try { restore(); } catch (_) {} }
+    delete window.__jihankiSoundscapeLayerAddProbe;
+    return { captured: true, ...result };
+  });
+}
+
+async function warmSoundscapeMediaCache(page, sourceUrl) {
+  return page.evaluate(async (url) => {
+    const audio = new Audio(); audio.preload = 'metadata';
+    audio.src = new URL(url, location.href).href; audio.load();
+    const readiness = await Promise.race([
+      new Promise((resolve) => {
+        audio.addEventListener('loadedmetadata', () => resolve('loadedmetadata'), { once: true });
+        audio.addEventListener('error', () => resolve('error'), { once: true });
+      }),
+      new Promise((resolve) => setTimeout(() => resolve('timeout'), 8000)),
+    ]);
+    const result = { readiness, readyState: audio.readyState, errorCode: audio.error?.code || null };
+    audio.pause(); audio.removeAttribute('src'); audio.load();
+    return result;
+  }, sourceUrl);
+}
 async function captureChromiumPerformanceTrace(page, label, action) {
   const session = await page.context().newCDPSession(page);
   try {
@@ -431,6 +610,7 @@ async function runViewport(browser, spec) {
   const page = await context.newPage();
   const performanceCheckpoints = [];
   const moduleOperationSamples = [];
+  const layerAddAttributionSamples = [];
   const renderApiSamples = [];
   const moduleTraceCaptures = [];
   let soundPlaybackAudit = {
@@ -1527,105 +1707,80 @@ async function runViewport(browser, spec) {
     }
   }
 
-  const layerRows = page.locator("[data-sound-layer-row]");
+  // Separate layer-add from record selection so the cold-cache group does not
+  // inherit a preview request made by selecting the same source.
+  const layerRows = page.locator('[data-sound-layer-row]');
+  const layerAddRecordId = await page.evaluate(() => {
+    const root = document.querySelector('#artifact .sound-installation');
+    return window.JIHANKI_SOUNDSCAPE?.getState?.(root)?.selectedId || null;
+  });
+  if (!layerAddRecordId) throw new Error('Soundscape has no initially selected archive record for layer-add attribution.');
+  const layerAddRecord = await page.evaluate((id) => window.JIHANKI_ARCHIVE_CATALOGUE?.get?.(id)?.file || null, layerAddRecordId);
+  if (!layerAddRecord) throw new Error('Soundscape selected archive record has no source file.');
+  const layerAddNetworkSession = await context.newCDPSession(page);
+  await layerAddNetworkSession.send('Network.enable');
+  let layerAddCacheWarmup = { attempted: false, readiness: 'not-run' };
+  for (const condition of [
+    { name: 'cold', cacheDisabled: true, repeat: 5 },
+    { name: 'warm', cacheDisabled: false, repeat: 5 },
+  ]) {
+    await layerAddNetworkSession.send('Network.setCacheDisabled', { cacheDisabled: condition.cacheDisabled });
+    if (condition.name === 'warm') {
+      layerAddCacheWarmup = { attempted: true, ...(await warmSoundscapeMediaCache(page, layerAddRecord)) };
+    }
+    for (let repetition = 1; repetition <= condition.repeat; repetition += 1) {
+      if (condition.cacheDisabled) await layerAddNetworkSession.send('Network.clearBrowserCache');
+      await page.evaluate(() => performance.clearResourceTimings());
+      if (repetition > 1 || condition.name === 'warm') {
+        await activate(page.locator('[data-sound-view="field"]'));
+        await page.waitForFunction(() => document.querySelector('[data-sound-view="field"]')?.getAttribute('aria-pressed') === 'true' && Boolean(document.querySelector('.sound-record-strip')), null, { timeout: 5000 });
+      }
+      const beforeLayerCount = await layerRows.count();
+      const probeSetup = await installSoundscapeLayerAddProbe(page, layerAddRecordId);
+      if (!probeSetup.installed) throw new Error('Soundscape layer-add attribution probe did not install.');
+      const sample = { viewport: spec.name, cacheCondition: condition.name, cacheDisabled: condition.cacheDisabled,
+        repetition, recordId: layerAddRecordId, instrumentation: probeSetup.instrumentation,
+        cacheWarmup: condition.name === 'warm' ? layerAddCacheWarmup : null };
+      await measureModuleOperation(page, moduleOperationSamples, 'soundscape', 'layer-add', async () => {
+        await activate(page.locator('[data-sound-add-layer]'));
+        await page.waitForFunction(({ count, id }) => {
+          const row = [...document.querySelectorAll('[data-sound-layer-row]')].find((item) => item.getAttribute('data-sound-layer-row') === id);
+          return document.querySelectorAll('[data-sound-layer-row]').length === count + 1 && Boolean(row) &&
+            document.querySelector('[data-sound-view="instrument"]')?.getAttribute('aria-pressed') === 'true';
+        }, { count: beforeLayerCount, id: layerAddRecordId }, { timeout: 10000 });
+        await page.evaluate(() => { const probe = window.__jihankiSoundscapeLayerAddProbe; if (probe) probe.visibleAt = performance.now(); });
+      }, { repetition, cacheCondition: condition.name, cacheDisabled: condition.cacheDisabled, recordId: layerAddRecordId });
+      const attribution = await finishSoundscapeLayerAddProbe(page);
+      sample.attribution = attribution; layerAddAttributionSamples.push(sample);
+      const layerSample = moduleOperationSamples.at(-1);
+      if (layerSample?.operation === 'layer-add') layerSample.phaseAttribution = attribution;
+      const layerId = await page.locator('[data-sound-layer-row]').last().getAttribute('data-sound-layer-row');
+      await measureModuleOperation(page, moduleOperationSamples, 'soundscape', 'layer-remove', async () => {
+        await activate(page.locator('[data-sound-layer-remove="' + layerId + '"]'));
+        await page.waitForFunction((expectedCount) => {
+          const root = document.querySelector('#artifact .sound-installation');
+          const state = window.JIHANKI_SOUNDSCAPE?.getState?.(root);
+          const bank = document.querySelector('[data-sound-audio-bank]');
+          const mediaCount = bank ? [...bank.querySelectorAll('audio')].filter((media) => !media.hasAttribute('data-sound-preview')).length : 0;
+          return document.querySelectorAll('[data-sound-layer-row]').length === expectedCount && state?.layerIds?.length === expectedCount && mediaCount === expectedCount;
+        }, beforeLayerCount, { timeout: 5000 });
+      }, { repetition, cacheCondition: condition.name, layerId, beforeLayerCount });
+    }
+  }
+  await layerAddNetworkSession.detach();
+  // Record-selection samples are measured separately after layer-add.
+  await activate(page.locator('[data-sound-view="field"]'));
+  await page.waitForFunction(() => document.querySelector('[data-sound-view="field"]')?.getAttribute('aria-pressed') === 'true' && Boolean(document.querySelector('.sound-record-strip')), null, { timeout: 5000 });
+  const selectionRecords = page.locator('.sound-record-strip [data-sound-record]');
+  const selectionRecordCount = await selectionRecords.count();
+  if (!selectionRecordCount) throw new Error('Soundscape Field did not expose records for the selection probe.');
   for (let repetition = 1; repetition <= 5; repetition += 1) {
-    const previousLayerCount = await layerRows.count();
-    await measureModuleOperation(
-      page,
-      moduleOperationSamples,
-      "soundscape",
-      "layer-add",
-      async () => {
-        if (repetition > 1) {
-          await activate(page.locator('[data-sound-view="field"]'));
-          await page.waitForFunction(
-            () =>
-              document
-                .querySelector('[data-sound-view="field"]')
-                ?.getAttribute("aria-pressed") === "true" &&
-              Boolean(document.querySelector(".sound-record-strip")),
-            null,
-            { timeout: 5000 },
-          );
-        }
-        const records = page.locator(
-          ".sound-record-strip [data-sound-record]",
-        );
-        const recordCount = await records.count();
-        if (!recordCount)
-          throw new Error("Soundscape Field did not expose its record strip.");
-        const selectedRecord = records.nth(
-          Math.min(repetition - 1, recordCount - 1),
-        );
-        const recordId = await selectedRecord.getAttribute("data-sound-record");
-        await measureModuleOperation(
-          page,
-          moduleOperationSamples,
-          "soundscape",
-          "record-selection",
-          async () => {
-            await activate(selectedRecord);
-            await page.waitForFunction(
-              (id) =>
-                document
-                  .querySelector('[data-sound-record="' + id + '"]')
-                  ?.getAttribute("aria-pressed") === "true",
-              recordId,
-              { timeout: 5000 },
-            );
-          },
-          { repetition, recordId },
-        );
-        await activate(page.locator("[data-sound-add-layer]"));
-        await page.waitForFunction(
-          (count) =>
-            document.querySelectorAll("[data-sound-layer-row]").length ===
-              count + 1 &&
-            document
-              .querySelector('[data-sound-view="instrument"]')
-              ?.getAttribute("aria-pressed") === "true",
-          previousLayerCount,
-          { timeout: 10000 },
-        );
-      },
-      { repetition, previousLayerCount },
-    );
-    const layerId = await page
-      .locator("[data-sound-layer-row]")
-      .last()
-      .getAttribute("data-sound-layer-row");
-    await measureModuleOperation(
-      page,
-      moduleOperationSamples,
-      "soundscape",
-      "layer-remove",
-      async () => {
-        await activate(
-          page.locator('[data-sound-layer-remove="' + layerId + '"]'),
-        );
-        await page.waitForFunction(
-          (expectedCount) => {
-            const root = document.querySelector("#artifact .sound-installation");
-            const state = window.JIHANKI_SOUNDSCAPE?.getState?.(root);
-            const bank = document.querySelector("[data-sound-audio-bank]");
-            const mediaCount = bank
-              ? [...bank.querySelectorAll("audio")].filter(
-                  (media) => !media.hasAttribute("data-sound-preview"),
-                ).length
-              : 0;
-            return (
-              document.querySelectorAll("[data-sound-layer-row]").length ===
-                expectedCount &&
-              state?.layerIds?.length === expectedCount &&
-              mediaCount === expectedCount
-            );
-          },
-          previousLayerCount,
-          { timeout: 5000 },
-        );
-      },
-      { repetition, layerId, previousLayerCount },
-    );
+    const selectedRecord = selectionRecords.nth(Math.min(repetition - 1, selectionRecordCount - 1));
+    const recordId = await selectedRecord.getAttribute('data-sound-record');
+    await measureModuleOperation(page, moduleOperationSamples, 'soundscape', 'record-selection', async () => {
+      await activate(selectedRecord);
+      await page.waitForFunction((id) => document.querySelector('[data-sound-record="' + id + '"]')?.getAttribute('aria-pressed') === 'true', recordId, { timeout: 5000 });
+    }, { repetition, recordId });
   }
   // Five add/remove samples finish at zero layers. Create an independent
   // source for the playback loop and the Chromium layer-add trace.
@@ -6984,6 +7139,8 @@ async function runViewport(browser, spec) {
         "Owner is the source file registering the callback; duration is inclusive and may include downstream modules.",
       wallTime:
         "Measured from before the user action through the visible-state wait; includes automation/browser wait and is not CPU-only.",
+      layerAddPhases:
+        "QA-only Chromium probe: archive Map lookup, audio element/source assignment, audio-bank insertion, Sound Lab processor setup, layer-state event, Instrument DOM mutation/layout, visible-state settlement and loadedmetadata. Five cold-cache and five prewarmed-cache samples per viewport. Service-worker behavior remains enabled and is inspected through Resource Timing.",
       longTasks:
         "Document-wide Long Tasks; not falsely attributed to individual modules.",
       frames:
@@ -6995,6 +7152,8 @@ async function runViewport(browser, spec) {
     },
     operationSummary: moduleOperationSummary,
     operationSamples: moduleOperationSamples,
+    layerAddAttribution: layerAddAttributionSamples,
+    layerAddCacheWarmup,
     renderApiSummary,
     renderApiSamples,
     callbackProfile: moduleProfileCallbacks,
