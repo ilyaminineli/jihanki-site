@@ -131,9 +131,9 @@
       window.JIHANKI_EVENTS.record("service-sequence-armed", {});
     },
     enterService: () => {
+      se();
       const transition = M("ENTER_SERVICE");
       if (!transition.accepted) return false;
-      se();
       window.JIHANKI_EVENTS.record("maintenance-opened", {});
       window.JIHANKI_AUDIO.setState("service");
       window.JIHANKI_AUDIO.sfx("home");
