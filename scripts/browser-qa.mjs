@@ -1627,6 +1627,38 @@ async function runViewport(browser, spec) {
       { repetition, layerId, previousLayerCount },
     );
   }
+  // Five add/remove samples finish at zero layers. Create an independent
+  // source for the playback loop and the Chromium layer-add trace.
+  await activate(page.locator('[data-sound-view="field"]'));
+  await page.waitForFunction(
+    () =>
+      document.querySelector('[data-sound-view="field"]')
+        ?.getAttribute("aria-pressed") === "true" &&
+      Boolean(document.querySelector(".sound-record-strip")),
+    null,
+    { timeout: 5000 },
+  );
+  const playbackRecords = page.locator(
+    ".sound-record-strip [data-sound-record]",
+  );
+  const playbackCount = await playbackRecords.count();
+  if (playbackCount < 2)
+    throw new Error("Soundscape needs two archive records for isolated playback and trace fixtures.");
+  const playbackRecord = playbackRecords.last();
+  const playbackRecordId = await playbackRecord.getAttribute("data-sound-record");
+  await activate(playbackRecord);
+  await activate(page.locator("[data-sound-add-layer]"));
+  await page.waitForFunction(
+    (id) =>
+      Boolean(document.querySelector('[data-sound-layer-row="' + id + '"]')) &&
+      document.querySelector('[data-sound-view="instrument"]')
+        ?.getAttribute("aria-pressed") === "true",
+    playbackRecordId,
+    { timeout: 10000 },
+  );
+  const layerRows = page.locator("[data-sound-layer-row]");
+  await layerRows.waitFor({ state: "visible", timeout: 10000 });
+
   const instrumentAudit = await page.evaluate(() => {
     const visible = (element) => {
       const rect = element.getBoundingClientRect();
@@ -1865,6 +1897,27 @@ async function runViewport(browser, spec) {
       },
     ),
   );
+  // Clear the playback and trace-capture sources before the persistence
+  // fixture, so it starts empty and cannot collide with a loaded record.
+  await activate(page.locator('[data-sound-view="instrument"]'));
+  await page.waitForFunction(
+    () => document.querySelector('[data-sound-view="instrument"]')
+      ?.getAttribute("aria-pressed") === "true",
+    null,
+    { timeout: 5000 },
+  );
+  while (await layerRows.count()) {
+    const row = layerRows.first();
+    const id = await row.getAttribute("data-sound-layer-row");
+    const countBefore = await layerRows.count();
+    await activate(page.locator('[data-sound-layer-remove="' + id + '"]'));
+    await page.waitForFunction(
+      (count) => document.querySelectorAll("[data-sound-layer-row]").length === count,
+      countBefore - 1,
+      { timeout: 5000 },
+    );
+  }
+
   // Dedicated single-source fixture for local trace save/restore acceptance.
   await activate(page.locator('[data-sound-view="field"]'));
   await page.waitForFunction(
