@@ -227,14 +227,23 @@ async function installSoundscapeLayerAddProbe(page, recordId) {
       return value;
     };
     probe.restore.push(() => { Map.prototype.get = originalMapGet; });
+    const expectedSourceUrl = new URL(record.file, location.href).href;
+    const createdAudioElements = new Map();
     const documentPrototype = Document.prototype;
     const originalCreateElement = documentPrototype.createElement;
     documentPrototype.createElement = function (name, ...args) {
       const element = originalCreateElement.call(this, name, ...args);
-      if (probe.active && String(name).toLowerCase() === 'audio') {
-        probe.audio = element; probe.audioCreatedAt = now();
-        element.addEventListener('loadedmetadata', () => { probe.metadataReadyAt ??= now(); }, { once: true });
-        element.addEventListener('error', () => { probe.mediaErrorAt ??= now(); }, { once: true });
+      if (probe.active && probe.startedAt !== null && String(name).toLowerCase() === 'audio') {
+        const candidate = { createdAt: now(), metadataReadyAt: null, mediaErrorAt: null };
+        createdAudioElements.set(element, candidate);
+        element.addEventListener('loadedmetadata', () => {
+          candidate.metadataReadyAt ??= now();
+          if (probe.audio === element) probe.metadataReadyAt ??= candidate.metadataReadyAt;
+        }, { once: true });
+        element.addEventListener('error', () => {
+          candidate.mediaErrorAt ??= now();
+          if (probe.audio === element) probe.mediaErrorAt ??= candidate.mediaErrorAt;
+        }, { once: true });
       }
       return element;
     };
@@ -247,7 +256,16 @@ async function installSoundscapeLayerAddProbe(page, recordId) {
         ...srcDescriptor,
         set(value) {
           const result = srcDescriptor.set.call(this, value);
-          if (probe.active && this === probe.audio) probe.sourceAssignedAt = now();
+          const candidate = createdAudioElements.get(this);
+          let assignedSourceUrl = null;
+          try { assignedSourceUrl = new URL(String(value), location.href).href; } catch (_) {}
+          if (probe.active && candidate && assignedSourceUrl === expectedSourceUrl) {
+            probe.audio = this;
+            probe.audioCreatedAt = candidate.createdAt;
+            probe.sourceAssignedAt = now();
+            probe.metadataReadyAt = candidate.metadataReadyAt;
+            probe.mediaErrorAt = candidate.mediaErrorAt;
+          }
           return result;
         },
       });
@@ -356,6 +374,18 @@ async function finishSoundscapeLayerAddProbe(page) {
       mediaResource: resource ? { initiatorType: resource.initiatorType || null,
         durationMs: round(resource.duration), transferSize: Number(resource.transferSize || 0),
         encodedBodySize: Number(resource.encodedBodySize || 0), decodedBodySize: Number(resource.decodedBodySize || 0) } : null,
+      timestampOrderValid:
+        Number.isFinite(probe.startedAt) &&
+        Number.isFinite(probe.lookupStartAt) &&
+        Number.isFinite(probe.lookupEndAt) &&
+        Number.isFinite(probe.audioCreatedAt) &&
+        Number.isFinite(probe.sourceAssignedAt) &&
+        Number.isFinite(probe.audioAppendedAt) &&
+        probe.startedAt <= probe.lookupStartAt &&
+        probe.lookupStartAt <= probe.lookupEndAt &&
+        probe.lookupEndAt <= probe.audioCreatedAt &&
+        probe.audioCreatedAt <= probe.sourceAssignedAt &&
+        probe.sourceAssignedAt <= probe.audioAppendedAt,
       mediaErrorCode: audio?.error?.code || null,
     };
     probe.active = false; probe.observer?.disconnect();
@@ -1764,9 +1794,9 @@ async function runViewport(browser, spec) {
       const missingLayerAddPhases = requiredLayerAddPhases.filter(
         (phase) => !Number.isFinite(attribution.phaseMs?.[phase]),
       );
-      if (!attribution.captured || missingLayerAddPhases.length)
+      if (!attribution.captured || missingLayerAddPhases.length || !attribution.timestampOrderValid)
         fail(spec.name + ": layer-add " + condition.name + " sample " + repetition +
-          " has an incomplete phase probe (" + missingLayerAddPhases.join(", ") + ").");
+          " has an incomplete or out-of-order phase probe (" + missingLayerAddPhases.join(", ") + ").");
       if (!["loadedmetadata", "ready-before-wait"].includes(attribution.mediaReadiness))
         fail(spec.name + ": layer-add " + condition.name + " sample " + repetition +
           " did not reach media metadata readiness (" + attribution.mediaReadiness + ").");

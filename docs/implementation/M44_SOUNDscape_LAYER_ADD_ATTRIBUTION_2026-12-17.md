@@ -24,7 +24,7 @@ The browser-only probe observes the existing implementation boundaries:
 | Visible settlement | Existing browser assertion that the new row exists and INSTRUMENT is active |
 | Media readiness | `loadedmetadata`/`error` outcome plus the matching Resource Timing entry |
 
-All monkey-patches and observers exist only for one QA sample and are restored before the next operation. No instrumentation is shipped in production files.
+All monkey-patches and observers exist only for one QA sample and are restored before the next operation. Audio-element timestamps are correlated by the expected canonical source URL and are only captured for audio elements created after the target click; this excludes unrelated page/button audio. The first matching catalogue Map lookup is used, and a timestamp-order assertion rejects contaminated or impossible phase sequences. No instrumentation is shipped in production files.
 
 ## Sampling protocol
 
@@ -41,3 +41,7 @@ No production optimization, extraction, or UI change is authorized by the instru
 ## Result
 
 Pending exact-head Chromium Actions run. The committed workflow artifact is the evidence source; no timing result is asserted in this document before that run completes.
+
+### Probe integrity refinement
+
+The first instrumentation run completed, but its phase data showed negative lookup-to-audio-creation intervals. Inspection identified that the global `createElement("audio")` hook could capture unrelated page/button audio before the Soundscape source element. The next revision correlates the created element with the canonical source URL, ignores audio created before the target click, and rejects any sample whose lookup → element creation → source assignment → bank insertion timestamps are not monotonic. The first run's phase timings are therefore diagnostic only and are not used for the M44.9 decision.
