@@ -360,6 +360,77 @@ try {
       assert.equal(navigation.atlasState.focusRecordId, null);
     });
 
+    await run("M17-N06 — Constellations and Trajectories return canonical source records to their exact lens context", async () => {
+      await pressMachineHome();
+      await openAtlas("constellations");
+
+      const relationResult = page.locator(
+        "#artifact-content .atlas-record-results [data-atlas-record]",
+      ).first();
+      await relationResult.waitFor({ state: "visible" });
+      const constellationRecordId = await relationResult.getAttribute("data-atlas-record");
+      await relationResult.evaluate((node) => node.click());
+      await page.waitForFunction(
+        (recordId) =>
+          window.JIHANKI_MACHINE.getState().navigation.atlasState.recordId === recordId,
+        constellationRecordId,
+      );
+
+      const connectedRecord = page.locator(
+        "#artifact-content .atlas-constellation-detail [data-atlas-open-record]",
+      ).first();
+      await connectedRecord.waitFor({ state: "visible" });
+      await connectedRecord.evaluate((node) => node.click());
+      await page.waitForSelector("#artifact-content .artifact-title");
+      let navigation = await readNavigation();
+      assert.equal(navigation.atlasReturn.previousAtlasState.view, "constellations");
+      assert.equal(
+        navigation.atlasReturn.previousAtlasState.recordId,
+        constellationRecordId,
+      );
+      await clickBackToAtlas("constellations");
+      navigation = await readNavigation();
+      assert.equal(navigation.atlasState.recordId, constellationRecordId);
+      assert.equal(navigation.atlasReturn, null);
+
+      await switchAtlasView("trajectories");
+      const authoredTrailId = await page.evaluate(() => {
+        const archiveIds = new Set((window.JIHANKI_ARCHIVE || []).map((record) => record.id));
+        const trail = (window.JIHANKI_RELATIONSHIPS?.trails?.() || []).find((entry) =>
+          (entry.evidence || []).some((evidence) =>
+            (evidence.recordIds || []).some((recordId) => archiveIds.has(recordId)),
+          ),
+        );
+        return trail?.id || null;
+      });
+      assert.ok(authoredTrailId, "an authored trajectory with canonical record evidence is required");
+      const trailButton = page.locator(
+        '#artifact-content [data-atlas-trail="' + authoredTrailId + '"]',
+      ).first();
+      await trailButton.waitFor({ state: "visible" });
+      await trailButton.evaluate((node) => node.click());
+      await page.waitForFunction(
+        (trailId) =>
+          window.JIHANKI_MACHINE.getState().navigation.atlasState.trailId === trailId,
+        authoredTrailId,
+      );
+
+      const evidenceRecord = page.locator(
+        "#artifact-content .atlas-trajectory-evidence [data-atlas-open-record]",
+      ).first();
+      await evidenceRecord.waitFor({ state: "visible" });
+      await evidenceRecord.evaluate((node) => node.click());
+      await page.waitForSelector("#artifact-content .artifact-title");
+      navigation = await readNavigation();
+      assert.equal(navigation.atlasReturn.previousAtlasState.view, "trajectories");
+      assert.equal(navigation.atlasReturn.previousAtlasState.trailId, authoredTrailId);
+      await clickBackToAtlas("trajectories");
+      navigation = await readNavigation();
+      assert.equal(navigation.atlasState.trailId, authoredTrailId);
+      assert.equal(navigation.atlasReturn, null);
+      assert.equal(navigation.experienceReturn, null);
+    });
+
     await run("M17-N08 — Contextual Atlas preserves and returns to its exact source record", async () => {
       await pressMachineHome();
       await openAtlas("chronicle");
