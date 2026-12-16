@@ -90,6 +90,10 @@ jobs:
         run: |
           node --test tests/machine-maintenance-controller.test.mjs tests/interaction-model.test.mjs
 
+      - name: Verify M44 public machine API contract
+        run: |
+          node --test tests/machine-public-api.test.mjs
+
       - name: Regenerate and validate generated offline shell
         run: |
           node scripts/build-service-worker-shell.mjs --write
