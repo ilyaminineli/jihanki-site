@@ -82,6 +82,12 @@ jobs:
         run: |
           node --test tests/machine-navigation-ownership.test.mjs tests/machine-navigation-controller.test.mjs tests/atlas-navigation.test.mjs
 
+      - name: Regenerate and validate generated offline shell
+        run: |
+          node scripts/build-service-worker-shell.mjs --write
+          git diff --exit-code -- sw-shell.js
+          node scripts/build-service-worker-shell.mjs --check
+
       - name: Validate Cabinet Forecourt world, experience profiles and production tests
         run: |
           node scripts/validate-game.mjs
@@ -95,11 +101,6 @@ jobs:
       - name: Run complete regression suite
         run: node --test tests/*.test.mjs
 
-      - name: Regenerate and validate generated offline shell
-        run: |
-          node scripts/build-service-worker-shell.mjs --write
-          git diff --exit-code -- sw-shell.js
-          node scripts/build-service-worker-shell.mjs --check
 
       - name: Validate interface hierarchy and shell geometry
         run: node scripts/validate-interface.mjs
