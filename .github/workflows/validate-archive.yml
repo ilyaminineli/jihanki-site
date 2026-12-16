@@ -143,7 +143,9 @@ jobs:
       - name: Run real desktop and mobile browser QA
         env:
           JIHANKI_BASE_URL: http://127.0.0.1:4173/
-        run: node scripts/browser-qa.mjs
+        run: |
+          node scripts/browser-qa.mjs
+          node scripts/navigation-qa.mjs
 
       - name: Upload browser screenshots and accessibility reports
         if: always()
