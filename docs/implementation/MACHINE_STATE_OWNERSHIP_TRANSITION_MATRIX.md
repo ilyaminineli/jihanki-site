@@ -165,3 +165,70 @@ The exact external procedure and evidence register are in [M15 Physical Device, 
 - The earlier host-closure pass changed nested Escape navigation and persistence-aware HOME status; this follow-up adds ambient-playback failure observability and regression evidence. It adds no world content, second state/audio owner, new player-facing control or alternate cabinet surface. The offline shell is regenerated for the changed audio module.
 - JH-OWN-001 remains a project-owner decision. This work does not approve or expand Field Impression scope.
 - Work Board, Feature Registry and cross-agent integration status remain Integration Coordinator-owned and are not updated here.
+
+
+## M17 — Navigation and return-state ownership audit
+
+**Date:** 16 December 2026  
+**Branch:** `game-design`  
+**Status:** Architecture audit and test contract; production extraction is explicitly blocked pending behavioral coverage.
+
+### Boundary decision
+
+This milestone does not merge the Atlas, Temporal, or Soundscape renderer domains.
+
+| Responsibility | Owner | Permitted collaboration |
+| --- | --- | --- |
+| Physical machine view, overlay, HOME, archive item lifecycle, transaction guard | `js/machine.js` + `js/interaction-model.js` | May request an Atlas view or open an archive source via their public interfaces. |
+| Atlas lens state, normalization, current-view rendering | `js/atlas.js` / `JIHANKI_ATLAS` | May compose the independent Temporal renderer for the Chronicle lens. |
+| Temporal date parsing, chronology grouping, chronology markup and stats | `js/temporal.js` / `JIHANKI_TEMPORAL` | Emits stable record IDs; the machine routes activation through its archive lifecycle. |
+| Soundscape installation and controls | `js/soundscape.js` / `JIHANKI_SOUNDSCAPE` | Machine controls its installation lifecycle and audio policy; no renderer consolidation. |
+| Ambient, foreground audio, mute and audio restoration | `js/audio.js` / `JIHANKI_AUDIO` | Receives machine / panel state requests. |
+
+### Current observed navigation state
+
+The machine controller retains several distinct contexts:
+
+- `L`: normalized Atlas lens state and the focused record/place/trail context.
+- `R`: snapshot of the prior Atlas state, map viewport and scroll offsets while a canonical archive record is open from Atlas.
+- `H`: return target for opening Atlas contextually from a currently open experience/source record.
+- `y`: return snapshot for the ordinary geography map.
+- `h` and the interaction model state: current machine view and overlay.
+
+These are not interchangeable histories. In particular, the archive item lifecycle (`de()`) opens a canonical record, and the machine controller supplies BACK TO ATLAS from `R`; Atlas itself has no return-stack responsibility. The Chronicle lens composes `JIHANKI_TEMPORAL.render()`, and Temporal's `data-temporal-open` IDs are delegated to the machine archive opener.
+
+### Audit findings / questions to verify
+
+1. **Chronicle lens state versus Temporal renderer state.** Temporal currently renders its chronology and exposes stable record-opening controls; it does not expose a mutable navigation state API. The Atlas `normalizeState` path preserves the Chronicle lens but clears lens-specific place/trail state by design. Confirm no scroll/expanded-year behavior is silently presented as durable renderer state.
+2. **Return snapshot lifetime.** `R` is captured before a record opens from Atlas and cleared when the artifact dialog closes. Verify every path that replaces or closes an open source record: BACK TO ATLAS, X, backdrop, Escape, opening a second source record, and HOME. A return snapshot must never attach to an unrelated later record.
+3. **Repeated source navigation.** Open record A from Chronicle, return; open B, return; open a nested/source relationship record; return again. Each BACK action must restore the latest caller snapshot, not a stale prior snapshot.
+4. **Machine exit and re-entry.** HOME from Atlas and from an Atlas-opened canonical record must reach ordinary JIHANKI home. Reopening Atlas starts from its explicitly intended entry state; no stale source-return or previous-map snapshot may leak across this boundary.
+5. **Independent renderer ownership.** Atlas remains the only owner of its lens shell and Atlas normalization; Temporal remains the only owner of chronological grouping/date precision; the machine remains the caller-context and artifact lifecycle owner.
+6. **Soundscape isolation.** Navigation performance evidence must not be used to split Soundscape. Its operations are asynchronous media/graph workloads, so wall-time measurements alone are insufficient. It remains intact unless repeated single-sample measurements, CPU/heap/GC evidence, callback ownership and media lifecycle evidence converge.
+
+### Required transition test matrix
+
+| ID | Sequence | Invariant |
+| --- | --- | --- |
+| M17-N01 | Home → Atlas / Territory → Atlas / Chronicle | Machine view is Atlas; Atlas lens is Chronicle; the Temporal renderer is composed without taking over machine state. |
+| M17-N02 | Chronicle → open record A → BACK TO ATLAS | A opens via the canonical machine source lifecycle; BACK restores Chronicle and its pre-open context. |
+| M17-N03 | Chronicle → A → BACK → B → BACK | The second return restores B's caller snapshot, not A's; no stale snapshot survives a completed return. |
+| M17-N04 | Chronicle → A → X / backdrop / Escape | Explicit close returns to ordinary machine-owned close semantics; it must not falsely display BACK TO ATLAS or reopen the stale Chronicle snapshot. |
+| M17-N05 | Territory with map viewport/scroll → open record → BACK | Atlas Territory and map snapshot are restored; map state is not held by Temporal or Soundscape. |
+| M17-N06 | Constellations / Trajectories → source → BACK | Correct lens and normalized state return; record/place/trail focus remains canonical and valid. |
+| M17-N07 | Atlas → HOME → reopen Atlas | Ordinary home is reached and no prior source-return context is resurrected. |
+| M17-N08 | Open a source from Chronicle → open a different machine destination through a supported close/action path | Return owner explicitly invalidates replaced context; no context is inherited by the next unrelated destination. |
+| M17-N09 | Temporal's direct record activation and Random record | Both open canonical records through the same machine lifecycle; Temporal does not create a parallel source viewer or return owner. |
+
+### Test implementation constraints
+
+- Prefer a behavior-level test harness around the actual machine controller or extract only a pure, side-effect-free state transition contract after documenting current behavior.
+- Do not create an additional browser navigation stack or a second Atlas/Temporal state object.
+- Do not test architecture solely by searching minified identifiers/regex snippets. Keep narrow source-shape checks only for non-ownership constraints.
+- Verify DOM-level active view, source record ID, opener/focus behavior, scroll restoration, map restoration and machine HOME separately.
+- Keep Temporal chronology tests and Atlas renderer tests independently executable.
+- Keep Soundscape performance investigation separate from the navigation ownership pass.
+
+### Extraction gate
+
+No machine navigation boundary is ready to extract until M17-N01 through M17-N09 pass in a behavior-level harness and the corresponding browser QA sequence passes at desktop and mobile viewports. If the state object is to be extracted, the first candidate is a machine-owned navigation coordinator that owns only caller snapshots and explicit invalidation, while `JIHANKI_ATLAS` and `JIHANKI_TEMPORAL` remain renderer/domain owners. This is a candidate boundary, not an approved implementation.
