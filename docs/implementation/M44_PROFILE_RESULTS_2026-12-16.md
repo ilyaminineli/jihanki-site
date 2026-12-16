@@ -112,4 +112,15 @@ The first trace pass with `disabled-by-default-v8.cpu_profiler` was not used for
 
 ## Artifact-window extraction
 
-The first production deconsolidation is implemented in `js/machine/artifact-window.js`. It owns only the `#artifact` open/closed DOM state, accessible naming, focus return target, initial Close-button focus, Tab wrapping and Escape delegation. `js/machine.js` retains machine overlay transitions, contextual-return state, game-dialog identity, media cleanup and all `JIHANKI_AUDIO` suppression/state/start calls. The helper is loaded immediately before `js/machine.js` and is included in the generated service-worker shell. Seven isolated lifecycle tests pass.
+The first production deconsolidation is implemented in `js/machine/artifact-window.js`. It owns only the `#artifact` open/closed DOM state, accessible naming, focus return target, initial Close-button focus, Tab wrapping and Escape delegation. `js/machine.js` retains machine overlay transitions, contextual-return state, game-dialog identity, media cleanup and all `JIHANKI_AUDIO` suppression/state/start calls. The helper is loaded immediately before `js/machine.js` and is included in the generated service-worker shell. Seven isolated lifecycle tests pass. Desktop/mobile Chromium QA also passed on exact documentation-updated head `c195da56d2f3896ab338d1a42528c39dea7868f1` (run #3003; 108 artifacts).
+
+
+### Extraction verification — exact integrated branch
+
+The production extraction consists of commit `a3fc17d80a777c4fe9c3ffaacbd044c75790a4d1`, archive-record initial-focus follow-up `01b60252d027980891cdf13fab4122d263a47764`, and VM-realm test correction `034d4988e490264742b0b1db251642e3d98c2c47`. The profiling, extraction and documentation are on `game-design`; the latest recorded head for the successful desktop/mobile browser run is `c195da56d2f3896ab338d1a42528c39dea7868f1`.
+
+- Desktop and mobile Chromium QA: **passed** on run #3003; 108 artifacts uploaded. [Open browser QA artifacts](https://github.com/ilyaminineli/jihanki-site/actions/runs/49688582722/artifacts/16948943206).
+- Artifact-window lifecycle tests: **7/7 passed** within the branch regression run.
+- Full regression: **257 passed / 45 failed / 302 total**. All 45 remaining failures are outside the new artifact-window tests and are concentrated in the existing Acoustic Field, Atlas and cabinet/game-action-bank/host integration areas.
+- Focused Forecourt production validation: **62 passed / 9 failed / 71 total**. The archive workflow stops at this gate, so its later generated offline-shell validation step is skipped; do not represent that workflow as globally green.
+- JavaScript syntax, sitemap, SEO metadata/routes and media manifest checks passed; the media manifest reports 365 assets. The service-worker shell was regenerated with the helper URL and a new blob-derived fingerprint. Its dedicated validation step remains unexecuted in this workflow because the earlier production gate fails.
