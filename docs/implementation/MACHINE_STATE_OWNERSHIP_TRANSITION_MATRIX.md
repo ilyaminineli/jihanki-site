@@ -251,6 +251,8 @@ The machine-owned lifecycle state is in `js/machine/navigation-coordinator.js`, 
 
 The coordinator owns no event dispatch. The navigation behavior controller owns the finite delegated-click routes listed below; it does not own state, rendering, audio or persistence. `js/machine.js` retains physical HOME, artifact/overlay lifecycle, record opening, renderer invocation, map/scroll integration, experience-profile execution and unrelated archive/transaction/Museum handlers. It supplies the behavior controller with callbacks to these existing owners.
 
+The artifact-window's `data-return-map` route is delegated to the behavior controller. The separate cabinet-screen expedition return uses the same action marker but remains in the screen-level machine host handler; it is not part of the extracted Atlas route boundary.
+
 ### Territory viewport correction
 
 The browser sequence exposed a second state-lifetime requirement: once Territory changes from its map to a place detail, the map DOM no longer exists, so taking a fresh DOM snapshot while opening a record is too late. The controller now captures the live map snapshot before leaving the Territory map and keeps that snapshot in the normalized Atlas state. The coordinator uses the retained state snapshot when a record opens from a place detail. Returning to the place detail preserves the snapshot; returning to the full Territory map restores it after the map controller is rebound.
