@@ -237,11 +237,11 @@ No machine navigation boundary is ready to extract until M17-N01 through M17-N09
 ## M17.1 — Behavioral Navigation Harness
 
 **Date:** 16 December 2026  
-**Implementation:** Coordinator extraction completed; behavioral acceptance is gated by the Chromium scenario run.
+**Implementation:** State coordinator extracted. Navigation behavior routing is now separately extracted under M44; M17.1 browser acceptance remains gated by the desktop/mobile scenario run.
 
 ### Deconsolidated ownership
 
-The machine-owned lifecycle state is now in `js/machine/navigation-coordinator.js`, loaded before `js/machine.js` by `index.html`. The controller keeps the machine integrations and delegates state lifecycle:
+The machine-owned lifecycle state is in `js/machine/navigation-coordinator.js`, loaded before the behavior controller and `js/machine.js` by `index.html`. The behavior controller is now separate at `js/machine/navigation-controller.js`; it receives the coordinator and delegates machine-owned side effects through injected callbacks.
 
 | Domain | Coordinator field | Ownership and lifetime |
 | --- | --- | --- |
@@ -249,7 +249,7 @@ The machine-owned lifecycle state is now in `js/machine/navigation-coordinator.j
 | Atlas caller snapshot | `atlasReturn` (the former `R`) | Captured for one canonical record open; contains prior Atlas state, map viewport and both machine-window/content scroll offsets. `consumeAtlasReturn()` is one-shot. Explicit close invalidates it. |
 | Experience source caller | `experienceReturn` (the former `H`) | Retains the exact canonical source-record ID/title during contextual Atlas navigation. It survives a BACK TO SOURCE RECORD / BACK TO ATLAS round-trip and is cleared on ordinary close, replacement by a different record, failed contextual open or HOME. |
 
-The controller no longer stores local `R`, `H` or `L` variables. It retains responsibility for the physical HOME/overlay/archive lifecycle and for invoking the coordinator at those boundaries.
+The coordinator owns no event dispatch. The navigation behavior controller owns the finite delegated-click routes listed below; it does not own state, rendering, audio or persistence. `js/machine.js` retains physical HOME, artifact/overlay lifecycle, record opening, renderer invocation, map/scroll integration, experience-profile execution and unrelated archive/transaction/Museum handlers. It supplies the behavior controller with callbacks to these existing owners.
 
 ### Territory viewport correction
 
@@ -259,7 +259,7 @@ The retained map snapshot contains the map mode, pan offsets and zoom scale. The
 
 ### Behavioral harness
 
-`scripts/navigation-qa.mjs` runs real Chromium interactions at desktop (1440×1000) and mobile (390×844) viewports. It drives the current page controls and checks the machine controller state after each transition.
+`scripts/navigation-qa.mjs` runs real Chromium interactions at desktop (1440×1000) and mobile (390×844) viewports. It drives the current page controls and checks the machine controller state after each transition. The harness waits for the default Territory lens before explicitly switching to Chronicle/other requested lenses, closes the modal before pressing physical HOME, and compares map zoom against the viewport's own baseline rather than assuming a scale greater than 1.
 
 | Sequence | Behavioral assertions |
 | --- | --- |
@@ -271,7 +271,7 @@ The retained map snapshot contains the map mode, pan offsets and zoom scale. The
 | Contextual Atlas from an existing experience record | The exact source record is retained; BACK TO SOURCE RECORD and BACK TO ATLAS work repeatedly without overwriting the source identity. |
 | Repeated Atlas lens changes and canonical record round-trips | Territory, Constellations, Chronicle and Trajectories can be revisited without a stale return context or lens state mismatch. |
 
-The harness writes `artifacts/browser-qa/navigation-qa.json` for the CI artifact upload. Coordinator unit tests in `tests/machine-navigation-ownership.test.mjs` verify defensive snapshots, independent `L/R/H` lifetimes, one-shot consumption, guards and HOME reset.
+The harness writes `artifacts/browser-qa/navigation-qa.json` for the CI artifact upload. State tests in `tests/machine-navigation-ownership.test.mjs` verify defensive snapshots, independent `L/R/H` lifetimes, one-shot consumption, guards and HOME reset. Behavior tests in `tests/machine-navigation-controller.test.mjs` cover event routing, state normalization, caller capture/consumption, source-record recovery and renderer/map/scroll callbacks. The focused CI step runs both suites plus Atlas navigation tests.
 
 ### Ownership preserved
 
@@ -279,7 +279,9 @@ The harness writes `artifacts/browser-qa/navigation-qa.json` for the CI artifact
 - `JIHANKI_TEMPORAL` remains the owner of chronology parsing, grouping, ordering and markup. Its record controls emit canonical IDs; the machine owns activation and return.
 - `JIHANKI_SOUNDSCAPE` and `js/soundscape.js` remain intact. Navigation timing is not used to justify a Soundscape split.
 - The coordinator owns no rendering, DOM markup, Temporal data or audio lifecycle.
+- The navigation behavior controller owns no persistent state or rendering; it delegates to machine-provided callbacks and does not reach into Atlas/Temporal internals.
+- `JIHANKI_EXPERIENCE.execute()` remains in the machine host because it is an approved profile/handler boundary, not an Atlas/Chronicle navigation event.
 
 ### Acceptance gate
 
-The extraction is implemented, but M17.1 is not marked behaviorally accepted until all seven browser scenario groups pass at both viewports. Existing aggregate game/host tests have unrelated failures against pre-existing cabinet/game assertions; these are tracked separately and must not be presented as successful navigation verification. The navigation harness must still pass independently, and the offline shell must validate with the coordinator present.
+The state and behavior extractions are implemented, but M17.1 is not marked behaviorally accepted until all seven browser scenario groups pass at both viewports. A corrected harness run passed 13/14 viewport/scenario executions; the remaining mobile failure was an invalid absolute zoom assumption and has been changed to a before/after scale assertion. The next run must confirm the correction. Existing aggregate game/host tests have unrelated failures against pre-existing cabinet/game assertions; these are tracked separately and must not be presented as successful navigation verification. The focused coordinator/controller/Atlas tests and offline shell must validate at the exact final head.
