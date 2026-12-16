@@ -1,7 +1,7 @@
 # M44.9 — Soundscape layer-add latency attribution
 
 **Branch:** `game-design`  
-**Status:** QA instrumentation committed; exact-head browser evidence pending  
+**Status:** complete — exact-head browser and regression gates passed; cache comparison invalid; no production change justified  
 **Production changes:** none
 
 ## Question
@@ -40,7 +40,49 @@ No production optimization, extraction, or UI change is authorized by the instru
 
 ## Result
 
-Pending exact-head Chromium Actions run. The committed workflow artifact is the evidence source; no timing result is asserted in this document before that run completes.
+**Accepted for phase-attribution coverage.** The exact final source-correlated revision passed both GitHub Actions workflows on commit [ee3f46e](https://github.com/ilyaminineli/jihanki-site/commit/ee3f46ec44350d26637856f5eba0ccdef2152481):
+
+- [Validate JIHANKI archive / browser QA run #3143](https://github.com/ilyaminineli/jihanki-site/actions/runs/49911811794): Archive and reference integrity passed; desktop/mobile Chromium passed.
+- [JIHANKI QA baseline run](https://github.com/ilyaminineli/jihanki-site/actions/runs/49911811021): passed.
+- Browser QA artifact: `jihanki-browser-qa-3143` (artifact ID `17052196322`).
+- Browser report: zero errors; 14 navigation checks passed, zero failed. The only two report warnings are the explicitly invalid cache comparisons below.
+
+Each viewport completed ten add/remove samples, with five configured cache-disabled and five prewarmed/cache-enabled. All 10/10 probes per viewport were captured, had complete required phase marks, passed monotonic timestamp validation, and reached media metadata readiness. The source URL was matched against the canonical archive record for every probe.
+
+### Phase timings
+
+The table reports p50 / maximum across all ten samples per viewport. Values are rounded to 0.1 ms; catalogue lookup values below the display resolution appear as 0.0 ms.
+
+| Phase | Desktop (ms) | Mobile (ms) |
+|---|---:|---:|
+| Archive catalogue lookup | <0.1 / <0.1 | <0.1 / <0.1 |
+| Lookup to audio-element creation | <0.1 / 0.2 | <0.1 / 0.1 |
+| Audio element to source assignment | 0.1 / 0.4 | 0.1 / 0.4 |
+| Source assignment to audio-bank insertion | 0.2 / 0.3 | 0.3 / 0.3 |
+| Audio processor setup | 0.3 / 1.4 | 0.4 / 1.4 |
+| Audio-bank insertion to layer-state event | 0.4 / 1.5 | 0.4 / 1.5 |
+| Layer-state event to row insertion | 1.2 / 1.6 | 1.4 / 1.6 |
+| DOM mutation to next-frame geometry read | 11.4 / 11.6 | 11.3 / 11.9 |
+| Click to visible Instrument state | 6.0 / 12.3 | 5.6 / 8.4 |
+| Audio-bank insertion to `loadedmetadata` | 19.6 / 21.9 | 18.5 / 19.4 |
+
+Playwright operation wall time for layer-add was 30.9 / 46.2 ms desktop and 48.0 / 73.8 ms mobile (p50 / maximum, n=10). This includes the browser automation action and visible-state wait; it is not JavaScript CPU time and is not directly comparable with M44.8's earlier protocol, which also changed the record-selection and layer-add sequence.
+
+### Trace cross-check
+
+The representative layer-add Chrome traces contain no task longer than 50 ms. Maximum `RunTask` was 6.52 ms desktop and 7.39 ms mobile. Maximum `Layout` event was 3.13 ms desktop and 3.03 ms mobile; maximum `UpdateLayoutTree` was 0.21 ms and 0.20 ms respectively.
+
+The approximately 11–12 ms DOM-mutation-to-geometry-read phase includes waiting for the following animation frame. It must not be interpreted as 11–12 ms of layout CPU. The trace confirms that the actual recorded layout work is materially shorter. Likewise, media metadata arrives roughly 18–22 ms after bank insertion, after the Instrument UI has already become visible; this readiness wait is asynchronous and is not blocking initial UI settlement.
+
+### Cache-comparison limitation
+
+The metadata preload completed successfully in both viewports, but Resource Timing reported a 37,810-byte transfer for every sample: all five nominal cold samples and all five nominal warm samples. The audit therefore reports `warmCacheHitCount: 0` and `cacheComparisonValid: false` on desktop and mobile. The configured cache modes did not produce a distinguishable transfer pattern in this test environment; no cold-versus-warm performance conclusion is valid. This does not invalidate the phase probes or browser QA, but the cache comparison remains unaccepted.
+
+### Decision
+
+The measured source lookup, processor setup, state update and row insertion are all small. The largest observed frame-boundary interval is not supported as a long layout task by the raw trace, and metadata readiness occurs after the UI is visible. There is no reproducible production CPU bottleneck or ownership boundary here that justifies extracting or refactoring `js/soundscape.js` or `js/audio.js`.
+
+**M44.9 is closed as an evidence-only milestone.** Keep the current production ownership and UI unchanged. Any later performance investigation should separately instrument frame scheduling versus layout CPU, and only revisit cache comparisons after the QA server's actual Resource Timing/cache behavior is understood.
 
 ### Probe integrity refinement
 
