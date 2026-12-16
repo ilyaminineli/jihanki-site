@@ -182,7 +182,7 @@ test("machine controller delegates navigation lifecycle to the extracted coordin
     "the coordinator must load before the machine controller",
   );
   assert.match(machine, /JIHANKI_MACHINE_NAVIGATION\.create/);
-  assert.match(html, /js\\/machine\\/navigation-controller\\.js/);
+  assert.ok(html.includes("js/machine/navigation-controller.js"));
   assert.ok(
     html.indexOf("js/machine/navigation-coordinator.js") <
       html.indexOf("js/machine/navigation-controller.js") &&
@@ -205,9 +205,9 @@ test("machine controller delegates navigation lifecycle to the extracted coordin
     "data-temporal-random",
     "data-temporal-open",
   ]) {
-    assert.doesNotMatch(
-      machine,
-      new RegExp('closest\\(["\\']\\[' + selector + '\\]'),
+    assert.equal(
+      machine.includes('closest("[${selector}]")'),
+      false,
       "navigation selector must be owned by navigation-controller: " + selector,
     );
   }
