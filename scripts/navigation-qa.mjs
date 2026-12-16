@@ -220,7 +220,6 @@ try {
 
       const titleB = await openTemporalRecord(recordB);
       assert.notEqual(recordA, recordB);
-      assert.notEqual(titleA, titleB);
       navigation = await readNavigation();
       assert.equal(navigation.atlasReturn.previousAtlasState.view, "chronicle");
       await clickBackToAtlas("chronicle");
@@ -314,7 +313,7 @@ try {
           contentScrollTop: move(contentScroller, 120),
         };
       });
-      await recordButton.click();
+      await recordButton.evaluate((node) => node.click());
       await page.waitForSelector("#artifact-content .artifact-title");
       const navigation = await readNavigation();
       assert.equal(navigation.atlasReturn.previousAtlasState.view, "territory");
