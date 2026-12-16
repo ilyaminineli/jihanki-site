@@ -12,7 +12,9 @@
     }
 
     function captureAtlasReturn() {
-      return options.captureAtlasReturn?.() ?? navigation.captureAtlasReturn();
+      return typeof options.captureAtlasReturn === "function"
+        ? options.captureAtlasReturn()
+        : navigation.captureAtlasReturn();
     }
 
     function notify(message) {
