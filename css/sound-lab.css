@@ -694,10 +694,9 @@
   gap: var(--sound-space-2);
   color: var(--jhk-text-soft);
   font-size: var(--sound-size-meta);
-  grid-template-columns: repeat(4, minmax(52px, 0.7fr)) minmax(
-      110px,
-      0.9fr
-    ) minmax(140px, 1.1fr) minmax(120px, 0.9fr);
+  grid-template-columns:
+    repeat(4, minmax(52px, 0.7fr)) minmax(110px, 0.9fr)
+    minmax(140px, 1.1fr) minmax(120px, 0.9fr);
   display: grid;
 }
 .sound-layer-controls > button {

@@ -166,7 +166,6 @@ The exact external procedure and evidence register are in [M15 Physical Device, 
 - JH-OWN-001 remains a project-owner decision. This work does not approve or expand Field Impression scope.
 - Work Board, Feature Registry and cross-agent integration status remain Integration Coordinator-owned and are not updated here.
 
-
 ## M17 — Navigation and return-state ownership audit
 
 **Date:** 16 December 2026  
@@ -177,13 +176,13 @@ The exact external procedure and evidence register are in [M15 Physical Device, 
 
 This milestone does not merge the Atlas, Temporal, or Soundscape renderer domains.
 
-| Responsibility | Owner | Permitted collaboration |
-| --- | --- | --- |
-| Physical machine view, overlay, HOME, archive item lifecycle, transaction guard | `js/machine.js` + `js/interaction-model.js` | May request an Atlas view or open an archive source via their public interfaces. |
-| Atlas lens state, normalization, current-view rendering | `js/atlas.js` / `JIHANKI_ATLAS` | May compose the independent Temporal renderer for the Chronicle lens. |
-| Temporal date parsing, chronology grouping, chronology markup and stats | `js/temporal.js` / `JIHANKI_TEMPORAL` | Emits stable record IDs; the machine routes activation through its archive lifecycle. |
-| Soundscape installation and controls | `js/soundscape.js` / `JIHANKI_SOUNDSCAPE` | Machine controls its installation lifecycle and audio policy; no renderer consolidation. |
-| Ambient, foreground audio, mute and audio restoration | `js/audio.js` / `JIHANKI_AUDIO` | Receives machine / panel state requests. |
+| Responsibility                                                                  | Owner                                       | Permitted collaboration                                                                  |
+| ------------------------------------------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Physical machine view, overlay, HOME, archive item lifecycle, transaction guard | `js/machine.js` + `js/interaction-model.js` | May request an Atlas view or open an archive source via their public interfaces.         |
+| Atlas lens state, normalization, current-view rendering                         | `js/atlas.js` / `JIHANKI_ATLAS`             | May compose the independent Temporal renderer for the Chronicle lens.                    |
+| Temporal date parsing, chronology grouping, chronology markup and stats         | `js/temporal.js` / `JIHANKI_TEMPORAL`       | Emits stable record IDs; the machine routes activation through its archive lifecycle.    |
+| Soundscape installation and controls                                            | `js/soundscape.js` / `JIHANKI_SOUNDSCAPE`   | Machine controls its installation lifecycle and audio policy; no renderer consolidation. |
+| Ambient, foreground audio, mute and audio restoration                           | `js/audio.js` / `JIHANKI_AUDIO`             | Receives machine / panel state requests.                                                 |
 
 ### Current observed navigation state
 
@@ -208,17 +207,17 @@ These are not interchangeable histories. In particular, the archive item lifecyc
 
 ### Required transition test matrix
 
-| ID | Sequence | Invariant |
-| --- | --- | --- |
-| M17-N01 | Home → Atlas / Territory → Atlas / Chronicle | Machine view is Atlas; Atlas lens is Chronicle; the Temporal renderer is composed without taking over machine state. |
-| M17-N02 | Chronicle → open record A → BACK TO ATLAS | A opens via the canonical machine source lifecycle; BACK restores Chronicle and its pre-open context. |
-| M17-N03 | Chronicle → A → BACK → B → BACK | The second return restores B's caller snapshot, not A's; no stale snapshot survives a completed return. |
-| M17-N04 | Chronicle → A → X / backdrop / Escape | Explicit close returns to ordinary machine-owned close semantics; it must not falsely display BACK TO ATLAS or reopen the stale Chronicle snapshot. |
-| M17-N05 | Territory with map viewport/scroll → open record → BACK | Atlas Territory and map snapshot are restored; map state is not held by Temporal or Soundscape. |
-| M17-N06 | Constellations / Trajectories → source → BACK | Correct lens and normalized state return; record/place/trail focus remains canonical and valid. |
-| M17-N07 | Atlas → HOME → reopen Atlas | Ordinary home is reached and no prior source-return context is resurrected. |
-| M17-N08 | Open a source from Chronicle → open a different machine destination through a supported close/action path | Return owner explicitly invalidates replaced context; no context is inherited by the next unrelated destination. |
-| M17-N09 | Temporal's direct record activation and Random record | Both open canonical records through the same machine lifecycle; Temporal does not create a parallel source viewer or return owner. |
+| ID      | Sequence                                                                                                  | Invariant                                                                                                                                           |
+| ------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M17-N01 | Home → Atlas / Territory → Atlas / Chronicle                                                              | Machine view is Atlas; Atlas lens is Chronicle; the Temporal renderer is composed without taking over machine state.                                |
+| M17-N02 | Chronicle → open record A → BACK TO ATLAS                                                                 | A opens via the canonical machine source lifecycle; BACK restores Chronicle and its pre-open context.                                               |
+| M17-N03 | Chronicle → A → BACK → B → BACK                                                                           | The second return restores B's caller snapshot, not A's; no stale snapshot survives a completed return.                                             |
+| M17-N04 | Chronicle → A → X / backdrop / Escape                                                                     | Explicit close returns to ordinary machine-owned close semantics; it must not falsely display BACK TO ATLAS or reopen the stale Chronicle snapshot. |
+| M17-N05 | Territory with map viewport/scroll → open record → BACK                                                   | Atlas Territory and map snapshot are restored; map state is not held by Temporal or Soundscape.                                                     |
+| M17-N06 | Constellations / Trajectories → source → BACK                                                             | Correct lens and normalized state return; record/place/trail focus remains canonical and valid.                                                     |
+| M17-N07 | Atlas → HOME → reopen Atlas                                                                               | Ordinary home is reached and no prior source-return context is resurrected.                                                                         |
+| M17-N08 | Open a source from Chronicle → open a different machine destination through a supported close/action path | Return owner explicitly invalidates replaced context; no context is inherited by the next unrelated destination.                                    |
+| M17-N09 | Temporal's direct record activation and Random record                                                     | Both open canonical records through the same machine lifecycle; Temporal does not create a parallel source viewer or return owner.                  |
 
 ### Test implementation constraints
 
@@ -233,7 +232,6 @@ These are not interchangeable histories. In particular, the archive item lifecyc
 
 No machine navigation boundary is ready to extract until M17-N01 through M17-N09 pass in a behavior-level harness and the corresponding browser QA sequence passes at desktop and mobile viewports. If the state object is to be extracted, the first candidate is a machine-owned navigation coordinator that owns only caller snapshots and explicit invalidation, while `JIHANKI_ATLAS` and `JIHANKI_TEMPORAL` remain renderer/domain owners. This is a candidate boundary, not an approved implementation.
 
-
 ## M17.1 — Behavioral Navigation Harness
 
 **Date:** 16 December 2026  
@@ -243,11 +241,11 @@ No machine navigation boundary is ready to extract until M17-N01 through M17-N09
 
 The machine-owned lifecycle state is in `js/machine/navigation-coordinator.js`, loaded before the behavior controller and `js/machine.js` by `index.html`. The behavior controller is now separate at `js/machine/navigation-controller.js`; it receives the coordinator and delegates machine-owned side effects through injected callbacks.
 
-| Domain | Coordinator field | Ownership and lifetime |
-| --- | --- | --- |
-| Atlas current lens and focus | `atlasState` (the former `L`) | Normalized through `JIHANKI_ATLAS.normalizeState()`; persists while navigating Atlas lenses and resets on physical HOME. |
-| Atlas caller snapshot | `atlasReturn` (the former `R`) | Captured for one canonical record open; contains prior Atlas state, map viewport and both machine-window/content scroll offsets. `consumeAtlasReturn()` is one-shot. Explicit close invalidates it. |
-| Experience source caller | `experienceReturn` (the former `H`) | Retains the exact canonical source-record ID/title during contextual Atlas navigation. It survives a BACK TO SOURCE RECORD / BACK TO ATLAS round-trip and is cleared on ordinary close, replacement by a different record, failed contextual open or HOME. |
+| Domain                       | Coordinator field                   | Ownership and lifetime                                                                                                                                                                                                                                     |
+| ---------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Atlas current lens and focus | `atlasState` (the former `L`)       | Normalized through `JIHANKI_ATLAS.normalizeState()`; persists while navigating Atlas lenses and resets on physical HOME.                                                                                                                                   |
+| Atlas caller snapshot        | `atlasReturn` (the former `R`)      | Captured for one canonical record open; contains prior Atlas state, map viewport and both machine-window/content scroll offsets. `consumeAtlasReturn()` is one-shot. Explicit close invalidates it.                                                        |
+| Experience source caller     | `experienceReturn` (the former `H`) | Retains the exact canonical source-record ID/title during contextual Atlas navigation. It survives a BACK TO SOURCE RECORD / BACK TO ATLAS round-trip and is cleared on ordinary close, replacement by a different record, failed contextual open or HOME. |
 
 The coordinator owns no event dispatch. The navigation behavior controller owns the finite delegated-click routes listed below; it does not own state, rendering, audio or persistence. `js/machine.js` retains physical HOME, artifact/overlay lifecycle, record opening, renderer invocation, map/scroll integration, experience-profile execution and unrelated archive/transaction/Museum handlers. It supplies the behavior controller with callbacks to these existing owners.
 
@@ -263,15 +261,15 @@ The retained map snapshot contains the map mode, pan offsets and zoom scale. The
 
 `scripts/navigation-qa.mjs` runs real Chromium interactions at desktop (1440×1000) and mobile (390×844) viewports. It drives the current page controls and checks the machine controller state after each transition. The harness waits for the default Territory lens before explicitly switching to Chronicle/other requested lenses, closes the modal before pressing physical HOME, and compares map zoom against the viewport's own baseline rather than assuming a scale greater than 1.
 
-| Sequence | Behavioral assertions |
-| --- | --- |
-| Chronicle → record A → BACK → record B → BACK | Each record opens through the canonical record lifecycle; each BACK consumes only the latest caller snapshot; the Chronicle lens remains selected. |
-| Chronicle → record → Escape / X / backdrop | Each close route closes the artifact window and clears Atlas and experience return contexts. |
-| Territory → place record → BACK | Restores the prior place detail, map mode/pan/zoom snapshot, machine-window scroll and artifact-content scroll; clearing the place restores the full map viewport. |
-| Atlas → physical HOME → reopen Atlas | HOME resets Atlas focus/place/trail plus both return contexts; reopening starts at the ordinary Territory entry. |
-| Constellations / Trajectories → canonical source → BACK | A record opened from a selected Constellations record or authored trajectory evidence returns to that exact lens and its selected record/trail state. |
-| Contextual Atlas from an existing experience record | The exact source record is retained; BACK TO SOURCE RECORD and BACK TO ATLAS work repeatedly without overwriting the source identity. |
-| Repeated Atlas lens changes and canonical record round-trips | Territory, Constellations, Chronicle and Trajectories can be revisited without a stale return context or lens state mismatch. |
+| Sequence                                                     | Behavioral assertions                                                                                                                                              |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Chronicle → record A → BACK → record B → BACK                | Each record opens through the canonical record lifecycle; each BACK consumes only the latest caller snapshot; the Chronicle lens remains selected.                 |
+| Chronicle → record → Escape / X / backdrop                   | Each close route closes the artifact window and clears Atlas and experience return contexts.                                                                       |
+| Territory → place record → BACK                              | Restores the prior place detail, map mode/pan/zoom snapshot, machine-window scroll and artifact-content scroll; clearing the place restores the full map viewport. |
+| Atlas → physical HOME → reopen Atlas                         | HOME resets Atlas focus/place/trail plus both return contexts; reopening starts at the ordinary Territory entry.                                                   |
+| Constellations / Trajectories → canonical source → BACK      | A record opened from a selected Constellations record or authored trajectory evidence returns to that exact lens and its selected record/trail state.              |
+| Contextual Atlas from an existing experience record          | The exact source record is retained; BACK TO SOURCE RECORD and BACK TO ATLAS work repeatedly without overwriting the source identity.                              |
+| Repeated Atlas lens changes and canonical record round-trips | Territory, Constellations, Chronicle and Trajectories can be revisited without a stale return context or lens state mismatch.                                      |
 
 The harness writes `artifacts/browser-qa/navigation-qa.json` for the CI artifact upload. State tests in `tests/machine-navigation-ownership.test.mjs` verify defensive snapshots, independent `L/R/H` lifetimes, one-shot consumption, guards and HOME reset. Behavior tests in `tests/machine-navigation-controller.test.mjs` cover event routing, state normalization, caller capture/consumption, source-record recovery and renderer/map/scroll callbacks. The focused CI step runs both suites plus Atlas navigation tests.
 
@@ -287,7 +285,6 @@ The harness writes `artifacts/browser-qa/navigation-qa.json` for the CI artifact
 ### Acceptance gate
 
 M17.1 is behaviorally accepted: all seven scenario groups passed at both desktop (1440×1000) and mobile (390×844) viewports, for 14/14 executions and zero failures on workflow run #3051. The dedicated coordinator/controller/Atlas gate passed 32/32; syntax and offline-shell regeneration/check also passed on that code line. The wider Cabinet Forecourt/Game production gate still fails on unrelated pre-existing integration assertions, and the later aggregate tests in that job are skipped; this does not invalidate the focused navigation evidence. M17.1 acceptance does not imply the entire repository regression suite is green.
-
 
 ## M44 — purchase/dispense ownership extraction
 

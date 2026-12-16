@@ -541,14 +541,12 @@
               ? m
                   .filter((a) => !1 !== a.mapLine)
                   .flatMap((a) =>
-                    a.stops
-                      .slice(1)
-                      .map((e, t) => ({
-                        from: a.stops[t],
-                        to: e,
-                        kind: "chronology",
-                        label: a.kind,
-                      })),
+                    a.stops.slice(1).map((e, t) => ({
+                      from: a.stops[t],
+                      to: e,
+                      kind: "chronology",
+                      label: a.kind,
+                    })),
                   )
               : []
         )

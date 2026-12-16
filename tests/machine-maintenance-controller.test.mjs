@@ -96,9 +96,10 @@ test("only the exact HOME, HOME, HOME, COIN, COIN sequence arms maintenance", as
   h.advance(200);
   assert.equal(controller.recordPhysicalInput("COIN"), true);
   assert.equal(controller.isAuthorized(), true);
-  assert.deepEqual(h.calls.filter((call) => call[0] === "sequence-armed"), [
-    ["sequence-armed"],
-  ]);
+  assert.deepEqual(
+    h.calls.filter((call) => call[0] === "sequence-armed"),
+    [["sequence-armed"]],
+  );
 });
 
 test("an input sequence older than the rolling seven-second window cannot unlock service", async () => {
@@ -113,7 +114,10 @@ test("an input sequence older than the rolling seven-second window cannot unlock
   controller.recordPhysicalInput("COIN");
   assert.equal(controller.recordPhysicalInput("COIN"), false);
   assert.equal(controller.isAuthorized(), false);
-  assert.equal(h.calls.some((call) => call[0] === "sequence-armed"), false);
+  assert.equal(
+    h.calls.some((call) => call[0] === "sequence-armed"),
+    false,
+  );
 });
 
 test("wrong ordering and unrelated inputs cannot arm maintenance", async () => {
@@ -126,7 +130,10 @@ test("wrong ordering and unrelated inputs cannot arm maintenance", async () => {
   }
   assert.equal(controller.isAuthorized(), false);
   assert.equal(controller.recordPhysicalInput("PICKUP"), false);
-  assert.equal(h.calls.some((call) => call[0] === "sequence-armed"), false);
+  assert.equal(
+    h.calls.some((call) => call[0] === "sequence-armed"),
+    false,
+  );
 });
 
 test("authorization expires after eight seconds", async () => {
@@ -150,7 +157,10 @@ test("a completed 2.6-second hold enters service exactly once and suppresses its
   await arm(controller);
   assert.equal(controller.startHold(), true);
   h.advance(2599);
-  assert.equal(h.calls.some((call) => call[0] === "enter-service"), false);
+  assert.equal(
+    h.calls.some((call) => call[0] === "enter-service"),
+    false,
+  );
   h.advance(1);
   assert.equal(h.calls.filter((call) => call[0] === "enter-service").length, 1);
   assert.equal(controller.isActive(), true);
@@ -173,7 +183,10 @@ test("pointer release or cancellation before the hold duration cancels service e
   h.advance(1000);
   assert.equal(controller.cancelHold(), true);
   h.advance(3000);
-  assert.equal(h.calls.some((call) => call[0] === "enter-service"), false);
+  assert.equal(
+    h.calls.some((call) => call[0] === "enter-service"),
+    false,
+  );
   assert.equal(controller.isActive(), false);
   assert.equal(controller.handleMemoryClick(), false);
   assert.equal(controller.cancelHold(), false);
@@ -239,7 +252,10 @@ test("a rejected service entry does not leave a stale click-suppression flag", a
 
 test("machine service-state truth remains owned by the interaction model", async () => {
   const [controllerSource, modelSource] = await Promise.all([
-    readFile(new URL("../js/machine/maintenance-controller.js", import.meta.url), "utf8"),
+    readFile(
+      new URL("../js/machine/maintenance-controller.js", import.meta.url),
+      "utf8",
+    ),
     readFile(new URL("../js/interaction-model.js", import.meta.url), "utf8"),
   ]);
   const window = {};
@@ -255,12 +271,18 @@ test("machine service-state truth remains owned by the interaction model", async
     clearTimer: () => {},
     isServiceActive: () => state.view === "service",
     enterService() {
-      const result = window.JIHANKI_INTERACTION.transition(state, "ENTER_SERVICE");
+      const result = window.JIHANKI_INTERACTION.transition(
+        state,
+        "ENTER_SERVICE",
+      );
       state = result.state;
       return result.accepted;
     },
     exitService() {
-      const result = window.JIHANKI_INTERACTION.transition(state, "EXIT_SERVICE");
+      const result = window.JIHANKI_INTERACTION.transition(
+        state,
+        "EXIT_SERVICE",
+      );
       state = result.state;
       return result.accepted;
     },
@@ -275,7 +297,11 @@ test("machine service-state truth remains owned by the interaction model", async
   assert.equal(state.view, "service");
   assert.equal(controller.isActive(), true);
   assert.equal(controller.handleMemoryClick(), true);
-  assert.equal(state.view, "service", "the entry click is suppressed, not treated as an exit");
+  assert.equal(
+    state.view,
+    "service",
+    "the entry click is suppressed, not treated as an exit",
+  );
   assert.equal(controller.isActive(), true);
   assert.equal(controller.handleMemoryClick(), true);
   assert.equal(state.view, "idle");
@@ -296,10 +322,7 @@ test("machine host delegates maintenance timing and service view to the maintena
     controllerScript >= 0 && machineScript > controllerScript,
     "maintenance controller must load before machine host",
   );
-  assert.match(
-    machine,
-    /JIHANKI_MACHINE_MAINTENANCE_CONTROLLER\.create\(/,
-  );
+  assert.match(machine, /JIHANKI_MACHINE_MAINTENANCE_CONTROLLER\.create\(/);
   assert.match(machine, /isServiceActive: \(\) => "service" === m\.view/);
   assert.match(machine, /maintenanceController\.recordPhysicalInput\("HOME"\)/);
   assert.match(machine, /maintenanceController\.recordPhysicalInput\("COIN"\)/);

@@ -46,13 +46,24 @@
                 "</a>",
             );
       })),
-      (l = l.replace(window.JIHANKI_REGEX.markdown.inlineCode, (e, n) => o("<code>" + t(n) + "</code>"))),
+      (l = l.replace(window.JIHANKI_REGEX.markdown.inlineCode, (e, n) =>
+        o("<code>" + t(n) + "</code>"),
+      )),
       (l = l
-        .replace(window.JIHANKI_REGEX.markdown.strongAsterisk, "<strong>$1</strong>")
-        .replace(window.JIHANKI_REGEX.markdown.strongUnderscore, "<strong>$1</strong>")),
+        .replace(
+          window.JIHANKI_REGEX.markdown.strongAsterisk,
+          "<strong>$1</strong>",
+        )
+        .replace(
+          window.JIHANKI_REGEX.markdown.strongUnderscore,
+          "<strong>$1</strong>",
+        )),
       (l = l
         .replace(window.JIHANKI_REGEX.markdown.emphasisAsterisk, "<em>$1</em>")
-        .replace(window.JIHANKI_REGEX.markdown.emphasisUnderscore, "<em>$1</em>")),
+        .replace(
+          window.JIHANKI_REGEX.markdown.emphasisUnderscore,
+          "<em>$1</em>",
+        )),
       l.replace(/@@JH(\d+)@@/g, (t, e) => s[Number(e)])
     );
   }

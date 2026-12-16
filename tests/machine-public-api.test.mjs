@@ -70,7 +70,8 @@ test("construction rejects every missing method instead of publishing a partial 
     delete operations[missing];
     assert.throws(
       () => api.create(operations),
-      (error) => error?.name === "TypeError" &&
+      (error) =>
+        error?.name === "TypeError" &&
         error.message.includes("requires " + missing + "()"),
     );
   }
@@ -84,7 +85,9 @@ test("non-function methods are rejected and unknown implementation keys do not l
 
   assert.throws(
     () => api.create(operations),
-    (error) => error?.name === "TypeError" && /requires openItem\(\)/.test(error.message),
+    (error) =>
+      error?.name === "TypeError" &&
+      /requires openItem\(\)/.test(error.message),
   );
 
   operations.openItem = () => "open";

@@ -130,16 +130,21 @@ test("ignores malformed URLs and treats empty inputs as valid", () => {
   assert.deepEqual(compareViewportImageRequests({}, {}).sharedUrls, []);
 });
 
-
 test("summarises operation durations with nearest-rank p50 and p95", () => {
-  assert.deepEqual(
-    summarizeDurationSamples([10, 40, 20, 30, 50]),
-    { sampleCount: 5, minMs: 10, p50Ms: 30, p95Ms: 50, maxMs: 50 },
-  );
-  assert.deepEqual(
-    summarizeDurationSamples([NaN, -1, "not-a-number"]),
-    { sampleCount: 0, minMs: null, p50Ms: null, p95Ms: null, maxMs: null },
-  );
+  assert.deepEqual(summarizeDurationSamples([10, 40, 20, 30, 50]), {
+    sampleCount: 5,
+    minMs: 10,
+    p50Ms: 30,
+    p95Ms: 50,
+    maxMs: 50,
+  });
+  assert.deepEqual(summarizeDurationSamples([NaN, -1, "not-a-number"]), {
+    sampleCount: 0,
+    minMs: null,
+    p50Ms: null,
+    p95Ms: null,
+    maxMs: null,
+  });
 });
 
 test("keeps module operation distributions isolated by owner and operation", () => {
@@ -148,7 +153,9 @@ test("keeps module operation distributions isolated by owner and operation", () 
       owner: "machine",
       operation: "archive-open",
       wallDurationMs: 20,
-      callbackDelta: { machine: { "event-listener": { count: 2, totalMs: 3 } } },
+      callbackDelta: {
+        machine: { "event-listener": { count: 2, totalMs: 3 } },
+      },
       longTaskDelta: { count: 1, durationMs: 54 },
       frameSample: { intervalsMs: [16, 17], lateFrameCount: 0 },
     },
@@ -156,7 +163,9 @@ test("keeps module operation distributions isolated by owner and operation", () 
       owner: "machine",
       operation: "archive-open",
       wallDurationMs: 40,
-      callbackDelta: { machine: { "event-listener": { count: 1, totalMs: 2 } } },
+      callbackDelta: {
+        machine: { "event-listener": { count: 1, totalMs: 2 } },
+      },
       longTaskDelta: { count: 0, durationMs: 0 },
       frameSample: { intervalsMs: [16], lateFrameCount: 0 },
     },
@@ -180,7 +189,13 @@ test("keeps module operation distributions isolated by owner and operation", () 
         timer: { count: 0, totalMs: 0 },
       },
     },
-    frameInterval: { sampleCount: 3, minMs: 16, p50Ms: 16, p95Ms: 17, maxMs: 17 },
+    frameInterval: {
+      sampleCount: 3,
+      minMs: 16,
+      p50Ms: 16,
+      p95Ms: 17,
+      maxMs: 17,
+    },
     lateFrameCount: 0,
   });
   assert.equal(result[1].owner, "soundscape");

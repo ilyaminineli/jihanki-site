@@ -24,7 +24,9 @@
     ];
     for (const name of required) {
       if (typeof options[name] !== "function") {
-        throw new TypeError("Machine maintenance controller requires " + name + "().");
+        throw new TypeError(
+          "Machine maintenance controller requires " + name + "().",
+        );
       }
     }
 

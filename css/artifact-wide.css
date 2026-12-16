@@ -242,10 +242,9 @@
   height: 18px;
 }
 #artifact #artifact-content .media-record-controls--video {
-  grid-template-columns: 44px minmax(68px, auto) minmax(42px, 1fr) minmax(
-      100px,
-      auto
-    ) 44px;
+  grid-template-columns:
+    44px minmax(68px, auto) minmax(42px, 1fr) minmax(100px, auto)
+    44px;
   gap: 9px;
 }
 #artifact #artifact-content .media-record-controls--audio {
@@ -461,10 +460,9 @@
     font-size: var(--jhk-type-body);
   }
   #artifact #artifact-content .media-record-controls--video {
-    grid-template-columns: 44px minmax(64px, auto) minmax(28px, 1fr) minmax(
-        88px,
-        auto
-      ) 44px;
+    grid-template-columns:
+      44px minmax(64px, auto) minmax(28px, 1fr) minmax(88px, auto)
+      44px;
     gap: 6px;
   }
   #artifact #artifact-content .media-record-controls--audio {

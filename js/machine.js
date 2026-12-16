@@ -48,108 +48,112 @@
     getMachineScrollTop: () => n?.scrollTop || 0,
     getContentScrollTop: () => a.scrollTop || 0,
   });
-  const navigationController = window.JIHANKI_MACHINE_NAVIGATION_CONTROLLER.create({
-    navigation,
-    captureAtlasReturn: Q,
-    resolveRecord: d,
-    openRecord: de,
-    renderAtlas: z,
-    notify: J,
-    getMachineView: () => h,
-    getArchiveRecords: () => window.JIHANKI_ARCHIVE || [],
-    returnMap: ae,
-    windowScroller: n,
-    contentScroller: a,
-    restoreMapSnapshot: (snapshot) => window.JIHANKI_MAP?.restore?.(a, snapshot),
-    signalAtlasReturn: (state) =>
-      window.JIHANKI_BOOT_STATUS?.signal("atlas", {
-        view: state.view,
-        returned: !0,
-      }),
-  });
-  const transactionController = window.JIHANKI_MACHINE_TRANSACTION_CONTROLLER.create({
-    getLiveRecords: l,
-    getInventory: () => window.JIHANKI_INVENTORY,
-    transition: M,
-    getCredits: () => p,
-    isArtifactOpen: () => window.JIHANKI_ARTIFACT_WINDOW.isOpen(),
-    refreshCredits: k,
-    setLastDispensedId: (id) => {
-      w = id;
-    },
-    createReceipt: (item) => window.JIHANKI_RECEIPTS.create(item),
-    addToCollection: (item, receipt) =>
-      window.JIHANKI_COLLECTION.add(item, receipt),
-    playDispenseSequence: () =>
-      window.JIHANKI_AUDIO?.eventSequence?.([
-        "ticket",
-        "takeOff",
-        "pickupClose",
-      ]),
-    recordEvent: (name, detail) => window.JIHANKI_EVENTS.record(name, detail),
-    openItem: de,
-    feedbackBlocked: ({ reason, item, stockStatus, artifactOpen }) => {
-      if ("no-credit" === reason) {
-        return artifactOpen
-          ? (j("NO CREDIT — INSERT A COIN BEFORE DISPENSING"), V())
-          : F("NO CREDIT", "INSERT A COIN FIRST", "ONE COIN / ONE ITEM");
-      }
-      if ("transaction-busy" === reason) {
+  const navigationController =
+    window.JIHANKI_MACHINE_NAVIGATION_CONTROLLER.create({
+      navigation,
+      captureAtlasReturn: Q,
+      resolveRecord: d,
+      openRecord: de,
+      renderAtlas: z,
+      notify: J,
+      getMachineView: () => h,
+      getArchiveRecords: () => window.JIHANKI_ARCHIVE || [],
+      returnMap: ae,
+      windowScroller: n,
+      contentScroller: a,
+      restoreMapSnapshot: (snapshot) =>
+        window.JIHANKI_MAP?.restore?.(a, snapshot),
+      signalAtlasReturn: (state) =>
+        window.JIHANKI_BOOT_STATUS?.signal("atlas", {
+          view: state.view,
+          returned: !0,
+        }),
+    });
+  const transactionController =
+    window.JIHANKI_MACHINE_TRANSACTION_CONTROLLER.create({
+      getLiveRecords: l,
+      getInventory: () => window.JIHANKI_INVENTORY,
+      transition: M,
+      getCredits: () => p,
+      isArtifactOpen: () => window.JIHANKI_ARTIFACT_WINDOW.isOpen(),
+      refreshCredits: k,
+      setLastDispensedId: (id) => {
+        w = id;
+      },
+      createReceipt: (item) => window.JIHANKI_RECEIPTS.create(item),
+      addToCollection: (item, receipt) =>
+        window.JIHANKI_COLLECTION.add(item, receipt),
+      playDispenseSequence: () =>
+        window.JIHANKI_AUDIO?.eventSequence?.([
+          "ticket",
+          "takeOff",
+          "pickupClose",
+        ]),
+      recordEvent: (name, detail) => window.JIHANKI_EVENTS.record(name, detail),
+      openItem: de,
+      feedbackBlocked: ({ reason, item, stockStatus, artifactOpen }) => {
+        if ("no-credit" === reason) {
+          return artifactOpen
+            ? (j("NO CREDIT — INSERT A COIN BEFORE DISPENSING"), V())
+            : F("NO CREDIT", "INSERT A COIN FIRST", "ONE COIN / ONE ITEM");
+        }
+        if ("transaction-busy" === reason) {
+          return B(
+            "TRANSACTION IN PROGRESS",
+            "PLEASE WAIT FOR THE CURRENT TRANSACTION",
+            "NO CREDIT WAS TAKEN",
+          );
+        }
+        if ("not-in-live-catalogue" === reason) {
+          return B(
+            "ARCHIVED RECORD",
+            "NOT AVAILABLE FOR DISPENSING",
+            "TRANSACTION CANCELLED",
+          );
+        }
         return B(
-          "TRANSACTION IN PROGRESS",
-          "PLEASE WAIT FOR THE CURRENT TRANSACTION",
-          "NO CREDIT WAS TAKEN",
+          window.JIHANKI_INVENTORY.label(item),
+          window.JIHANKI_INVENTORY.message(item),
+          "ITEM NOT DISPENSED",
         );
-      }
-      if ("not-in-live-catalogue" === reason) {
-        return B(
-          "ARCHIVED RECORD",
-          "NOT AVAILABLE FOR DISPENSING",
-          "TRANSACTION CANCELLED",
-        );
-      }
-      return B(
-        window.JIHANKI_INVENTORY.label(item),
-        window.JIHANKI_INVENTORY.message(item),
-        "ITEM NOT DISPENSED",
-      );
-    },
-    feedbackFailure: () =>
-      B(
-        "TRANSACTION COULD NOT COMPLETE",
-        "YOUR CREDIT HAS BEEN RETURNED",
-        "PLEASE TRY AGAIN",
-      ),
-  });
-  const maintenanceController = window.JIHANKI_MACHINE_MAINTENANCE_CONTROLLER.create({
-    now: () => Date.now(),
-    setTimer: (callback, delay) => setTimeout(callback, delay),
-    clearTimer: (timer) => clearTimeout(timer),
-    isServiceActive: () => "service" === m.view,
-    onSequenceArmed: () => {
-      F("SERVICE SEQUENCE READY", "HOLD / PICK UP", "INTERNAL SERVICE");
-      window.JIHANKI_EVENTS.record("service-sequence-armed", {});
-    },
-    enterService: () => {
-      se();
-      const transition = M("ENTER_SERVICE");
-      if (!transition.accepted) return false;
-      window.JIHANKI_EVENTS.record("maintenance-opened", {});
-      window.JIHANKI_AUDIO.setState("service");
-      window.JIHANKI_AUDIO.sfx("home");
-      window.JIHANKI_MAINTENANCE.render("overview");
-      J("Internal service terminal.");
-      return true;
-    },
-    exitService: () => {
-      const transition = M("EXIT_SERVICE");
-      if (!transition.accepted) return false;
-      E = null;
-      q();
-      window.JIHANKI_EVENTS.record("maintenance-closed", {});
-      return true;
-    },
-  });
+      },
+      feedbackFailure: () =>
+        B(
+          "TRANSACTION COULD NOT COMPLETE",
+          "YOUR CREDIT HAS BEEN RETURNED",
+          "PLEASE TRY AGAIN",
+        ),
+    });
+  const maintenanceController =
+    window.JIHANKI_MACHINE_MAINTENANCE_CONTROLLER.create({
+      now: () => Date.now(),
+      setTimer: (callback, delay) => setTimeout(callback, delay),
+      clearTimer: (timer) => clearTimeout(timer),
+      isServiceActive: () => "service" === m.view,
+      onSequenceArmed: () => {
+        F("SERVICE SEQUENCE READY", "HOLD / PICK UP", "INTERNAL SERVICE");
+        window.JIHANKI_EVENTS.record("service-sequence-armed", {});
+      },
+      enterService: () => {
+        se();
+        const transition = M("ENTER_SERVICE");
+        if (!transition.accepted) return false;
+        window.JIHANKI_EVENTS.record("maintenance-opened", {});
+        window.JIHANKI_AUDIO.setState("service");
+        window.JIHANKI_AUDIO.sfx("home");
+        window.JIHANKI_MAINTENANCE.render("overview");
+        J("Internal service terminal.");
+        return true;
+      },
+      exitService: () => {
+        const transition = M("EXIT_SERVICE");
+        if (!transition.accepted) return false;
+        E = null;
+        q();
+        window.JIHANKI_EVENTS.record("maintenance-closed", {});
+        return true;
+      },
+    });
   function D(e) {
     document.body.classList.toggle("sound-lab-open", Boolean(e));
   }
@@ -504,8 +508,7 @@
         (view) => view.id,
       ),
       view = availableViews.includes(e) ? e : "territory",
-      replacingAtlas =
-        "atlas" === h && window.JIHANKI_ARTIFACT_WINDOW.isOpen(),
+      replacingAtlas = "atlas" === h && window.JIHANKI_ARTIFACT_WINDOW.isOpen(),
       currentState = navigation.getAtlasState(),
       capturedMapSnapshot =
         replacingAtlas && currentState.view === "territory"
@@ -553,7 +556,8 @@
       n = d(o);
     if (!n || String(b?.item?.id || "") !== o)
       return { available: !1, reason: "source-record-not-open" };
-    if (maintenanceController.isActive()) return { available: !1, reason: "machine-in-service" };
+    if (maintenanceController.isActive())
+      return { available: !1, reason: "machine-in-service" };
     if (m.purchasePending || "pending" === m.transaction.status)
       return { available: !1, reason: "transaction-busy" };
     if (!(window.JIHANKI_ATLAS?.views?.().map((e) => e.id) || []).includes(e))
@@ -704,7 +708,9 @@
       window.JIHANKI_SOUNDSCAPE.dispose(a);
     }
     a.querySelectorAll("audio,video").forEach((e) => {
-      try { e.pause(); } catch (e) {}
+      try {
+        e.pause();
+      } catch (e) {}
     });
     window.JIHANKI_AUDIO.clearMedia(a);
     window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", !1);
@@ -809,7 +815,9 @@
             );
           })(e),
         ))
-      : window.JIHANKI_ARTIFACT_WINDOW.captureReturnFocus(document.activeElement),
+      : window.JIHANKI_ARTIFACT_WINDOW.captureReturnFocus(
+          document.activeElement,
+        ),
       (b = { item: e, receipt: i || null }));
     const r = ++O;
     (window.JIHANKI_AUDIO.start(),
@@ -832,7 +840,11 @@
       te() +
       (atlasReturn
         ? '<div class="atlas-record-return"><button type="button" data-return-atlas>← BACK TO ATLAS / ' +
-          s(String(atlasReturn.previousAtlasState.view || "territory").toUpperCase()) +
+          s(
+            String(
+              atlasReturn.previousAtlasState.view || "territory",
+            ).toUpperCase(),
+          ) +
           "</button></div>"
         : "") +
       (i ? window.JIHANKI_RECEIPTS.markup(i) : "") +
@@ -1643,15 +1655,19 @@
   (ge.addEventListener("pointerdown", () => {
     maintenanceController.startHold();
   }),
-    window.addEventListener("pointerup", () => maintenanceController.cancelHold()),
-    window.addEventListener("pointercancel", () => maintenanceController.cancelHold()),
+    window.addEventListener("pointerup", () =>
+      maintenanceController.cancelHold(),
+    ),
+    window.addEventListener("pointercancel", () =>
+      maintenanceController.cancelHold(),
+    ),
     ge.addEventListener("click", () => {
       maintenanceController.handleMemoryClick() ||
         (window.JIHANKI_AUDIO.start(),
-            window.JIHANKI_AUDIO.sfx("button"),
-            me(),
-            window.JIHANKI_ARTIFACT_WINDOW.isOpen() ||
-              window.JIHANKI_ANOMALIES.maybe("pickup"));
+        window.JIHANKI_AUDIO.sfx("button"),
+        me(),
+        window.JIHANKI_ARTIFACT_WINDOW.isOpen() ||
+          window.JIHANKI_ANOMALIES.maybe("pickup"));
     }),
     o?.addEventListener("click", x),
     document.getElementById("artifact-close").addEventListener("click", se),
@@ -1834,7 +1850,10 @@
       const K = e.target.closest("[data-map-place]");
       if (K)
         return void ("atlas" === h
-          ? z("territory", { ...navigation.getAtlasState(), place: K.dataset.mapPlace })
+          ? z("territory", {
+              ...navigation.getAtlasState(),
+              place: K.dataset.mapPlace,
+            })
           : ((_ = K.dataset.mapPlace), Z(), pe(_)));
       var _;
       const D = e.target.closest("[data-map-mode]");
@@ -2056,14 +2075,16 @@
       const r = t.target.closest("[data-maint-section]");
       if (r && maintenanceController.isActive())
         return void window.JIHANKI_MAINTENANCE.render(r.dataset.maintSection);
-      if (t.target.closest("[data-maint-exit]")) return void maintenanceController.exit();
+      if (t.target.closest("[data-maint-exit]"))
+        return void maintenanceController.exit();
       const s = t.target.closest("[data-service-item]");
       if (s && maintenanceController.isActive()) {
         const e = d(s.dataset.serviceItem);
         return void (e && de(e));
       }
       const c = t.target.closest("[data-maint-place]");
-      if (c && maintenanceController.isActive()) return void pe(c.dataset.maintPlace);
+      if (c && maintenanceController.isActive())
+        return void pe(c.dataset.maintPlace);
       const l = t.target.closest(".archive-item[data-archive-id]");
       if (!l) return;
       const u = d(l.dataset.archiveId);
@@ -2100,7 +2121,9 @@
           muted,
           source: "keyboard",
         }),
-          maintenanceController.isActive() ? window.JIHANKI_MAINTENANCE.render("ambient") : E || q());
+          maintenanceController.isActive()
+            ? window.JIHANKI_MAINTENANCE.render("ambient")
+            : E || q());
       }
     }),
     (window.JIHANKI_MACHINE = window.JIHANKI_MACHINE_API.create({
@@ -2111,7 +2134,8 @@
       showLocation: pe,
       showCollection: we,
       enterGameMode: function () {
-        if (maintenanceController.isActive()) return { accepted: !1, reason: "machine-in-service" };
+        if (maintenanceController.isActive())
+          return { accepted: !1, reason: "machine-in-service" };
         if (m.purchasePending || "pending" === m.transaction.status)
           return { accepted: !1, reason: "transaction-busy" };
         window.JIHANKI_ARTIFACT_WINDOW.isOpen() && se();
@@ -2141,7 +2165,8 @@
           return { accepted: !1, reason: "invalid-dialog-id" };
         if (!n || "string" != typeof i || !i.trim())
           return { accepted: !1, reason: "invalid-dialog-content" };
-        if (maintenanceController.isActive()) return { accepted: !1, reason: "machine-in-service" };
+        if (maintenanceController.isActive())
+          return { accepted: !1, reason: "machine-in-service" };
         if (m.purchasePending || "pending" === m.transaction.status)
           return { accepted: !1, reason: "transaction-busy" };
         if ("game" !== h) return { accepted: !1, reason: "not-in-game-mode" };
@@ -2155,7 +2180,9 @@
           c = window.JIHANKI_AUDIO.getState?.().state || P();
         return (
           G(n, i, "browsing", "game"),
-          window.JIHANKI_ARTIFACT_WINDOW.isOpen() && "game" === h && "panel" === m.overlay
+          window.JIHANKI_ARTIFACT_WINDOW.isOpen() &&
+          "game" === h &&
+          "panel" === m.overlay
             ? ((K = o),
               (_ = c),
               window.JIHANKI_ARTIFACT_WINDOW.setReturnFocus(s),

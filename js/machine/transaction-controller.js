@@ -20,7 +20,9 @@
     ];
     for (const name of required) {
       if (typeof options[name] !== "function") {
-        throw new TypeError("Machine transaction controller requires " + name + "().");
+        throw new TypeError(
+          "Machine transaction controller requires " + name + "().",
+        );
       }
     }
 

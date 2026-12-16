@@ -19,23 +19,23 @@ This first pass establishes a usable baseline and the next trace targets. It doe
 
 All timings are milliseconds. Each cell is **p50 / p95**.
 
-| Owner | Operation | Desktop | Mobile | Samples (D / M) |
-|---|---|---:|---:|---:|
-| Machine | Archive record open | 36.6 / 47.2 | 53.8 / 63.1 | 5 / 5 |
-| Machine | Atlas open | 71.8 / 71.8 | 70.9 / 70.9 | 1 / 1 |
-| Machine | Atlas view switch | 109.9 / 120.8 | 119.7 / 131.4 | 9 / 9 |
-| Cabinet host | Forecourt entry | 49.5 / 49.5 | 68.4 / 68.4 | 1 / 1 |
-| Cabinet host | Panel open | 34.8 / 46.6 | 51.1 / 59.4 | 5 / 5 |
-| Cabinet host | Panel close / return to trace | 62.5 / 63.2 | 78.9 / 80.2 | 5 / 5 |
-| Cabinet host | Scene → Return Channel | 31.6 / 33.7 | 48.3 / 51.6 | 5 / 5 |
-| Cabinet host | Scene → Forecourt | 45.6 / 46.5 | 46.8 / 47.7 | 5 / 5 |
-| Soundscape | Initial Field render | 49.3 / 49.3 | 75.3 / 75.3 | 1 / 1 |
-| Soundscape | Location filter | 34.5 / 34.5 | 65.1 / 65.1 | 1 / 1 |
-| Soundscape | Location filter reset | 34.5 / 34.5 | 62.7 / 62.7 | 1 / 1 |
-| Soundscape | Layer add | 76.9 / 76.9 | 100.6 / 100.6 | 1 / 1 |
-| Soundscape | Layer playback start | 39.3 / 39.3 | 41.3 / 41.3 | 1 / 1 |
-| Soundscape | Layer playback sustain | 5001.2 / 5001.2 | 5001.6 / 5001.6 | 1 / 1 |
-| Soundscape | View switch | 30.6 / 34.0 | 47.2 / 51.3 | 5 / 5 |
+| Owner        | Operation                     |         Desktop |          Mobile | Samples (D / M) |
+| ------------ | ----------------------------- | --------------: | --------------: | --------------: |
+| Machine      | Archive record open           |     36.6 / 47.2 |     53.8 / 63.1 |           5 / 5 |
+| Machine      | Atlas open                    |     71.8 / 71.8 |     70.9 / 70.9 |           1 / 1 |
+| Machine      | Atlas view switch             |   109.9 / 120.8 |   119.7 / 131.4 |           9 / 9 |
+| Cabinet host | Forecourt entry               |     49.5 / 49.5 |     68.4 / 68.4 |           1 / 1 |
+| Cabinet host | Panel open                    |     34.8 / 46.6 |     51.1 / 59.4 |           5 / 5 |
+| Cabinet host | Panel close / return to trace |     62.5 / 63.2 |     78.9 / 80.2 |           5 / 5 |
+| Cabinet host | Scene → Return Channel        |     31.6 / 33.7 |     48.3 / 51.6 |           5 / 5 |
+| Cabinet host | Scene → Forecourt             |     45.6 / 46.5 |     46.8 / 47.7 |           5 / 5 |
+| Soundscape   | Initial Field render          |     49.3 / 49.3 |     75.3 / 75.3 |           1 / 1 |
+| Soundscape   | Location filter               |     34.5 / 34.5 |     65.1 / 65.1 |           1 / 1 |
+| Soundscape   | Location filter reset         |     34.5 / 34.5 |     62.7 / 62.7 |           1 / 1 |
+| Soundscape   | Layer add                     |     76.9 / 76.9 |   100.6 / 100.6 |           1 / 1 |
+| Soundscape   | Layer playback start          |     39.3 / 39.3 |     41.3 / 41.3 |           1 / 1 |
+| Soundscape   | Layer playback sustain        | 5001.2 / 5001.2 | 5001.6 / 5001.6 |           1 / 1 |
+| Soundscape   | View switch                   |     30.6 / 34.0 |     47.2 / 51.3 |           5 / 5 |
 
 ## First evidence-based interpretation
 
@@ -71,34 +71,33 @@ The first production extraction is now implemented: `js/machine/artifact-window.
 
 The next extraction candidate is machine navigation/return orchestration, but only after mapping its mutable state and return-stack invariants into focused tests. Do not combine this with a renderer extraction. The second-pass timings establish that Atlas/Temporal are already separate owners; the next task should preserve that boundary and avoid treating registration-owner callback time as exclusive machine CPU.
 
-
 ## Second profiling pass — direct renderer timings and repeated Soundscape measurements
 
 A second desktop/mobile Chromium run (#2999; measured commit `8e8683920bfd8642ae0ff0a0991148f4d591e47e`) captured direct synchronous renderer API timings, five-repeat Soundscape operations and dedicated Atlas/Soundscape traces.
 
 **Direct synchronous render timings (p50 / p95, milliseconds; five measured calls per API and view after one warm-up):**
 
-| API | Desktop | Mobile |
-|---|---:|---:|
-| `JIHANKI_ATLAS.render()` / Chronicle | 14.5 / 16.8 | 15.0 / 15.2 |
+| API                                             |     Desktop |      Mobile |
+| ----------------------------------------------- | ----------: | ----------: |
+| `JIHANKI_ATLAS.render()` / Chronicle            | 14.5 / 16.8 | 15.0 / 15.2 |
 | `JIHANKI_ATLAS.currentViewMarkup()` / Chronicle | 14.9 / 15.5 | 15.6 / 18.5 |
-| `JIHANKI_TEMPORAL.render()` | 15.3 / 16.0 | 14.8 / 15.3 |
-| Atlas render / Territory | 1.7 / 2.0 | 1.6 / 1.7 |
-| Atlas render / Constellations | 1.1 / 1.3 | 0.7 / 0.9 |
-| Atlas render / Trajectories | 0.0 / 0.2 | 0.1 / 0.1 |
+| `JIHANKI_TEMPORAL.render()`                     | 15.3 / 16.0 | 14.8 / 15.3 |
+| Atlas render / Territory                        |   1.7 / 2.0 |   1.6 / 1.7 |
+| Atlas render / Constellations                   |   1.1 / 1.3 |   0.7 / 0.9 |
+| Atlas render / Trajectories                     |   0.0 / 0.2 |   0.1 / 0.1 |
 
 Chronicle is the expensive lens, but its synchronous renderer remains around 15 ms p50. The nine-sample full Atlas view-switch interaction reached 132.2 ms p95 desktop / 166.4 ms mobile, with five document-wide Long Tasks totalling 398 ms / 369 ms across the sampled view switches. The direct renderer is therefore only one part of the interaction cost. Preserve the machine navigation → Atlas renderer → Temporal renderer boundary; do not treat the delegated listener's inclusive duration as machine-exclusive CPU.
 
 **Repeated Soundscape measurements (p50 / p95 milliseconds; five samples per viewport):**
 
-| Operation | Desktop | Mobile |
-|---|---:|---:|
-| Initial Field render | 54.4 / 56.8 | 70.6 / 79.1 |
-| Location filter | 45.4 / 51.7 | 61.7 / 63.0 |
-| Location filter reset | 33.0 / 44.5 | 49.5 / 65.4 |
-| Add instrument layer | 102.4 / 119.0 | 151.6 / 203.4 |
-| Playback start | 31.6 / 36.0 | 48.0 / 51.4 |
-| View switch | 37.5 / 62.5 | 45.9 / 55.0 |
+| Operation             |       Desktop |        Mobile |
+| --------------------- | ------------: | ------------: |
+| Initial Field render  |   54.4 / 56.8 |   70.6 / 79.1 |
+| Location filter       |   45.4 / 51.7 |   61.7 / 63.0 |
+| Location filter reset |   33.0 / 44.5 |   49.5 / 65.4 |
+| Add instrument layer  | 102.4 / 119.0 | 151.6 / 203.4 |
+| Playback start        |   31.6 / 36.0 |   48.0 / 51.4 |
+| View switch           |   37.5 / 62.5 |   45.9 / 55.0 |
 
 All five playback attempts started in both viewports; playback remained active at the end of the five-second sustain. The 5,001 ms sustain operation is an intentional wait, not CPU cost.
 
@@ -113,7 +112,6 @@ The first trace pass with `disabled-by-default-v8.cpu_profiler` was not used for
 ## Artifact-window extraction
 
 The first production deconsolidation is implemented in `js/machine/artifact-window.js`. It owns only the `#artifact` open/closed DOM state, accessible naming, focus return target, initial Close-button focus, Tab wrapping and Escape delegation. `js/machine.js` retains machine overlay transitions, contextual-return state, game-dialog identity, media cleanup and all `JIHANKI_AUDIO` suppression/state/start calls. The helper is loaded immediately before `js/machine.js` and is included in the generated service-worker shell. Seven isolated lifecycle tests pass. Desktop/mobile Chromium QA also passed on exact documentation-updated head `c195da56d2f3896ab338d1a42528c39dea7868f1` (run #3003; 108 artifacts).
-
 
 ### Extraction verification — exact integrated branch
 

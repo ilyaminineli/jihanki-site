@@ -113,7 +113,6 @@ jobs:
       - name: Run complete regression suite
         run: node --test tests/*.test.mjs
 
-
       - name: Validate interface hierarchy and shell geometry
         run: node scripts/validate-interface.mjs
 

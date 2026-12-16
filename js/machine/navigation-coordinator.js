@@ -5,7 +5,8 @@
     if (Array.isArray(value)) return value.map(clone);
     if (!value || typeof value !== "object") return value;
     const result = {};
-    for (const [key, entry] of Object.entries(value)) result[key] = clone(entry);
+    for (const [key, entry] of Object.entries(value))
+      result[key] = clone(entry);
     return result;
   }
 

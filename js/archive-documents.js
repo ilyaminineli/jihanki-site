@@ -36,11 +36,20 @@
     return (
       (n = n.replace(s, (e, t) => a("<code>" + t + "</code>"))),
       (n = n
-        .replace(window.JIHANKI_REGEX.markdown.strongAsterisk, "<strong>$1</strong>")
-        .replace(window.JIHANKI_REGEX.markdown.strongUnderscore, "<strong>$1</strong>")),
+        .replace(
+          window.JIHANKI_REGEX.markdown.strongAsterisk,
+          "<strong>$1</strong>",
+        )
+        .replace(
+          window.JIHANKI_REGEX.markdown.strongUnderscore,
+          "<strong>$1</strong>",
+        )),
       (n = n
         .replace(window.JIHANKI_REGEX.markdown.emphasisAsterisk, "<em>$1</em>")
-        .replace(window.JIHANKI_REGEX.markdown.emphasisUnderscore, "<em>$1</em>")),
+        .replace(
+          window.JIHANKI_REGEX.markdown.emphasisUnderscore,
+          "<em>$1</em>",
+        )),
       (n = n.replace(/\n/g, "<br>")),
       n.replace(/@@JHDOC(\d+)@@/g, (e, t) => r[Number(t)])
     );

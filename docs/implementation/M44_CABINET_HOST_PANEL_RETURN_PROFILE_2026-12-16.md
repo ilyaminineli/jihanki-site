@@ -16,12 +16,12 @@ Five repetitions were measured on desktop and five on mobile. The timed operatio
 
 ## Repeated measurements
 
-| Operation | Desktop p50 / p95 / max | Mobile p50 / p95 / max | Samples |
-|---|---:|---:|---:|
-| Panel open | 46.50 / 47.40 / 47.40 ms | 52.20 / 63.70 / 63.70 ms | 5 / 5 |
-| Panel close + return to trace | 62.70 / 64.00 / 64.00 ms | 78.50 / 79.30 / 79.30 ms | 5 / 5 |
-| Scene transition to Forecourt | 46.00 / 46.40 / 46.40 ms | 46.90 / 47.30 / 47.30 ms | 5 / 5 |
-| Scene transition to Return Channel | 32.80 / 46.90 / 46.90 ms | 48.60 / 51.70 / 51.70 ms | 5 / 5 |
+| Operation                          |  Desktop p50 / p95 / max |   Mobile p50 / p95 / max | Samples |
+| ---------------------------------- | -----------------------: | -----------------------: | ------: |
+| Panel open                         | 46.50 / 47.40 / 47.40 ms | 52.20 / 63.70 / 63.70 ms |   5 / 5 |
+| Panel close + return to trace      | 62.70 / 64.00 / 64.00 ms | 78.50 / 79.30 / 79.30 ms |   5 / 5 |
+| Scene transition to Forecourt      | 46.00 / 46.40 / 46.40 ms | 46.90 / 47.30 / 47.30 ms |   5 / 5 |
+| Scene transition to Return Channel | 32.80 / 46.90 / 46.90 ms | 48.60 / 51.70 / 51.70 ms |   5 / 5 |
 
 Raw panel-return samples:
 
@@ -32,13 +32,13 @@ The close/return wall interval is consistently above scene-transition cost and t
 
 ## Callback attribution during close/return
 
-| Attribution | Desktop, five samples | Mobile, five samples |
-|---|---:|---:|
-| Cabinet Host event listeners | 39 calls / 12.2 ms | 62 calls / 12.3 ms |
-| Cabinet Host MutationObserver callbacks | 10 calls / 1.7 ms | 10 calls / 2.0 ms |
-| Machine event listeners | 35 calls / 4.2 ms | 35 calls / 4.4 ms |
-| Soundscape event listeners | 0 calls / 0 ms | 0 calls / 0 ms |
-| Long Tasks | 0 | 0 |
+| Attribution                             | Desktop, five samples | Mobile, five samples |
+| --------------------------------------- | --------------------: | -------------------: |
+| Cabinet Host event listeners            |    39 calls / 12.2 ms |   62 calls / 12.3 ms |
+| Cabinet Host MutationObserver callbacks |     10 calls / 1.7 ms |    10 calls / 2.0 ms |
+| Machine event listeners                 |     35 calls / 4.2 ms |    35 calls / 4.4 ms |
+| Soundscape event listeners              |        0 calls / 0 ms |       0 calls / 0 ms |
+| Long Tasks                              |                     0 |                    0 |
 
 Per return, the observed Cabinet Host MutationObserver work is approximately two callbacks and 0.3–0.4 ms total. Cabinet Host event-listener work is approximately 2.3–2.6 ms per sample. These measured callback totals are far below the 62–79 ms wall interval. No long tasks were recorded.
 
@@ -60,29 +60,30 @@ Workflow run [#3099](https://github.com/ilyaminineli/jihanki-site/actions/runs/4
 
 Updated five-sample distributions from the same artifact:
 
-| Operation | Desktop p50 / p95 / max | Mobile p50 / p95 / max |
-|---|---:|---:|
-| Panel open | 34.50 / 46.40 / 46.40 ms | 51.90 / 55.80 / 55.80 ms |
-| Panel close + return | 63.00 / 63.60 / 63.60 ms | 78.50 / 80.90 / 80.90 ms |
+| Operation                     |  Desktop p50 / p95 / max |   Mobile p50 / p95 / max |
+| ----------------------------- | -----------------------: | -----------------------: |
+| Panel open                    | 34.50 / 46.40 / 46.40 ms | 51.90 / 55.80 / 55.80 ms |
+| Panel close + return          | 63.00 / 63.60 / 63.60 ms | 78.50 / 80.90 / 80.90 ms |
 | Scene transition to Forecourt | 35.60 / 45.50 / 45.50 ms | 47.30 / 47.80 / 47.80 ms |
 
 The separate trace records two primary click interactions per viewport:
 
-| Trace measure | Desktop | Mobile touch-emulated |
-|---|---:|---:|
-| Click EventTiming duration, first / second click | 20.79 / 22.56 ms | 35.54 / 36.03 ms |
-| Click EventDispatch, first / second click | 5.83 / 3.03 ms | 5.62 / 2.89 ms |
-| Largest main-thread RunTask in trace | 7.77 ms | 6.74 ms |
-| Layout-tree update + Layout + PrePaint + Paint inclusive event sum | 9.58 ms | 9.58 ms |
-| Cabinet Host MutationObserver deliveries / inclusive time | 5 / 1.20 ms | 5 / 1.00 ms |
-| Cabinet Host event-listener callbacks / inclusive time | 13 / 7.60 ms | 17 / 7.40 ms |
-| New Long Tasks during trace | 0 | 0 |
+| Trace measure                                                      |          Desktop | Mobile touch-emulated |
+| ------------------------------------------------------------------ | ---------------: | --------------------: |
+| Click EventTiming duration, first / second click                   | 20.79 / 22.56 ms |      35.54 / 36.03 ms |
+| Click EventDispatch, first / second click                          |   5.83 / 3.03 ms |        5.62 / 2.89 ms |
+| Largest main-thread RunTask in trace                               |          7.77 ms |               6.74 ms |
+| Layout-tree update + Layout + PrePaint + Paint inclusive event sum |          9.58 ms |               9.58 ms |
+| Cabinet Host MutationObserver deliveries / inclusive time          |      5 / 1.20 ms |           5 / 1.00 ms |
+| Cabinet Host event-listener callbacks / inclusive time             |     13 / 7.60 ms |          17 / 7.40 ms |
+| New Long Tasks during trace                                        |                0 |                     0 |
 
 EventTiming includes input queueing and presentation, not only application JavaScript. On the touch-emulated mobile run, each click had approximately 15.4–15.6 ms between the event timestamp and enqueue to the main thread; the desktop gap was below 0.1 ms. Processing began about 0.8–1.1 ms after enqueue in both cases. The trace is Playwright mobile emulation, not a substitute for physical-device latency measurement.
 
 ### Exact return-state snapshot
 
 Before and after the dedicated trace, both viewports reported the same:
+
 - focused element: B1 `#video` (PHOTO-02);
 - focused trace slot: `PHOTO-02 / photo-two`;
 - B1–B8 action/label identities, in the same order;

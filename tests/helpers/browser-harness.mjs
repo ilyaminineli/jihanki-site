@@ -42,7 +42,10 @@ export function createBrowserHarness({
   async function ensureSharedUtilities() {
     if (!sharedUtilitiesPromise) {
       sharedUtilitiesPromise = (async () => {
-        for (const relativePath of ["js/shared/regex.js", "js/shared/text.js"]) {
+        for (const relativePath of [
+          "js/shared/regex.js",
+          "js/shared/text.js",
+        ]) {
           const sharedSource = await readFile(
             new URL("../../" + relativePath, import.meta.url),
             "utf8",

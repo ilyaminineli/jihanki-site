@@ -201,7 +201,9 @@ function fixture() {
 function loadAtlas() {
   const data = fixture();
   const context = vm.createContext({ window: data.window });
-  vm.runInContext(sharedRegexSource, context, { filename: "js/shared/regex.js" });
+  vm.runInContext(sharedRegexSource, context, {
+    filename: "js/shared/regex.js",
+  });
   vm.runInContext(sharedTextSource, context, { filename: "js/shared/text.js" });
   vm.runInContext(source, context, { filename: "js/atlas.js" });
   return { ...data, atlas: data.window.JIHANKI_ATLAS };
@@ -345,7 +347,10 @@ test("machine registers Atlas as a first-class view and opens it from Home", asy
   assert.match(interactions, /"atlas"/);
   assert.match(machine, /function z\(e = "territory"/);
   assert.match(machine, /G\(\s*"ATLAS OF TRACES"/);
-  assert.match(machine, /"map" === e\) return \(x\(\), void z\("territory"\)\)/);
+  assert.match(
+    machine,
+    /"map" === e\) return \(x\(\), void z\("territory"\)\)/,
+  );
 });
 
 test("Atlas delegated navigation supports lenses, records, places, trails and search", async () => {
@@ -363,7 +368,10 @@ test("Atlas delegated navigation supports lenses, records, places, trails and se
     "data-atlas-trail",
     "data-atlas-open-record",
   ]) {
-    assert.ok(controller.includes(selector), "navigation controller owns " + selector);
+    assert.ok(
+      controller.includes(selector),
+      "navigation controller owns " + selector,
+    );
   }
   assert.match(machine, /data-atlas-search-form/);
   assert.match(machine, /window\.JIHANKI_ATLAS\.render/);
@@ -388,7 +396,8 @@ test("Atlas source records have a contextual Back action while X remains a close
   assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.close\(\)/);
   assert.match(machine, /window\.JIHANKI_AUDIO\?\.start\?\.\(\)/);
   assert.doesNotMatch(machine, /R = null|H = null/);
-});test("Atlas scripts and styles are registered before the machine controller", async () => {
+});
+test("Atlas scripts and styles are registered before the machine controller", async () => {
   const html = await readFile(
     new URL("../index.html", import.meta.url),
     "utf8",
@@ -411,8 +420,12 @@ test("Home exposes Atlas as the archive entry and removes the duplicate timeline
   assert.doesNotMatch(machine, /data-home-action="temporal"/);
   assert.match(controller, /data-temporal-open/);
   assert.match(machine, /function z\(e = "territory"/);
-  assert.match(machine, /"map" === e\) return \(x\(\), void z\("territory"\)\)/);
-});test("Atlas controls use the cabinet press cue and closing a trace restarts ambient audio", async () => {
+  assert.match(
+    machine,
+    /"map" === e\) return \(x\(\), void z\("territory"\)\)/,
+  );
+});
+test("Atlas controls use the cabinet press cue and closing a trace restarts ambient audio", async () => {
   const machine = await readFile(
     new URL("../js/machine.js", import.meta.url),
     "utf8",

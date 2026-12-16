@@ -275,5 +275,8 @@ test("Soundscape remains independent and unchanged by the navigation extraction"
   assert.match(machine, /JIHANKI_SOUNDSCAPE\.render\(\)/);
   assert.match(machine, /JIHANKI_SOUNDSCAPE\.dispose\(a\)/);
   assert.match(soundscape, /JIHANKI_SOUNDSCAPE/);
-  assert.doesNotMatch(soundscape, /JIHANKI_MACHINE_NAVIGATION|JIHANKI_ATLAS|JIHANKI_TEMPORAL/);
+  assert.doesNotMatch(
+    soundscape,
+    /JIHANKI_MACHINE_NAVIGATION|JIHANKI_ATLAS|JIHANKI_TEMPORAL/,
+  );
 });

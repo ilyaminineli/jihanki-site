@@ -12,7 +12,9 @@ const [source, sharedRegexSource, sharedTextSource] = await Promise.all([
 function loadTemporal(records) {
   const window = { JIHANKI_ARCHIVE: records };
   const context = vm.createContext({ window });
-  vm.runInContext(sharedRegexSource, context, { filename: "js/shared/regex.js" });
+  vm.runInContext(sharedRegexSource, context, {
+    filename: "js/shared/regex.js",
+  });
   vm.runInContext(sharedTextSource, context, { filename: "js/shared/text.js" });
   vm.runInContext(source, context, { filename: "js/temporal.js" });
   return window.JIHANKI_TEMPORAL;

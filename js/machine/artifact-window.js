@@ -93,9 +93,7 @@
     }
     if (event.key !== "Tab") return false;
 
-    const focusable = [
-      ...root.querySelectorAll(focusableSelector),
-    ].filter(
+    const focusable = [...root.querySelectorAll(focusableSelector)].filter(
       (element) =>
         element.getClientRects().length > 0 &&
         getComputedStyle(element).visibility !== "hidden" &&

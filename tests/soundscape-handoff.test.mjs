@@ -251,7 +251,10 @@ test("Sound Lab owns a flush full-viewport artifact surface on desktop and mobil
       /#artifact:has\(\.sound-installation\)\s+\.artifact-window\s*\{([^}]*)\}/g,
     ),
   ].map((match) => match[1]);
-  const mobileRuleIndex = Math.max(css.lastIndexOf("@media (width<=760px)"), css.lastIndexOf("@media (max-width: 760px)"));
+  const mobileRuleIndex = Math.max(
+    css.lastIndexOf("@media (width<=760px)"),
+    css.lastIndexOf("@media (max-width: 760px)"),
+  );
   assert.ok(
     overlayRules.length,
     "Sound Lab must define a dedicated artifact overlay",

@@ -77,21 +77,28 @@ export function summarizeModuleOperationSamples(samples = []) {
     }
     group.longTaskCount += Number(sample?.longTaskDelta?.count || 0);
     group.longTaskDurationMs += Number(sample?.longTaskDelta?.durationMs || 0);
-    for (const [callbackOwner, metrics] of Object.entries(sample?.callbackDelta || {})) {
+    for (const [callbackOwner, metrics] of Object.entries(
+      sample?.callbackDelta || {},
+    )) {
       const ownerTotals = (group.callbackByOwner[callbackOwner] ||= {
         eventListener: { count: 0, totalMs: 0 },
         mutationObserver: { count: 0, totalMs: 0 },
         timer: { count: 0, totalMs: 0 },
       });
       for (const [kind, metric] of Object.entries(metrics || {})) {
-        const key = kind === "event-listener" ? "eventListener"
-          : kind === "mutation-observer" ? "mutationObserver" : "timer";
+        const key =
+          kind === "event-listener"
+            ? "eventListener"
+            : kind === "mutation-observer"
+              ? "mutationObserver"
+              : "timer";
         ownerTotals[key].count += Number(metric?.count || 0);
         ownerTotals[key].totalMs += Number(metric?.totalMs || 0);
       }
     }
     for (const interval of sample?.frameSample?.intervalsMs || []) {
-      if (Number.isFinite(Number(interval))) group.frameIntervals.push(Number(interval));
+      if (Number.isFinite(Number(interval)))
+        group.frameIntervals.push(Number(interval));
     }
     group.lateFrameCount += Number(sample?.frameSample?.lateFrameCount || 0);
     groups.set(key, group);
@@ -109,7 +116,10 @@ export function summarizeModuleOperationSamples(samples = []) {
           Object.fromEntries(
             Object.entries(metrics).map(([kind, values]) => [
               kind,
-              { count: values.count, totalMs: Math.round(values.totalMs * 100) / 100 },
+              {
+                count: values.count,
+                totalMs: Math.round(values.totalMs * 100) / 100,
+              },
             ]),
           ),
         ]),

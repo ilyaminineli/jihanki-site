@@ -646,7 +646,10 @@ test("Atlas Chronicle owns timeline navigation and preserves direct record openi
   assert.match(atlas, /a\.render\(\)/);
   assert.match(machine, /data-temporal-open/);
   assert.match(machine, /navigation\.captureAtlasReturn\(\)/);
-  assert.doesNotMatch(machine, /rememberTemporalReturn|returnToTemporal|data-return-temporal/);
+  assert.doesNotMatch(
+    machine,
+    /rememberTemporalReturn|returnToTemporal|data-return-temporal/,
+  );
   assert.match(temporal, /data-temporal-open=/);
 });
 test("the machine opens the geographic Places map by default", async () => {

@@ -4,7 +4,9 @@
   function create(options = {}) {
     const navigation = options.navigation;
     if (!navigation) {
-      throw new TypeError("Machine navigation controller requires a state coordinator.");
+      throw new TypeError(
+        "Machine navigation controller requires a state coordinator.",
+      );
     }
 
     function closest(target, selector) {
@@ -30,7 +32,10 @@
     }
 
     function handleClick(target) {
-      const sourceReturnButton = closest(target, "[data-return-experience-record]");
+      const sourceReturnButton = closest(
+        target,
+        "[data-return-experience-record]",
+      );
       if (sourceReturnButton) {
         const sourceReturn = navigation.getExperienceReturn();
         if (!sourceReturn) return true;
@@ -39,7 +44,9 @@
         if (record) {
           if (captureAtlasReturn()) {
             openRecord(record);
-            notify("RETURNED TO SOURCE RECORD: " + (record.title || record.id) + ".");
+            notify(
+              "RETURNED TO SOURCE RECORD: " + (record.title || record.id) + ".",
+            );
           }
         } else {
           navigation.clearExperienceReturn();
@@ -122,7 +129,9 @@
 
       const atlasRecord = closest(target, "[data-atlas-open-record]");
       if (atlasRecord) {
-        const record = options.resolveRecord?.(atlasRecord.dataset.atlasOpenRecord);
+        const record = options.resolveRecord?.(
+          atlasRecord.dataset.atlasOpenRecord,
+        );
         if (record) {
           captureAtlasReturn();
           openRecord(record);
@@ -155,7 +164,9 @@
 
       const temporalRecord = closest(target, "[data-temporal-open]");
       if (temporalRecord) {
-        const record = options.resolveRecord?.(temporalRecord.dataset.temporalOpen);
+        const record = options.resolveRecord?.(
+          temporalRecord.dataset.temporalOpen,
+        );
         if (record) {
           if (options.getMachineView?.() === "atlas") captureAtlasReturn();
           openRecord(record);

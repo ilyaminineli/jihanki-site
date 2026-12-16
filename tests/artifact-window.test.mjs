@@ -19,20 +19,40 @@ async function createArtifactWindow() {
   const root = {
     classList: {
       values: new Set(),
-      add(value) { this.values.add(value); },
-      remove(value) { this.values.delete(value); },
-      contains(value) { return this.values.has(value); },
+      add(value) {
+        this.values.add(value);
+      },
+      remove(value) {
+        this.values.delete(value);
+      },
+      contains(value) {
+        return this.values.has(value);
+      },
     },
-    setAttribute(name, value) { attributes.set(name, String(value)); },
-    removeAttribute(name) { attributes.delete(name); },
-    getAttribute(name) { return attributes.get(name) ?? null; },
-    contains(element) { return element === this || element?.parent === this; },
-    querySelectorAll() { return focusables; },
+    setAttribute(name, value) {
+      attributes.set(name, String(value));
+    },
+    removeAttribute(name) {
+      attributes.delete(name);
+    },
+    getAttribute(name) {
+      return attributes.get(name) ?? null;
+    },
+    contains(element) {
+      return element === this || element?.parent === this;
+    },
+    querySelectorAll() {
+      return focusables;
+    },
   };
   const document = {
     activeElement: null,
     getElementById(id) {
-      return id === "artifact" ? root : id === "artifact-close" ? closeButton : null;
+      return id === "artifact"
+        ? root
+        : id === "artifact-close"
+          ? closeButton
+          : null;
     },
   };
   function makeFocusable(name) {
@@ -48,7 +68,9 @@ async function createArtifactWindow() {
         this.focusCalls.push(options ?? null);
         document.activeElement = this;
       },
-      getClientRects() { return [{ width: 20, height: 20 }]; },
+      getClientRects() {
+        return [{ width: 20, height: 20 }];
+      },
       getAttribute(attribute) {
         return attribute === "aria-hidden" ? this.ariaHidden : null;
       },
@@ -67,11 +89,22 @@ async function createArtifactWindow() {
   const context = {
     window,
     document,
-    getComputedStyle(element) { return { visibility: element.visibility }; },
+    getComputedStyle(element) {
+      return { visibility: element.visibility };
+    },
   };
   const source = await readProjectFile("js/machine/artifact-window.js");
   vm.runInNewContext(source, context, { filename: "artifact-window.js" });
-  return { api: window.JIHANKI_ARTIFACT_WINDOW, root, document, opener, first, last, closeButton, focusables };
+  return {
+    api: window.JIHANKI_ARTIFACT_WINDOW,
+    root,
+    document,
+    opener,
+    first,
+    last,
+    closeButton,
+    focusables,
+  };
 }
 
 test("open owns visibility and accessible naming while initial focus goes to Close", async () => {
@@ -128,53 +161,110 @@ test("Tab wraps at the first or last focusable element and Escape delegates to m
   const f = await createArtifactWindow();
   f.api.open();
   let prevented = 0;
-  const forward = { key: "Tab", shiftKey: false, preventDefault() { prevented += 1; } };
+  const forward = {
+    key: "Tab",
+    shiftKey: false,
+    preventDefault() {
+      prevented += 1;
+    },
+  };
   f.document.activeElement = f.last;
-  assert.equal(f.api.handleKeydown(forward, () => {}), true);
+  assert.equal(
+    f.api.handleKeydown(forward, () => {}),
+    true,
+  );
   assert.equal(f.document.activeElement, f.first);
   f.document.activeElement = f.first;
-  assert.equal(f.api.handleKeydown({ ...forward, shiftKey: true }, () => {}), true);
+  assert.equal(
+    f.api.handleKeydown({ ...forward, shiftKey: true }, () => {}),
+    true,
+  );
   assert.equal(f.document.activeElement, f.last);
   f.document.activeElement = f.first;
-  assert.equal(f.api.handleKeydown(forward, () => {}), false);
+  assert.equal(
+    f.api.handleKeydown(forward, () => {}),
+    false,
+  );
   assert.equal(prevented, 2);
   let escapes = 0;
-  assert.equal(f.api.handleKeydown({ key: "Escape" }, () => { escapes += 1; }), true);
+  assert.equal(
+    f.api.handleKeydown({ key: "Escape" }, () => {
+      escapes += 1;
+    }),
+    true,
+  );
   assert.equal(escapes, 1);
   f.api.close();
-  assert.equal(f.api.handleKeydown({ key: "Escape" }, () => { escapes += 1; }), false);
+  assert.equal(
+    f.api.handleKeydown({ key: "Escape" }, () => {
+      escapes += 1;
+    }),
+    false,
+  );
   assert.equal(escapes, 1);
 });
 
 test("Tab ignores hidden and inert descendants", async () => {
   const f = await createArtifactWindow();
-  const hidden = { ...f.first, visibility: "hidden", focusCalls: [], focus() {} };
+  const hidden = {
+    ...f.first,
+    visibility: "hidden",
+    focusCalls: [],
+    focus() {},
+  };
   const inert = { ...f.last, inert: true, focusCalls: [], focus() {} };
   f.focusables.splice(0, f.focusables.length, hidden, inert);
   f.api.open();
   f.document.activeElement = f.opener;
   let prevented = 0;
-  assert.equal(f.api.handleKeydown({ key: "Tab", shiftKey: false, preventDefault() { prevented += 1; } }), false);
+  assert.equal(
+    f.api.handleKeydown({
+      key: "Tab",
+      shiftKey: false,
+      preventDefault() {
+        prevented += 1;
+      },
+    }),
+    false,
+  );
   assert.equal(prevented, 0);
 });
 
 test("machine delegates artifact DOM lifecycle but keeps audio and overlay decisions", async () => {
   const machine = await readProjectFile("js/machine.js");
   assert.match(machine, /JIHANKI_ARTIFACT_WINDOW\.open\(\{ label: e \}\)/);
-  assert.match(machine, /JIHANKI_ARTIFACT_WINDOW\.captureReturnFocus\(document\.activeElement\)/);
+  assert.match(
+    machine,
+    /JIHANKI_ARTIFACT_WINDOW\.captureReturnFocus\(document\.activeElement\)/,
+  );
   assert.match(machine, /JIHANKI_ARTIFACT_WINDOW\.close\(\)/);
-  assert.match(machine, /JIHANKI_ARTIFACT_WINDOW\.restoreFocus\(focusReturn\.returnFocus\)/);
+  assert.match(
+    machine,
+    /JIHANKI_ARTIFACT_WINDOW\.restoreFocus\(focusReturn\.returnFocus\)/,
+  );
   assert.match(machine, /JIHANKI_ARTIFACT_WINDOW\.handleKeydown\(e, se\)/);
   assert.match(machine, /JIHANKI_ARTIFACT_WINDOW\.setReturnFocus\(s\)/);
-  assert.match(machine, /JIHANKI_AUDIO\.suppressForPanel\("artifact-panel", !0\)/);
-  assert.match(machine, /JIHANKI_AUDIO\.suppressForPanel\("artifact-panel", !1\)/);
+  assert.match(
+    machine,
+    /JIHANKI_AUDIO\.suppressForPanel\("artifact-panel", !0\)/,
+  );
+  assert.match(
+    machine,
+    /JIHANKI_AUDIO\.suppressForPanel\("artifact-panel", !1\)/,
+  );
   assert.match(machine, /JIHANKI_AUDIO\.clearMedia\(a\)/);
   assert.match(machine, /JIHANKI_AUDIO\.setState\(r \|\| P\(\)\)/);
   assert.match(machine, /JIHANKI_AUDIO\?\.start\?\.\(\)/);
   assert.match(machine, /M\("OPEN_PANEL"/);
   assert.match(machine, /M\("CLOSE_OVERLAY"\)/);
-  assert.doesNotMatch(machine, /t\.classList\.(?:add|remove|contains)\("open"\)/);
-  assert.doesNotMatch(machine, /setAttribute\("aria-hidden", "(?:true|false)"\)/);
+  assert.doesNotMatch(
+    machine,
+    /t\.classList\.(?:add|remove|contains)\("open"\)/,
+  );
+  assert.doesNotMatch(
+    machine,
+    /setAttribute\("aria-hidden", "(?:true|false)"\)/,
+  );
   assert.doesNotMatch(machine, /removeAttribute\("aria-labelledby"\)/);
   assert.doesNotMatch(machine, /T\.focus\(/);
 });

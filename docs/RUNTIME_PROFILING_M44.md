@@ -16,11 +16,9 @@ Repeated p95 above 50 ms is a trace-investigation trigger. Main-thread Long Task
 
 See implementation/M44_DECONSOLIDATION_PLAN.md for staged extraction order and legacy ESM retirement gates.
 
-
 ## First measured run
 
 The first successful desktop/mobile baseline is recorded in [M44 First Desktop/Mobile Profiling Results](implementation/M44_PROFILE_RESULTS_2026-12-16.md). The strongest repeated timing candidate is machine-owned Atlas view switching; Soundscape initial render/location/layer-add still need more samples before choosing an extraction boundary.
-
 
 ## Second profiling pass
 
@@ -31,7 +29,6 @@ Soundscape initial Field render, location filter/reset, layer-add and playback-s
 The trace configuration excludes `disabled-by-default-v8.cpu_profiler`: the first trace inspection found that enabling it adds `CpuProfiler::StartProfiling` events that themselves consume tens of milliseconds. The next trace focuses on regular timeline, V8 event and Blink user-timing streams without that startup cost.
 
 Callback attribution is by **registration owner**. Its measured duration includes synchronous downstream work invoked by that callback; it is not exclusive CPU attribution. Direct API timings separate Atlas/Temporal rendering from machine navigation orchestration.
-
 
 ## Completed second pass and first extraction
 

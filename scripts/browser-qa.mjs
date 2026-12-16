@@ -38,68 +38,81 @@ const fail = (message) => report.errors.push(message);
 const warn = (message) => report.warnings.push(message);
 
 async function capturePerformanceCheckpoint(page, label, owner = null) {
-  return page.evaluate(({ checkpointLabel, checkpointOwner }) => {
-    const resourceEntries = performance
-      .getEntriesByType("resource")
-      .filter((entry) => {
-        try {
-          return new URL(entry.name, location.href).origin === location.origin;
-        } catch (_) {
-          return false;
-        }
-      })
-      .map((entry) => ({
-        url: entry.name,
-        initiatorType: entry.initiatorType || "other",
-        encodedBytes: Number(entry.encodedBodySize || 0),
-        decodedBytes: Number(entry.decodedBodySize || 0),
-        transferBytes: Number(entry.transferSize || 0),
-        durationMs: Number.isFinite(entry.duration) ? entry.duration : 0,
-      }));
-    const imageElements = [...document.images].map((image) => {
-      const rect = image.getBoundingClientRect();
-      const artifact = image.closest("#artifact");
-      const screenContent = image.closest("#screen-content");
-      return {
-        url: image.currentSrc || image.src,
-        alt: image.alt || "",
-        className: String(image.className || ""),
-        loading: image.loading || "auto",
-        complete: Boolean(image.complete),
-        naturalWidth: Number(image.naturalWidth || 0),
-        naturalHeight: Number(image.naturalHeight || 0),
-        top: Math.round(rect.top),
-        bottom: Math.round(rect.bottom),
-        withinViewport: rect.bottom >= 0 && rect.top <= window.innerHeight,
-        recordId:
-          image.closest("[data-temporal-open]")?.dataset.temporalOpen || null,
-        temporalYearOpen: image.closest("details.temporal-year")?.open ?? null,
-        rendered: rect.width > 0 && rect.height > 0,
-        container: artifact
-          ? "artifact"
-          : screenContent
-            ? "screen-content"
-            : "document",
+  return page.evaluate(
+    ({ checkpointLabel, checkpointOwner }) => {
+      const resourceEntries = performance
+        .getEntriesByType("resource")
+        .filter((entry) => {
+          try {
+            return (
+              new URL(entry.name, location.href).origin === location.origin
+            );
+          } catch (_) {
+            return false;
+          }
+        })
+        .map((entry) => ({
+          url: entry.name,
+          initiatorType: entry.initiatorType || "other",
+          encodedBytes: Number(entry.encodedBodySize || 0),
+          decodedBytes: Number(entry.decodedBodySize || 0),
+          transferBytes: Number(entry.transferSize || 0),
+          durationMs: Number.isFinite(entry.duration) ? entry.duration : 0,
+        }));
+      const imageElements = [...document.images].map((image) => {
+        const rect = image.getBoundingClientRect();
+        const artifact = image.closest("#artifact");
+        const screenContent = image.closest("#screen-content");
+        return {
+          url: image.currentSrc || image.src,
+          alt: image.alt || "",
+          className: String(image.className || ""),
+          loading: image.loading || "auto",
+          complete: Boolean(image.complete),
+          naturalWidth: Number(image.naturalWidth || 0),
+          naturalHeight: Number(image.naturalHeight || 0),
+          top: Math.round(rect.top),
+          bottom: Math.round(rect.bottom),
+          withinViewport: rect.bottom >= 0 && rect.top <= window.innerHeight,
+          recordId:
+            image.closest("[data-temporal-open]")?.dataset.temporalOpen || null,
+          temporalYearOpen:
+            image.closest("details.temporal-year")?.open ?? null,
+          rendered: rect.width > 0 && rect.height > 0,
+          container: artifact
+            ? "artifact"
+            : screenContent
+              ? "screen-content"
+              : "document",
+        };
+      });
+      const checkpoint = {
+        label: checkpointLabel,
+        owner: checkpointOwner || null,
+        documentIndex: Number.isFinite(window.__jihankiDocumentIndex)
+          ? window.__jihankiDocumentIndex
+          : 0,
+        documentPath: location.pathname + location.search,
+        capturedAt: new Date().toISOString(),
+        resourceEntries,
+        imageElements,
       };
-    });
-    const checkpoint = {
-      label: checkpointLabel,
-      owner: checkpointOwner || null,
-      documentIndex: Number.isFinite(window.__jihankiDocumentIndex)
-        ? window.__jihankiDocumentIndex
-        : 0,
-      documentPath: location.pathname + location.search,
-      capturedAt: new Date().toISOString(),
-      resourceEntries,
-      imageElements,
-    };
-    // Each named checkpoint owns a disjoint resource-timing interval.
-    performance.clearResourceTimings();
-    return checkpoint;
-  }, { checkpointLabel: label, checkpointOwner: owner });
+      // Each named checkpoint owns a disjoint resource-timing interval.
+      performance.clearResourceTimings();
+      return checkpoint;
+    },
+    { checkpointLabel: label, checkpointOwner: owner },
+  );
 }
 
-async function measureModuleOperation(page, samples, owner, operation, action, metadata = {}) {
+async function measureModuleOperation(
+  page,
+  samples,
+  owner,
+  operation,
+  action,
+  metadata = {},
+) {
   const before = await page.evaluate(
     () => window.__jihankiModuleProfileSnapshot?.() || null,
   );
@@ -420,7 +433,11 @@ async function runViewport(browser, spec) {
   const moduleOperationSamples = [];
   const renderApiSamples = [];
   const moduleTraceCaptures = [];
-  let soundPlaybackAudit = { attempted: false, started: false, error: "Sound Lab profiling not reached." };
+  let soundPlaybackAudit = {
+    attempted: false,
+    started: false,
+    error: "Sound Lab profiling not reached.",
+  };
   const activate = async (locator) => {
     if (spec.mobile) await locator.tap({ timeout: 10000 });
     else await locator.click({ timeout: 10000 });
@@ -466,7 +483,13 @@ async function runViewport(browser, spec) {
   await context.addInitScript(() => {
     // QA-only attribution for the three refactoring owners. This wrapper is
     // installed before application scripts and is absent from public sessions.
-    const profileOwners = ["machine", "cabinet-host", "soundscape", "atlas", "temporal"]
+    const profileOwners = [
+      "machine",
+      "cabinet-host",
+      "soundscape",
+      "atlas",
+      "temporal",
+    ];
     const profile = {
       schemaVersion: 1,
       registrations: Object.fromEntries(
@@ -547,18 +570,28 @@ async function runViewport(browser, spec) {
       }
       return wrapped || null;
     };
-    EventTarget.prototype.addEventListener = function (type, listener, options) {
-      if (!listener) return nativeAddEventListener.call(this, type, listener, options);
+    EventTarget.prototype.addEventListener = function (
+      type,
+      listener,
+      options,
+    ) {
+      if (!listener)
+        return nativeAddEventListener.call(this, type, listener, options);
       const capture =
         typeof options === "boolean" ? options : Boolean(options?.capture);
       const owner = ownerFromStack(new Error().stack);
-      if (!owner) return nativeAddEventListener.call(this, type, listener, options);
+      if (!owner)
+        return nativeAddEventListener.call(this, type, listener, options);
       profile.registrations[owner].eventListeners += 1;
       const wrapped =
         listenerWrapperFor(this, type, listener, capture, true) || listener;
       return nativeAddEventListener.call(this, type, wrapped, options);
     };
-    EventTarget.prototype.removeEventListener = function (type, listener, options) {
+    EventTarget.prototype.removeEventListener = function (
+      type,
+      listener,
+      options,
+    ) {
       if (!listener)
         return nativeRemoveEventListener.call(this, type, listener, options);
       const capture =
@@ -590,7 +623,11 @@ async function runViewport(browser, spec) {
               );
             }
           };
-          return Reflect.construct(target, [wrapped, ...args.slice(1)], newTarget);
+          return Reflect.construct(
+            target,
+            [wrapped, ...args.slice(1)],
+            newTarget,
+          );
         },
       });
     }
@@ -642,8 +679,7 @@ async function runViewport(browser, spec) {
         : null;
       const result = {
         frameCount: intervalsMs.length,
-        p95IntervalMs:
-          p95Ms === null ? null : Math.round(p95Ms * 100) / 100,
+        p95IntervalMs: p95Ms === null ? null : Math.round(p95Ms * 100) / 100,
         lateFrameCount: intervalsMs.filter((value) => value > 25).length,
         intervalsMs,
       };
@@ -684,9 +720,12 @@ async function runViewport(browser, spec) {
         dom: {
           totalElements: document.getElementsByTagName("*").length,
           screenContentElements:
-            document.querySelector("#screen-content")?.getElementsByTagName("*").length || 0,
+            document.querySelector("#screen-content")?.getElementsByTagName("*")
+              .length || 0,
           artifactContentElements:
-            document.querySelector("#artifact-content")?.getElementsByTagName("*").length || 0,
+            document
+              .querySelector("#artifact-content")
+              ?.getElementsByTagName("*").length || 0,
         },
         heapUsedBytes: Number.isFinite(performance.memory?.usedJSHeapSize)
           ? performance.memory.usedJSHeapSize
@@ -1438,9 +1477,9 @@ async function runViewport(browser, spec) {
   const allPlacesFilter = page.locator(
     '.sound-place-entry[data-sound-place="__all__"]',
   );
-  const initialPlaceFilter = page.locator(
-    '.sound-place-entry:not([data-sound-place="__all__"])',
-  ).first();
+  const initialPlaceFilter = page
+    .locator('.sound-place-entry:not([data-sound-place="__all__"])')
+    .first();
   if (await initialPlaceFilter.count()) {
     const placeId = await initialPlaceFilter.getAttribute("data-sound-place");
     const placeFilter = page.locator(
@@ -1456,9 +1495,11 @@ async function runViewport(browser, spec) {
           await activate(placeFilter);
           await page.waitForFunction(
             (id) =>
-              document.querySelector(
-                '.sound-place-entry[data-sound-place="' + id + '"]',
-              )?.getAttribute("aria-pressed") === "true",
+              document
+                .querySelector(
+                  '.sound-place-entry[data-sound-place="' + id + '"]',
+                )
+                ?.getAttribute("aria-pressed") === "true",
             placeId,
             { timeout: 5000 },
           );
@@ -1474,9 +1515,9 @@ async function runViewport(browser, spec) {
           await activate(allPlacesFilter);
           await page.waitForFunction(
             () =>
-              document.querySelector(
-                '.sound-place-entry[data-sound-place="__all__"]',
-              )?.getAttribute("aria-pressed") === "true",
+              document
+                .querySelector('.sound-place-entry[data-sound-place="__all__"]')
+                ?.getAttribute("aria-pressed") === "true",
             null,
             { timeout: 5000 },
           );
@@ -1513,12 +1554,14 @@ async function runViewport(browser, spec) {
         const recordCount = await recordButtons.count();
         if (!recordCount)
           throw new Error("Soundscape Field did not expose its record strip.");
-        await activate(recordButtons.nth(Math.min(repetition - 1, recordCount - 1)));
+        await activate(
+          recordButtons.nth(Math.min(repetition - 1, recordCount - 1)),
+        );
         await activate(page.locator("[data-sound-add-layer]"));
         await page.waitForFunction(
           (count) =>
             document.querySelectorAll("[data-sound-layer-row]").length ===
-            count + 1 &&
+              count + 1 &&
             document
               .querySelector('[data-sound-view="instrument"]')
               ?.getAttribute("aria-pressed") === "true",
@@ -1600,7 +1643,8 @@ async function runViewport(browser, spec) {
   for (let repetition = 1; repetition <= 5; repetition += 1) {
     const layerPlayButton = page.locator("[data-sound-layer-play]").first();
     if (!(await layerPlayButton.count())) {
-      soundPlaybackAudit.error = "No Soundscape layer playback control was rendered.";
+      soundPlaybackAudit.error =
+        "No Soundscape layer playback control was rendered.";
       break;
     }
     await measureModuleOperation(
@@ -1615,7 +1659,9 @@ async function runViewport(browser, spec) {
             const row = document.querySelector("[data-sound-layer-row]");
             const button = row?.querySelector("[data-sound-layer-play]");
             const bank = document.querySelector("[data-sound-audio-bank]");
-            const audio = bank?.querySelector("audio:not([data-sound-preview])");
+            const audio = bank?.querySelector(
+              "audio:not([data-sound-preview])",
+            );
             return Boolean(
               button?.getAttribute("aria-pressed") === "true" ||
               (audio && !audio.paused),
@@ -1631,9 +1677,9 @@ async function runViewport(browser, spec) {
       const bank = document.querySelector("[data-sound-audio-bank]");
       return Boolean(
         bank &&
-          [...bank.querySelectorAll("audio:not([data-sound-preview])")].some(
-            (audio) => !audio.paused,
-          ),
+        [...bank.querySelectorAll("audio:not([data-sound-preview])")].some(
+          (audio) => !audio.paused,
+        ),
       );
     });
     soundPlaybackAudit.attempts.push({ repetition, started });
@@ -1658,7 +1704,7 @@ async function runViewport(browser, spec) {
     }
 
     const stopButton = page.locator("[data-sound-layer-play]").first();
-    if (await stopButton.getAttribute("aria-pressed") === "true") {
+    if ((await stopButton.getAttribute("aria-pressed")) === "true") {
       await activate(stopButton);
       await page.waitForFunction(
         () =>
@@ -1693,7 +1739,9 @@ async function runViewport(browser, spec) {
           ".sound-record-strip [data-sound-record]",
         );
         if (!(await recordButtons.count()))
-          throw new Error("Soundscape Field did not expose its record strip for trace capture.");
+          throw new Error(
+            "Soundscape Field did not expose its record strip for trace capture.",
+          );
         await activate(recordButtons.first());
         await activate(page.locator("[data-sound-add-layer]"));
         await page.waitForFunction(
@@ -1708,7 +1756,13 @@ async function runViewport(browser, spec) {
       },
     ),
   );
-  const soundViewSequence = ["trace", "instrument", "trace", "instrument", "trace"];
+  const soundViewSequence = [
+    "trace",
+    "instrument",
+    "trace",
+    "instrument",
+    "trace",
+  ];
   for (let index = 0; index < soundViewSequence.length; index += 1) {
     const view = soundViewSequence[index];
     await measureModuleOperation(
@@ -1858,7 +1912,8 @@ async function runViewport(browser, spec) {
       async () => {
         await activate(page.locator("#artifact-close"));
         await page.waitForFunction(
-          () => !document.getElementById("artifact")?.classList.contains("open"),
+          () =>
+            !document.getElementById("artifact")?.classList.contains("open"),
           null,
           { timeout: 5000 },
         );
@@ -2691,9 +2746,7 @@ async function runViewport(browser, spec) {
       "panel-close-return-to-trace",
       async () => {
         await activate(
-          page.locator(
-            '#artifact-content [data-game-trace-action="back"]',
-          ),
+          page.locator('#artifact-content [data-game-trace-action="back"]'),
         );
         await page.locator("#artifact.open").waitFor({
           state: "hidden",
@@ -2734,8 +2787,9 @@ async function runViewport(browser, spec) {
         focusedTraceSlot: focusedSlot
           ? {
               label:
-                focusedSlot.querySelector(".product-label")?.textContent?.trim() ||
-                "",
+                focusedSlot
+                  .querySelector(".product-label")
+                  ?.textContent?.trim() || "",
               action: focusedSlot.dataset.gameHotspot || "",
             }
           : null,
@@ -2743,7 +2797,8 @@ async function runViewport(browser, spec) {
         screenScrollTop: screen?.scrollTop ?? null,
         sceneText: scene?.innerText?.slice(0, 500) || null,
         traceSlots: slots.map((button) => ({
-          label: button.querySelector(".product-label")?.textContent?.trim() || "",
+          label:
+            button.querySelector(".product-label")?.textContent?.trim() || "",
           action: button.dataset.gameHotspot || "",
           disabled: Boolean(button.disabled),
         })),
@@ -2793,25 +2848,37 @@ async function runViewport(browser, spec) {
       ...Object.keys(panelReturnBefore.callbackTotals?.[owner] || {}),
       ...Object.keys(panelReturnAfter.callbackTotals?.[owner] || {}),
     ])) {
-      const beforeMetric = panelReturnBefore.callbackTotals?.[owner]?.[kind] || {};
-      const afterMetric = panelReturnAfter.callbackTotals?.[owner]?.[kind] || {};
+      const beforeMetric =
+        panelReturnBefore.callbackTotals?.[owner]?.[kind] || {};
+      const afterMetric =
+        panelReturnAfter.callbackTotals?.[owner]?.[kind] || {};
       callbackDelta[owner][kind] = {
-        count: Math.max(0, Number(afterMetric.count || 0) - Number(beforeMetric.count || 0)),
-        totalMs: Math.max(0, Number(afterMetric.totalMs || 0) - Number(beforeMetric.totalMs || 0)),
+        count: Math.max(
+          0,
+          Number(afterMetric.count || 0) - Number(beforeMetric.count || 0),
+        ),
+        totalMs: Math.max(
+          0,
+          Number(afterMetric.totalMs || 0) - Number(beforeMetric.totalMs || 0),
+        ),
       };
     }
   }
   const focusRestored =
-    panelReturnBefore.focusedElement?.id === panelReturnAfter.focusedElement?.id &&
-    panelReturnBefore.focusedTraceSlot?.label === panelReturnAfter.focusedTraceSlot?.label &&
-    panelReturnBefore.focusedTraceSlot?.action === panelReturnAfter.focusedTraceSlot?.action;
+    panelReturnBefore.focusedElement?.id ===
+      panelReturnAfter.focusedElement?.id &&
+    panelReturnBefore.focusedTraceSlot?.label ===
+      panelReturnAfter.focusedTraceSlot?.label &&
+    panelReturnBefore.focusedTraceSlot?.action ===
+      panelReturnAfter.focusedTraceSlot?.action;
   const scrollRestored =
     panelReturnBefore.windowScroll?.x === panelReturnAfter.windowScroll?.x &&
     panelReturnBefore.windowScroll?.y === panelReturnAfter.windowScroll?.y &&
     panelReturnBefore.screenScrollTop === panelReturnAfter.screenScrollTop;
   const sceneRestored =
     panelReturnBefore.sceneText === panelReturnAfter.sceneText &&
-    JSON.stringify(panelReturnBefore.traceSlots) === JSON.stringify(panelReturnAfter.traceSlots) &&
+    JSON.stringify(panelReturnBefore.traceSlots) ===
+      JSON.stringify(panelReturnAfter.traceSlots) &&
     panelReturnBefore.actionBankHidden === panelReturnAfter.actionBankHidden;
   const panelReturnPassed =
     !panelReturnAfter.artifactOpen &&
@@ -2859,7 +2926,8 @@ async function runViewport(browser, spec) {
         await page.waitForFunction(
           () =>
             /RETURN CHANNEL/i.test(
-              document.querySelector("#screen-content .crt-game-scene")?.innerText || "",
+              document.querySelector("#screen-content .crt-game-scene")
+                ?.innerText || "",
             ),
           null,
           { timeout: 10000 },
@@ -2879,12 +2947,15 @@ async function runViewport(browser, spec) {
       "scene-transition-to-forecourt",
       async () => {
         await activate(
-          page.locator("#products .product[data-game-hotspot='channel-return']"),
+          page.locator(
+            "#products .product[data-game-hotspot='channel-return']",
+          ),
         );
         await page.waitForFunction(
           () =>
             /CABINET FORECOURT/i.test(
-              document.querySelector("#screen-content .crt-game-scene")?.innerText || "",
+              document.querySelector("#screen-content .crt-game-scene")
+                ?.innerText || "",
             ),
           null,
           { timeout: 10000 },
@@ -2919,18 +2990,22 @@ async function runViewport(browser, spec) {
         await page.waitForFunction(
           () =>
             /RETURN CHANNEL/i.test(
-              document.querySelector("#screen-content .crt-game-scene")?.innerText || "",
+              document.querySelector("#screen-content .crt-game-scene")
+                ?.innerText || "",
             ),
           null,
           { timeout: 10000 },
         );
         await activate(
-          page.locator("#products .product[data-game-hotspot='channel-return']"),
+          page.locator(
+            "#products .product[data-game-hotspot='channel-return']",
+          ),
         );
         await page.waitForFunction(
           () =>
             /CABINET FORECOURT/i.test(
-              document.querySelector("#screen-content .crt-game-scene")?.innerText || "",
+              document.querySelector("#screen-content .crt-game-scene")
+                ?.innerText || "",
             ),
           null,
           { timeout: 10000 },
@@ -5650,7 +5725,9 @@ async function runViewport(browser, spec) {
       typeof atlas?.normalizeState !== "function" ||
       typeof temporal?.render !== "function"
     ) {
-      throw new Error("Atlas/Temporal render APIs are not available for profiling.");
+      throw new Error(
+        "Atlas/Temporal render APIs are not available for profiling.",
+      );
     }
     const samples = [];
     const measure = (owner, operation, view, invoke) => {
@@ -5670,11 +5747,8 @@ async function runViewport(browser, spec) {
     for (const view of atlas.views().map((item) => item.id)) {
       const state = atlas.normalizeState(view, {});
       measure("atlas", "render", view, () => atlas.render(view, state));
-      measure(
-        "atlas",
-        "current-view-markup",
-        view,
-        () => atlas.currentViewMarkup(view, state),
+      measure("atlas", "current-view-markup", view, () =>
+        atlas.currentViewMarkup(view, state),
       );
     }
     measure("temporal", "render", "chronicle", () => temporal.render());
@@ -5694,7 +5768,9 @@ async function runViewport(browser, spec) {
           "trajectories",
           "chronicle",
         ]) {
-          await activate(page.locator('#artifact [data-atlas-view="' + view + '"]'));
+          await activate(
+            page.locator('#artifact [data-atlas-view="' + view + '"]'),
+          );
           await page.waitForFunction(
             (expected) =>
               document
@@ -6538,8 +6614,9 @@ async function runViewport(browser, spec) {
   const moduleProfileCallbacks = await page.evaluate(
     () => window.__jihankiCollectModuleProfile?.() || null,
   );
-  const moduleOperationSummary =
-    summarizeModuleOperationSamples(moduleOperationSamples);
+  const moduleOperationSummary = summarizeModuleOperationSamples(
+    moduleOperationSamples,
+  );
   const renderApiSummary = summarizeModuleOperationSamples(
     renderApiSamples.map((sample) => ({
       owner: sample.owner,
@@ -6729,13 +6806,15 @@ async function runTransactionViewport(browser, spec) {
     if (
       !/fonts\\.googleapis\\.com|fonts\\.gstatic\\.com/.test(value) &&
       value !== "Failed to load resource: net::ERR_FAILED"
-    ) pageErrors.push(value);
+    )
+      pageErrors.push(value);
   });
   page.on("requestfailed", (request) => {
     if (
       request.resourceType() === "media" &&
       request.failure()?.errorText === "net::ERR_ABORTED"
-    ) return;
+    )
+      return;
     if (new URL(request.url()).origin === new URL(baseUrl).origin) {
       failedLocalRequests.push(
         request.url() + " — " + (request.failure()?.errorText || "failed"),
@@ -6746,7 +6825,8 @@ async function runTransactionViewport(browser, spec) {
     if (
       new URL(response.url()).origin === new URL(baseUrl).origin &&
       response.status() >= 400
-    ) failedLocalRequests.push(response.status() + " " + response.url());
+    )
+      failedLocalRequests.push(response.status() + " " + response.url());
   });
   await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
   await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
@@ -6760,23 +6840,26 @@ async function runTransactionViewport(browser, spec) {
       timeout: 15000,
     });
     await page.waitForFunction(
-      () => Boolean(
-        window.JIHANKI_MACHINE &&
-        window.JIHANKI_ARCHIVE_CATALOGUE?.all &&
-        window.JIHANKI_INVENTORY &&
-        window.JIHANKI_RECEIPTS &&
-        window.JIHANKI_COLLECTION,
-      ),
+      () =>
+        Boolean(
+          window.JIHANKI_MACHINE &&
+          window.JIHANKI_ARCHIVE_CATALOGUE?.all &&
+          window.JIHANKI_INVENTORY &&
+          window.JIHANKI_RECEIPTS &&
+          window.JIHANKI_COLLECTION,
+        ),
       null,
       { timeout: 15000 },
     );
 
     const fixture = await page.evaluate(() => {
-      window.JIHANKI_ANOMALIES && (window.JIHANKI_ANOMALIES.maybe = () => false);
+      window.JIHANKI_ANOMALIES &&
+        (window.JIHANKI_ANOMALIES.maybe = () => false);
       const item = window.JIHANKI_INVENTORY.available(
         window.JIHANKI_ARCHIVE_CATALOGUE.all(),
       )[0];
-      if (!item) throw new Error("No available live archive item for purchase QA.");
+      if (!item)
+        throw new Error("No available live archive item for purchase QA.");
       const before = {
         itemId: item.id,
         receiptCount: window.JIHANKI_RECEIPTS.all().length,
@@ -6786,15 +6869,25 @@ async function runTransactionViewport(browser, spec) {
       return before;
     });
 
-    await page.locator("#artifact.open .artifact-actions [data-action='insert-credit-current']")
+    await page
+      .locator(
+        "#artifact.open .artifact-actions [data-action='insert-credit-current']",
+      )
       .waitFor({ state: "visible", timeout: 10000 });
     await activate(
-      page.locator("#artifact.open .artifact-actions [data-action='insert-credit-current']"),
+      page.locator(
+        "#artifact.open .artifact-actions [data-action='insert-credit-current']",
+      ),
     );
-    await page.locator("#artifact.open .artifact-actions [data-action='purchase-current']")
+    await page
+      .locator(
+        "#artifact.open .artifact-actions [data-action='purchase-current']",
+      )
       .waitFor({ state: "visible", timeout: 10000 });
     await activate(
-      page.locator("#artifact.open .artifact-actions [data-action='purchase-current']"),
+      page.locator(
+        "#artifact.open .artifact-actions [data-action='purchase-current']",
+      ),
     );
 
     await page.waitForFunction(
@@ -6807,7 +6900,7 @@ async function runTransactionViewport(browser, spec) {
           state.transaction.receiptCode &&
           !state.purchasePending &&
           window.JIHANKI_RECEIPTS.all().length === expected.receiptCount + 1 &&
-          localStorage.getItem("jihanki.collection.v1") !== expected.collection
+          localStorage.getItem("jihanki.collection.v1") !== expected.collection,
         );
       },
       fixture,
@@ -6816,9 +6909,12 @@ async function runTransactionViewport(browser, spec) {
 
     const result = await page.evaluate((expected) => {
       const state = window.JIHANKI_MACHINE.getState();
-      const receipt = window.JIHANKI_RECEIPTS.get(state.transaction.receiptCode);
+      const receipt = window.JIHANKI_RECEIPTS.get(
+        state.transaction.receiptCode,
+      );
       const visibleReceiptCode =
-        document.querySelector("#artifact-content .receipt-ticket .receipt-code")
+        document
+          .querySelector("#artifact-content .receipt-ticket .receipt-code")
           ?.textContent?.trim() || null;
       return {
         itemId: expected.itemId,
@@ -6847,21 +6943,30 @@ async function runTransactionViewport(browser, spec) {
       !result.collectionChanged ||
       !result.artifactOpen
     ) {
-      fail(spec.name + ": archive purchase did not complete its receipt/Collection transaction. " +
-        JSON.stringify(result));
+      fail(
+        spec.name +
+          ": archive purchase did not complete its receipt/Collection transaction. " +
+          JSON.stringify(result),
+      );
     }
 
     if (pageErrors.length) {
-      fail(spec.name + ": transaction browser errors: " + pageErrors.join(" | "));
+      fail(
+        spec.name + ": transaction browser errors: " + pageErrors.join(" | "),
+      );
     }
     if (failedLocalRequests.length) {
-      fail(spec.name + ": transaction failed local requests: " +
-        failedLocalRequests.join(" | "));
+      fail(
+        spec.name +
+          ": transaction failed local requests: " +
+          failedLocalRequests.join(" | "),
+      );
     }
 
     report.transactionAcceptance.push({
       viewport: spec.name,
-      passed: result.credits === 0 &&
+      passed:
+        result.credits === 0 &&
         !result.purchasePending &&
         result.transaction.status === "dispensed" &&
         Boolean(result.transaction.receiptCode) &&
@@ -6877,8 +6982,11 @@ async function runTransactionViewport(browser, spec) {
       failedLocalRequests,
     });
   } catch (error) {
-    fail(spec.name + ": transaction acceptance sequence failed: " +
-      String(error?.message || error));
+    fail(
+      spec.name +
+        ": transaction acceptance sequence failed: " +
+        String(error?.message || error),
+    );
     report.transactionAcceptance.push({
       viewport: spec.name,
       passed: false,
@@ -6913,13 +7021,15 @@ async function runMaintenanceViewport(browser, spec) {
     if (
       !/fonts\\.googleapis\\.com|fonts\\.gstatic\\.com/.test(value) &&
       value !== "Failed to load resource: net::ERR_FAILED"
-    ) pageErrors.push(value);
+    )
+      pageErrors.push(value);
   });
   page.on("requestfailed", (request) => {
     if (
       request.resourceType() === "media" &&
       request.failure()?.errorText === "net::ERR_ABORTED"
-    ) return;
+    )
+      return;
     if (new URL(request.url()).origin === new URL(baseUrl).origin) {
       failedLocalRequests.push(
         request.url() + " — " + (request.failure()?.errorText || "failed"),
@@ -6930,7 +7040,8 @@ async function runMaintenanceViewport(browser, spec) {
     if (
       new URL(response.url()).origin === new URL(baseUrl).origin &&
       response.status() >= 400
-    ) failedLocalRequests.push(response.status() + " " + response.url());
+    )
+      failedLocalRequests.push(response.status() + " " + response.url());
   });
   await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
   await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
@@ -6965,15 +7076,17 @@ async function runMaintenanceViewport(browser, spec) {
     }
     await page.waitForFunction(
       () =>
-        document.getElementById("machine-announcer")?.textContent
-          ?.includes("SERVICE SEQUENCE READY"),
+        document
+          .getElementById("machine-announcer")
+          ?.textContent?.includes("SERVICE SEQUENCE READY"),
       null,
       { timeout: 8000 },
     );
 
     const memory = page.locator("#memory-button");
     const bounds = await memory.boundingBox();
-    if (!bounds) throw new Error("Physical Memory / Pick Up control is not measurable.");
+    if (!bounds)
+      throw new Error("Physical Memory / Pick Up control is not measurable.");
     await page.mouse.move(
       bounds.x + bounds.width / 2,
       bounds.y + bounds.height / 2,
@@ -6997,14 +7110,18 @@ async function runMaintenanceViewport(browser, spec) {
       () => window.JIHANKI_MACHINE.getState().maintenanceActive,
     );
     if (!stillInService) {
-      throw new Error("The held Memory click was not suppressed after service entry.");
+      throw new Error(
+        "The held Memory click was not suppressed after service entry.",
+      );
     }
 
     await activate(memory);
     await page.waitForFunction(
       () => {
         const state = window.JIHANKI_MACHINE?.getState?.();
-        return state?.maintenanceActive === false && state.currentView === "idle";
+        return (
+          state?.maintenanceActive === false && state.currentView === "idle"
+        );
       },
       null,
       { timeout: 8000 },
@@ -7015,7 +7132,8 @@ async function runMaintenanceViewport(browser, spec) {
       maintenanceActive: window.JIHANKI_MACHINE.getState().maintenanceActive,
       memoryClicks: window.__maintenanceMemoryClickCount,
       credits: window.JIHANKI_MACHINE.getState().credits,
-      announcement: document.getElementById("machine-announcer")?.textContent || "",
+      announcement:
+        document.getElementById("machine-announcer")?.textContent || "",
     }));
     const passed =
       result.view === "idle" &&
@@ -7024,8 +7142,11 @@ async function runMaintenanceViewport(browser, spec) {
       pageErrors.length === 0 &&
       failedLocalRequests.length === 0;
     if (!passed) {
-      fail(spec.name + ": maintenance access/exit browser acceptance failed. " +
-        JSON.stringify(result));
+      fail(
+        spec.name +
+          ": maintenance access/exit browser acceptance failed. " +
+          JSON.stringify(result),
+      );
     }
     report.maintenanceAcceptance.push({
       viewport: spec.name,
@@ -7035,8 +7156,11 @@ async function runMaintenanceViewport(browser, spec) {
       failedLocalRequests,
     });
   } catch (error) {
-    fail(spec.name + ": maintenance access browser sequence failed: " +
-      String(error?.message || error));
+    fail(
+      spec.name +
+        ": maintenance access browser sequence failed: " +
+        String(error?.message || error),
+    );
     report.maintenanceAcceptance.push({
       viewport: spec.name,
       passed: false,
@@ -7302,57 +7426,80 @@ await writeFile(
   resolve(outputDir, "module-performance-comparison.json"),
   JSON.stringify(report.modulePerformance, null, 2) + "\n",
 );
-const profileMarkdown = [
-  "# M44 — Browser profiling results",
-  "",
-  "Generated: " + report.testedAt,
-  "",
-  "| Owner | Operation | Desktop p50 / p95 / max (ms) | Mobile p50 / p95 / max (ms) | Samples desktop / mobile |",
-  "|---|---|---:|---:|---:|",
-  ...operationComparisons.map((item) => {
-    const format = (summary) =>
-      summary
-        ? [summary.wallTime.p50Ms, summary.wallTime.p95Ms, summary.wallTime.maxMs]
-            .map((value) => value === null ? "n/a" : value.toFixed(2))
-            .join(" / ")
-        : "n/a";
-    return (
-      "| " + item.owner + " | " + item.operation + " | " +
-      format(item.desktop) + " | " + format(item.mobile) + " | " +
-      (item.desktop?.wallTime.sampleCount ?? 0) + " / " +
-      (item.mobile?.wallTime.sampleCount ?? 0) + " |"
-    );
-  }),
-  "",
-  "",
-  "## Direct Atlas and Temporal render API timings",
-  "",
-  "| API | Desktop p50 / p95 (ms) | Mobile p50 / p95 (ms) | Samples desktop / mobile |",
-  "|---|---:|---:|---:|",
-  ...renderApiComparisons.map((item) => {
-    const format = (summary) =>
-      summary
-        ? [summary.wallTime.p50Ms, summary.wallTime.p95Ms]
-            .map((value) => value === null ? "n/a" : value.toFixed(2))
-            .join(" / ")
-        : "n/a";
-    return (
-      "| " + item.owner + "." + item.operation + " | " +
-      format(item.desktop) + " | " + format(item.mobile) + " | " +
-      (item.desktop?.wallTime.sampleCount ?? 0) + " / " +
-      (item.mobile?.wallTime.sampleCount ?? 0) + " |"
-    );
-  }),
-  "",
-  "Direct API calls use synchronous performance.now() after one warm-up per API/view; they are separate from Playwright wall time. Atlas.render includes its current-view markup internally; current-view-markup and Temporal.render are also timed independently.",
-  "",
-  "Callback attribution uses the source file registering each callback. Duration is inclusive of downstream calls; a machine-registered delegated callback may include Atlas/Temporal render work. Long Tasks remain document-wide.",
-  "",
-  "Raw per-viewport measurements: `module-performance-desktop.json` and `module-performance-mobile.json`.",
-  "Representative Chromium traces are included as `trace-*.json` files.",
-  "",
-  "This report does not claim that a large source file is a bottleneck. Use callback distributions and traces to classify CPU, DOM/layout/paint, media/audio or lifecycle cost before extracting a module.",
-].join("\n") + "\n";
+const profileMarkdown =
+  [
+    "# M44 — Browser profiling results",
+    "",
+    "Generated: " + report.testedAt,
+    "",
+    "| Owner | Operation | Desktop p50 / p95 / max (ms) | Mobile p50 / p95 / max (ms) | Samples desktop / mobile |",
+    "|---|---|---:|---:|---:|",
+    ...operationComparisons.map((item) => {
+      const format = (summary) =>
+        summary
+          ? [
+              summary.wallTime.p50Ms,
+              summary.wallTime.p95Ms,
+              summary.wallTime.maxMs,
+            ]
+              .map((value) => (value === null ? "n/a" : value.toFixed(2)))
+              .join(" / ")
+          : "n/a";
+      return (
+        "| " +
+        item.owner +
+        " | " +
+        item.operation +
+        " | " +
+        format(item.desktop) +
+        " | " +
+        format(item.mobile) +
+        " | " +
+        (item.desktop?.wallTime.sampleCount ?? 0) +
+        " / " +
+        (item.mobile?.wallTime.sampleCount ?? 0) +
+        " |"
+      );
+    }),
+    "",
+    "",
+    "## Direct Atlas and Temporal render API timings",
+    "",
+    "| API | Desktop p50 / p95 (ms) | Mobile p50 / p95 (ms) | Samples desktop / mobile |",
+    "|---|---:|---:|---:|",
+    ...renderApiComparisons.map((item) => {
+      const format = (summary) =>
+        summary
+          ? [summary.wallTime.p50Ms, summary.wallTime.p95Ms]
+              .map((value) => (value === null ? "n/a" : value.toFixed(2)))
+              .join(" / ")
+          : "n/a";
+      return (
+        "| " +
+        item.owner +
+        "." +
+        item.operation +
+        " | " +
+        format(item.desktop) +
+        " | " +
+        format(item.mobile) +
+        " | " +
+        (item.desktop?.wallTime.sampleCount ?? 0) +
+        " / " +
+        (item.mobile?.wallTime.sampleCount ?? 0) +
+        " |"
+      );
+    }),
+    "",
+    "Direct API calls use synchronous performance.now() after one warm-up per API/view; they are separate from Playwright wall time. Atlas.render includes its current-view markup internally; current-view-markup and Temporal.render are also timed independently.",
+    "",
+    "Callback attribution uses the source file registering each callback. Duration is inclusive of downstream calls; a machine-registered delegated callback may include Atlas/Temporal render work. Long Tasks remain document-wide.",
+    "",
+    "Raw per-viewport measurements: `module-performance-desktop.json` and `module-performance-mobile.json`.",
+    "Representative Chromium traces are included as `trace-*.json` files.",
+    "",
+    "This report does not claim that a large source file is a bottleneck. Use callback distributions and traces to classify CPU, DOM/layout/paint, media/audio or lifecycle cost before extracting a module.",
+  ].join("\n") + "\n";
 await writeFile(
   resolve(outputDir, "module-performance-report.md"),
   profileMarkdown,

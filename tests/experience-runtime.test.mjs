@@ -110,7 +110,9 @@ function fixture({
     },
   };
   const context = vm.createContext({ window, console });
-  vm.runInContext(sharedRegexSource, context, { filename: "js/shared/regex.js" });
+  vm.runInContext(sharedRegexSource, context, {
+    filename: "js/shared/regex.js",
+  });
   vm.runInContext(sharedTextSource, context, { filename: "js/shared/text.js" });
   vm.runInContext(profileSource, context, { filename: "profiles.js" });
   vm.runInContext(runtimeSource, context, {

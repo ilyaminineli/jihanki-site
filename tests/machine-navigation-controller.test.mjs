@@ -55,8 +55,14 @@ async function harness({ initialView = "chronicle" } = {}) {
 
   const events = [];
   const records = new Map([
-    ["photo-251", { id: "photo-251", title: "Uno-Misaki Tunnel — named portal" }],
-    ["photo-206", { id: "photo-206", title: "Uno-Misaki Tunnel — illuminated interior" }],
+    [
+      "photo-251",
+      { id: "photo-251", title: "Uno-Misaki Tunnel — named portal" },
+    ],
+    [
+      "photo-206",
+      { id: "photo-206", title: "Uno-Misaki Tunnel — illuminated interior" },
+    ],
   ]);
   const windowScroller = { scrollTop: 0 };
   const contentScroller = { scrollTop: 0 };
@@ -146,7 +152,9 @@ test("Constellation record, Territory place and Trajectory trail focus use the c
   const { controller, navigation, events } = await harness();
 
   assert.equal(
-    controller.handleClick(node("[data-atlas-record]", { atlasRecord: "photo-206" })),
+    controller.handleClick(
+      node("[data-atlas-record]", { atlasRecord: "photo-206" }),
+    ),
     true,
   );
   assert.equal(navigation.getAtlasState().view, "constellations");
@@ -163,7 +171,9 @@ test("Constellation record, Territory place and Trajectory trail focus use the c
   assert.equal(navigation.getAtlasState().place, "Uno-Misaki Tunnel");
 
   assert.equal(
-    controller.handleClick(node("[data-atlas-trail]", { atlasTrail: "trail-2026" })),
+    controller.handleClick(
+      node("[data-atlas-trail]", { atlasTrail: "trail-2026" }),
+    ),
     true,
   );
   assert.equal(navigation.getAtlasState().view, "trajectories");
@@ -190,8 +200,14 @@ test("canonical Atlas record open captures the exact caller before opening the r
 });
 
 test("BACK consumes the Atlas caller once and restores lens, map and both scroll positions", async () => {
-  const { controller, navigation, events, windowScroller, contentScroller, setMapSnapshot } =
-    await harness();
+  const {
+    controller,
+    navigation,
+    events,
+    windowScroller,
+    contentScroller,
+    setMapSnapshot,
+  } = await harness();
 
   const map = { mode: "geography", x: 88, y: -34, scale: 1.8 };
   setMapSnapshot(map);
@@ -213,16 +229,18 @@ test("BACK consumes the Atlas caller once and restores lens, map and both scroll
   assert.equal(windowScroller.scrollTop, 72);
   assert.equal(contentScroller.scrollTop, 118);
   assert.equal(events.filter((entry) => entry[0] === "restore-map").length, 1);
-  assert.deepEqual(events.map((entry) => entry[0]), [
-    "render-atlas",
-    "restore-map",
-    "signal-return",
-    "notify",
-  ]);
+  assert.deepEqual(
+    events.map((entry) => entry[0]),
+    ["render-atlas", "restore-map", "signal-return", "notify"],
+  );
 
   events.length = 0;
   controller.handleClick(node("[data-return-atlas]"));
-  assert.equal(events.length, 0, "a consumed caller must not replay its return");
+  assert.equal(
+    events.length,
+    0,
+    "a consumed caller must not replay its return",
+  );
 });
 
 test("BACK TO SOURCE RECORD returns to the canonical source and preserves its contextual caller", async () => {
@@ -240,7 +258,10 @@ test("BACK TO SOURCE RECORD returns to the canonical source and preserves its co
   assert.equal(events[0][0], "open-record");
   assert.equal(events[0][1], "photo-251");
   assert.equal(navigation.getExperienceReturn().recordId, "photo-251");
-  assert.equal(navigation.getAtlasReturn().previousAtlasState.view, "chronicle");
+  assert.equal(
+    navigation.getAtlasReturn().previousAtlasState.view,
+    "chronicle",
+  );
 });
 
 test("missing contextual source clears only its invalid return and reports the condition", async () => {
@@ -262,14 +283,21 @@ test("missing contextual source clears only its invalid return and reports the c
 test("Chronicle record opens capture a return only from the Atlas view", async () => {
   const { controller, navigation, events, setMachineView } = await harness();
 
-  controller.handleClick(node("[data-temporal-open]", { temporalOpen: "photo-206" }));
-  assert.equal(navigation.getAtlasReturn().previousAtlasState.view, "chronicle");
+  controller.handleClick(
+    node("[data-temporal-open]", { temporalOpen: "photo-206" }),
+  );
+  assert.equal(
+    navigation.getAtlasReturn().previousAtlasState.view,
+    "chronicle",
+  );
   assert.equal(events[0][0], "open-record");
 
   navigation.clearAtlasReturn();
   events.length = 0;
   setMachineView("home", true);
-  controller.handleClick(node("[data-temporal-open]", { temporalOpen: "photo-251" }));
+  controller.handleClick(
+    node("[data-temporal-open]", { temporalOpen: "photo-251" }),
+  );
   assert.equal(navigation.getAtlasReturn(), null);
   assert.deepEqual(events, [["open-record", "photo-251"]]);
 });
@@ -279,10 +307,15 @@ test("Temporal random, direct Atlas entry and map-return routes preserve their o
 
   controller.handleClick(node("[data-temporal-random]"));
   assert.equal(events[0][0], "open-record");
-  assert.equal(navigation.getAtlasReturn().previousAtlasState.view, "chronicle");
+  assert.equal(
+    navigation.getAtlasReturn().previousAtlasState.view,
+    "chronicle",
+  );
 
   events.length = 0;
-  controller.handleClick(node("[data-open-atlas]", { openAtlas: "trajectories" }));
+  controller.handleClick(
+    node("[data-open-atlas]", { openAtlas: "trajectories" }),
+  );
   assert.equal(navigation.getAtlasState().view, "trajectories");
   assert.deepEqual(events[0].slice(0, 2), ["render-atlas", "trajectories"]);
 

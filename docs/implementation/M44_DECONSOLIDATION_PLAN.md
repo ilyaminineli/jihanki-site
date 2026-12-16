@@ -30,23 +30,21 @@ Every change stays on game-design, identifies state ownership before moving code
 
 ## Decision record
 
-| Candidate | Evidence required | Decision |
-|---|---|---|
-| Machine artifact lifecycle | Focus capture/restore, ARIA/open state, Tab/Escape behavior and shared audio/return contract | DOM/focus owner extracted; seven isolated tests pass; desktop/mobile browser validation is running on the exact commit |
-| Machine navigation + Atlas/Temporal renderer boundary | Direct API timing plus machine navigation UI samples and renderer traces | State lifetime remains in navigation-coordinator; behavior routing is in navigation-controller. Renderers remain in js/atlas.js/js/temporal.js. Inclusive machine-registered click time is not exclusive machine CPU attribution |
-| Cabinet host observers | callback count and total/p95/max duration, refresh work, retained lifecycle | Pending measurements |
-| Cabinet host render/action projection | scene/panel duration and DOM/frame deltas | Pending measurements |
-| Soundscape read model/field renderer | Five-repeat field/filter/layer-add distributions and dedicated layer-add trace | No >10 ms main-thread task in layer-add trace; investigate selection/layer lifecycle, not a proven CPU hotspot |
-| Soundscape audio lifecycle | playback outcome, layer count, sustain, stop/dispose, retained media | Pending measurements |
-| Legacy ESM duplicate | import graph and migration/fixture contract | Separate retirement gate |
+| Candidate                                             | Evidence required                                                                            | Decision                                                                                                                                                                                                                         |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Machine artifact lifecycle                            | Focus capture/restore, ARIA/open state, Tab/Escape behavior and shared audio/return contract | DOM/focus owner extracted; seven isolated tests pass; desktop/mobile browser validation is running on the exact commit                                                                                                           |
+| Machine navigation + Atlas/Temporal renderer boundary | Direct API timing plus machine navigation UI samples and renderer traces                     | State lifetime remains in navigation-coordinator; behavior routing is in navigation-controller. Renderers remain in js/atlas.js/js/temporal.js. Inclusive machine-registered click time is not exclusive machine CPU attribution |
+| Cabinet host observers                                | callback count and total/p95/max duration, refresh work, retained lifecycle                  | Pending measurements                                                                                                                                                                                                             |
+| Cabinet host render/action projection                 | scene/panel duration and DOM/frame deltas                                                    | Pending measurements                                                                                                                                                                                                             |
+| Soundscape read model/field renderer                  | Five-repeat field/filter/layer-add distributions and dedicated layer-add trace               | No >10 ms main-thread task in layer-add trace; investigate selection/layer lifecycle, not a proven CPU hotspot                                                                                                                   |
+| Soundscape audio lifecycle                            | playback outcome, layer count, sustain, stop/dispose, retained media                         | Pending measurements                                                                                                                                                                                                             |
+| Legacy ESM duplicate                                  | import graph and migration/fixture contract                                                  | Separate retirement gate                                                                                                                                                                                                         |
 
 Only refactor for a stable responsibility or measured user impact. Do not invent a performance bottleneck to justify architectural cleanup.
-
 
 ## First profile decision
 
 The first desktop/mobile measurements are recorded in [M44 First Desktop/Mobile Profiling Results](../implementation/M44_PROFILE_RESULTS_2026-12-16.md). Prioritise tracing the machine → Atlas/Temporal navigation/render boundary (nine interaction samples per viewport), then investigate cabinet panel return and observer lifecycle; repeat source-rich Soundscape field/filter/layer-add measurements before selecting its extraction seam. These priorities are investigations, not confirmed CPU bottlenecks.
-
 
 ## Second profiling pass and first production extraction
 
@@ -66,7 +64,6 @@ The next deconsolidation separates the route-decision/event-dispatch layer from 
 Focused behavior tests cover lens/focus changes, exact caller capture, one-shot BACK, map/scroll restoration, contextual source recovery, Chronicle-only return capture, missing records and non-navigation fall-through. The dedicated CI gate passed 32/32 coordinator/controller/Atlas tests. Browser run [#3051](https://github.com/ilyaminineli/jihanki-site/actions/runs/49698945246) passed all 14 desktop/mobile scenario executions with zero failures; the offline shell was also validated. M17.1 is behaviorally accepted on its measured head. This is an ownership refactor only; it adds no player-facing controls or navigation semantics.
 
 Atlas/Temporal renderer ownership and the Soundscape/audio boundary are unchanged.
-
 
 ## Third production boundary — purchase/dispense orchestration
 
