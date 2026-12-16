@@ -171,3 +171,20 @@ Keep the existing `sw.js` Range bypass. M44.10's CI origin did not implement HTT
 Any future implementation requires a separate strategy decision (complete-representation caching with synthesized partial responses versus segment caching), tests for HTTP Range/validator/error semantics against a Range-capable origin, and production-origin verification. No worker, audio, Soundscape, UI or media-manifest changes are authorized by M44.11.
 
 **M44.11 is closed as a product decision only; no production implementation or runtime test run was required.**
+
+
+## M44.12 — Legacy ESM runtime and save retirement audit — accepted; no deletion
+
+The read-only audit is recorded in [M44.12 — Legacy ESM runtime and save retirement audit](M44_LEGACY_ESM_RETIREMENT_AUDIT_2026-12-17.md), committed at [`8f9f413`](https://github.com/ilyaminineli/jihanki-site/commit/8f9f41369c8479aed2ed83efdb12572fb236ec70).
+
+**Production graph:** `index.html` loads the classic `js/game-conditions.js`, `js/game-state.js`, `js/game-save.js`, and `js/game-engine.js`, followed by the active ESM `js/game/cabinet-host.mjs`. The host imports the shared `js/game/action-map.mjs`; both active modules are present in the generated offline shell. The legacy standalone `app.mjs`, `core.mjs`, and `save.mjs` are absent from the player-facing entry point and shell. `entry.mjs` has no in-repository code, test, script, HTML or shell reference and is only a cleanup candidate.
+
+**Retirement blockers:** `app.mjs` remains loaded by the legacy fake-browser helper and `game-integration.test.mjs`; `core.mjs` and `save.mjs` remain direct dependencies of `game-core.test.mjs`, while `core.mjs` is also read by a static WAIT-action assertion. These test contracts must be reconciled against the active engine/host suite before deletion. Preserve the useful legacy UI invariants in tests against the canonical host; do not equate the old harness with production integration evidence.
+
+**Save compatibility decision:** the active classic `js/game-save.js` contains its own legacy-format converter. It reads the old ESM primary/backup/recovery keys and writes the current production namespace, with a one-time migration receipt. The current `tests/game-engine-save.test.mjs` manually authors legacy-format fixtures and proves migration, semantic quest re-evaluation, corrupt-primary backup fallback, preservation of unsupported saves/source bytes, and production-save precedence. The old ESM `save.mjs` implementation is not required for that migration. Keep the old storage keys, converter, migration receipt and fixture coverage even if old runtime modules are later removed.
+
+Exact-head verification on audited baseline `96186f4`: Archive/Browser [#3151](https://github.com/ilyaminineli/jihanki-site/actions/runs/49923720191) and QA baseline [#1187](https://github.com/ilyaminineli/jihanki-site/actions/runs/49923720294) passed; 347/347 regression tests, 384 runtime archive records, 365 media assets, and 14/14 navigation checks. No runtime files or tests were changed by this audit.
+
+**Next safe implementation order:** add a negative production-entry/shell assertion for legacy runtime modules; migrate or explicitly quarantine the legacy fake-browser/core tests while preserving unmatched invariants; then remove `entry.mjs` and, separately, `app.mjs`/`core.mjs`/`save.mjs` only after their references and test responsibilities are eliminated. Run exact-head full regression, production, shell, archive/interface and desktop/mobile browser gates after each deletion stage.
+
+**M44.12 closes as a read-only retirement audit.** It authorizes no runtime deletion, test removal, save-format change or UI change.
