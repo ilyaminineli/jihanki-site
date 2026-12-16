@@ -54,6 +54,49 @@ The test also confirms that the same eight trace slots return in order, includin
 
 No persistent DOM-node growth was observed in these five-cycle runs.
 
+## Trace pass — dedicated panel return
+
+Workflow run [#3099](https://github.com/ilyaminineli/jihanki-site/actions/runs/49703138689) captured a separate open → canonical reader → BACK TO TRACE trace on both viewports. The trace is a diagnostic addition after the five timed samples, so it does not change their sample count.
+
+Updated five-sample distributions from the same artifact:
+
+| Operation | Desktop p50 / p95 / max | Mobile p50 / p95 / max |
+|---|---:|---:|
+| Panel open | 34.50 / 46.40 / 46.40 ms | 51.90 / 55.80 / 55.80 ms |
+| Panel close + return | 63.00 / 63.60 / 63.60 ms | 78.50 / 80.90 / 80.90 ms |
+| Scene transition to Forecourt | 35.60 / 45.50 / 45.50 ms | 47.30 / 47.80 / 47.80 ms |
+
+The separate trace records two primary click interactions per viewport:
+
+| Trace measure | Desktop | Mobile touch-emulated |
+|---|---:|---:|
+| Click EventTiming duration, first / second click | 20.79 / 22.56 ms | 35.54 / 36.03 ms |
+| Click EventDispatch, first / second click | 5.83 / 3.03 ms | 5.62 / 2.89 ms |
+| Largest main-thread RunTask in trace | 7.77 ms | 6.74 ms |
+| Layout-tree update + Layout + PrePaint + Paint inclusive event sum | 9.58 ms | 9.58 ms |
+| Cabinet Host MutationObserver deliveries / inclusive time | 5 / 1.20 ms | 5 / 1.00 ms |
+| Cabinet Host event-listener callbacks / inclusive time | 13 / 7.60 ms | 17 / 7.40 ms |
+| New Long Tasks during trace | 0 | 0 |
+
+EventTiming includes input queueing and presentation, not only application JavaScript. On the touch-emulated mobile run, each click had approximately 15.4–15.6 ms between the event timestamp and enqueue to the main thread; the desktop gap was below 0.1 ms. Processing began about 0.8–1.1 ms after enqueue in both cases. The trace is Playwright mobile emulation, not a substitute for physical-device latency measurement.
+
+### Exact return-state snapshot
+
+Before and after the dedicated trace, both viewports reported the same:
+- focused element: B1 `#video` (PHOTO-02);
+- focused trace slot: `PHOTO-02 / photo-two`;
+- B1–B8 action/label identities, in the same order;
+- Cabinet Forecourt scene text;
+- page scroll `(0, 0)` and screen-content scroll `0`;
+- artifact closed and fixed action bank visible;
+- 331 document elements, 20 screen-content elements and 101 artifact-content elements.
+
+Mobile had one 50 ms Long Task already present before the trace; its count and cumulative duration did not increase during the diagnostic. Desktop had zero before and after. Thus, no Long Task was attributed to the panel return itself.
+
+The trace and state snapshot are evidence against an observer-driven bottleneck: observer callbacks are only around 1 ms total during the diagnostic, compared with the much larger end-to-end wall interval. The traces show short event handlers and sub-8 ms RunTasks. Current evidence points to input/presentation scheduling and the overall two-interaction browser path rather than a monolithic observer callback. It does not justify an observer-isolation production change or a new Cabinet Host module solely for speed.
+
+The current harness revision adds explicit equality checks for focus, scroll, scene text, B1–B8 slot identity and action-bank state. That stricter acceptance gate is being rerun on the latest commit.
+
 ## Current interpretation
 
 1. The two Cabinet Host observers are not a demonstrated bottleneck. The callback count and duration are small; removing or disabling them would be an unsupported production change.
