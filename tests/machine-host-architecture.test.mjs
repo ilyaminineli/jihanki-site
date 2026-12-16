@@ -242,7 +242,7 @@ test("the legacy standalone ESM engine is absent from the production graph and o
   const moduleGraph = await integratedGameModules();
   const shellSource = await readProjectFile("sw-shell.js");
   const shellMatch = shellSource.match(
-    /self\\.JIHANKI_SHELL\\s*=\\s*Object\\.freeze\\(([\\s\\S]*?)\\);/,
+    /self\.JIHANKI_SHELL\s*=\s*Object\.freeze\(([\s\S]*?)\);/,
   );
   assert.ok(shellMatch, "the generated offline shell must expose its dependency list");
   const shellUrls = JSON.parse(shellMatch[1]);
