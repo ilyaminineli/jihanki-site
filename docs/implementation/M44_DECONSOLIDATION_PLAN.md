@@ -104,13 +104,10 @@ The six dedicated contract tests cover the 18-method surface, stable property or
 
 ## Sixth production boundary — Cabinet Host panel return and observer lifecycle profiling
 
-The next candidate is `js/game/cabinet-host.mjs`, starting with panel close/return and observer-triggered refresh attribution. Existing five-sample panel close/return p95 is 63.2 ms desktop / 80.2 ms mobile; scene transitions are comparatively stable below 52 ms p95. This is enough to prioritise measurement, not to declare a MutationObserver bottleneck.
+The first five-sample attribution pass is recorded in [`M44_CABINET_HOST_PANEL_RETURN_PROFILE_2026-12-16.md`](M44_CABINET_HOST_PANEL_RETURN_PROFILE_2026-12-16.md), generated from workflow run #3093. It measures panel close/return at p95 **64.0 ms desktop / 79.3 ms mobile**, versus panel-open p95 47.4 / 63.7 ms. Scene transitions remain below 52 ms p95.
 
-Before moving code, add at least five repeated desktop/mobile samples of:
-- physical trace → contextual panel open → close/return to the same trace slot;
-- panel open/close with and without any observer-visible mutation;
-- observer callback count, source owner, refresh work and cumulative callback duration;
-- return/focus restoration, selected trace/bay, scroll and CRT content identity;
-- document-wide Long Tasks, DOM mutation counts, frame intervals and a representative Chromium trace.
+This does not show a MutationObserver bottleneck: Cabinet Host observers account for two callbacks and only 0.3–0.4 ms per return, with zero Long Tasks and stable DOM element counts. The current evidence does not justify an observer extraction or production observer change.
 
-Compare the same scenario with observers isolated/disabled only as a diagnostic control, never as a production behavior change. Decide between a panel-return owner, observer/subscription lifecycle owner, or no extraction based on the measured call graph. Preserve the single integrated cabinet host, physical B1–B8 action-bank ownership, exact return/focus stack, scene engine state, and one canonical game runtime. Do not move scene renderers or action-bank state as a generic cleanup.
+The current QA revision adds one unmeasured close/return trace per viewport after the five timed repetitions. It captures active element/focused trace slot, page and screen scroll, scene identity, B1–B8 action/label identity, action-bank/artifact state, callback totals, Long Tasks, and a Chromium Main/Renderer trace. The extra trace is deliberately excluded from the five-sample latency distribution.
+
+Next decision: inspect that trace before extracting anything. Only pursue an observer-isolated diagnostic if the trace contradicts the low measured callback cost or identifies significant observer work. Otherwise, focus on the actual panel-return owner/state choreography, or make no production extraction. Preserve the integrated CRT host, physical B1–B8 action-bank ownership, exact return/focus stack, scene engine state and the single canonical game runtime. Do not move scene renderers or action-bank state as generic cleanup.
