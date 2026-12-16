@@ -158,3 +158,16 @@ The final QA harness is documented in [M44.10 Cache and Frame-Boundary Validatio
 **Frame finding:** DOM mutation to first rAF is p50 10.5 ms desktop / 10.3 ms mobile; synchronous geometry read is 0–0.1 ms; the next frame arrives after 16.6–16.7 ms. Trace `Layout` maxima are 3.620 ms desktop / 3.474 ms mobile and `UpdateLayoutTree` maxima are 0.214 / 0.203 ms. No RunTask exceeds 7.788 ms. The previously measured 11–12 ms interval is frame scheduling, not layout CPU.
 
 **Architecture decision:** no production changes, no service-worker change, no audio/runtime extraction, and no UI redesign. Preserve `sw.js`, `js/audio.js`, and `js/soundscape.js` as-is. The QA-only workflow and browser-harness changes are the complete M44.10 implementation.
+
+
+## M44.11 — Range-aware media caching product decision — deferred
+
+The product-requirement assessment is recorded in [M44.11 — Range-aware media caching product decision](M44_RANGE_AWARE_MEDIA_CACHE_DECISION_2026-12-17.md), committed as [`db1728e`](https://github.com/ilyaminineli/jihanki-site/commit/db1728e2555160691a0a85daa36a517d3f83aeec).
+
+**Decision:** do not make Range-aware service-worker caching a product requirement yet. The current offline contract covers the generated application shell and declared dependencies; it does not promise offline playback of the dynamically selected archive catalogue. The Sound Design contract requires graceful operation when audio is missing, blocked or muted, not guaranteed offline listening. The runtime media cache remains bounded and opportunistic, and there is no visitor-facing download/pin or retention contract.
+
+Keep the existing `sw.js` Range bypass. M44.10's CI origin did not implement HTTP Range responses, so its full-body transfers cannot establish production-host inefficiency or a production playback defect. Reopen only when offline installation, offline revisit, or explicit saved-media use is approved as a visitor-facing requirement and its media scope, retention, quota and availability semantics are defined.
+
+Any future implementation requires a separate strategy decision (complete-representation caching with synthesized partial responses versus segment caching), tests for HTTP Range/validator/error semantics against a Range-capable origin, and production-origin verification. No worker, audio, Soundscape, UI or media-manifest changes are authorized by M44.11.
+
+**M44.11 is closed as a product decision only; no production implementation or runtime test run was required.**
