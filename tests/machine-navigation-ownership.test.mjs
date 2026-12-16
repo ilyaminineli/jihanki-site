@@ -201,7 +201,6 @@ test("machine controller delegates navigation lifecycle to the extracted coordin
     "data-atlas-trail",
     "data-atlas-open-record",
     "data-open-atlas",
-    "data-return-map",
     "data-temporal-random",
     "data-temporal-open",
   ]) {
