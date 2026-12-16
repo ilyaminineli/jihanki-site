@@ -131,3 +131,10 @@ Repeat five-sample measurements for Field render, place filtering, record select
 The browser QA harness now measures five repetitions of record selection, layer add/remove and playback start/stop; the fifth playback cycle retains the five-second sustain observation. A dedicated one-source trace exercises local preservation/restoration, source/settings parity, and final media disposal. See [M44 Soundscape lifecycle profiling](M44_SOUNDscape_LIFECYCLE_PROFILE_2026-12-17.md).
 
 No production audio code, ownership or interface styling changed. Keep `js/audio.js` as the shared media/mute owner. Do not extract Soundscape until the exact-head workflows and traces provide evidence of a stable boundary or real performance issue. M44.7 remains open pending that verification.
+
+
+## M44.8 — Soundscape evidence review — no production extraction
+
+Evidence from [browser QA run #3139](https://github.com/ilyaminineli/jihanki-site/actions/runs/49907633795) is documented in [M44.8 Soundscape Evidence Review](M44_SOUNDscape_EVIDENCE_REVIEW_2026-12-17.md). The layer-add mobile p95 is 219.0 ms wall time, but the captured Soundscape layer-add trace peaks at a 7.03 ms RunTask; view-switch peaks at 3.81 ms. Callback durations are inclusive by registration owner and do not establish a need to extract or relocate production code. Trace restoration and disposal succeeded in both viewports. The desktop/mobile browser job's failure is a QA snapshot-order defect: Instrument controls were sampled after switching to Trace. The sample is moved before the view switch, and an exact-head rerun is required to close M44.7.
+
+**Architecture decision:** retain `js/soundscape.js` and `js/audio.js` as-is. The next milestone is M44.9 — QA-only layer-add latency attribution; no runtime extraction is scheduled.

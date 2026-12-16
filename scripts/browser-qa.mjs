@@ -1944,13 +1944,8 @@ async function runViewport(browser, spec) {
   await activate(traceLayer.locator("[data-sound-layer-loop]"));
   await traceLayer.locator('[data-sound-layer-volume]').fill("61");
   await traceLayer.locator('[data-sound-layer-rate]').selectOption("1.25");
-  await activate(page.locator('[data-sound-view="trace"]'));
-  await page.locator("[data-sound-trace-form]").waitFor({
-    state: "visible",
-    timeout: 5000,
-  });
-  const traceName = "M44.7 lifecycle " + spec.name;
-  await page.locator("[data-sound-trace-form] input[name='name']").fill(traceName);
+  // Capture Instrument controls before switching to Trace: the view renderer
+  // replaces the Instrument row DOM, while the Soundscape state remains live.
   const beforeTraceSave = await page.evaluate((id) => {
     const root = document.querySelector("#artifact .sound-installation");
     const state = window.JIHANKI_SOUNDSCAPE?.getState?.(root);
@@ -1977,6 +1972,13 @@ async function runViewport(browser, spec) {
   )
     fail(spec.name + ": trace round-trip precondition failed.");
 
+  await activate(page.locator('[data-sound-view="trace"]'));
+  await page.locator("[data-sound-trace-form]").waitFor({
+    state: "visible",
+    timeout: 5000,
+  });
+  const traceName = "M44.7 lifecycle " + spec.name;
+  await page.locator("[data-sound-trace-form] input[name='name']").fill(traceName);
   await measureModuleOperation(
     page,
     moduleOperationSamples,

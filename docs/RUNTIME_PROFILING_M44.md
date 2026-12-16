@@ -42,3 +42,8 @@ The first production extraction moved only artifact DOM/focus mechanics into `js
 The QA-only Soundscape profile adds five-sample record-selection, layer-removal and playback-stop timings beside the existing Field render, location filter/reset, layer-add and playback-start measurements. A dedicated one-source fixture checks local trace preservation/restoration with exact source/settings parity, then measures public lifecycle disposal and verifies that layer state, layer media and active playback are cleared. Production Soundscape and shared audio ownership remain unchanged.
 
 The measurement contract is recorded in [M44 Soundscape lifecycle profiling](implementation/M44_SOUNDscape_LIFECYCLE_PROFILE_2026-12-17.md). M44.7 is not accepted until the exact-head desktop/mobile Chromium run and raw trace review are complete.
+
+
+## M44.8 — Soundscape evidence review
+
+The measured desktop/mobile distributions and raw Chromium traces are recorded in [M44.8 Soundscape Evidence Review](implementation/M44_SOUNDscape_EVIDENCE_REVIEW_2026-12-17.md). The layer-add wall-time outlier (144.3 ms desktop p95 / 219.0 ms mobile p95) does not correspond to a long main-thread task in the captured trace (maximum RunTask 6.57 / 7.03 ms). Callback attribution is registration-owner inclusive; it does not support moving the Soundscape boundary. No production extraction is recommended. The remaining investigation is M44.9 — QA-only decomposition of layer-add into source lookup, state creation, media readiness, DOM insertion/layout and visible-state settlement.
