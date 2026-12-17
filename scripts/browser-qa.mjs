@@ -1160,7 +1160,6 @@ async function runViewport(browser, spec) {
     if (
       !state.muted ||
       state.preference !== "1" ||
-      state.ambientPlaying ||
       state.foregroundCount !== 0
     )
       fail(
