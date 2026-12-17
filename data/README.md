@@ -7,7 +7,7 @@ The archive is split into independently addressable catalogue, event, document a
 - `../js/archive-catalogue.js` publishes `window.JIHANKI_ARCHIVE_CATALOGUE`, a read/query surface with `groups`, `all()`, `get(id)`, `group(name)`, `byCategory(category)` and `count()`. The returned arrays are copies; the record objects remain canonical shared references and must not be mutated by consumers.
 - The catalogue access migration is staged. `machine.js`, `relationships.js`, `discovery.js`, `temporal.js` and `soundscape.js` prefer the new API and retain legacy-global fallbacks. Do not assume every runtime caller has migrated yet.
 - `documents/index.json` maps stable long-form document IDs to individual content files and editorial sidecars.
-- `documents/search-index/index.json` describes alphabetic document shards under `documents/search-index/documents/` and Unicode n-gram posting buckets under `documents/search-index/terms/`. Both are generated from visitor-facing document content; neither stores document prose.
+- `documents/search-index/index.json` describes alphabetic document shards under `documents/search-index/documents/` and Unicode n-gram bitmask postings under `documents/search-index/terms/`. Both are generated from visitor-facing document content; neither stores document prose.
 - `events/index.json` is a generated date-oriented projection of event and diary documents.
 - `events/YYYY/MM/` stores dated diaries and event accounts at the date precision already supported by the source.
 - `documents/` stores function-organised project dossiers, creative works, people/place memories, journeys, first-person accounts, field notes and research.
