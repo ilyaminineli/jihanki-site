@@ -248,7 +248,7 @@ test("the legacy standalone ESM engine is absent from the production graph and o
     shellMatch,
     "the generated offline shell must expose its dependency list",
   );
-  const shellUrls = JSON.parse(shellMatch[1]);
+  const shellUrls = JSON.parse(shellMatch[1].replace(/,\s*\]/g, "]"));
   const legacyModules = [
     "js/game/app.mjs",
     "js/game/core.mjs",
