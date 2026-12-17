@@ -185,14 +185,18 @@ export function buildSearchShards(searchDocuments) {
       path: "documents/search-index/documents/" + key + ".json",
       documents: documents.sort((a, b) => a.id.localeCompare(b.id)),
     }));
+  const documentShardBits = new Map(
+    documentShards.map(({ key }, index) => [key, 2 ** index]),
+  );
   const termBuckets = new Map();
   for (const [gram, documentKeys] of gramGroups) {
     const key = termShardKey(gram);
     if (!termBuckets.has(key)) termBuckets.set(key, []);
-    termBuckets.get(key).push({
-      gram,
-      documentShards: [...documentKeys].sort((a, b) => a.localeCompare(b)),
-    });
+    const mask = [...documentKeys].reduce(
+      (value, documentKey) => value + (documentShardBits.get(documentKey) || 0),
+      0,
+    );
+    termBuckets.get(key).push({ gram, mask });
   }
   const termShards = [...termBuckets.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
@@ -205,7 +209,7 @@ export function buildSearchShards(searchDocuments) {
   return {
     manifest: {
       schemaVersion: 1,
-      strategy: "alphabetical-document-shards-with-ngram-shard-postings",
+      strategy: "alphabetical-document-shards-with-ngram-shard-bitmasks",
       documentCount: searchDocuments.length,
       documentShards: documentShards.map(({ key, path, documents }) => ({
         key, path, count: documents.length,
@@ -295,7 +299,7 @@ async function writeOrCheck(root, mode) {
   for (const [key, value] of Object.entries(generated.searchShards.termShards))
     expectedFiles.set(
       "documents/search-index/terms/" + key + ".json",
-      JSON.stringify(value, null, 2) + "\n",
+      JSON.stringify(value) + "\n",
     );
   // Write the descriptor last: it is the commit point for the shard set.
   const manifestText = JSON.stringify(generated.searchShards.manifest, null, 2) + "\n";

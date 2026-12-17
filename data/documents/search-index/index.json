@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "strategy": "alphabetical-document-shards-with-ngram-shard-postings",
+  "strategy": "alphabetical-document-shards-with-ngram-shard-bitmasks",
   "documentCount": 27,
   "documentShards": [
     {

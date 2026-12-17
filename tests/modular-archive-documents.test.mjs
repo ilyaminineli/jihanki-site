@@ -222,8 +222,10 @@ test("alphabetical document shards reproduce the exact former monolithic index",
   assert.ok(
     termShardEntries.every(
       (posting) =>
-        Array.isArray(posting.documentShards) &&
-        !Object.hasOwn(posting, "documentIds"),
+        Number.isSafeInteger(posting.mask) &&
+        posting.mask > 0 &&
+        !Object.hasOwn(posting, "documentIds") &&
+        !Object.hasOwn(posting, "documentShards"),
     ),
     "n-gram postings should reference alphabetic shards, not repeat document IDs",
   );
@@ -238,8 +240,8 @@ test("alphabetical document shards reproduce the exact former monolithic index",
       0,
     );
   assert.ok(
-    termPostingBytes < 300_000,
-    "compact n-gram postings must stay below 300 KB; got " + termPostingBytes,
+    termPostingBytes < 160_000,
+    "bitmask n-gram postings must stay below 160 KB; got " + termPostingBytes,
   );
   assert.equal(
     flattened.some((entry) => entry.id.startsWith("julia-photo-review-entry-")),

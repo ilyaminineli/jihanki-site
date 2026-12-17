@@ -377,6 +377,8 @@
   const termPostings = new Map();
   const documentShardDescriptors = new Map();
   const termShardDescriptors = new Map();
+  let documentShardKeys = [];
+  let allDocumentShardMask = 0;
   let p = null;
 
   async function fetchJsonWithRetry(resource) {
@@ -423,7 +425,7 @@
         2 !== manifest?.schemaVersion ||
         !Array.isArray(manifest.documents) ||
         1 !== searchManifest?.schemaVersion ||
-        "alphabetical-document-shards-with-ngram-shard-postings" !== searchManifest.strategy ||
+        "alphabetical-document-shards-with-ngram-shard-bitmasks" !== searchManifest.strategy ||
         !Array.isArray(searchManifest.documentShards) ||
         !Array.isArray(searchManifest.termShards)
       )
@@ -461,6 +463,10 @@
         documentShardDescriptors.set(entry.key, entry);
         documentTotal += entry.count;
       });
+      if (documentShardDescriptors.size > 30)
+        throw new Error("Document search shard bitmask exceeds its supported width");
+      documentShardKeys = [...documentShardDescriptors.keys()];
+      allDocumentShardMask = 2 ** documentShardKeys.length - 1;
       if (documentTotal !== publicIds.size || searchManifest.documentCount !== publicIds.size)
         throw new Error("Document search shard count does not match public document manifest");
 
@@ -494,6 +500,8 @@
       n.clear();
       documentShardDescriptors.clear();
       termShardDescriptors.clear();
+      documentShardKeys = [];
+      allDocumentShardMask = 0;
       throw error;
     });
     return p;
@@ -572,10 +580,9 @@
             !entry ||
             "string" != typeof entry.gram ||
             shardKeyForGram(entry.gram) !== key ||
-            !Array.isArray(entry.documentShards) ||
-            !entry.documentShards.length ||
-            new Set(entry.documentShards).size !== entry.documentShards.length ||
-            entry.documentShards.some((shardKey) => !documentShardDescriptors.has(shardKey)) ||
+            !Number.isSafeInteger(entry.mask) ||
+            entry.mask <= 0 ||
+            entry.mask > allDocumentShardMask ||
             grams.has(entry.gram) ||
             termPostings.has(entry.gram)
           )
@@ -583,7 +590,7 @@
           grams.add(entry.gram);
         }
         for (const entry of shard.grams)
-          termPostings.set(entry.gram, entry.documentShards);
+          termPostings.set(entry.gram, entry.mask);
         return true;
       })
       .catch((error) => {
@@ -613,28 +620,32 @@
     const loadedTerms = await Promise.all([...termKeys].map(loadTermShard));
     if (loadedTerms.some((loaded) => !loaded)) return false;
 
-    // A posting names the alphabetic document shards that may contain a gram,
-    // rather than repeating every document ID. Intersect within each token
-    // and across tokens; the document terms remain the exact-match authority.
-    let candidateShardKeys = null;
+    // Each posting is a compact bitmask over the ordered document-shard list.
+    // Intersect within each token and across tokens. The original document
+    // terms remain the exact-match authority after candidate shards load.
+    let candidateMask = null;
     for (const grams of tokenGrams) {
       if (!grams.length) continue;
-      let tokenShardKeys = null;
+      let tokenMask = null;
       for (const gram of grams) {
-        const keys = new Set(termPostings.get(gram) || []);
-        tokenShardKeys = tokenShardKeys === null
-          ? keys
-          : new Set([...tokenShardKeys].filter((shardKey) => keys.has(shardKey)));
-        if (!tokenShardKeys.size) break;
+        const mask = termPostings.get(gram) || 0;
+        tokenMask = tokenMask === null ? mask : tokenMask & mask;
+        if (!tokenMask) break;
       }
-      candidateShardKeys = candidateShardKeys === null
-        ? tokenShardKeys
-        : new Set([...candidateShardKeys].filter((shardKey) => tokenShardKeys.has(shardKey)));
-      if (!candidateShardKeys.size) break;
+      candidateMask = candidateMask === null
+        ? tokenMask
+        : candidateMask & tokenMask;
+      if (!candidateMask) break;
     }
 
-    const documentKeys = candidateShardKeys || new Set();
-    const loadedDocuments = await Promise.all([...documentKeys].map(loadDocumentShard));
+    const documentKeys = [];
+    if (candidateMask) {
+      for (let index = 0; index < documentShardKeys.length; index += 1) {
+        if (candidateMask & (2 ** index))
+          documentKeys.push(documentShardKeys[index]);
+      }
+    }
+    const loadedDocuments = await Promise.all(documentKeys.map(loadDocumentShard));
     return !loadedDocuments.some((loaded) => !loaded);
   }
 
@@ -645,6 +656,8 @@
     termPostings.clear();
     documentShardDescriptors.clear();
     termShardDescriptors.clear();
+    documentShardKeys = [];
+    allDocumentShardMask = 0;
     n.clear();
     a.clear();
     return ensureReady();
