@@ -94,6 +94,25 @@ The following 16 records remain without `metadata.locations` in this reconciliat
 
 A filename-stem cross-match against the five exports later found GPS rows for `photo-47`, `photo-117` and `photo-118`; DateTimeOriginal without GPS for `photo-106`, `photo-108`, `photo-125` and `photo-284`; and no matching filename stem for the other nine. **The three GPS matches are not yet canonical place assignments.** Their coordinates, accuracy, altitude, timestamps and unresolved questions are recorded in [the EXIF Geolocation Export Review](PHOTO_GEOLOCATION_EXPORT_REVIEW_2026-12-07.md). Keep all 16 unresolved until a place can be named at a defensible precision; a coordinate can justify a broad candidate without proving the exact site. For `photo-125`, the owner now recalls a cave visit with Koba-san somewhere around Aokigahara. Koba-san's message about a Tainai shrine/cave, plus the 3 August GPS cluster around the Kawaguchiko Field Center, makes Funatsu Tainai a strong candidate; the exact cave is not yet confirmed and `photo-125` itself has no GPS. See the [EXIF Geolocation Export Review](PHOTO_GEOLOCATION_EXPORT_REVIEW_2026-12-07.md) for evidence and citations.
 
+## M11.4 evidence checkpoint — 17 December 2026
+
+The 7 December unresolved-location list remains intact: all 16 records still have no `metadata.locations` in the current photo catalogue. This pass rechecked the current catalogue descriptions and dated event sources; it did **not** write any archive or relationship data.
+
+Source cross-checks now support the following existing associations:
+
+- The 12 August GPS cluster near 34.687–34.688, 135.525 is consistent with the existing Osaka Castle visit records `photo-196` and `photo-197`.
+- The separate 12 August cluster near 34.770, 136.127 matches Iga-Ueno Castle and the existing `photo-172` record.
+- The 14 August cluster near 35.247, 139.161 is consistent at locality level with Miyukihama / Odawara and existing `photo-91`, `photo-92`, `photo-202`, `photo-247` and `photo-250`.
+- The 11 August cluster near 35.039, 135.729 is a strong Kinkaku-ji candidate, consistent with the named Kinkaku-ji visit in the August road-trip document. Other Kyoto clusters remain unassigned at landmark level.
+
+These are documentary/geospatial cross-checks, not new canonical place assignments. Exact camera positions remain unknown unless an existing source already supports them.
+
+The current photo descriptions also show that “no `metadata.locations`” does not always mean “no narrative context”: `photo-229` already carries SAIKONEON / birthday-preparation context through its description and `daily-2026-07-31`; this is not authorization to recreate a structured map point. Likewise `photo-231` is related to a Nojima laptop-purchase memory but explicitly is not claimed to have been photographed inside the shop.
+
+One source-consistency question was added: `photo-218` has a catalogue date of 26 July 2026 at 17:45 while its description says the exact date remains unknown. No field was changed pending review.
+
+The updated owner-confirmation queue and all 16 per-record dispositions are in [the EXIF Geolocation Export Review](PHOTO_GEOLOCATION_EXPORT_REVIEW_2026-12-07.md), section 6A. M11.4 remains in progress; the forest-route/photo assignment, exact cave, Koba-san park equivalence, 30 July grocery shop, 24 July Tokyo cluster, residual Kyoto clusters, 20 August departure context and `photo-218` date wording still need owner/source disposition.
+
 ## Repository changes
 
 - Added 18 catalogue records, `photo-272`–`photo-289`.
