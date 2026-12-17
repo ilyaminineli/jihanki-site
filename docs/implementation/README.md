@@ -15,6 +15,7 @@ This directory contains the current source-ownership map, machine integration ru
 - [M44.11 Range-aware Media Cache Decision](M44_RANGE_AWARE_MEDIA_CACHE_DECISION_2026-12-17.md) — product requirement deferred; existing Range bypass retained.
 - [M44.12 Legacy ESM Retirement Audit](M44_LEGACY_ESM_RETIREMENT_AUDIT_2026-12-17.md) — current production/import graph, remaining legacy test dependencies and save-migration compatibility boundary.
 - [M44.15 Legacy ESM Test-Contract Reconciliation](M44_LEGACY_ESM_TEST_RECONCILIATION_2026-12-17.md) — coverage mapping and accepted retirement of the obsolete standalone test harness; production runtime retained.
+- [M44.16 Legacy ESM Runtime Retirement](M44_LEGACY_ESM_RUNTIME_RETIREMENT_2026-12-17.md) — source-reference audit, removal of the unmounted ESM cluster, and preservation of legacy save migration.
 
 ## Superseded source reports
 
