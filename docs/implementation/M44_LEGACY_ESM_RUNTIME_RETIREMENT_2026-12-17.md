@@ -12,6 +12,7 @@
 The M44.12/M44.15 source graph was rechecked after retirement of the old standalone test suite. No active HTML entry point, module import, script, test, validator, build script or offline-shell dependency references the four files.
 
 Before deletion, the only remaining internal import relationships were:
+
 - `js/game/app.mjs` imported `./core.mjs` and `./save.mjs`.
 - `js/game/save.mjs` imported `./core.mjs`.
 - `js/game/core.mjs` had no further application-module dependency.
@@ -21,12 +22,12 @@ The paths remain listed as negative assertions in `tests/machine-host-architectu
 
 ## 2. Deleted source files
 
-| File | Change | Commit |
-| --- | --- | --- |
-| `js/game/app.mjs` | Removed retired standalone UI/controller | `2af8ea7e76aee6fc2137ac8991c6026a355df54f` |
-| `js/game/save.mjs` | Removed retired standalone save implementation | `548e54adb4fbf9e9a41a9de851be70a38910c6c2` |
-| `js/game/core.mjs` | Removed retired standalone engine core | `a39e82a3d0b6ace9bb7d74fdcc53a7b3538b0dbf` |
-| `js/game/entry.mjs` | Removed unreferenced standalone entry helper | `e9fc34354d3728b4bb85c1edf20e9035e599b42e` |
+| File                | Change                                         | Commit                                     |
+| ------------------- | ---------------------------------------------- | ------------------------------------------ |
+| `js/game/app.mjs`   | Removed retired standalone UI/controller       | `2af8ea7e76aee6fc2137ac8991c6026a355df54f` |
+| `js/game/save.mjs`  | Removed retired standalone save implementation | `548e54adb4fbf9e9a41a9de851be70a38910c6c2` |
+| `js/game/core.mjs`  | Removed retired standalone engine core         | `a39e82a3d0b6ace9bb7d74fdcc53a7b3538b0dbf` |
+| `js/game/entry.mjs` | Removed unreferenced standalone entry helper   | `e9fc34354d3728b4bb85c1edf20e9035e599b42e` |
 
 The deletions followed M44.15's separate removal of the two old ESM test files and their exclusive fake-browser helper. No replacement standalone application or parallel engine was created.
 
@@ -35,6 +36,7 @@ The deletions followed M44.15's separate removal of the two old ESM test files a
 Deleting the old modules does **not** delete, rename or rewrite old visitor save data.
 
 The active classic `js/game-save.js` continues to:
+
 - read the old ESM primary, backup and recovery keys (`jihanki.game.save.v1`, `jihanki.game.save.backup.v1`, `jihanki.game.save.recovery.v1`);
 - validate and map supported old-format saves into the current production engine state;
 - preserve old source bytes and unsupported/future-version values;
