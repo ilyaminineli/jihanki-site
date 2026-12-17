@@ -169,7 +169,7 @@ for (const asset of [
   "./js/game/cabinet-host.mjs",
   "./js/audio.js",
   "./js/soundscape.js",
-  "./data/documents/search-index.json",
+  "./data/documents/search-index/index.json",
 ]) {
   if (!cachedPaths.includes(asset))
     issues.push("Required offline-shell dependency is missing: " + asset);

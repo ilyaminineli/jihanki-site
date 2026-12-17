@@ -28,7 +28,7 @@ Saved works, shelves, receipts, visitor history and acoustic traces are stored i
 | `data/archive.js`                                                            | Compatibility entrypoint exposing the original `window.ARCHIVE` and `window.JIHANKI_ARCHIVE` APIs                                  |
 | `data/documents/index.json`                                                  | Canonical manifest mapping stable document IDs to individual bodies and editorial sidecars                                         |
 | `data/documents/` and `data/events/`                                         | Function-organised documents and date-organised event accounts                                                                     |
-| `data/documents/search-index.json` / `data/events/index.json`                | Generated visitor search terms and event/date projection                                                                           |
+| `data/documents/search-index/` / `data/events/index.json`                | Generated visitor search terms and event/date projection                                                                           |
 | `data/editorial/documents/`                                                  | Source provenance, claims and citation sidecars used for integrity checks, not visitor rendering                                   |
 | `data/media-manifest.json`                                                   | Exact inventory of files under `media/`                                                                                            |
 | `data/game/`                                                                 | Structured world, scene, object and quest definitions                                                                              |
@@ -50,7 +50,7 @@ Saved works, shelves, receipts, visitor history and acoustic traces are stored i
 <!--
 ## Structured archive content
 
-`data/archive/collections/*.js` contains the canonical catalogue records, separated into the original nine source groups. `index.html` loads those modules before `data/archive.js`, which reconstructs the original stable global APIs for existing consumers. Edit the owning collection module, not the adapter. Long-form visitor content lives in one JSON body per document under `data/documents/` or `data/events/`, located by `data/documents/index.json`. The visitor reader loads a body only when its record is opened; public search uses the compact `data/documents/search-index.json`. Source provenance, claims and citations are retained in editorial sidecars under `data/editorial/documents/` and excluded from visitor rendering and search.
+`data/archive/collections/*.js` contains the canonical catalogue records, separated into the original nine source groups. `index.html` loads those modules before `data/archive.js`, which reconstructs the original stable global APIs for existing consumers. Edit the owning collection module, not the adapter. Long-form visitor content lives in one JSON body per document under `data/documents/` or `data/events/`, located by `data/documents/index.json`. The visitor reader loads a body only when its record is opened; public search uses alphabetic document shards and compact Unicode n-gram bitmask postings under `data/documents/search-index/`. Source provenance, claims and citations are retained in editorial sidecars under `data/editorial/documents/` and excluded from visitor rendering and search.
 
                                      | -->
 
