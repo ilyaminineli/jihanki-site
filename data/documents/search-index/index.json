@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "strategy": "alphabetical-document-shards-with-ngram-postings",
+  "strategy": "alphabetical-document-shards-with-ngram-shard-postings",
   "documentCount": 27,
   "documentShards": [
     {

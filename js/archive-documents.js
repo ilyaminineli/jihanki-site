@@ -423,7 +423,7 @@
         2 !== manifest?.schemaVersion ||
         !Array.isArray(manifest.documents) ||
         1 !== searchManifest?.schemaVersion ||
-        "alphabetical-document-shards-with-ngram-postings" !== searchManifest.strategy ||
+        "alphabetical-document-shards-with-ngram-shard-postings" !== searchManifest.strategy ||
         !Array.isArray(searchManifest.documentShards) ||
         !Array.isArray(searchManifest.termShards)
       )
@@ -572,16 +572,18 @@
             !entry ||
             "string" != typeof entry.gram ||
             shardKeyForGram(entry.gram) !== key ||
-            !Array.isArray(entry.documentIds) ||
+            !Array.isArray(entry.documentShards) ||
+            !entry.documentShards.length ||
+            new Set(entry.documentShards).size !== entry.documentShards.length ||
+            entry.documentShards.some((shardKey) => !documentShardDescriptors.has(shardKey)) ||
             grams.has(entry.gram) ||
-            termPostings.has(entry.gram) ||
-            entry.documentIds.some((id) => !publicDocumentId(id))
+            termPostings.has(entry.gram)
           )
             throw new Error("Invalid term posting in shard: " + key);
           grams.add(entry.gram);
         }
         for (const entry of shard.grams)
-          termPostings.set(entry.gram, entry.documentIds);
+          termPostings.set(entry.gram, entry.documentShards);
         return true;
       })
       .catch((error) => {
@@ -602,33 +604,36 @@
       .filter((term) => term.length > 1);
     if (!tokens.length) return true;
 
-    const candidateIds = new Set();
     const gramsToLoad = new Set();
-    for (const token of tokens) {
-      for (const gram of queryGrams(token)) gramsToLoad.add(gram);
-    }
+    const tokenGrams = tokens.map(queryGrams);
+    for (const grams of tokenGrams)
+      for (const gram of grams) gramsToLoad.add(gram);
+
     const termKeys = new Set([...gramsToLoad].map(shardKeyForGram));
     const loadedTerms = await Promise.all([...termKeys].map(loadTermShard));
     if (loadedTerms.some((loaded) => !loaded)) return false;
 
-    for (const token of tokens) {
-      const grams = queryGrams(token);
+    // A posting names the alphabetic document shards that may contain a gram,
+    // rather than repeating every document ID. Intersect within each token
+    // and across tokens; the document terms remain the exact-match authority.
+    let candidateShardKeys = null;
+    for (const grams of tokenGrams) {
       if (!grams.length) continue;
-      let candidates = null;
+      let tokenShardKeys = null;
       for (const gram of grams) {
-        const ids = termPostings.get(gram) || [];
-        const current = new Set(ids);
-        candidates = candidates === null
-          ? current
-          : new Set([...candidates].filter((id) => current.has(id)));
-        if (!candidates.size) break;
+        const keys = new Set(termPostings.get(gram) || []);
+        tokenShardKeys = tokenShardKeys === null
+          ? keys
+          : new Set([...tokenShardKeys].filter((shardKey) => keys.has(shardKey)));
+        if (!tokenShardKeys.size) break;
       }
-      // Posting intersections are a candidate filter; searchText() performs
-      // the final substring check, preserving the former exact matching rule.
-      for (const id of candidates || []) candidateIds.add(id);
+      candidateShardKeys = candidateShardKeys === null
+        ? tokenShardKeys
+        : new Set([...candidateShardKeys].filter((shardKey) => tokenShardKeys.has(shardKey)));
+      if (!candidateShardKeys.size) break;
     }
 
-    const documentKeys = new Set([...candidateIds].map(shardKeyForId));
+    const documentKeys = candidateShardKeys || new Set();
     const loadedDocuments = await Promise.all([...documentKeys].map(loadDocumentShard));
     return !loadedDocuments.some((loaded) => !loaded);
   }

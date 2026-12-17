@@ -217,6 +217,30 @@ test("alphabetical document shards reproduce the exact former monolithic index",
     generated.searchShards.manifest.documentCount,
     generated.searchIndex.documents.length,
   );
+  const termShardEntries = Object.values(generated.searchShards.termShards)
+    .flatMap((shard) => shard.grams);
+  assert.ok(
+    termShardEntries.every(
+      (posting) =>
+        Array.isArray(posting.documentShards) &&
+        !Object.hasOwn(posting, "documentIds"),
+    ),
+    "n-gram postings should reference alphabetic shards, not repeat document IDs",
+  );
+  const termPostingBytes = Object.entries(generated.searchShards.termShards)
+    .reduce(
+      (total, [key, shard]) =>
+        total +
+        Buffer.byteLength(
+          JSON.stringify({ schemaVersion: 1, prefix: key, grams: shard.grams }, null, 2) +
+            "\\n",
+        ),
+      0,
+    );
+  assert.ok(
+    termPostingBytes < 300_000,
+    "compact n-gram postings must stay below 300 KB; got " + termPostingBytes,
+  );
   assert.equal(
     flattened.some((entry) => entry.id.startsWith("julia-photo-review-entry-")),
     false,

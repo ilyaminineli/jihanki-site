@@ -173,7 +173,7 @@ export function buildSearchShards(searchDocuments) {
     for (const term of entry.terms) {
       for (const gram of createNgrams(term)) {
         if (!gramGroups.has(gram)) gramGroups.set(gram, new Set());
-        gramGroups.get(gram).add(entry.id);
+        gramGroups.get(gram).add(key);
       }
     }
   }
@@ -186,12 +186,12 @@ export function buildSearchShards(searchDocuments) {
       documents: documents.sort((a, b) => a.id.localeCompare(b.id)),
     }));
   const termBuckets = new Map();
-  for (const [gram, ids] of gramGroups) {
+  for (const [gram, documentKeys] of gramGroups) {
     const key = termShardKey(gram);
     if (!termBuckets.has(key)) termBuckets.set(key, []);
     termBuckets.get(key).push({
       gram,
-      documentIds: [...ids].sort((a, b) => a.localeCompare(b)),
+      documentShards: [...documentKeys].sort((a, b) => a.localeCompare(b)),
     });
   }
   const termShards = [...termBuckets.entries()]
@@ -205,7 +205,7 @@ export function buildSearchShards(searchDocuments) {
   return {
     manifest: {
       schemaVersion: 1,
-      strategy: "alphabetical-document-shards-with-ngram-postings",
+      strategy: "alphabetical-document-shards-with-ngram-shard-postings",
       documentCount: searchDocuments.length,
       documentShards: documentShards.map(({ key, path, documents }) => ({
         key, path, count: documents.length,
