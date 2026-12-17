@@ -1,7 +1,7 @@
 # M44.15 — Legacy ESM test-contract reconciliation
 
 **Branch:** `game-design`  
-**Status:** test-contract migration — approved for test-only retirement  
+**Status:** accepted — test-contract reconciliation and test-only retirement complete  
 **Reviewed baseline:** `94ee07cb2037453e5ff616282b4b2e7c3ec967ae` (before generated-index/shell synchronization commits)  
 **Production runtime changes:** none  
 **Owner correction:** JH-UI-001 reviewed; HOME, Escape, machine dialog, focus and save ownership boundaries remain unchanged.
@@ -70,3 +70,23 @@ M44.15 is accepted only after full Node regression, production game/experience v
 No production runtime, UI, canonical archive record, media asset, save schema or migration behavior is changed by M44.15. If any replacement coverage fails, restore the corresponding test contract before deleting its implementation dependency.
 
 **Next gate:** M44.16 — source/reference audit and separately-reviewed removal of now-unreferenced standalone ESM runtime modules. Do not combine that source deletion with the M44.15 test-retirement commit. Keep the production legacy-save converter and its migration fixtures.
+
+
+## 6. M44.15 implementation and exact-head acceptance
+
+**Status:** accepted — the three superseded test-only files were removed; no production ESM runtime file was deleted.
+
+Deletion commits on `game-design`:
+- `ce8ef384d24e4539b3a888c7de935a50890bd9fc` — remove `tests/game-integration.test.mjs`.
+- `8efa392e0cdedb32098b87960acf2fc079027561` — remove its now-unreferenced `tests/helpers/fake-game-browser.mjs`.
+- `55ceed20db48d6b7ff40ac7e0d64acec5e19f187` — remove `tests/game-core.test.mjs`.
+
+The archive run regenerated/checked the public source outputs. During this pass, the generated offline shell fingerprint and trailing-comma normalization, media manifest for eight edited photo assets, and compact document search index were synchronized with their builders. This was generated-output maintenance; no media content was edited in M44.15.
+
+Exact-head QA baseline [#1210](https://github.com/ilyaminineli/jihanki-site/actions/runs/49938864373) passed **330/330** regression tests. Exact-head Archive/Browser [#3175](https://github.com/ilyaminineli/jihanki-site/actions/runs/49938864493) passed both jobs: production game **71/71**, focused validation **6/6**, full regression **330/330**, generated shell and document indexes (27 public docs / 18 events), interface, archive/reference integrity (384 runtime records), media manifest (365 assets), desktop/mobile Chromium (zero errors and warnings), and navigation **14/14**. Browser artifact: [`jihanki-browser-qa-3175`](https://github.com/ilyaminineli/jihanki-site/actions/runs/49938864493/artifacts/17064022479).
+
+## 7. M44.16 boundary
+
+M44.15 did not delete `js/game/app.mjs`, `js/game/core.mjs`, `js/game/save.mjs` or `js/game/entry.mjs`. Their production absence is guarded, and the retired tests that imported them are now gone. M44.16 must perform a fresh source, script, documentation and generated-shell reference audit before separately deleting those runtime files.
+
+Keep the classic `js/game-save.js` converter, old storage-key readers and migration receipt. Do not remove or rewrite the fixtures in `tests/game-engine-save.test.mjs`; those protect real visitor data compatibility.
