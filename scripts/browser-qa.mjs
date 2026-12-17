@@ -1138,6 +1138,38 @@ async function runViewport(browser, spec) {
     started: false,
     error: "Sound Lab profiling not reached.",
   };
+  const quietModeAcceptance = {
+    enabledViaHomeControl: false,
+    mutedBeforeGameEntry: false,
+    memoryWeaveMuted: false,
+    memoryWeaveReloadMuted: false,
+    threeMarksMuted: false,
+    mutePreferenceSurvivedReload: false,
+    gameButtonSfxSuppressed: false,
+  };
+  const assertQuietMode = async (label) => {
+    const state = await page.evaluate(() => {
+      const audio = window.JIHANKI_AUDIO?.getState?.();
+      return {
+        muted: window.JIHANKI_AUDIO?.isMuted?.() === true,
+        preference: localStorage.getItem("jihanki.audio.muted.v1"),
+        ambientPlaying: audio?.ambientPlaying ?? null,
+        foregroundCount: audio?.foregroundCount ?? null,
+      };
+    });
+    if (
+      !state.muted ||
+      state.preference !== "1" ||
+      state.ambientPlaying ||
+      state.foregroundCount !== 0
+    )
+      fail(
+        spec.name +
+          ": " + label + " left the integrated slice outside global quiet mode. " +
+          JSON.stringify(state),
+      );
+    return state;
+  };
   const activate = async (locator) => {
     if (spec.mobile) await locator.tap({ timeout: 10000 });
     else await locator.click({ timeout: 10000 });
@@ -3625,6 +3657,52 @@ async function runViewport(browser, spec) {
     );
   }
 
+  // M16-A08: use the actual JIHANKI HOME sound control to enter quiet mode.
+  // Keep the same archive/game route operational while ambient and SFX are muted.
+  await activate(page.locator("#home-button"));
+  await page.locator("#screen-content .home-boot").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const homeAudioToggle = page.locator(
+    '#screen-content button[data-home-action="audio"]',
+  );
+  await homeAudioToggle.waitFor({ state: "visible", timeout: 10000 });
+  await activate(homeAudioToggle);
+  const homeMuteControl = await page.evaluate(() => {
+    const control = document.querySelector(
+      '#screen-content button[data-home-action="audio"]',
+    );
+    return {
+      muted: window.JIHANKI_AUDIO?.isMuted?.() === true,
+      controlMuted: control?.dataset.muted === "true",
+      pressed: control?.getAttribute("aria-pressed"),
+      preference: localStorage.getItem("jihanki.audio.muted.v1"),
+    };
+  });
+  if (
+    !homeMuteControl.muted ||
+    !homeMuteControl.controlMuted ||
+    homeMuteControl.pressed !== "false" ||
+    homeMuteControl.preference !== "1"
+  )
+    fail(
+      spec.name +
+        ": the ordinary HOME sound control did not establish authoritative quiet mode. " +
+        JSON.stringify(homeMuteControl),
+    );
+  quietModeAcceptance.enabledViaHomeControl = true;
+  quietModeAcceptance.mutedBeforeGameEntry =
+    (await assertQuietMode("ordinary archive before game entry")).muted;
+
+  // HOME returned to the ordinary cabinet; continue through its existing PHOTO slot.
+  await activate(page.locator("#photo"));
+  await page.waitForFunction(
+    () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "photo",
+    null,
+    { timeout: 5000 },
+  );
+
   // Enter the game from the canonical PHOTO record; the cabinet remains the page.
   const cabinetUrl = page.url();
   const photoRecord = page.locator('[data-archive-id="photo-02"]');
@@ -5756,6 +5834,8 @@ async function runViewport(browser, spec) {
   };
 
   const memoryWeaveNotebook = await inspectMemoryWeaveNotebook("first visit");
+  quietModeAcceptance.memoryWeaveMuted =
+    (await assertQuietMode("Memory Weave with Notebook open")).muted;
   performanceCheckpoints.push(
     await capturePerformanceCheckpoint(page, "memory-weave-notebook-return"),
   );
@@ -5881,6 +5961,8 @@ async function runViewport(browser, spec) {
   });
   const memoryWeaveNotebookAfterReload =
     await inspectMemoryWeaveNotebook("after reload");
+  quietModeAcceptance.memoryWeaveReloadMuted =
+    (await assertQuietMode("Memory Weave after HOME/reload/re-entry")).muted;
 
   // M16-A06 / visitor-authored Field Impression: keep it interpretive, local to the
   // game save, source-free unless a source is explicitly attached, and safely rendered.
@@ -6612,6 +6694,8 @@ async function runViewport(browser, spec) {
         JSON.stringify(completedMechanismSave),
     );
 
+  quietModeAcceptance.threeMarksMuted =
+    (await assertQuietMode("Three Marks wrong alignment and successful completion")).muted;
   // POCKET is a Context destination; preserve the existing reward and source slip.
   await activate(page.locator("#game-action-7"));
   await activate(page.locator('#screen-content [data-game-panel="pocket"]'));
@@ -6635,9 +6719,6 @@ async function runViewport(browser, spec) {
     );
   // Instrument the current page realm; page.reload() below replaces it.
   await installButtonCueAudit(page);
-  const gameCueCountBefore = await page.evaluate(
-    () => window.__jihankiButtonCueCount || 0,
-  );
   await activate(page.locator("#game-action-8"));
   await page
     .locator("#screen-content .crt-game-context")
@@ -6767,7 +6848,14 @@ async function runViewport(browser, spec) {
     { timeout: 15000 },
   );
   const threeMarksAfterReload = await readThreeMarksEnvelope();
+  quietModeAcceptance.mutePreferenceSurvivedReload =
+    (await assertQuietMode("Three Marks after HOME and full reload")).muted;
   await installButtonCueAudit(page);
+  const gameCueBaseline = await page.evaluate(() => ({
+    plays: window.__jihankiButtonCueCount || 0,
+    calls: window.__jihankiButtonSfxCallCount || 0,
+    muted: window.JIHANKI_AUDIO?.isMuted?.() === true,
+  }));
   await activate(page.locator("#photo"));
   const reentryRecord = page.locator('[data-archive-id="photo-02"]');
   await reentryRecord.waitFor({ state: "visible", timeout: 10000 });
@@ -6880,18 +6968,38 @@ async function runViewport(browser, spec) {
   await page
     .locator("#screen-content .crt-game-scene")
     .waitFor({ state: "visible", timeout: 10000 });
-  const gameCueCountAfter = await page.evaluate(
-    () => window.__jihankiButtonCueCount || 0,
-  );
-  if (gameCueCountAfter <= gameCueCountBefore)
+  const gameCueAuditAfter = await page.evaluate(() => ({
+    plays: window.__jihankiButtonCueCount || 0,
+    calls: window.__jihankiButtonSfxCallCount || 0,
+    muted: window.JIHANKI_AUDIO?.isMuted?.() === true,
+  }));
+  if (gameCueBaseline.muted) {
+    if (
+      gameCueAuditAfter.calls <= gameCueBaseline.calls ||
+      gameCueAuditAfter.plays !== gameCueBaseline.plays ||
+      !gameCueAuditAfter.muted
+    )
+      fail(
+        spec.name +
+          ": game actions must continue while muted, with button SFX delegated to the shared owner and playback suppressed. " +
+          JSON.stringify({ before: gameCueBaseline, after: gameCueAuditAfter }),
+      );
+    quietModeAcceptance.gameButtonSfxSuppressed = true;
+  } else if (gameCueAuditAfter.plays <= gameCueBaseline.plays) {
     fail(
       spec.name +
         ": in-CRT game action buttons did not play the cabinet press cue.",
     );
+  }
   mapFitAudit.push({
     gameButtonFeedback: {
-      observed: gameCueCountAfter > gameCueCountBefore,
-      presses: gameCueCountAfter - gameCueCountBefore,
+      observed: gameCueAuditAfter.calls > gameCueBaseline.calls,
+      plays: gameCueAuditAfter.plays - gameCueBaseline.plays,
+      calls: gameCueAuditAfter.calls - gameCueBaseline.calls,
+      muted: gameCueAuditAfter.muted,
+      playbackSuppressed: gameCueBaseline.muted
+        ? gameCueAuditAfter.plays === gameCueBaseline.plays
+        : false,
     },
   });
   await activate(page.locator("#home-button"));
@@ -8381,6 +8489,7 @@ async function runViewport(browser, spec) {
     memoryWeaveNotebookDialogAxe,
     memoryWeaveHomeBank,
     memoryWeaveReentry,
+    quietModeAcceptance,
     memoryWeaveNotebookAfterReload,
     visitorImpressionAcceptance,
     returnChannelActionCoverage,
