@@ -20,9 +20,13 @@ Candidate boundaries, selected by profiling: scene projection/CRT presentation; 
 
 Candidate boundaries: archive read model (selection/location/relationship lookup); field renderer (location index/network/record strip); instrument/media lifecycle (preview, layers, effects, reverse, play/stop/disposal); trace persistence. js/audio.js remains the single shared audio/mute owner. Soundscape must use its acquisition/release and Sound Lab layer APIs; do not introduce another audio engine or mute preference.
 
-## Legacy ESM game code — controlled retirement gate
+## Legacy ESM game code — M44.12–M44.16 retirement complete
 
-The production path loaded by index.html is the classic js/game-engine.js plus js/game/cabinet-host.mjs. The unmounted ESM implementation under js/game/*.mjs is a compatibility/legacy path, not an alternate player-facing app. Before deletion, build a full import/reference graph; identify dependencies in legacy-save migration and compatibility fixtures; extract any required schema/codec into a small tested compatibility module; prove classic production no longer imports the legacy runtime; and verify old saves still migrate without changing old storage keys. Remove only proven-dead renderer/engine modules in a separate reviewed commit. No legacy deletion is part of initial M44 profiling.
+The standalone ESM application, core, save and entry modules under `js/game/` were removed in M44.16 after the full production/import graph and test dependencies were reconciled. The canonical application still uses the classic `js/game-engine.js` and `js/game-save.js`, with the active ESM Cabinet Host adapter and shared action map. No second game shell or engine remains.
+
+The old ESM save namespace is retained as **compatibility data**, not as a live module. The classic `js/game-save.js` owns the validated converter from legacy primary/backup/recovery records to the current production save. Its one-time receipt, raw source preservation and migration precedence are tested by manually-authored old-format fixtures in `tests/game-engine-save.test.mjs`. Keep those readers and fixtures; do not remove or rewrite old visitor save keys as part of code cleanup. No extraction of the old `save.mjs` codec into a new compatibility module is required.
+
+The production-isolation assertion in `tests/machine-host-architecture.test.mjs` remains as a guard against reintroducing the retired module paths into `index.html`, the active host graph or the generated offline shell. Current source-retirement evidence: [M44.12 audit](M44_LEGACY_ESM_RETIREMENT_AUDIT_2026-12-17.md), [M44.15 test reconciliation](M44_LEGACY_ESM_TEST_RECONCILIATION_2026-12-17.md), and [M44.16 runtime retirement](M44_LEGACY_ESM_RUNTIME_RETIREMENT_2026-12-17.md).
 
 ## Per-extraction gates
 
@@ -229,3 +233,23 @@ Exact-head verification on [`55ceed2`](https://github.com/ilyaminineli/jihanki-s
 - Archive/Browser [#3175](https://github.com/ilyaminineli/jihanki-site/actions/runs/49938864493): both jobs passed; production game **71/71**, focused validation **6/6**, full regression **330/330**, generated shell/document indexes, interface validation, **384** runtime archive records, **365** media assets, and desktop/mobile Chromium with zero browser errors/warnings. Navigation QA: **14/14**. Browser artifact: [`jihanki-browser-qa-3175`](https://github.com/ilyaminineli/jihanki-site/actions/runs/49938864493/artifacts/17064022479).
 
 **M44.15 closes.** The next gate is M44.16 — read-only reference audit and separately reviewed deletion of the now-unreferenced standalone ESM runtime modules. Do not remove the production legacy-save compatibility adapter or its migration fixtures.
+
+
+## M44.15 — Legacy ESM test-contract reconciliation — accepted
+
+The standalone `tests/game-core.test.mjs`, `tests/game-integration.test.mjs` and their exclusive helper `tests/helpers/fake-game-browser.mjs` were removed after each behavioral contract was mapped to the current engine, host, save, visitor-domain and browser suites. The old standalone arrow-key/`.game-hotspot` contract was intentionally retired with its UI; duplicate redirect/public-factory checks remain in `tests/cabinet-entry.test.mjs`.
+
+Exact-head commit [`55ceed2`](https://github.com/ilyaminineli/jihanki-site/commit/55ceed20db48d6b7ff40ac7e0d64acec5e19f187) passed QA baseline [#1210](https://github.com/ilyaminineli/jihanki-site/actions/runs/49938864373) (**330/330**) and Archive/Browser [#3175](https://github.com/ilyaminineli/jihanki-site/actions/runs/49938864493): production game 71/71, focused 6/6, 27 public documents / 18 events, 384 archive records, 365 media assets, desktop/mobile Chromium zero errors/warnings and 14/14 navigation. See [M44.15 reconciliation](M44_LEGACY_ESM_TEST_RECONCILIATION_2026-12-17.md).
+
+## M44.16 — Legacy ESM runtime retirement — accepted
+
+After M44.15, the remaining four unmounted files were confirmed to have no active application, test, script, HTML or shell consumers; the only residual old-module imports were internal to the retired cluster. Deleted separately on `game-design`:
+
+- `js/game/app.mjs` — commit `2af8ea7e76aee6fc2137ac8991c6026a355df54f`.
+- `js/game/save.mjs` — commit `548e54adb4fbf9e9a41a9de851be70a38910c6c2`.
+- `js/game/core.mjs` — commit `a39e82a3d0b6ace9bb7d74fdcc53a7b3538b0dbf`.
+- `js/game/entry.mjs` — commit `e9fc34354d3728b4bb85c1edf20e9035e599b42e`.
+
+Exact-head commit [`e9fc343`](https://github.com/ilyaminineli/jihanki-site/commit/e9fc34354d3728b4bb85c1edf20e9035e599b42e) passed QA baseline [#1218](https://github.com/ilyaminineli/jihanki-site/actions/runs/49939475219) (**330/330**) and Archive/Browser [#3183](https://github.com/ilyaminineli/jihanki-site/actions/runs/49939475222). Production game 71/71, focused 6/6, document indexes 27/18, archive 384, media 365, Chromium zero errors/warnings and navigation 14/14. Browser artifact: [`jihanki-browser-qa-3183`](https://github.com/ilyaminineli/jihanki-site/actions/runs/49939475222/artifacts/17064632852). Full ownership and compatibility findings: [M44.16 runtime retirement report](M44_LEGACY_ESM_RUNTIME_RETIREMENT_2026-12-17.md).
+
+**Post-M44.16 boundary:** no duplicate standalone ESM runtime remains. The current classic engine/save owner and active Cabinet Host/action map stay intact. The legacy save namespace and conversion path remain for existing visitors; the deleted modules are not required to read it. The original remaining M44 extraction candidates should be reconsidered only from fresh measured user impact and ownership evidence; M44 does not authorize cosmetic deconsolidation or speculative Soundscape/audio extraction.
