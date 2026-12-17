@@ -1,7 +1,7 @@
 # M44 — Refactoring and Deconsolidation Plan
 
 **Branch:** game-design  
-**Status:** M44.1–M44.5 are implemented and behaviorally accepted. M44.6.1 profiling is complete and does not justify a Cabinet Host observer or panel-return extraction. M44.6.2 Forecourt production-test stabilization and M44.6.3 architecture/interface regression reconciliation are accepted on `game-design`: the Forecourt production suite passed 71/71, the full regression suite passed 347/347, all archive/integrity gates passed, and desktop/mobile Chromium passed 14/14 navigation scenarios on run [#3135](https://github.com/ilyaminineli/jihanki-site/actions/runs/49898977120). No production UI or runtime code was changed during M44.6.2/.3. The next evidence-led investigation is M44.7 Soundscape lifecycle profiling.  
+**Status:** M44.1–M44.6.3 are accepted as bounded ownership/profiling work. M44.7–M44.11 Soundscape profiling and cache decisions are closed; no measured evidence justified audio/runtime extraction or Range-aware caching. M44.12–M44.16 completed the legacy ESM audit, test-contract reconciliation and removal of the unmounted standalone runtime. The active classic engine/save owner and Cabinet Host remain the production path; legacy save keys remain migration inputs. No additional production extraction is approved without fresh measured user impact and a demonstrable ownership seam.  
 **Companion:** [Runtime Profiling — M44](../RUNTIME_PROFILING_M44.md)
 
 ## Objective
