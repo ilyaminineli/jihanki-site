@@ -261,7 +261,8 @@ test("sharded search results exactly match brute-force substring search from the
         left.id.localeCompare(right.id),
       )
       .slice(0, 30);
-    assert.deepEqual(await runtime.api.search(query), expected, "search parity for: " + query);
+    const actual = JSON.parse(JSON.stringify(await runtime.api.search(query)));
+    assert.deepEqual(actual, expected, "search parity for: " + query);
   }
 });
 
