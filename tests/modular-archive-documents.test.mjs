@@ -224,6 +224,47 @@ test("alphabetical document shards reproduce the exact former monolithic index",
   );
 });
 
+
+test("sharded search results exactly match brute-force substring search from the flat projection", async () => {
+  const { buildIndexes } = await import("../scripts/build-document-index.mjs");
+  const flat = (await buildIndexes(path.join(root, "data"))).searchIndex.documents;
+  const runtime = createRuntime();
+  assert.equal(await runtime.ready, true);
+
+  for (const query of [
+    "fuji",
+    "fuj",
+    "青木ヶ原",
+    "富士山",
+    "自販機",
+    "tunnel",
+    "Nagahama festival",
+    "Ilya",
+    "sound machine",
+  ]) {
+    const tokens = query.toLocaleLowerCase().trim().split(/\s+/u).filter((term) => term.length > 1);
+    const expected = flat
+      .filter((entry) => tokens.every((term) => entry.terms.some((candidate) => candidate.includes(term))))
+      .map((entry) => {
+        const manifestEntry = readJson("data/documents/index.json").documents.find(
+          (item) => item.id === entry.id,
+        );
+        return {
+          id: entry.id,
+          title: manifestEntry?.title || entry.id,
+          date: manifestEntry?.date || null,
+          documentType: manifestEntry?.documentType || null,
+        };
+      })
+      .sort((left, right) =>
+        String(right.date || "").localeCompare(String(left.date || "")) ||
+        left.id.localeCompare(right.id),
+      )
+      .slice(0, 30);
+    assert.deepEqual(await runtime.api.search(query), expected, "search parity for: " + query);
+  }
+});
+
 test("Japanese and Unicode substring search preserve the previous term matching", async () => {
   const runtime = createRuntime();
   assert.equal(await runtime.ready, true);

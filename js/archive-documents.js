@@ -556,7 +556,7 @@
   function loadTermShard(key) {
     if (termShardRequests.has(key)) return termShardRequests.get(key);
     const descriptor = termShardDescriptors.get(key);
-    if (!descriptor) return Promise.resolve(false);
+    if (!descriptor) return Promise.resolve(true);
     const request = fetchJsonWithRetry("data/" + descriptor.path)
       .then((shard) => {
         if (

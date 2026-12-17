@@ -362,7 +362,7 @@ test("physical HOME exits game mode through the machine owner while preserving g
 test("the eight physical selectors preserve archive navigation and map to game traces only in active gameplay", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const design = await readProjectFile(
-    "docs/design/CABINET_YARD_GAME_DESIGN.md",
+    "docs/design/CABINET_FORECOURT_GAME_DESIGN.md",
   );
   const html = await readProjectFile("index.html");
   const machine = await readProjectFile("js/machine.js");

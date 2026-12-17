@@ -238,8 +238,13 @@ test("document-index builder includes public Latin and Japanese terms but exclud
   assert.equal(migrated.status, 0, migrated.stderr || migrated.stdout);
   const built = run(indexScript, ["--root", output, "--write"]);
   assert.equal(built.status, 0, built.stderr || built.stdout);
-  const index = readJson(path.join(output, "documents/search-index.json"));
-  const publicDoc = index.documents.find(
+  const indexManifest = readJson(
+    path.join(output, "documents/search-index/index.json"),
+  );
+  const indexDocuments = indexManifest.documentShards.flatMap((shard) =>
+    readJson(path.join(output, shard.path)).documents,
+  );
+  const publicDoc = indexDocuments.find(
     (item) => item.id === "daily-2026-07-25",
   );
   assert.ok(publicDoc.terms.includes("recorded"));
@@ -247,7 +252,7 @@ test("document-index builder includes public Latin and Japanese terms but exclud
   assert.equal(publicDoc.terms.includes("https"), false);
   assert.equal(publicDoc.terms.includes("example"), false);
   assert.equal(
-    index.documents.some((item) => item.id === "julia-photo-review-entry-127"),
+    indexDocuments.some((item) => item.id === "julia-photo-review-entry-127"),
     false,
   );
   const eventIndex = readJson(path.join(output, "events/index.json"));
@@ -261,7 +266,8 @@ test("document-index builder includes public Latin and Japanese terms but exclud
   );
   const check = run(indexScript, ["--root", output, "--check"]);
   assert.equal(check.status, 0, check.stderr || check.stdout);
-  writeFileSync(path.join(output, "documents/search-index.json"), "{}");
+  const firstDocumentShard = path.join(output, indexManifest.documentShards[0].path);
+  writeFileSync(firstDocumentShard, "{}");
   const stale = run(indexScript, ["--root", output, "--check"]);
   assert.notEqual(stale.status, 0);
 });
@@ -312,8 +318,11 @@ test("the active archive is fully modular and the legacy aggregate file is absen
     "legacy aggregate file must remain deleted",
   );
   const manifest = readJson(path.join(repoRoot, "data/documents/index.json"));
-  const searchIndex = readJson(
-    path.join(repoRoot, "data/documents/search-index.json"),
+  const searchManifest = readJson(
+    path.join(repoRoot, "data/documents/search-index/index.json"),
+  );
+  const searchDocuments = searchManifest.documentShards.flatMap((shard) =>
+    readJson(path.join(repoRoot, "data", shard.path)).documents,
   );
   const eventIndex = readJson(path.join(repoRoot, "data/events/index.json"));
   assert.equal(manifest.schemaVersion, 2);
@@ -363,7 +372,7 @@ test("the active archive is fully modular and the legacy aggregate file is absen
     .map((entry) => entry.id)
     .sort();
   assert.deepEqual(
-    searchIndex.documents.map((entry) => entry.id).sort(),
+    searchDocuments.map((entry) => entry.id).sort(),
     publicIds,
   );
   const eventIds = manifest.documents

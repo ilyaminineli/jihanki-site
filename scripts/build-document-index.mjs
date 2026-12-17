@@ -103,6 +103,7 @@ function publicText(document) {
     document.description,
     document.fictionNotice,
     ...(document.tags || []),
+    ...(document.searchAliases || []),
     ...(document.notes || []),
     presentation.style,
     presentation.eyebrow,

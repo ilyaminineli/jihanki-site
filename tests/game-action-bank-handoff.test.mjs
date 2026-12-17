@@ -34,7 +34,7 @@ function rule(source, selector) {
 test("the eight round controls retain their measured cabinet positions and fixed verb order", async () => {
   const reference = await readProjectFile("css/game-action-buttons.css");
   const design = await readProjectFile(
-    "docs/design/CABINET_YARD_GAME_DESIGN.md",
+    "docs/design/CABINET_FORECOURT_GAME_DESIGN.md",
   );
   const actionMap = await readProjectFile("js/game/action-map.mjs");
   const positions = [

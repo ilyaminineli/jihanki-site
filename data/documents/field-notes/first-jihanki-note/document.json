@@ -6,6 +6,7 @@
   "status": "source-derived",
   "languages": ["en"],
   "projectId": "japan-expedition",
+  "searchAliases": ["Ilya"],
   "recordIds": ["first-jihanki-note"],
   "tags": [
     "JIHANKI",

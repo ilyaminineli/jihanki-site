@@ -8,7 +8,7 @@
       category: "video",
       author: "eli",
       credits: [
-        { role: "Illustration, script and editing", name: "Eli Minin" },
+        { role: "Illustration, script and editing", name: "Ilya Minin (Eli)" },
         { role: "Voice", name: "Pos Eugene (ポス・ユージーン / 友人)" },
       ],
       group: "JAPAN / AUDIOVISUAL WORKS",

@@ -91,13 +91,19 @@ test("document index builder generates public terms and a dated event projection
     });
   const built = run("--write");
   assert.equal(built.status, 0, built.stderr || built.stdout);
-  const search = readJson(path.join(root, "documents/search-index.json"));
+  const searchManifest = readJson(
+    path.join(root, "documents/search-index/index.json"),
+  );
+  assert.equal(searchManifest.documentCount, 1);
+  const documentShard = readJson(
+    path.join(root, searchManifest.documentShards[0].path),
+  );
   assert.deepEqual(
-    search.documents.map((item) => item.id),
+    documentShard.documents.map((item) => item.id),
     ["daily-2026-07-25"],
   );
-  assert.ok(search.documents[0].terms.includes("recorded"));
-  assert.ok(search.documents[0].terms.includes("宇の岬トンネル"));
+  assert.ok(documentShard.documents[0].terms.includes("recorded"));
+  assert.ok(documentShard.documents[0].terms.includes("宇の岬トンネル"));
   const events = readJson(path.join(root, "events/index.json"));
   assert.deepEqual(
     events.events.map((item) => item.id),
