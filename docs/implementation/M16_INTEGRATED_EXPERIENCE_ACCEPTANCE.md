@@ -1,6 +1,6 @@
 # M16 — Integrated archive-first immersive-sim acceptance
 
-**Status:** Acceptance resumed; scope frozen to the existing source cluster and implemented systems.  
+**Status:** A01–A08 have automated evidence on the current exact head; A09 uncoached visitor acceptance and physical/assistive/audible/owner gates remain open. Scope stays frozen to the existing source cluster and implemented systems.  
 **Branch:** `game-design` only.  
 **Parent milestone:** M15 deterministic machine and environmental systems.  
 **Related:** [Development milestones](../project/DEVELOPMENT_MILESTONES.md), [Machine-State Ownership and Transition Matrix](MACHINE_STATE_OWNERSHIP_TRANSITION_MATRIX.md).
@@ -178,13 +178,20 @@ The dedicated Acoustic Field / Sound Lab surface is now flush to the full viewpo
 
 The audio regressions cover shared mute ownership, cancellation of foreground media and one-shot/pickup sequences, ambient restoration and the rule that unmute does not replay interrupted foreground media. The engine has no audio input in its progression API; successful game actions are resolved by the engine and state conditions, not by cue playback.
 
+**Full-slice quiet-mode browser acceptance — 18 December 2026:** the desktop/mobile route now enters mute through the real JIHANKI HOME sound control before following PHOTO → `photo-02` → Return Trace. It keeps quiet mode active while visiting the Memory Weave sources, preserving both relationships and Notebook provenance, and while exercising both the rejected `STEADY` and successful `THREE / REST` Three Marks comparisons. It then exits through HOME, reloads, re-enters through PHOTO and checks the mute preference again. The same route verifies that in-CRT controls still execute while button-SFX requests remain delegated to `JIHANKI_AUDIO` and media playback is suppressed. On both game viewports all seven `quietModeAcceptance` checks passed; `JIHANKI_AUDIO.isMuted()` remained true, the persisted preference remained `1`, foreground session count remained zero, and the ambient loop could remain active only in its muted state. This is a browser mute-path test, not proof of speaker/headphone silence on a physical device.
+
 | A08 automated subcheck                                                                                 | Result                                    |
 | ------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
 | Reduced-motion preference reaches both Chromium viewports; game action transitions are suppressed      | PASS — desktop/mobile Chromium            |
 | Keyboard focus and Tab order remain visible and predictable; axe scans critical surfaces               | PASS — browser and accessibility tests    |
 | Mobile Notebook disclosure, Memory Weave, game controls and audio-workspace touch targets are measured | PASS — desktop/mobile Chromium            |
 | Global mute and foreground/one-shot cancellation preserve audio ownership                              | PASS — audio session and soundscape tests |
-| Real screen-reader output, full muted playthrough and physical audible-output quality                  | OPEN — assistive/device audition required |
+| Full muted Memory Weave / Three Marks route, HOME/reload persistence and button-SFX suppression         | PASS — desktop/mobile Chromium, both game viewports |
+| Real screen-reader output and physical audible-output quality                                           | OPEN — assistive/device audition required |
+
+**Exact-head A08 verification — 18 December 2026:** commit [`98fabac49575ae10e79c11896619cac950069f6e`](https://github.com/ilyaminineli/jihanki-site/commit/98fabac49575ae10e79c11896619cac950069f6e); Archive/Browser workflow [#3218](https://github.com/ilyaminineli/jihanki-site/actions/runs/50183561274) passed both jobs. The browser artifact [jihanki-browser-qa-3218](https://github.com/ilyaminineli/jihanki-site/actions/runs/50183561274/artifacts/17175388336) records all seven quiet-mode checks as true on desktop and mobile, five browser contexts overall, zero top-level errors/warnings, zero page errors and zero failed local requests. The workflow also passed **335/335** regression tests, **71/71** production game tests, focused navigation **32/32**, transaction/interaction **15/15**, maintenance **20/20**, public machine API **6/6**, experience profiles **5 / 9 affordances / 2 handlers**, archive/reference and interface validation, generated offline shell and **365** media assets.
+
+This closes the automated full muted-playthrough portion of A08 only. A09 remains OPEN; no unfamiliar visitor, physical handset/cabinet, real screen-reader session, physical audible-output audition or owner acceptance is claimed.
 
 ## 4. Automated evidence already available
 
