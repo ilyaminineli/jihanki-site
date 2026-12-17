@@ -191,7 +191,7 @@ References:
 - [Academic history — Commemorating Crisis: State, Media, and Civil Responses to the Aum Affair](https://academic.oup.com/british-academy-scholarship-online/book/44964/chapter/385185926)
 - [Japan PSIA — Aum archive: incident summaries](https://www.moj.go.jp/psia/aumarchive/incident/)
 
-## 6. Owner confirmation queue
+## 6. Owner confirmation queue — 7 December snapshot (status updated below)
 
 These questions are confirmations, not assumptions. Answers should be attributed to the owner and recorded as recollection unless corroborated by direct source material. The first question batch has been answered; the remaining high-impact questions are listed below.
 
@@ -213,6 +213,68 @@ The filename-time cause remains unknown; no additional question is needed until 
 - **20 August — departure:** Was 20 August the return flight out of Japan? Should the 6.2–6.9 km altitude sequence be classified as airborne rather than a ground location?
 
 An answer such as "I don't remember" is valid. Keep the field unknown and preserve the evidence without forcing an identification.
+
+## 6A. M11.4 source review — 17 December 2026
+
+**Task:** [JH-ARC-004 — M11.4 Owner Confirmation and Uncertainty Closure](../agents/tasks/JH-ARC-004_M11.4_OWNER_CONFIRMATION_AND_UNCERTAINTY_CLOSURE.md)  
+**Status:** IN PROGRESS — source cross-checks recorded; owner decisions remain open.  
+**Scope:** documentation/evidence only. No canonical archive, relationship, event, media or visitor-facing files changed.
+
+### Evidence-backed cross-checks since the 7 December queue
+
+| Cluster | Cross-check | Current disposition |
+| --- | --- | --- |
+| 11 August — Kyoto, approximately 35.039 / 135.729 | Kinkaku-ji is published at approximately this coordinate, and the August road-trip document explicitly records a Kinkaku-ji visit. | Strong candidate for this cluster; exact cluster-to-visit association still awaits owner confirmation. Do not add a new photo/place link. |
+| 12 August — Osaka, approximately 34.687–34.688 / 135.525 | Consistent with Osaka Castle Park. Existing `photo-196` and `photo-197` are dated 12 August and already identify Osaka Castle / Osaka. | Cross-corroborated against current archive records. No new record or map point. |
+| 12 August — approximately 34.770 / 136.127 | Matches Iga-Ueno Castle. Existing `photo-172` is dated 12 August and already identifies Ueno Castle (Iga-Ueno), Iga City and Mie. | Cross-corroborated against an existing record. No new record or map point. |
+| 14 August — approximately 35.247 / 139.161 | Consistent with the Miyukihama / Odawara coastal area. Existing `photo-91`, `photo-92`, `photo-202`, `photo-247` and `photo-250` already carry that locality. | Cluster association is supported at locality level. The exact camera position on the shoreline remains unestablished. |
+
+External coordinate checks used as corroboration only: [Kinkaku-ji coordinate reference](https://lineageproject.ca/buddhism/en/tree/places/gm16_p_kinkakuji/); [West Japan Railway — Osaka Castle Park](https://www.westjr.co.jp/global/en/ticket/hokuriku-arch-pass/Explore_Japan/spot/osaka/osaka-castle-park/index.html); [Iga-Ueno Castle](https://en.wikipedia.org/wiki/Iga_Ueno_Castle); [MapFan — Miyukihama](https://mapfan.com/spots/SCC%2CJ%2CE3J5). Accessed 17 December 2026.
+
+These matches do not justify changing `metadata.locations` or the typed relationship graph. A coordinate can corroborate a cluster only when the existing archive/date context also agrees.
+
+### Previously received owner responses — current disposition
+
+- **21 July China stopover:** owner-confirmed as recollection and consistent with `daily-2026-07-21`. Closed at the stopover/transit level only; this does not identify every GPS sample or resolve the high-altitude points.
+- **25 July Uno-Misaki encounter:** owner-confirmed and consistent with `daily-2026-07-25`. Closed at event/day-cluster level; exact camera positions remain unknown.
+- **Filename / DateTimeOriginal offset:** owner does not know the cause. Closed as an explicit unknown; preserve both source values and do not apply a universal timezone correction.
+- **Forest route from “Saikoneon” to Gokodai:** recollection retained, but date and record assignment remain open. Do not attach it to 28 July or to `photo-117` / `photo-118` on the available evidence.
+- **3 August cave:** owner’s broad “around Aokigahara” recollection is retained. Funatsu Tainai remains a candidate only; the exact cave is not confirmed and `photo-125` has no GPS.
+- **13 August “Saikoneon”:** retain the owner-provided label as an attributed event/day identification. The exact venue, photo set and route association remain unassigned.
+- **Former Aum-related park:** the 3 August event document identifies `photo-173` and `photo-127` as the Satyam 1 / former Kamikuishiki site. This does not prove that the separate park described in Koba-san’s message is the same exact site; keep the statements distinct.
+
+### Current record-level uncertainty
+
+The 16 records listed in section 5 remain without `metadata.locations`. The catalogue was rechecked for their current descriptions and relationships:
+
+| Records | Current finding | Disposition |
+| --- | --- | --- |
+| `photo-43`, `photo-55` | Airport-hotel sequence and yōkai display respectively; neither has a matching row in the five EXIF exports. | Keep venue/date unknown. |
+| `photo-47` | Export GPS 35.4908917, 138.7430278 (±35.6 m); the row does not identify the grocery branch. | Keep exact shop unknown; GPS remains a clue, not a named venue. |
+| `photo-106`, `photo-108`, `photo-284` | DateTimeOriginal is about three hours later than the filename label; no GPS in the matched rows. | Preserve both times. Do not apply a blanket correction. |
+| `photo-107` | BOSS cans and Julia’s recollection of the packaging; no matching export row. | Keep the exact vending machine/place unknown. |
+| `photo-117`, `photo-118` | High-accuracy points near Yamakita, Kanagawa, on 28 July; current descriptions place them at an unnamed waterway/bridge stop during the return drive. | Keep the exact site unnamed; do not connect to the Saikoneon–Gokodai forest route. |
+| `photo-125` | Cave-interior image, broad Aokigahara-area recollection, no GPS; Funatsu Tainai is only a candidate. | Keep exact cave unknown. |
+| `photo-204`, `photo-205` | Lake Motosu is only a tentative recollection for `photo-204`; `photo-205` shows boats on unidentified water. | Keep both place/event identities unresolved. |
+| `photo-218` | Catalogue date is `2026-07-26T17:45`, but its description says the exact date remains unknown. | Flag date-field/description inconsistency for source review; do not silently rewrite either field. |
+| `photo-229` | Description and `daily-2026-07-31` already preserve the SAIKONEON refrigerator / birthday-preparation context. | Narrative context is present; do not infer a new structured map location or map pin. |
+| `photo-231` | Linked to the Nojima Fujiyoshida laptop-purchase memory, but the description explicitly says the image is not claimed to be inside the shop. | Do not assign Nojima as the photograph’s location. |
+| `photo-246` | Nintendo DS music interface; related to `voice-takismana` and the August road-trip chapter. | Exact performance/event match remains unknown. |
+
+The seven matched filename/EXIF rows remain `photo-47`, `photo-106`, `photo-108`, `photo-117`, `photo-118`, `photo-125` and `photo-284`. Preserve filename time, DateTimeOriginal, altitude and horizontal accuracy as separate values.
+
+### Owner decisions still required
+
+1. **Forest route:** Is the Saikoneon–Gokodai walk the 13 August outing or another date? Are `photo-117` / `photo-118` unrelated to that walk and solely part of the 28 July Yamakita-area return stop?
+2. **Cave:** Does Funatsu Tainai identify the cave in `photo-125`? An explicit “unknown / I do not remember” is acceptable.
+3. **Koba-san’s park:** Was the park in the separate message the same Satyam 1 / former Kamikuishiki site, or a different place?
+4. **30 July grocery shelf:** Can the shop in `photo-47` be named, or should it remain a coordinate-only clue?
+5. **24 July Tokyo cluster:** Can the 35.702 / 139.755 cluster be connected to a known stop, or should it remain Tokyo-level only?
+6. **11 August Kyoto:** Can the Kinkaku-ji candidate and the remaining 34.989 / 135.768, 34.998 / 135.771 and 35.004 / 135.763 clusters be assigned from memory?
+7. **20 August departure:** Was this the return flight out of Japan? Should the 6.2–6.9 km altitude sequence be retained as airborne rather than ground-location evidence?
+8. **`photo-218` date wording:** Is the catalogue capture date of 26 July correct, with only the exact place unknown, or is the date itself uncertain?
+
+“I do not remember” remains a valid answer. No proposed answer is to be promoted into canonical data until confirmed or directly sourced. The 12 August and 14 August cross-checks above reduce the queue but do not close M11.4.
 
 ## 7. Update protocol after confirmation
 
