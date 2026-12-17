@@ -207,3 +207,25 @@ Exact-head commit [`5048f2d`](https://github.com/ilyaminineli/jihanki-site/commi
 **Scope:** test-only. No production files, ESM modules, legacy save fixtures, migration code, storage keys or UI changed. The old `core.mjs` is still referenced by `app.mjs` and `tests/game-core.test.mjs`; the old `app.mjs` remains loaded by the legacy fake-browser integration test. This change removes one obsolete reference, not the entire legacy dependency graph.
 
 **Next gate:** reconcile `tests/game-core.test.mjs` and the old fake-browser flow against current production engine/host coverage. Map each legacy-only invariant before quarantining or removing those tests; preserve the production migration fixtures and classic legacy-save reader.
+
+
+## M44.15 — Legacy ESM test-contract reconciliation — accepted; test-only retirement
+
+The coverage map and retirement decision are recorded in [M44.15 — Legacy ESM Test-Contract Reconciliation](M44_LEGACY_ESM_TEST_RECONCILIATION_2026-12-17.md).
+
+Removed only the superseded test graph:
+- `tests/game-core.test.mjs` — 14 standalone ESM core/save tests whose current production invariants are covered by the classic-engine, save, host and validator suites.
+- `tests/game-integration.test.mjs` — four standalone-page integration tests. The former Forecourt flow used `app.mjs` and its old DOM; retired URL/API checks already live in `tests/cabinet-entry.test.mjs`; old `.game-hotspot` arrow cycling applied only to that retired UI.
+- `tests/helpers/fake-game-browser.mjs` — sole test consumer was the retired integration file; no other test imported the helper.
+
+The replacement coverage was mapped before deletion. Retained active suites include `tests/game-engine-core.test.mjs`, `tests/game-engine-save.test.mjs` (including all manually-authored legacy-format migration fixtures), `tests/cabinet-host-interaction.test.mjs`, `tests/cabinet-entry.test.mjs`, `tests/game-storage-domain-integration.test.mjs`, the production-isolation architecture guard and real desktop/mobile browser QA.
+
+**Compatibility boundary:** no production engine or host module was removed. `js/game/app.mjs`, `core.mjs`, `save.mjs` and `entry.mjs` remain on disk for the separately-reviewed M44.16 source retirement audit. Keep `js/game-save.js`, all legacy storage-key readers, its one-time migration receipt and current legacy-primary/backup/future-version fixture coverage. No save schema, archive, media or visitor-facing behavior changed.
+
+**Generated artifacts reconciled after the intervening branch updates:** `sw-shell.js` now matches its builder output and current dependency fingerprint; `data/media-manifest.json` matches all **365** Git media blobs, including eight edited photo files; `data/documents/search-index.json` is restored to the builder's canonical compact serialization. Current document-index validation reports **27 public documents** and **18 dated events**.
+
+Exact-head verification on [`55ceed2`](https://github.com/ilyaminineli/jihanki-site/commit/55ceed20db48d6b7ff40ac7e0d64acec5e19f187):
+- QA baseline [#1210](https://github.com/ilyaminineli/jihanki-site/actions/runs/49938864373): **330/330** full regression tests passed.
+- Archive/Browser [#3175](https://github.com/ilyaminineli/jihanki-site/actions/runs/49938864493): both jobs passed; production game **71/71**, focused validation **6/6**, full regression **330/330**, generated shell/document indexes, interface validation, **384** runtime archive records, **365** media assets, and desktop/mobile Chromium with zero browser errors/warnings. Navigation QA: **14/14**. Browser artifact: [`jihanki-browser-qa-3175`](https://github.com/ilyaminineli/jihanki-site/actions/runs/49938864493/artifacts/17064022479).
+
+**M44.15 closes.** The next gate is M44.16 — read-only reference audit and separately reviewed deletion of the now-unreferenced standalone ESM runtime modules. Do not remove the production legacy-save compatibility adapter or its migration fixtures.
