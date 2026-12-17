@@ -7,7 +7,7 @@
 **Player-facing surface:** Not player-facing. This document is for the moderator only.  
 **Current production runtime:** the classic engine loaded by `index.html`, with `js/game/cabinet-host.mjs` as the CRT adapter. Check the Work Board and Runtime Map for the exact branch head used by a session.
 
-This document is a secondary, moderator-only diagnostic for the two existing investigations. The primary M11 whole-cabinet evaluation is the [Uncoached Visitor Evaluation](research/2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md), which starts at ordinary JIHANKI home and does not name or direct a participant to either investigation. Use this diagnostic only after the uncoached segment has ended, or when a participant independently reaches these investigations; keep guided observations separate. The QA-owned [Cabinet Yard Playtest Guide](../qa/CABINET_YARD_PLAYTEST_GUIDE.md) remains authoritative for technical setup, save/reset safety, device/accessibility checks, archive regression and bug recording. The forward implementation order is the [Living Archive M11–M17 plan](../superpowers/plans/2026-12-05-jihanki-living-archive-plan.md).
+This document is a secondary, moderator-only diagnostic for the two existing investigations. The primary M11 whole-cabinet evaluation is the [Uncoached Visitor Evaluation](research/2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md), which starts at ordinary JIHANKI home and does not name or direct a participant to either investigation. Use this diagnostic only after the uncoached segment has ended, or when a participant independently reaches these investigations; keep guided observations separate. The QA-owned [Cabinet Yard Playtest Guide](../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) remains authoritative for technical setup, save/reset safety, device/accessibility checks, archive regression and bug recording. The forward implementation order is the [Living Archive M11–M17 plan](../superpowers/plans/2026-12-05-jihanki-living-archive-plan.md).
 
 ---
 
@@ -257,9 +257,9 @@ Do not turn every hesitation into a defect. Productive uncertainty is part of th
 - [Archive-Driven Gameplay Vision](../ARCHIVE_DRIVEN_GAMEPLAY_VISION.md)
 - [Archive-Driven Gameplay Execution Plan](../ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md)
 - [Gameplay Direction and Binding Decisions](JIHANKI_GAMEPLAY_DIRECTION.md)
-- [Cabinet Yard Game Design](CABINET_YARD_GAME_DESIGN.md)
-- [QA-owned technical and collaborator Playtest Guide](../qa/CABINET_YARD_PLAYTEST_GUIDE.md)
-- [QA Report](../qa/CABINET_YARD_QA_REPORT.md)
+- [Cabinet Yard Game Design](CABINET_FORECOURT_GAME_DESIGN.md)
+- [QA-owned technical and collaborator Playtest Guide](../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md)
+- [QA Report](../qa/CABINET_FORECOURT_QA_REPORT.md)
 - [Owner-Correction Brief Index](../implementation/owner-correction-briefs/README.md)
 
 ---

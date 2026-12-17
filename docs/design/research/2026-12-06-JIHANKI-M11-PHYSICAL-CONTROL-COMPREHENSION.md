@@ -9,7 +9,7 @@
 
 This study evaluates the current stable eight-verb action bank as an interaction candidate. It does not approve the mapping, establish novice comprehension, or authorise a visual redesign. Findings must come from unfamiliar participants using the exact recorded build.
 
-The action bank under test is separate from the eight tall archive selectors and from machine-owned COIN, HOME and MEMORY / PICK UP. See the [current cabinet action design](../CABINET_YARD_GAME_DESIGN.md), [action resolver](../../../js/game/action-map.mjs), and [runtime/visitor map](../../implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md).
+The action bank under test is separate from the eight tall archive selectors and from machine-owned COIN, HOME and MEMORY / PICK UP. See the [current cabinet action design](../CABINET_FORECOURT_GAME_DESIGN.md), [action resolver](../../../js/game/action-map.mjs), and [runtime/visitor map](../../implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md).
 
 ---
 
@@ -447,6 +447,6 @@ At the time this protocol is written, **no first-time participant sessions have 
 
 - [M11 uncoached visitor baseline](2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md) — whole-cabinet discovery, before any control-specific diagnostic.
 - [M11 broad visitor session template](2026-12-05-JIHANKI-M11-VISITOR-SESSION-RECORD-TEMPLATE.md) — general visitor observations.
-- [Technical cabinet playtest guide](../../qa/CABINET_YARD_PLAYTEST_GUIDE.md) — exact build, save/reset safety and technical device checks.
-- [Cabinet control design](../CABINET_YARD_GAME_DESIGN.md) — implemented candidate action grammar.
+- [Technical cabinet playtest guide](../../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) — exact build, save/reset safety and technical device checks.
+- [Cabinet control design](../CABINET_FORECOURT_GAME_DESIGN.md) — implemented candidate action grammar.
 - [JH-UI-001 owner correction ledger](../../implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md) — binding acceptance requirements; do not change its status based on this protocol.

@@ -8,7 +8,7 @@ This directory contains the current source-ownership map, machine integration ru
 - [Machine Integration Contract](../project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md) — binding rule for the single cabinet host, CRT, machine-owned artifact dialog and physical controls.
 - [Front-End Ownership Map](FRONTEND_OWNERSHIP_MAP.md) — CSS/JavaScript ownership, integration boundaries and safe staged refactoring.
 - [Owner-Correction Briefs](owner-correction-briefs/README.md) — canonical owner decisions and required acceptance evidence.
-- [Historical first implementation](archive/CABINET_YARD_IMPLEMENTATION_HISTORICAL.md) — retained technical record of the superseded standalone-page first pass.
+- [Historical first implementation](archive/CABINET_FORECOURT_IMPLEMENTATION_HISTORICAL.md) — retained technical record of the superseded standalone-page first pass.
 
 - [M44 Deconsolidation Plan](M44_DECONSOLIDATION_PLAN.md) — staged extraction order, measured decisions and legacy ESM retirement gates.
 - [M44.10 Cache and Frame-Boundary Validation](M44_SOUNDscape_CACHE_FRAME_VALIDATION_2026-12-17.md) — QA-only CacheStorage provenance and frame/layout attribution.

@@ -161,7 +161,7 @@ At exact source baseline `d020a9c9cac17c8988cae0c8c657ca61b7bce05a`:
 
 A preceding red test-first commit (`a093a0d`) demonstrated that the validator still depended on the unmounted ESM core; the follow-up implementation commit (`d020a9c`) made that regression test and the complete suite pass.
 
-**Not established by automation:** uncoached player comprehension, physical-device behavior, real screen-reader support, audible playback quality and project-owner visual acceptance. The moderator-only [Investigation Comprehension Playtest](../design/INVESTIGATION_COMPREHENSION_PLAYTEST.md), [Cabinet Yard QA guide](../qa/CABINET_YARD_PLAYTEST_GUIDE.md) and [JH-UI-001 owner brief](owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md) remain required references. The owner-correction brief still records C1–C4 IN_PROGRESS and C5 BLOCKED.
+**Not established by automation:** uncoached player comprehension, physical-device behavior, real screen-reader support, audible playback quality and project-owner visual acceptance. The moderator-only [Investigation Comprehension Playtest](../design/INVESTIGATION_COMPREHENSION_PLAYTEST.md), [Cabinet Yard QA guide](../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) and [JH-UI-001 owner brief](owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md) remain required references. The owner-correction brief still records C1–C4 IN_PROGRESS and C5 BLOCKED.
 
 ## 8. M11 exit checklist
 
