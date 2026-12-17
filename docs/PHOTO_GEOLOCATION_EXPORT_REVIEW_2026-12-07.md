@@ -216,7 +216,7 @@ An answer such as "I don't remember" is valid. Keep the field unknown and preser
 
 ## 6A. M11.4 source review — 17 December 2026
 
-**Task:** [JH-ARC-004 — M11.4 Owner Confirmation and Uncertainty Closure](../agents/tasks/JH-ARC-004_M11.4_OWNER_CONFIRMATION_AND_UNCERTAINTY_CLOSURE.md)  
+**Task:** [JH-ARC-004 — M11.4 Owner Confirmation and Uncertainty Closure](agents/tasks/JH-ARC-004_M11.4_OWNER_CONFIRMATION_AND_UNCERTAINTY_CLOSURE.md)  
 **Status:** IN PROGRESS — source cross-checks recorded; owner decisions remain open.  
 **Scope:** documentation/evidence only. No canonical archive, relationship, event, media or visitor-facing files changed.
 
