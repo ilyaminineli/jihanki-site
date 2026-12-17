@@ -211,7 +211,7 @@ Confirm the target ref is game-design before every write. Check for newer commit
   - The moderator observes whether participants discover and understand these actions without prompting.
   - Record whether activating a source opens the canonical archive viewer, then returns to the originating Notebook panel/history and restores context/focus.
   - Remove the superseded instruction that entries do not expose direct source-reopen actions and the obsolete expectation that a visitor must go back through the scene/thread to revisit the source.
-  - Keep the six-source global counter explanation moderator-only: one Forecourt entry record plus five Memory Weave endpoints; do not present it as a sixth Memory Weave endpoint.
+  - Keep the six-source global counter explanation moderator-only: one Yard entry record plus five Memory Weave endpoints; do not present it as a sixth Memory Weave endpoint.
   - Keep participant copy neutral and spoiler-free; moderator answers and expected source/connection mappings remain outside participant view.
 - [x] **Step 4: Recheck the full observation sequence.**
   - Preserve unprompted observation before any diagnostic walkthrough.
@@ -253,7 +253,7 @@ Confirm the target ref is game-design before every write. Check for newer commit
 **Files:**
 
 - Use: docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md
-- Use: docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md
+- Use: docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md
 - Create after real sessions: docs/qa/EXISTING_GAME_EVALUATION_REPORT.md
 
 **Interfaces:**
@@ -268,7 +268,7 @@ Confirm the target ref is game-design before every write. Check for newer commit
   - Obtain consent before any audio/video recording. Do not collect unnecessary identifying information.
 - [ ] **Step 2: Run the uncoached observation.**
   - Do not introduce Three Marks, Return Channel, THREADS, Memory Weave, source endpoints, connection types or Notebook actions before unprompted observation.
-  - Observe entry, Forecourt/Return Channel transition, Carbon Slip, distinct relay/cycle-selector roles, reversible feedback, natural THREADS discovery, source viewing/return, two relationship interpretations and caveats, global 6/6 counter, Notebook discovery/source reopening and HOME/BACK TO TRACE semantics.
+  - Observe entry, Yard/Return Channel transition, Carbon Slip, distinct relay/cycle-selector roles, reversible feedback, natural THREADS discovery, source viewing/return, two relationship interpretations and caveats, global 6/6 counter, Notebook discovery/source reopening and HOME/BACK TO TRACE semantics.
   - Capture exact actions, participant wording, confidence, actual elapsed time, pauses/abandonment, and their documentary/interpretive/fictional distinctions.
   - Do not fix or coach during the observation.
 - [ ] **Step 3: Keep any guided diagnostic path separate.**

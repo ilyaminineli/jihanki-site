@@ -73,4 +73,4 @@ These are listening recommendations, not completed master changes. Audition each
 
 The catalogue, geography index and relationship graph now use the corrected recording locations and groupings. The Nagasaki remembrance siren remains available as an individual archive recording and is not added to automatic field-mix channels.
 
-These provenance corrections do not add recordings to the Cabinet Forecourt game soundscape, change `JIHANKI_AUDIO`, or alter game cue behaviour. Archive provenance and game-machine sound design remain separate.
+These provenance corrections do not add recordings to the Cabinet Yard game soundscape, change `JIHANKI_AUDIO`, or alter game cue behaviour. Archive provenance and game-machine sound design remain separate.

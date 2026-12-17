@@ -18,7 +18,7 @@
   "credits": [
     {
       "role": "Song, lyrics, tuning and character design",
-      "name": "Ilya Minin (Eli)"
+      "name": "Eli Minin"
     },
     { "role": "Voicebank setup and retouching", "name": "Eikton" },
     { "role": "Voicebank", "name": "友人 (Eugene)" },
@@ -67,7 +67,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Voicebank: 友人 (Eugene)\nSong / Lyrics / Tuning / Character Design: Ilya Minin (Eli)\nVoicebank setup & retouching: Eikton\nEngine: UTAU"
+          "text": "Voicebank: 友人 (Eugene)\nSong / Lyrics / Tuning / Character Design: Eli Minin\nVoicebank setup & retouching: Eikton\nEngine: UTAU"
         }
       ]
     },

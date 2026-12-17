@@ -218,7 +218,7 @@ test("Atlas exposes four stable lenses in one navigation shell", () => {
     ["territory", "constellations", "chronicle", "trajectories"],
   );
   const html = atlas.render("constellations");
-  assert.match(html, /ATLAS OF TRACES/);
+  assert.match(html, /TRACE ATLAS/);
   assert.match(html, /data-atlas-view="territory"/);
   assert.match(html, /data-atlas-view="constellations" aria-pressed="true"/);
   assert.match(html, /data-atlas-view="chronicle"/);
@@ -346,7 +346,7 @@ test("machine registers Atlas as a first-class view and opens it from Home", asy
   );
   assert.match(interactions, /"atlas"/);
   assert.match(machine, /function z\(e = "territory"/);
-  assert.match(machine, /G\(\s*"ATLAS OF TRACES"/);
+  assert.match(machine, /G\(\s*"TRACE ATLAS"/);
   assert.match(
     machine,
     /"map" === e\) return \(x\(\), void z\("territory"\)\)/,

@@ -17,7 +17,7 @@ const world = {
 };
 
 const archiveRecords = [
-  { id: "photo-02", title: "Forecourt photograph", machineCategory: "photo" },
+  { id: "photo-02", title: "Yard photograph", machineCategory: "photo" },
   { id: "photo-251", title: "Named tunnel portal", machineCategory: "photo" },
   { id: "photo-206", title: "Tunnel interior", machineCategory: "photo" },
   { id: "daily-2026-07-25", title: "Field diary", machineCategory: "notes" },
@@ -91,7 +91,7 @@ test("other physical bays remain normal archive selectors without invented game 
 
 test("missing archive records are ignored and source records are not mutated", () => {
   const inputRecords = [
-    { id: "photo-02", title: "Forecourt photograph", machineCategory: "photo" },
+    { id: "photo-02", title: "Yard photograph", machineCategory: "photo" },
   ];
   const model = resolveCabinetSlotEvidence("photo", {
     world: { archiveRecordIds: ["photo-02", "missing"] },

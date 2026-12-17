@@ -8,7 +8,7 @@ import {
 
 const visitorRecord = {
   id: "photo-02",
-  title: "Cabinet Forecourt / contextual source",
+  title: "Cabinet Yard / contextual source",
   date: "2026",
   type: "image",
   category: "photo",

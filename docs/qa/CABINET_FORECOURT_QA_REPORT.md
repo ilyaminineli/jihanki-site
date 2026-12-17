@@ -21,7 +21,7 @@
 ### Automated regression and integration
 
 - Full legacy regression diagnostic on exact HEAD 1c3afc5: **133 tests, 133 passed, 0 failed, 0 skipped, 0 TODO**.
-- Cabinet Forecourt game-core validation on exact HEAD: **14/14 passed**.
+- Cabinet Yard game-core validation on exact HEAD: **14/14 passed**.
 - QA-owned selector-layout matcher accepts the existing multiline setAttribute call; no production selector behavior was changed.
 - scripts/browser-qa.mjs covers Memory Weave and the latest Web-owned CRT hotspot arrow-navigation behavior. No production runtime module, scene data, archive record, CSS, service-worker manifest or machine markup was changed by QA.
 
@@ -30,7 +30,7 @@
 - Chromium job 144320752198 in workflow #47125530253: **PASS** on exact HEAD 1c3afc5.
 - Desktop viewport: **1440 × 960**. Mobile/touch emulation: **390 × 844**.
 - Browser artifact 15732740454 records two viewports, zero page errors and zero warnings.
-- Forecourt stage hotspot keyboard navigation is tested in each viewport: ArrowRight advances to the next visible/enabled hotspot; ArrowLeft returns to the previous; ArrowLeft from the first wraps to the last; ArrowRight from the last wraps to the first. The test verifies focus only and does not activate a hotspot.
+- Yard stage hotspot keyboard navigation is tested in each viewport: ArrowRight advances to the next visible/enabled hotspot; ArrowLeft returns to the previous; ArrowLeft from the first wraps to the last; ArrowRight from the last wraps to the first. The test verifies focus only and does not activate a hotspot.
 - The current Three Marks/Return Channel and Memory Weave route runs inside the original JIHANKI application. Memory Weave opens all five canonical investigation endpoints: photo-251, photo-206, daily-2026-07-25, sound-12 and tunnel.
 - Each source is opened in the existing archive viewer and returned to the in-CRT investigation through BACK TO TRACE.
 - The documentary connection remains gated until photo-251 and photo-206 have both been viewed. The interpretive connection remains gated until daily-2026-07-25, sound-12 and tunnel have all been viewed.
@@ -38,9 +38,9 @@
 - Notebook persistence checks verify exactly two connection-discovery entries, their truth layers, exact sourceRecordIds arrays and caveats:
   - Documentary: photo-251 and photo-206; the photographs do not establish the exact order or route.
   - Interpretive: daily-2026-07-25, sound-12 and tunnel; the field-to-work interpretation does not prove that the bicycle bell is audible in the finished video.
-- The Field Notebook and history dialog are opened through the existing Forecourt NOTEBOOK action and machine-owned dialog adapter. Both entries and caveats are checked on first visit and after reload.
+- The Field Notebook and history dialog are opened through the existing Yard NOTEBOOK action and machine-owned dialog adapter. Both entries and caveats are checked on first visit and after reload.
 - Physical HOME returns to ordinary machine home; the game action bank becomes hidden, aria-hidden and disabled. Re-entry through PHOTO → photo-02 → FOLLOW RETURN TRACE restores Memory Weave with viewed record IDs and both confirmed connections.
-- The evidence-table counter is **6 / 6 SOURCES READ**. This is the game-wide six-record register: Forecourt entry photograph photo-02 plus the five Memory Weave endpoints. It is not a sixth Memory Weave endpoint; the five thread endpoints are asserted separately by exact ID.
+- The evidence-table counter is **6 / 6 SOURCES READ**. This is the game-wide six-record register: Yard entry photograph photo-02 plus the five Memory Weave endpoints. It is not a sixth Memory Weave endpoint; the five thread endpoints are asserted separately by exact ID.
 - The browser run reports no horizontal page overflow and zero axe-core violations in the tested Memory Weave scene, Notebook panel and Notebook history dialog at both viewports. Axe-core is automated scanning, not a full WCAG audit or assistive-technology acceptance.
 - The eight round action targets measured 36.38 × 34.92 CSS px at 1440 × 960 and 27.07 × 25.99 CSS px at 390 × 844 emulation. These are browser measurements, not physical-touch acceptance.
 
@@ -51,7 +51,7 @@ All steps passed in workflow #47125530253, archive job 144320751745:
 1. JavaScript syntax check.
 2. Public sitemap generation/check.
 3. SEO metadata and public route validation.
-4. Cabinet Forecourt world/game-core tests — 14/14.
+4. Cabinet Yard world/game-core tests — 14/14.
 5. Full legacy regression diagnostic — 133/133.
 6. Generated offline-shell validation.
 7. Interface hierarchy and shell geometry.
@@ -105,12 +105,12 @@ Tests and validators were updated, but **no fresh GitHub Actions run or browser/
 
 Browser job `143596179549` in workflow #1588 tested desktop **1440×960** and mobile/touch emulation **390×844**. Artifact `jihanki-browser-qa-1588`, ID `15625469366`.
 
-- Both viewports completed the central route: original cabinet → PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE → Cabinet Forecourt → Carbon Slip pickup → Pocket → machine-owned details dialog → Return Channel → physical HOME → reload and PHOTO re-entry. The Carbon Slip remained in the game-local Pocket after re-entry; navigation stayed in the original `index.html` application.
+- Both viewports completed the central route: original cabinet → PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE → Cabinet Yard → Carbon Slip pickup → Pocket → machine-owned details dialog → Return Channel → physical HOME → reload and PHOTO re-entry. The Carbon Slip remained in the game-local Pocket after re-entry; navigation stayed in the original `index.html` application.
 - Desktop Tab traversal reached all eight `#game-action-1` through `#game-action-8` controls in order. Each was visible with a solid **2px** focus-visible outline. Enter activated Return Channel.
 - All eight controls measured **36.38×34.92 CSS px** on desktop and **27.07×25.99 CSS px** in mobile/touch emulation. These emulated targets are not proof of physical handset ergonomics.
 - Reduced-motion emulation was active; the action-button transition computed to **0.01ms**, below the 1ms QA threshold. Pocket details close returned focus to its opener. After HOME, the action bank was hidden, `aria-hidden="true"`, and all eight controls were disabled.
-- No horizontal overflow on cabinet home, Forecourt, Return Channel or Aokigahara; no page/JavaScript errors or failed local requests.
-- axe reported zero violations on cabinet home, Forecourt, Pocket panel, Return Channel and Aokigahara. **One serious axe violation remains in Pocket details at both desktop and mobile:** the `FICTIONAL` truth-layer label (`section > ul > li > .crt-game-list-heading > span`) renders `#777777` on `#070707`, 11px normal text, measured **4.49:1** against a **4.5:1** minimum. The existing declaration is in Web-owned `css/artifact.css` at `.game-dialog-panel .crt-game-list-heading span` (inspected source line 192; responsive 11px font-size rule line 385). Web owns the correction; QA did not edit CSS.
+- No horizontal overflow on cabinet home, Yard, Return Channel or Aokigahara; no page/JavaScript errors or failed local requests.
+- axe reported zero violations on cabinet home, Yard, Pocket panel, Return Channel and Aokigahara. **One serious axe violation remains in Pocket details at both desktop and mobile:** the `FICTIONAL` truth-layer label (`section > ul > li > .crt-game-list-heading > span`) renders `#777777` on `#070707`, 11px normal text, measured **4.49:1** against a **4.5:1** minimum. The existing declaration is in Web-owned `css/artifact.css` at `.game-dialog-panel .crt-game-list-heading span` (inspected source line 192; responsive 11px font-size rule line 385). Web owns the correction; QA did not edit CSS.
 
 ### 4. QA-owned factory contract and audio dispatch tests
 
@@ -128,7 +128,7 @@ Browser job `143596179549` in workflow #1588 tested desktop **1440×960** and mo
 
 ### 6. Owner playtest handoff
 
-The updated `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` contains the exact branch/source evidence, the non-spoiler 5–10-minute path, object and optional discovery tests, save/reload and game-only reset, keyboard/touch, reduced-motion, accessibility, explicit no-autoplay and mute checks, archive regression checklist and bug-report template.
+The updated `docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md` contains the exact branch/source evidence, the non-spoiler 5–10-minute path, object and optional discovery tests, save/reload and game-only reset, keyboard/touch, reduced-motion, accessibility, explicit no-autoplay and mute checks, archive regression checklist and bug-report template.
 
 Launch from the repository root: `python -m http.server 8000` (Windows: `py -m http.server 8000`) then open `http://localhost:8000/`. Enter through PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE. Reset only through SAVE / STATUS → RESET GAME SAVE; never call `localStorage.clear()` or clear archive site data.
 
@@ -140,12 +140,12 @@ Launch from the repository root: `python -m http.server 8000` (Windows: `py -m h
 
 Archive workflow **#1587**, Actions ID `46918077416`, browser job `143591550939`, artifact `jihanki-browser-qa-1587` / ID `15626840972`, ran on docs HEAD `3811526909d100cbddb6f4ede89a227d5b0ce232` with implementation code HEAD `f17ef7dac34fa0eddce3688df36be26e0e8adc15`. Playwright Chromium tested desktop **1440×960** and mobile/touch emulation **390×844**.
 
-- Both viewports completed PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE → Forecourt → Carbon Slip pickup → Pocket details → Return Channel → HOME → reload/re-entry with the Carbon Slip preserved.
+- Both viewports completed PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE → Yard → Carbon Slip pickup → Pocket details → Return Channel → HOME → reload/re-entry with the Carbon Slip preserved.
 - Desktop Tab order reached all eight game-action controls sequentially. Each had a visible **2px** focus outline; keyboard Enter activated Return Channel.
 - All eight action targets measured **36.38×34.92 CSS px** on desktop and **27.07×25.99 CSS px** on mobile.
 - `prefers-reduced-motion: reduce` was active; computed transition duration `0.00001s` (0.01 ms) passed the 1 ms threshold.
 - Pocket dialog close returned focus to its opener. After HOME, the bank was hidden, `aria-hidden="true"` and all eight controls disabled.
-- No horizontal overflow, page/JavaScript errors or failed local requests. axe reported zero violations on cabinet home, Forecourt, Pocket panel, Return Channel and Aokigahara.
+- No horizontal overflow, page/JavaScript errors or failed local requests. axe reported zero violations on cabinet home, Yard, Pocket panel, Return Channel and Aokigahara.
 - **One serious axe failure remains:** Pocket details `FICTIONAL` label at `section > ul > li > .crt-game-list-heading > span`, `#777777` on `#070707`, 11px normal text; **4.49:1**. The browser job correctly failed on this contrast violation. Web Developer owns the CSS correction; QA did not edit CSS.
 
 **Locked branch:** `game-design`  
@@ -211,7 +211,7 @@ Archive workflow run **#1568**, Actions ID `46906973653`, job `143551702938`: ga
 
 Archive workflow run **#1568**, Actions ID `46906973653`, browser job `143551703689`, artifact `jihanki-browser-qa-1568` / ID `15617472934`. Playwright Chromium ran desktop **1440×960** and mobile/touch emulation **390×844**.
 
-Both viewports completed: PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE → Forecourt in the original `#screen-content`; all eight existing `#game-action-buttons` controls visible, enabled, named and exposed as labelled group; Carbon Slip pickup via `#memory-button`; Pocket and machine-owned details dialog; dialog close with focus returned to opener; `#game-action-4` transition to Return Channel with “Operate the cooling relay” accessible name; physical HOME; reload; same PHOTO re-entry with Carbon Slip still in game-local Pocket. Both viewports had zero horizontal overflow, no JS/page errors and no failed local requests. axe had zero violations on home, Forecourt, Pocket panel, Return Channel and Aokigahara.
+Both viewports completed: PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE → Yard in the original `#screen-content`; all eight existing `#game-action-buttons` controls visible, enabled, named and exposed as labelled group; Carbon Slip pickup via `#memory-button`; Pocket and machine-owned details dialog; dialog close with focus returned to opener; `#game-action-4` transition to Return Channel with “Operate the cooling relay” accessible name; physical HOME; reload; same PHOTO re-entry with Carbon Slip still in game-local Pocket. Both viewports had zero horizontal overflow, no JS/page errors and no failed local requests. axe had zero violations on home, Yard, Pocket panel, Return Channel and Aokigahara.
 
 ### Open accessibility finding — Web Developer
 
@@ -242,7 +242,7 @@ These are automated source/VM/harness checks; they are not real-browser, device,
 
 ### Archive validator result
 
-Archive/reference validator run **#1478**, Actions ID `46756085423`, at the same exact HEAD `837f9c345a8da82506d0d384e3981a220bbf6586` completed successfully. All stages passed: JavaScript syntax, Cabinet Forecourt world/game-state tests, interface hierarchy/shell geometry, archive/relationship/local-asset integrity and media-manifest validation. The logs confirm **361 runtime archive records** and a current media manifest of **341 assets**.
+Archive/reference validator run **#1478**, Actions ID `46756085423`, at the same exact HEAD `837f9c345a8da82506d0d384e3981a220bbf6586` completed successfully. All stages passed: JavaScript syntax, Cabinet Yard world/game-state tests, interface hierarchy/shell geometry, archive/relationship/local-asset integrity and media-manifest validation. The logs confirm **361 runtime archive records** and a current media manifest of **341 assets**.
 
 This supersedes the earlier archive failures recorded in runs #1389–#1394. The two Design-owned relative documentation links were repaired in Design commits `fb3501cb14d214773098e763d9d17eb9d3495e73` and `f7ef9ce3a97c2fed348abc281aa59f64fba26a54`. The older failure details below are retained only as historical evidence.
 
@@ -254,7 +254,7 @@ This supersedes the earlier archive failures recorded in runs #1389–#1394. The
 
 | Path                                      | Current QA coverage                                                                                                                                                                                                                                                                                  |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tests/cabinet-host-interaction.test.mjs` | Verifies the eight icon-only controls in Forecourt and Return Channel: complete native accessible names and title text, decorative non-focusable SVGs, and no microtext.                                                                                                                             |
+| `tests/cabinet-host-interaction.test.mjs` | Verifies the eight icon-only controls in Yard and Return Channel: complete native accessible names and title text, decorative non-focusable SVGs, and no microtext.                                                                                                                             |
 | `tests/game-action-bank-handoff.test.mjs` | Verifies the labelled action-bank group, scene-specific controls, compact CRT previews and machine-dialog open/reject/matching-close/focus-return contract. It also verifies Save / Status re-render and replacement-opener focus after successful import/reset.                                     |
 | `tests/soundscape-handoff.test.mjs`       | Verifies Systems event vocabulary/map/engine events; executes production `performHotspot()` across accepted/rejected/flagged/unflagged/non-operate cases; and verifies shared-mute interruption of active `sfx`, event-cue and pickup-sequence audio, including no sequence resumption after unmute. |
 | `.github/workflows/qa-baseline.yml`       | Watches `docs/**` and `css/crt-game.css` for both push and pull-request events, as well as existing runtime/test paths.                                                                                                                                                                              |
@@ -289,7 +289,7 @@ Relevant QA commits:
 - **Feature / correction:** JH-FTR-006 / JH-UI-001 C2. The original owner-correction index and full brief were reviewed; C2 remains IN_PROGRESS pending visual, keyboard, touch and screen-reader acceptance.
 - **Web source change:** commit `d975bc3fc380b4b82fc9f4dcada56f97421f8a4b` adds `role="group"` to `#game-action-buttons` while retaining its accessible name, hidden/aria-hidden state and existing eight child controls. Service-worker shell/runtime caches were bumped to v66 in Web commit `0db9b4afa8a6e4e819e66bb6a4cfa93eed14e97f`.
 - **QA assertion:** commit `9d2bc97ed719bf2fd56e356421eded93a2afb14f` adds an assertion for the semantic group role to the existing action-bank integration test. This is not a new player-facing control; it verifies the existing labelled control group. No Web runtime, CSS or service-worker file was edited by QA.
-- **Visitor path:** original `index.html` → Cabinet Forecourt / Return Channel in `#screen-content` → existing `#game-action-buttons` group with the eight scene-mapped native buttons. The group remains hidden and aria-hidden outside its existing active game-mode visibility rules.
+- **Visitor path:** original `index.html` → Cabinet Yard / Return Channel in `#screen-content` → existing `#game-action-buttons` group with the eight scene-mapped native buttons. The group remains hidden and aria-hidden outside its existing active game-mode visibility rules.
 - **Verification:** QA run #189 / `46749018588` passed **90/90**, including the group assertion; archive run #1429 / `46749018660` passed all stages at `cd2e6181...`. Both are before the final Sound metadata-only update at `57c91...`; no QA or application runtime code changed after the tested snapshot. No browser/device or screen-reader announcement test was performed.
 
 ## 3. Integrated architecture and controls
@@ -404,13 +404,13 @@ The original eight tall `.product` selectors remain archive navigation. The smal
 
 The canonical app now contains eight native buttons, `#game-action-1` through `#game-action-8`, with `data-game-control="button_1"…`button_8`. They are styled in`css/game-action-buttons.css` and wired by the host adapter.
 
-| Button | Forecourt                        | Return Channel              |
+| Button | Yard                        | Return Channel              |
 | ------ | -------------------------------- | --------------------------- |
 | 1      | FACE — `cabinet-face`            | RELAY — `relay-plate`       |
 | 2      | PHOTO — `photo-two` / `photo-02` | PIPE — `return-pipe`        |
-| 3      | LISTEN — `forecourt-hum`         | USE SLIP — `slip-slot`      |
+| 3      | LISTEN — `yard-hum`         | USE SLIP — `slip-slot`      |
 | 4      | SEAM — `service-seam`            | COOLING — `cooling-switch`  |
-| 5      | WAIT — `forecourt-wait`          | COMPARE — `three-cut-marks` |
+| 5      | WAIT — `yard-wait`          | COMPARE — `three-cut-marks` |
 | 6      | STATUS panel                     | WAIT — `channel-wait`       |
 | 7      | POCKET panel                     | POCKET panel                |
 | 8      | NOTEBOOK panel                   | NOTEBOOK panel              |
@@ -429,7 +429,7 @@ QA automated assertions cover the button IDs and data identities, both scene map
 | `tests/game-integration.test.mjs` and helper             | Retain legacy game-state/save regression only; not treated as browser-render proof.                                                                     |
 | `tests/soundscape-handoff.test.mjs`                      | Checks the shared-audio activation/configuration contract.                                                                                              |
 | `.github/workflows/qa-baseline.yml`                      | Runs for action-bank CSS, geometry, tests and relevant design/engine/sound contract changes.                                                            |
-| `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`            | Owner launch/reset, action-bank mapping, archive controls and browser/device playtest matrix.                                                           |
+| `docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md`            | Owner launch/reset, action-bank mapping, archive controls and browser/device playtest matrix.                                                           |
 | `docs/agents/reports/qa-engineer/previous-qa-handoff.md` | Cross-role QA handoff.                                                                                                                                  |
 | `docs/agents/handoffs/qa-engineer.md`                    | Persistent QA role handoff.                                                                                                                             |
 | This file                                                | Final QA evidence report.                                                                                                                               |
@@ -458,7 +458,7 @@ Workflow command: `node --test tests/*.test.mjs`, Node.js 22.
 - Run #1303, ID `46687387123`, commit `af3b46a`: passed.
 - Run #1304, ID `46687969631`, owner-guide head `9b898e3`: passed.
 
-Validator steps passed: JavaScript syntax, Cabinet Forecourt world/game-state tests, interface hierarchy/shell geometry, archive/relationship/local-asset validation and media-manifest validation.
+Validator steps passed: JavaScript syntax, Cabinet Yard world/game-state tests, interface hierarchy/shell geometry, archive/relationship/local-asset validation and media-manifest validation.
 
 No local checkout or local `git status` was available. Remote repository files/commits and GitHub Actions were inspected through the repository integration.
 
@@ -466,9 +466,9 @@ No local checkout or local `git status` was available. Remote repository files/c
 
 ### P1 — visitor-authored Field Impression is documented but unsupported
 
-The Game Designer's current content model includes a visitor-authored Field Impression as an interpretive, browser-local game notebook entry (`docs/design/CABINET_FORECOURT_GAME_DESIGN.md`, Field Notebook content table). The current host notebook explicitly displays that visitor-written impressions are not available in the current engine API. Authored discovery notes can appear; visitors cannot add their own impression.
+The Game Designer's current content model includes a visitor-authored Field Impression as an interpretive, browser-local game notebook entry (`docs/design/CABINET_YARD_GAME_DESIGN.md`, Field Notebook content table). The current host notebook explicitly displays that visitor-written impressions are not available in the current engine API. Authored discovery notes can appear; visitors cannot add their own impression.
 
-This does not prevent the main Forecourt/Return Channel loop, but it is a real design/runtime mismatch. Systems Engineer and Game Designer should decide whether this is required in the frozen vertical slice or formally deferred. If required, Systems should expose a bounded game-save-only API and Web should add the CRT input path. The data must remain separate from canonical Notes and shared archive records. QA did not implement this outside its ownership.
+This does not prevent the main Yard/Return Channel loop, but it is a real design/runtime mismatch. Systems Engineer and Game Designer should decide whether this is required in the frozen vertical slice or formally deferred. If required, Systems should expose a bounded game-save-only API and Web should add the CRT input path. The data must remain separate from canonical Notes and shared archive records. QA did not implement this outside its ownership.
 
 ### P2 — soundscape documentation mismatch
 

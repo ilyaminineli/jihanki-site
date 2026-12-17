@@ -34,7 +34,7 @@ function rule(source, selector) {
 test("the eight round controls retain their measured cabinet positions and fixed verb order", async () => {
   const reference = await readProjectFile("css/game-action-buttons.css");
   const design = await readProjectFile(
-    "docs/design/CABINET_FORECOURT_GAME_DESIGN.md",
+    "docs/design/CABINET_YARD_GAME_DESIGN.md",
   );
   const actionMap = await readProjectFile("js/game/action-map.mjs");
   const positions = [
@@ -94,7 +94,7 @@ test("the active world and control grammar contain no inert WAIT action", async 
       (scene.spots || []).every(
         (spot) =>
           spot.action !== "wait" &&
-          spot.id !== "forecourt-wait" &&
+          spot.id !== "yard-wait" &&
           spot.id !== "channel-wait",
       ),
     ),
@@ -410,7 +410,7 @@ test("the existing home CRT and canonical PHOTO record route remain unchanged wi
   const home = machine.slice(homeStart, homeEnd);
   assert.match(home, /data-home-action="map"/);
   assert.doesNotMatch(home, /data-home-action="temporal"/);
-  assert.match(home, /ATLAS OF TRACES/);
+  assert.match(home, /TRACE ATLAS/);
   const navigationController = await readProjectFile(
     "js/machine/navigation-controller.js",
   );

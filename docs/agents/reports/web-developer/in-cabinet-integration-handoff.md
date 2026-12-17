@@ -38,7 +38,7 @@ The integration retains the Systems implementation rather than duplicating it:
 - The existing archive machine, category handlers, record viewer, collection/receipt transaction model, maintenance entry and shared \`JIHANKI_AUDIO\` owner.
 - The existing QA and playtest material; the QA-owned acceptance tests still need the design-contract reconciliation noted below.
 
-The legacy files \`js/game/entry.mjs\`, \`js/game/app.mjs\`, \`js/game/core.mjs\`, \`js/game/save.mjs\`, \`css/game.css\` and \`css/forecourt-entry.css\` were not deleted. They are no longer loaded by \`index.html\` or required by the service-worker shell. They should only be deleted after the repository owners verify there are no historical, documentation or test references that still require them.
+The legacy files \`js/game/entry.mjs\`, \`js/game/app.mjs\`, \`js/game/core.mjs\`, \`js/game/save.mjs\`, \`css/game.css\` and \`css/yard-entry.css\` were not deleted. They are no longer loaded by \`index.html\` or required by the service-worker shell. They should only be deleted after the repository owners verify there are no historical, documentation or test references that still require them.
 
 ## 4. How the original machine hosts gameplay
 
@@ -46,14 +46,14 @@ The legacy files \`js/game/entry.mjs\`, \`js/game/app.mjs\`, \`js/game/core.mjs\
 
 The contextual entry is the existing archive record \`photo-02\`. Opening that record in the normal PHOTO archive exposes **FOLLOW RETURN TRACE** in the existing artifact viewer. Selecting it closes the record viewer and enters the machine's \`game\` view; the engine resumes its saved scene and the CRT renders it in place.
 
-The adapter renders only inside \`#screen-content\`. It uses the authored hotspot percentage coordinates relative to that CRT surface. Forecourt and Return Channel are two machine-world display states, not separate pages, iframes, walking-simulator canvases or duplicate cabinet artwork.
+The adapter renders only inside \`#screen-content\`. It uses the authored hotspot percentage coordinates relative to that CRT surface. Yard and Return Channel are two machine-world display states, not separate pages, iframes, walking-simulator canvases or duplicate cabinet artwork.
 
 ### Existing controls
 
-- **Eight selectors:** per the current \`docs/design/CABINET_FORECOURT_GAME_DESIGN.md\` §5 contract, the original labels, IDs, categories and machine-owned handlers remain intact in game mode. They continue to open their archive categories in the same CRT. The adapter adds **BACK TO TRACE** to those category views; it does not relabel or intercept selector activations. The Notes category can also open the game Field Notebook without merging it into canonical archive notes.
+- **Eight selectors:** per the current \`docs/design/CABINET_YARD_GAME_DESIGN.md\` §5 contract, the original labels, IDs, categories and machine-owned handlers remain intact in game mode. They continue to open their archive categories in the same CRT. The adapter adds **BACK TO TRACE** to those category views; it does not relabel or intercept selector activations. The Notes category can also open the game Field Notebook without merging it into canonical archive notes.
 - **COIN:** remains entirely machine-owned. It accepts archive credit through the existing transaction model. The game adapter does not reference or intercept the coin control; game progression never uses credits.
-- **HOME:** while game mode is active, it calls \`engine.returnToStart()\`, then ensures the machine's top-level view is \`game\`. This returns the CRT to the stable Forecourt scene without leaving game mode or resetting progress.
-- **MEMORY / PICK UP:** the adapter yields to the original machine handler during maintenance, archive-category views and pending archive purchases. When a Carbon Slip delivery is pending in the Forecourt, it consumes the physical click and dispatches \`engine.performAction("pickup-tray")\`. In Return Channel it opens the game Pocket. A repeat Forecourt press while the slip is already held reports that state rather than accidentally dispensing unrelated archive stock. The original \`pointerdown\` maintenance gesture is untouched.
+- **HOME:** while game mode is active, it calls \`engine.returnToStart()\`, then ensures the machine's top-level view is \`game\`. This returns the CRT to the stable Yard scene without leaving game mode or resetting progress.
+- **MEMORY / PICK UP:** the adapter yields to the original machine handler during maintenance, archive-category views and pending archive purchases. When a Carbon Slip delivery is pending in the Yard, it consumes the physical click and dispatches \`engine.performAction("pickup-tray")\`. In Return Channel it opens the game Pocket. A repeat Yard press while the slip is already held reports that state rather than accidentally dispensing unrelated archive stock. The original \`pointerdown\` maintenance gesture is untouched.
 
 The \`interaction-model.js\` machine view (\`game\`) is separate from the Systems engine's scene state. Opening an archive category changes the machine view but leaves the engine scene/save resident; **BACK TO TRACE** returns the machine view to \`game\` and redraws the saved scene.
 
@@ -80,8 +80,8 @@ The following commits were made directly to the shared branch, without merging o
 
 | Commit                                       | Message                                                            |
 | -------------------------------------------- | ------------------------------------------------------------------ |
-| \`bea44fa4b1b99accd1da281ca741a86469bbba8b\` | \`web: add the CRT-hosted Cabinet Forecourt adapter\`              |
-| \`27cf3a03a48df0fc4239b2cf059d2098709f90ec\` | \`web: style Cabinet Forecourt inside the original CRT\`           |
+| \`bea44fa4b1b99accd1da281ca741a86469bbba8b\` | \`web: add the CRT-hosted Cabinet Yard adapter\`              |
+| \`27cf3a03a48df0fc4239b2cf059d2098709f90ec\` | \`web: style Cabinet Yard inside the original CRT\`           |
 | \`80f101d1592edbcfee9858a5d0faa560208a6405\` | \`web: make the original cabinet the game host\`                   |
 | \`46a7f3ad104d423bd2f9844e09d2d3ff53c227e4\` | \`web: retire the separate game page in favour of the cabinet\`    |
 | \`47526de54353ce7db822ff46b0104a1217e106d3\` | \`web: cache the in-cabinet game integration\`                     |
@@ -111,7 +111,7 @@ Source-level checks performed against the latest files:
 - Host contains contextual PHOTO entry, HOME calls \`engine.returnToStart()\`, and there is no game-page navigation: passed.
 - Machine model transitions checked in-memory: enter from idle and return from category accepted; entry while an archive purchase is pending rejected; exit transition returns to idle.
 - Pickup guards checked in source order: maintenance and pending-transaction checks precede scene/inventory/hotspot checks; the physical click is consumed only for the intended game interaction.
-- Return Channel Pocket and already-retrieved Forecourt behaviour are present in the adapter.
+- Return Channel Pocket and already-retrieved Yard behaviour are present in the adapter.
 
 Automated CI results for the final Web Developer commit were not returned by the workflow/status lookup available during this handoff. Do not treat source-level checks as a substitute for the QA-owned Node test suite.
 
@@ -121,10 +121,10 @@ No local repository checkout was available in this workflow, so local \`git stat
 
 The QA Engineer has updated `tests/machine-host-architecture.test.mjs` to match the latest Game Designer contract. The current suite contains 17 architecture tests and now verifies:
 
-- HOME calls `engine.returnToStart()`, keeps game mode active and renders the Forecourt CRT in place.
+- HOME calls `engine.returnToStart()`, keeps game mode active and renders the Yard CRT in place.
 - The original eight selector labels, IDs, categories and machine-owned event handlers remain unchanged; category views receive **BACK TO TRACE**.
 - COIN remains machine-owned archive credit.
-- MEMORY / PICK UP yields during maintenance and pending archive purchases, retrieves only a pending Forecourt Carbon Slip, opens Pocket in Return Channel, and prevents accidental second dispensing once the slip is already held.
+- MEMORY / PICK UP yields during maintenance and pending archive purchases, retrieves only a pending Yard Carbon Slip, opens Pocket in Return Channel, and prevents accidental second dispensing once the slip is already held.
 - Contextual entry is through the canonical PHOTO record, and game-world transitions do not use browser navigation.
 
 This resolves the earlier test/design disagreement. The current host and design source were checked against the updated QA assertions rather than the superseded HOME-exit and selector-remapping expectations.

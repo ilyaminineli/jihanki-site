@@ -46,13 +46,13 @@ The supplied `css/layout/jihanki_layout.css` gave the geometry for an additional
 
 The host maps them per scene:
 
-| Button | Forecourt                | Return Channel              |
+| Button | Yard                | Return Channel              |
 | ------ | ------------------------ | --------------------------- |
 | 1      | FACE / `cabinet-face`    | RELAY / `relay-plate`       |
 | 2      | PHOTO / `photo-two`      | PIPE / `return-pipe`        |
-| 3      | LISTEN / `forecourt-hum` | USE SLIP / `slip-slot`      |
+| 3      | LISTEN / `yard-hum` | USE SLIP / `slip-slot`      |
 | 4      | SEAM / `service-seam`    | COOLING / `cooling-switch`  |
-| 5      | WAIT / `forecourt-wait`  | COMPARE / `three-cut-marks` |
+| 5      | WAIT / `yard-wait`  | COMPARE / `three-cut-marks` |
 | 6      | STATUS panel             | WAIT / `channel-wait`       |
 | 7      | POCKET panel             | POCKET panel                |
 | 8      | NOTEBOOK panel           | NOTEBOOK panel              |
@@ -69,8 +69,8 @@ The measurement export itself remains a raw geometry reference, not a live style
 - `tests/game-integration.test.mjs` and `tests/helpers/fake-game-browser.mjs`: legacy save/state regression, not browser-render proof.
 - `tests/soundscape-handoff.test.mjs`: shared-audio contract.
 - `.github/workflows/qa-baseline.yml`: now includes `css/game-action-buttons.css`, `css/layout/**` and relevant design/engine/sound contracts in push and PR path filters.
-- `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`: owner quick start, game-only reset steps, measured layout, archive selectors, new action-bank map and manual browser test matrix.
-- `docs/qa/CABINET_FORECOURT_QA_REPORT.md`: final evidence report.
+- `docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md`: owner quick start, game-only reset steps, measured layout, archive selectors, new action-bank map and manual browser test matrix.
+- `docs/qa/CABINET_YARD_QA_REPORT.md`: final evidence report.
 - `docs/agents/reports/qa-engineer/previous-qa-handoff.md`: this cross-role handoff.
 - `docs/agents/handoffs/qa-engineer.md`: persistent role handoff.
 
@@ -122,7 +122,7 @@ Reset only game state using the in-CRT SAVE / STATUS → RESET GAME SAVE control
 Prioritize:
 
 1. first entry while the original cabinet remains visible;
-2. button bank labels/positions in Forecourt and Return Channel;
+2. button bank labels/positions in Yard and Return Channel;
 3. pointer, touch, keyboard focus and screen-reader names;
 4. parity between physical bank actions and CRT hotspots/panels;
 5. archive selector/COIN/HOME/MEMORY/service behaviour;

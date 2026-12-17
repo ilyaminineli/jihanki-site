@@ -8,7 +8,7 @@ M44 measures the three production owners before further extraction. The existing
 
 The profiler captures source-stack-attributed event-listener, MutationObserver and timer callback cost; document-wide Long Tasks; user-visible operation wall time; sampled animation-frame intervals; DOM counts; Chromium heap observations where available; active media; and Soundscape layer state. Callback ownership remains separate even when one interaction activates several owners. Wall time includes the awaited visible-state condition and is not CPU-only time. Long Tasks remain document-wide.
 
-Measured desktop and mobile operations include archive record and Atlas navigation, Cabinet Forecourt entry/scene transitions/panel returns, Acoustic Field render/location filtering/layer creation, real layer playback and a five-second sustain sample, plus repeated view switching. Five-cycle repeats are used where safe.
+Measured desktop and mobile operations include archive record and Atlas navigation, Cabinet Yard entry/scene transitions/panel returns, Acoustic Field render/location filtering/layer creation, real layer playback and a five-second sustain sample, plus repeated view switching. Five-cycle repeats are used where safe.
 
 Each complete run writes module-performance-desktop.json, module-performance-mobile.json, module-performance-comparison.json, module-performance-report.md and trace-*.json under artifacts/browser-qa/. Per-operation summaries include p50/p95/max and sample count. Raw callback summaries remain split by owner.
 

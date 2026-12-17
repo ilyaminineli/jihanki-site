@@ -42,7 +42,7 @@
 - `CABINET_GAME_ACTIONS`: ordered immutable descriptors for INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT, RETURN.
 - `resolveCabinetGameAction(actionId, context)`: returns a stable action descriptor with `kind`, `target`, `label` and `reason` when unavailable; it does not mutate game state.
 
-- [x] Write resolver tests for stable verb order, Forecourt and Return Channel targets, Memory Weave source-before-connection progression, unavailable actions and parent-context return.
+- [x] Write resolver tests for stable verb order, Yard and Return Channel targets, Memory Weave source-before-connection progression, unavailable actions and parent-context return.
 - [x] Run the new tests and verify they fail because the module is missing.
 - [x] Implement the pure map and resolver.
 - [x] Run the new tests to green.

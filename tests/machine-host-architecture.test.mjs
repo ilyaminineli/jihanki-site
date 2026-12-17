@@ -362,7 +362,7 @@ test("physical HOME exits game mode through the machine owner while preserving g
 test("the eight physical selectors preserve archive navigation and map to game traces only in active gameplay", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const design = await readProjectFile(
-    "docs/design/CABINET_FORECOURT_GAME_DESIGN.md",
+    "docs/design/CABINET_YARD_GAME_DESIGN.md",
   );
   const html = await readProjectFile("index.html");
   const machine = await readProjectFile("js/machine.js");
@@ -427,7 +427,7 @@ test("physical MEMORY pickup arbitrates game delivery without consuming archive 
     /t\?\.purchasePending \|\| "pending" === t\?\.transaction\?\.status/,
   );
   assert.match(host, /"machine-interior" === n[\s\S]*?ge\("pocket", E\)/);
-  assert.match(host, /"cabinet-forecourt" !== n\) return/);
+  assert.match(host, /"cabinet-yard" !== n\) return/);
   assert.match(host, /A\.performAction\("pickup-tray"\)/);
   assert.match(host, /"obj-carbon-slip"/);
   assert.match(host, /function \(e = V\(\)\)[\s\S]*?"pickup-tray" === e\.id/);
@@ -447,10 +447,10 @@ test("MEMORY / PICK UP opens the game Pocket in Return Channel without entering 
     /"machine-interior" === n[\s\S]*?ge\("pocket", E\)/,
     "inside Return Channel, MEMORY opens the game Pocket instead of archive stock",
   );
-  assert.match(host, /"cabinet-forecourt" !== n\) return/);
+  assert.match(host, /"cabinet-yard" !== n\) return/);
   assert.doesNotMatch(host, /window\.JIHANKI_MACHINE\?\.dispense/);
 });
-test("a second Forecourt pickup reports the already-held Carbon Slip and suppresses archive dispense", async () => {
+test("a second Yard pickup reports the already-held Carbon Slip and suppresses archive dispense", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   assert.match(
     host,

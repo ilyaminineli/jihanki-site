@@ -452,7 +452,7 @@ test("legacy completed prerequisite state is downgraded to ready when the curren
   const legacy = {
     schemaVersion: 1,
     currentSceneId: "machine-interior",
-    visitedSceneIds: ["cabinet-forecourt", "machine-interior"],
+    visitedSceneIds: ["cabinet-yard", "machine-interior"],
     inventoryObjectIds: ["obj-carbon-slip", "obj-return-rubbing"],
     inspectedObjectIds: [],
     inspectedSpotIds: ["relay-plate"],

@@ -1,4 +1,4 @@
-# JIHANKI — Cabinet Forecourt implementation (historical first pass)
+# JIHANKI — Cabinet Yard implementation (historical first pass)
 
 > **OWNER ARCHITECTURE CORRECTION:** This document records the implementation that placed gameplay in a separate `game.html` page. That decision is superseded. The approved architecture is defined in `docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`: all gameplay must be hosted by the original JIHANKI cabinet application in `index.html`, with internal scenes rendered within the existing CRT/cabinet surfaces. Reuse the logic and data described here where useful, but do not reproduce this separate-page architecture or use its launch instructions as the current target.
 
@@ -42,7 +42,7 @@ The GitHub integration exposes remote repository state and commits, not a local 
 
 ### ADR-002 — SUPERSEDED: separate game page (rejected by owner)
 
-**Historical decision — not approved:** the first pass placed the forecourt in a separate `game.html` page and linked to it from the archive. This separated the actual gameplay from the original vending-machine interface.
+**Historical decision — not approved:** the first pass placed the yard in a separate `game.html` page and linked to it from the archive. This separated the actual gameplay from the original vending-machine interface.
 
 **Current owner decision:** retain reusable game-state, quest, save/load and content modules, but mount their renderer inside the original `index.html` cabinet application. The cabinet and CRT remain the single player-facing host. Separate code responsibilities do not justify a separate game page. See `JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`.
 
@@ -66,13 +66,13 @@ The GitHub integration exposes remote repository state and commits, not a local 
 
 ### ADR-006 — No Satyam 1 substitution
 
-**Decision:** Cabinet Forecourt is the initial slice. Satyam 1 remains a possible future archive-integration test only after its source material is independently verified.
+**Decision:** Cabinet Yard is the initial slice. Satyam 1 remains a possible future archive-integration test only after its source material is independently verified.
 
 ## 3. First playable slice
 
 ### Spaces
 
-**Cabinet Forecourt** is the surface layer. The existing cabinet artwork gives the visitor a recognizable starting point. Interactions include inspecting the cabinet, opening the documentary \`photo-02\` record, listening to ambient shelter sound, collecting a paper slip, waiting and entering the side seam.
+**Cabinet Yard** is the surface layer. The existing cabinet artwork gives the visitor a recognizable starting point. Interactions include inspecting the cabinet, opening the documentary \`photo-02\` record, listening to ambient shelter sound, collecting a paper slip, waiting and entering the side seam.
 
 **Return Channel** is an authored internal operation space. The pipe, relay and return slot are fictional machine-space elements; they are not depictions of a verified physical machine interior. The visible return route is always available.
 
@@ -136,7 +136,7 @@ Export creates a JSON file. Import validates the selected save before replacing 
 - **Mouse / touch:** tap or click the labelled hotspot buttons. Hotspots have touch-sized hit areas.
 - **Keyboard:** arrows or WASD move focus among the visible hotspots; Enter activates the focused hotspot; Escape closes the source-record panel, closes a utility panel or returns to the cabinet.
 - **Return:** the persistent “RETURN TO CABINET” control works from either scene.
-- **Sound:** the existing `JIHANKI_AUDIO` loop starts only after the visitor's start gesture. The game uses `idle` in the forecourt and `service` in the machine interior, then returns to `idle`. The mute control calls the shared audio API and uses its existing global preference; no game-only mute key is created.
+- **Sound:** the existing `JIHANKI_AUDIO` loop starts only after the visitor's start gesture. The game uses `idle` in the yard and `service` in the machine interior, then returns to `idle`. The mute control calls the shared audio API and uses its existing global preference; no game-only mute key is created.
 - **Motion:** the visitor can request reduced motion; the page also respects \`prefers-reduced-motion\`.
 - **Clue access:** the listening trace has a written equivalent. No essential clue depends on audio discrimination.
 - **No hover-only interaction:** all hotspots are buttons with labels and keyboard focus.
@@ -174,7 +174,7 @@ These are repository/Node/structure and state-logic results. They are **not** a 
 
 ## 7. Local playtest and collaborator handoff
 
-For an unfamiliar-player session, use the separately maintained [Cabinet Forecourt Collaborator Playtest Guide](../../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md). It is intentionally a test protocol rather than a walkthrough: do not tell the participant the discovery conditions or which hotspots to choose.
+For an unfamiliar-player session, use the separately maintained [Cabinet Yard Collaborator Playtest Guide](../../qa/CABINET_YARD_PLAYTEST_GUIDE.md). It is intentionally a test protocol rather than a walkthrough: do not tell the participant the discovery conditions or which hotspots to choose.
 
 Serve the repository root over HTTP (the browser fetches \`data/game/world.json\` as JSON; opening \`game.html\` directly with \`file://\` is not supported):
 

@@ -8,7 +8,7 @@
 - **Latest remote HEAD inspected before this Sound update:** `8f10453992ecb185cf247c508cba3b83eceb75eb`.
 - **Mandatory research:** reviewed the second-round prompt; README; Machine Integration Contract; Archive Gameplay Execution Plan/Vision; Gameplay Direction; Development Milestones; Figma Concept Notes; Work Board; Feature Registry; relevant agent handoffs; QA report/playtest guide; owner-correction index and full JH-UI-001 brief.
 - **Owner-correction scope:** JH-UI-001 reviewed; no item directly assigns a Sound-owned runtime correction. C1–C4 remain `IN_PROGRESS`; C5 remains `BLOCKED`. The original ledger was not edited.
-- **Sound-owned paths:** `data/game-soundscape.json`, `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`, and `docs/agents/handoffs/sound-designer.md`.
+- **Sound-owned paths:** `data/game-soundscape.json`, `docs/sound/CABINET_YARD_SOUND_DESIGN.md`, and `docs/agents/handoffs/sound-designer.md`.
 - **Current finding:** Memory Weave's `sound-12` is an archive-only bicycle-bell record opened through the canonical archive player, not a machine cue. The finished `TUNNEL` soundtrack is not claimed to contain the bell.
 - **Mute distinction:** global machine mute controls the ambient loop and machine one-shots/sequences; it does not mute/pause foreground archive audio/video. The record player has local, non-persistent volume/mute controls. Active archive media uses `JIHANKI_AUDIO.bindMedia()` to set the machine loop target to zero while it plays. The Soundscape JSON and design document now state this source-level distinction.
 - **Memory Weave source count:** five connection endpoints remain distinct from the six game-wide source IDs (`photo-02` plus five thread endpoints); global `6 / 6` does not create a sixth Memory Weave endpoint.
@@ -29,8 +29,8 @@
 - **Repository / locked branch:** `ilyaminineli/jihanki-site` / `game-design` only.
 - **Base remote HEAD inspected:** `99e8e63d39f69bacb3163cfcf468314e62b6b332` (the branch tip at the start of this continuation).
 - **Task / feature:** `JH-SND-001` / `JH-FTR-016`.
-- **Allowed paths:** `data/game-soundscape.json`, `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`, `docs/agents/handoffs/sound-designer.md`.
-- **Changed paths in this continuation:** `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md` and this handoff only. The Soundscape JSON was audited and left unchanged because it already matches the shared runtime.
+- **Allowed paths:** `data/game-soundscape.json`, `docs/sound/CABINET_YARD_SOUND_DESIGN.md`, `docs/agents/handoffs/sound-designer.md`.
+- **Changed paths in this continuation:** `docs/sound/CABINET_YARD_SOUND_DESIGN.md` and this handoff only. The Soundscape JSON was audited and left unchanged because it already matches the shared runtime.
 - **Visitor access path:** not player-facing for the new audit. Existing Memory Weave access is inside the existing JIHANKI CRT: its archive-record hotspot opens canonical `sound-12` in the existing archive viewer. There is no new control or player route.
 - **Correction briefs:** read `docs/implementation/owner-correction-briefs/README.md` and the full `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md`. No individual correction directly changes Sound-owned files or cues. C1–C4 remain `IN_PROGRESS`; C5 remains `BLOCKED`. The original brief remains the only resolution ledger; Sound did not edit it.
 - **Current Sound finding:** `sound-12` is the Uno-Misaki bicycle bell (“Ring”) archive record, not a machine SFX. The current Soundscape map and `js/audio.js` do not map or play it as a game cue. The interpretive `uno-misaki-field-to-work` connection explicitly does not establish that the bell is audible in the finished `TUNNEL` video. No claim was made about the video's actual soundtrack because it was not auditioned.
@@ -41,7 +41,7 @@
 - **Coordinator-only records:** the Work Board's JH-SND-001 task row and the Feature Registry are Integration-Coordinator-owned. The Feature Registry currently has no JH-FTR-016 row and the Work Board still requests QA call-count coordination that is now covered by the latest QA job. Sound did not change either shared coordination file.
 - **Current task status:** keep JH-SND-001 `owner-test-needed` until the owner performs actual audible browser/device acceptance. No JH-UI-001 correction was marked solved.
 - **Next actions:** (1) maintain the shared-audio/source boundary; (2) complete the owner listening pass against the list in section 12 of the Sound Design document; (3) hand the stale registry/Work Board records to the Integration Coordinator; (4) do not add a new sound-led thread before the existing Three Marks and Memory Weave player evaluation.
-- **Commit record:** based on `99e8e63d39f69bacb3163cfcf468314e62b6b332`; Sound audit/documentation commit: `3c1dac966ec41d71ca3a4fdb9790eb2f4bb4c3a1` (updates this handoff and `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`). This follow-up is a handoff metadata-only commit; its SHA is available in the `game-design` branch history.
+- **Commit record:** based on `99e8e63d39f69bacb3163cfcf468314e62b6b332`; Sound audit/documentation commit: `3c1dac966ec41d71ca3a4fdb9790eb2f4bb4c3a1` (updates this handoff and `docs/sound/CABINET_YARD_SOUND_DESIGN.md`). This follow-up is a handoff metadata-only commit; its SHA is available in the `game-design` branch history.
 
 ---
 
@@ -50,7 +50,7 @@
 > This snapshot supersedes older handoff passages below wherever they say only two CRT scenes exist, photo-02 is the only archive anchor, or the first archive-led connection thread remains unimplemented.
 
 - Reviewed branch HEAD: 3bf9d7203d68b009e094d5cab5f69e799808533d (game-design).
-- The active world has three in-CRT scenes: cabinet-forecourt, machine-interior / Return Channel, and memory-weave.
+- The active world has three in-CRT scenes: cabinet-yard, machine-interior / Return Channel, and memory-weave.
 - Three Marks is implemented as a fictional mechanism investigation.
 - Memory Weave is implemented as an archive-led Uno-Misaki investigation using photo-251, photo-206, daily-2026-07-25, sound-12 and tunnel.
 - Two authored connections exist: uno-misaki-two-views (documentary) and uno-misaki-field-to-work (interpretive). Their evidence caveats are binding.
@@ -98,7 +98,7 @@ The prior Sound evidence refresh commits are `a070433ed30fe1fe15f87c7e4b5f48e8be
 Sound owns the soundscape definition and sound-design documentation:
 
 - `data/game-soundscape.json`
-- `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`
+- `docs/sound/CABINET_YARD_SOUND_DESIGN.md`
 - its persistent role handoff, `docs/agents/handoffs/sound-designer.md`
 
 The original `index.html` JIHANKI cabinet remains the one player-facing application. Game content stays inside the existing CRT. The soundscape JSON is declarative integration metadata and is **not** imported as a runtime controller.
@@ -115,7 +115,7 @@ The shared audio owner starts its one machine loop after the original document's
 - **Carbon Slip pickup:** the physical `#memory-button` invokes `engine.performAction("pickup-tray")` only when the pending game delivery is confirmed and archive transaction/maintenance ownership does not take precedence. On the first accepted collection it plays the physical `button` cue, then `takeOff → pickupClose`. It does not issue a ticket or modify archive stock, credits, receipt or archive collection. Repeated pickup does not replay the collection sequence; Return Channel Pocket access gives button feedback only.
 - **Accepted machine operation:** the Systems engine event type is exactly `machine-operated`, with `detail.hotspotId` identifying the action. In the current world, `cooling-switch` has `flagId: "cooling-relay-on"`. The Web host calls `JIHANKI_AUDIO.sfx("button")` directly after the accepted `performHotspot()` result, only when `spot.action === "operate"` and `spot.flagId` is truthy. Rejected, unflagged and non-operate actions are silent.
 - **HOME / Escape:** active game-mode HOME and scene Escape delegate to `JIHANKI_MACHINE.exitGameMode()`. Only an accepted `EXIT_GAME_MODE` transition plays one `home` cue and selects `idle`; the original machine renders ordinary JIHANKI home and the game save is preserved. Rejected exits do not sound. BACK TO TRACE remains the in-mode archive return.
-- **Profiles:** Cabinet Forecourt uses `idle`; Return Channel uses `service`; Pocket, Notebook and Save/Status use `collection`; archive categories and records reuse `browsing` and `reading`. No profile creates a second loop or an entry sting.
+- **Profiles:** Cabinet Yard uses `idle`; Return Channel uses `service`; Pocket, Notebook and Save/Status use `collection`; archive categories and records reuse `browsing` and `reading`. No profile creates a second loop or an entry sting.
 
 The game Listen interactions emit the Systems event `sound-heard` and a written response. They do not start a field recording and do not prove that the visitor audibly heard anything. Muted, missing or blocked sound must not block progress.
 
@@ -145,7 +145,7 @@ The existing machine cue IDs resolve in `data/archive.js`, and the corresponding
 - `jihanki-sfx-pickup-close`
 - `eli-texture-road-crickets`
 
-The optional `eli-texture-road-crickets` candidate remains disabled. The archive identifies a roadside recording but does not establish the precise road or prove that it belongs to Cabinet Forecourt. Do not describe it as documentary sound from that particular site. It must not be enabled until it has been auditioned and a scene-scoped player can stop promptly under the shared mute control.
+The optional `eli-texture-road-crickets` candidate remains disabled. The archive identifies a roadside recording but does not establish the precise road or prove that it belongs to Cabinet Yard. Do not describe it as documentary sound from that particular site. It must not be enabled until it has been auditioned and a scene-scoped player can stop promptly under the shared mute control.
 
 Do not use the randomized Sound Lab field mix as deterministic game ambience or a puzzle signal. No clue, quest, interaction or return should depend on sound.
 
@@ -167,7 +167,7 @@ Reviewed `docs/README.md`, `docs/implementation/owner-correction-briefs/README.m
 - Repository: `ilyaminineli/jihanki-site`; locked working branch: `game-design` only.
 - Final-round starting HEAD inspected: `8173f1ae52598a0f1f455703a47a8500a699129d`.
 - Latest shared HEAD inspected before this handoff refresh: `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`.
-- Sound-owned paths: `data/game-soundscape.json`, `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`, and this handoff. The JSON cue map remains unchanged at blob `c750fe7072e0bcf9db8339cdc6c92adc950d4f48` because its event/source/profile bindings match the inspected implementation.
+- Sound-owned paths: `data/game-soundscape.json`, `docs/sound/CABINET_YARD_SOUND_DESIGN.md`, and this handoff. The JSON cue map remains unchanged at blob `c750fe7072e0bcf9db8339cdc6c92adc950d4f48` because its event/source/profile bindings match the inspected implementation.
 - Sound documentation updates: `a070433ed30fe1fe15f87c7e4b5f48e8be8221dd` and `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`.
 - Runtime/test source revisions inspected: host `cdaa7711cda9823be190cf87ac5618d3b86155db`; audio owner `221db3edfc26470dbb3867306f4fad61c178c913`; Systems engine `212ad896940e38cb334676ff1744fcd85b8f8c7d`; soundscape contract test `8b4b4493de3b0d839eb034619adcc1009ac3ce3b`; host interaction test `07756edec904923bb2d193e937004d3cb857e580).
 - Since Sound's evidence refresh `a070433e`, other agents changed only Design/Systems handoffs, Design reference/template links, the Systems test title, and the owner-correction evidence ledger. There were no changes to the game host, audio runtime, soundscape data or Systems event implementation.
@@ -188,8 +188,8 @@ Reviewed `docs/README.md`, `docs/implementation/owner-correction-briefs/README.m
 - Carbon Slip first accepted pickup: physical button cue, then `takeOff → pickupClose`; repeat pickup does not replay the pickup sequence and does not trigger archive ticket/receipt/stock/collection state.
 - Accepted flagged `operate`: host source returns silently on rejected actions and sends one `sfx("button")` after accepted `operate` only when `spot.flagId` is truthy. QA's live host call-count test verifies one cue for accepted flagged `operate`, and no cue for rejected, accepted unflagged or flagged non-operate actions; exact-HEAD QA #189 passes.
 - Physical HOME exits through `JIHANKI_MACHINE.exitGameMode()`; accepted exit gets one HOME cue and `idle`. No audio listener is duplicated through engine subscription. BACK TO TRACE remains a separate in-game archive-return path.
-- Scene profiles remain Forecourt `idle`, Return Channel `service`, Pocket/Notebook/Save-Status `collection`, archive browsing `browsing` and record reading `reading`. No new loop, random ambience or transition sting was added.
-- All sound-map source IDs resolve to archive records and their media-manifest paths. `eli-texture-road-crickets` remains disabled because its metadata does not establish this exact Forecourt as the recording location.
+- Scene profiles remain Yard `idle`, Return Channel `service`, Pocket/Notebook/Save-Status `collection`, archive browsing `browsing` and record reading `reading`. No new loop, random ambience or transition sting was added.
+- All sound-map source IDs resolve to archive records and their media-manifest paths. `eli-texture-road-crickets` remains disabled because its metadata does not establish this exact Yard as the recording location.
 - Shared mute still uses the original loop and preference. The previously observed one-shot tail issue is now fixed in Web-owned `js/audio.js`: active one-shots are tracked, paused and rewound on mute, and the queued sequence is invalidated so it cannot resume after unmute.
 
 ### P0 / P1 / P2 and verification boundaries
@@ -230,7 +230,7 @@ At the earlier `18b4505d` source snapshot, the shared `toggleMute()` preference 
 ### Assigned feature visibility and controls
 
 - Task / Feature: `JH-SND-001` / `JH-FTR-016`.
-- Sound-owned paths only: `data/game-soundscape.json`, `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`, `docs/agents/handoffs/sound-designer.md`.
+- Sound-owned paths only: `data/game-soundscape.json`, `docs/sound/CABINET_YARD_SOUND_DESIGN.md`, `docs/agents/handoffs/sound-designer.md`.
 - Visitor access path: **not player-facing**. The JSON is declarative cue/source/profile metadata and is not loaded as a runtime controller. No player-facing button, DOM selector, handler, label, coordinate or visual affordance was added or changed. There are no state-dependent visibility/disabled rules owned by Sound.
 - The shared owner remains `window.JIHANKI_AUDIO` in Web-owned `js/audio.js`; do not edit that module or the Web host under this task's current allowed paths.
 - JH-UI-001 review: no correction item directly changes the Sound-owned map. C1–C4 remain `IN_PROGRESS`; C5 remains `BLOCKED`. C5 is the cross-agent integrated acceptance gate and includes audio continuity/mute checks, not a separate Sound runtime assignment.
@@ -254,7 +254,7 @@ At the earlier `18b4505d` source snapshot, the shared `toggleMute()` preference 
 
 **Game Designer**
 
-- Preserve sound-source provenance. Do not enable roadside cricket audio as Forecourt ambience without an audition and a scene-scoped, shared-mute-safe player.
+- Preserve sound-source provenance. Do not enable roadside cricket audio as Yard ambience without an audition and a scene-scoped, shared-mute-safe player.
 
 **Integration Coordinator**
 
@@ -263,7 +263,7 @@ At the earlier `18b4505d` source snapshot, the shared `toggleMute()` preference 
 
 **Project owner — first listening checks**
 
-- Follow the entry instructions in `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`; use an explicit pointer gesture before evaluating ambient playback.
+- Follow the entry instructions in `docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md`; use an explicit pointer gesture before evaluating ambient playback.
 - Listen for one physical selector activation cue, first Carbon Slip pickup sequence, cooling-switch operation cue, and accepted HOME return. Toggle shared mute while idle and during an active one-shot/sequence; source and QA harness now expect prompt stop/rewind and permanent cancellation of the remaining sequence. Verify the audible result, mute persistence after reload and that muted/blocked sound never removes written clues or prevents progress.
 - Owner playtest is not yet completed by this role.
 
@@ -276,7 +276,7 @@ No runtime, CSS, game-world/quest, archive/media, Systems, QA or shared coordina
 **Sound commits pushed to `game-design` in this continuation:**
 
 - `9b1b3e6d7e0ff09e2514325f9fb3be515fc16671` — updated `data/game-soundscape.json` to describe the implemented active-mute interruption, keeping all cue/source/profile mappings unchanged.
-- `fc916a05d27c7b167ed740b8a8627a3d78f8cecb` — refreshed `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md` with current runtime source, QA evidence, and acceptance boundaries.
+- `fc916a05d27c7b167ed740b8a8627a3d78f8cecb` — refreshed `docs/sound/CABINET_YARD_SOUND_DESIGN.md` with current runtime source, QA evidence, and acceptance boundaries.
 - This handoff is being refreshed as the next Sound-owned commit on the same branch.
 
 ### Current source audit
@@ -295,10 +295,10 @@ No local checkout or `git status` was available. No local Node test, real-browse
 ### Owner corrections, boundaries and next action
 
 - Read `docs/implementation/owner-correction-briefs/README.md` and the full `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief. No correction item directly changes the Sound-owned cue map. C1–C4 remain `IN_PROGRESS`; C5 remains `BLOCKED` pending integrated browser/device acceptance. No owner-correction status was changed.
-- Sound-owned paths remain `data/game-soundscape.json`, `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md` and this handoff. QA reports/tests, Web runtime/host, Systems engine, Work Board and Feature Registry were read-only.
+- Sound-owned paths remain `data/game-soundscape.json`, `docs/sound/CABINET_YARD_SOUND_DESIGN.md` and this handoff. QA reports/tests, Web runtime/host, Systems engine, Work Board and Feature Registry were read-only.
 - Visitor access path: **not player-facing**; the soundscape JSON is declarative metadata and is not runtime-loaded. No control, DOM selector, label, handler, coordinate or responsive rule was created or changed.
 - One audio owner remains `window.JIHANKI_AUDIO` in `js/audio.js`; the original shared mute key remains `jihanki.audio.muted.v1`. No duplicate loop/player/context/control/preference was introduced.
-- Keep `eli-texture-road-crickets` disabled; its source record does not establish the Cabinet Forecourt as the recording location.
+- Keep `eli-texture-road-crickets` disabled; its source record does not establish the Cabinet Yard as the recording location.
 - Keep `JH-SND-001` at `owner-test-needed` until real-browser/device listening and owner acceptance are recorded. Next step: conduct the QA guide's listening pass for selectors, Carbon Slip pickup, cooling-switch, archive dispense, HOME, mute persistence and in-progress one-shot interruption.
 
 ## 9. Final coordinated implementation round — Sound stabilization (2 December 2026)
@@ -314,7 +314,7 @@ No local checkout or `git status` was available. No local Node test, real-browse
 
 ### 1. Final source audit
 
-The source-tested integrated snapshot is `7586607f58885b04a1937909956f6dc2caea4fc0`. Comparing that SHA to the latest shared tip before the Sound report found one Systems-owned handoff-only commit. The Sound report and heading correction then changed only `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`. No Web runtime, machine controller, Systems engine, game content, archive data, service-worker, QA test or media file changed after the tested source snapshot.
+The source-tested integrated snapshot is `7586607f58885b04a1937909956f6dc2caea4fc0`. Comparing that SHA to the latest shared tip before the Sound report found one Systems-owned handoff-only commit. The Sound report and heading correction then changed only `docs/sound/CABINET_YARD_SOUND_DESIGN.md`. No Web runtime, machine controller, Systems engine, game content, archive data, service-worker, QA test or media file changed after the tested source snapshot.
 
 Current source blobs inspected on `game-design`:
 
@@ -333,14 +333,14 @@ The declarative map is version 1 and is not runtime-loaded. The active applicati
 - One audio owner remains `window.JIHANKI_AUDIO` in `js/audio.js`. The existing ambient loop starts after the original document's first pointer gesture; no game-only start screen, loop or player exists.
 - The original shared mute preference remains `jihanki.audio.muted.v1`; no second mute control or preference was introduced by Sound.
 - The API cue keys used by the map exist in the shared module: `button`, `home`, `coinDrop`, `ticket`, `takeOff` and `pickupClose`. Existing profiles remain `idle`, `browsing`, `reading`, `dispensing`, `service`, `collection` and `anomaly`.
-- Forecourt uses `idle`; Return Channel uses `service`; Pocket, Notebook and Save / Status use `collection`; archive browsing and record viewing use `browsing` and `reading`. No second ambient loop or scene-entry sting is required.
+- Yard uses `idle`; Return Channel uses `service`; Pocket, Notebook and Save / Status use `collection`; archive browsing and record viewing use `browsing` and `reading`. No second ambient loop or scene-entry sting is required.
 - The eight original archive selectors emit one `button` cue on explicit activation. COIN emits `coinDrop` only after accepted archive credit. Successful archive purchase retains `ticket → takeOff → pickupClose`.
 - The first accepted Carbon Slip pickup emits physical `button` feedback followed by `takeOff → pickupClose`. Repeated pickup, rejected collection, pending archive purchase and maintenance arbitration do not replay it or mutate archive receipts/credits/stock/collection.
 - An accepted flagged `operate` hotspot (currently `cooling-switch`) emits one `button` cue after accepted `performHotspot()`; rejected, unflagged and non-`operate` actions are silent. The host uses the accepted command result directly; no duplicate engine-subscription listener is used.
 - Accepted physical HOME exit emits one `home` cue and switches to `idle`; BACK TO TRACE remains the separate in-mode archive return.
 - The Listen interactions record `sound-heard` and show written responses. They do not prove that audio was audible, and no essential clue/progression depends on hearing.
 - All five map source IDs resolve in `data/archive.js`, and each source path is present in `data/media-manifest.json`: `jihanki-sfx-coin-drop`, `jihanki-sfx-obtain-ticket`, `jihanki-sfx-take-off`, `jihanki-sfx-pickup-close` and `eli-texture-road-crickets`. The generic button/home/loop media paths are present as well. No original sound recording or provenance metadata was edited.
-- `eli-texture-road-crickets` remains disabled. Its source says roadside, not Cabinet Forecourt; do not attribute it to that exact location or enable it without an audition and a scene-scoped player that obeys the shared mute.
+- `eli-texture-road-crickets` remains disabled. Its source says roadside, not Cabinet Yard; do not attribute it to that exact location or enable it without an audition and a scene-scoped player that obeys the shared mute.
 
 ### 3. Shared mute stabilization
 
@@ -399,7 +399,7 @@ A new owner-supplied four-page commentary, _Комментарии к звуко
 
 **Boundary**
 
-- `data/game-soundscape.json`, `js/audio.js`, the cabinet host, machine runtime, game scenes and QA tests were not changed. These archive field recordings were not introduced into Cabinet Forecourt cues.
+- `data/game-soundscape.json`, `js/audio.js`, the cabinet host, machine runtime, game scenes and QA tests were not changed. These archive field recordings were not introduced into Cabinet Yard cues.
 - The existing shared audio owner, mute preference and game cue mappings remain unchanged.
 - No local browser/audio audition or physical-device listening was performed in this content pass. No PR, merge or deployment was made.
 
@@ -416,7 +416,7 @@ The complete provenance and confidence notes are in `docs/sound/RECORDING_PROVEN
 - JavaScript syntax check.
 - Public sitemap generation/validation.
 - SEO metadata and public-route validation.
-- Cabinet Forecourt world/game-core checks.
+- Cabinet Yard world/game-core checks.
 - Full regression suite: **112 tests, 111 passed, 0 failed, 1 tracked TODO**.
 - Interface hierarchy and shell geometry validation.
 - Browser-state/archive regression workflow `46926621538` passed.

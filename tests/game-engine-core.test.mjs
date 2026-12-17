@@ -26,12 +26,12 @@ async function loadApi() {
 function definition() {
   return {
     world: {
-      id: "forecourt-test",
-      startingSceneId: "cabinet-forecourt",
+      id: "yard-test",
+      startingSceneId: "cabinet-yard",
       scenes: [
         {
-          id: "cabinet-forecourt",
-          title: "Cabinet Forecourt",
+          id: "cabinet-yard",
+          title: "Cabinet Yard",
           truthLayer: "fictional",
           description: "A roadside cabinet.",
           exits: ["machine-interior"],
@@ -68,7 +68,7 @@ function definition() {
           title: "Machine Interior",
           truthLayer: "fictional",
           description: "A narrow channel behind the display.",
-          exits: ["cabinet-forecourt"],
+          exits: ["cabinet-yard"],
           hotspots: [
             { id: "relay-plate", action: "inspect", label: "Relay plate" },
             { id: "return-pipe", action: "listen", label: "Return pipe" },
@@ -88,7 +88,7 @@ function definition() {
             {
               id: "return-home",
               action: "enter",
-              targetSceneId: "cabinet-forecourt",
+              targetSceneId: "cabinet-yard",
               label: "Return",
             },
           ],
@@ -105,7 +105,7 @@ function definition() {
         inspectionText: "Three shallow cuts.",
         persistent: true,
         useTargets: ["paper-slot"],
-        sceneId: "cabinet-forecourt",
+        sceneId: "cabinet-yard",
       },
       {
         id: "rubbing",
@@ -154,8 +154,8 @@ test("the active engine rejects the removed WAIT action", async () => {
   const api = await loadApi();
   const config = definition();
   config.world.scenes[0].hotspots.push({
-    id: "forecourt-wait",
-    actionId: "forecourt-wait",
+    id: "yard-wait",
+    actionId: "yard-wait",
     action: "wait",
     label: "Wait a moment",
   });
@@ -194,13 +194,13 @@ test("the active modular world schema matches the production engine vocabulary",
   assert.ok(schema.$defs.quest.properties.status.enum.includes("approved"));
 });
 
-test("the engine accepts the current composite Cabinet Forecourt data without editing it", async () => {
+test("the engine accepts the current composite Cabinet Yard data without editing it", async () => {
   const api = await loadApi();
   const world = JSON.parse(
     await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
   );
   const engine = api.create({ world });
-  assert.equal(engine.getSnapshot().currentSceneId, "cabinet-forecourt");
+  assert.equal(engine.getSnapshot().currentSceneId, "cabinet-yard");
   assert.equal(engine.getSnapshot().quests[0].status, "optional");
   assert.equal(engine.collect("obj-carbon-slip").accepted, true);
   engine.enterScene("machine-interior");
@@ -448,14 +448,14 @@ test("the public API is exposed and creates an isolated initial state", async ()
   assert.equal(typeof api.create, "function");
   const engine = api.create(definition());
   const snapshot = engine.getSnapshot();
-  assert.equal(snapshot.currentSceneId, "cabinet-forecourt");
-  assert.deepEqual(plain(snapshot.visitedSceneIds), ["cabinet-forecourt"]);
+  assert.equal(snapshot.currentSceneId, "cabinet-yard");
+  assert.deepEqual(plain(snapshot.visitedSceneIds), ["cabinet-yard"]);
   assert.deepEqual(plain(snapshot.inventoryObjectIds), []);
   assert.equal(snapshot.persistence.readOnly, false);
   assert.equal(snapshot.machineDisplay.hostApplication, "jihanki");
   assert.equal(snapshot.machineDisplay.surface, "crt");
   assert.equal(snapshot.machineDisplay.mode, "game");
-  assert.equal(snapshot.machineDisplay.sceneId, "cabinet-forecourt");
+  assert.equal(snapshot.machineDisplay.sceneId, "cabinet-yard");
   assert.equal(snapshot.machineDisplay.hotspots.length, 4);
   assert.equal(snapshot.machineDisplay.returnToStartAvailable, false);
   for (const method of [
@@ -486,11 +486,11 @@ test("scene transitions follow declared exits and return to the starting cabinet
   const entered = engine.performAction("side-seam");
   assert.equal(entered.accepted, true);
   assert.equal(entered.snapshot.currentSceneId, "machine-interior");
-  const returned = engine.enterScene("cabinet-forecourt");
+  const returned = engine.enterScene("cabinet-yard");
   assert.equal(returned.accepted, true);
-  assert.equal(returned.snapshot.currentSceneId, "cabinet-forecourt");
+  assert.equal(returned.snapshot.currentSceneId, "cabinet-yard");
   assert.deepEqual(plain(returned.snapshot.visitedSceneIds), [
-    "cabinet-forecourt",
+    "cabinet-yard",
     "machine-interior",
   ]);
 });
@@ -510,9 +510,9 @@ test("engine returnToStart returns to the configured starting scene without requ
   );
   const result = engine.returnToStart();
   assert.equal(result.accepted, true);
-  assert.equal(result.result.sceneId, "cabinet-forecourt");
-  assert.equal(result.snapshot.currentSceneId, "cabinet-forecourt");
-  assert.equal(result.snapshot.machineDisplay.sceneId, "cabinet-forecourt");
+  assert.equal(result.result.sceneId, "cabinet-yard");
+  assert.equal(result.snapshot.currentSceneId, "cabinet-yard");
+  assert.equal(result.snapshot.machineDisplay.sceneId, "cabinet-yard");
   assert.equal(result.snapshot.machineDisplay.returnToStartAvailable, false);
   assert.deepEqual(plain(result.snapshot.inventoryObjectIds), ["carbon-slip"]);
   assert.ok(result.snapshot.visitedSceneIds.includes("machine-interior"));
@@ -656,7 +656,7 @@ test("snapshots are detached copies and cannot mutate private engine state", asy
   snapshot.inventoryObjectIds.push("forged-object");
   snapshot.currentScene.title = "Overwritten";
   assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), []);
-  assert.equal(engine.getSnapshot().currentScene.title, "Cabinet Forecourt");
+  assert.equal(engine.getSnapshot().currentScene.title, "Cabinet Yard");
 });
 
 test("invalid content and unknown condition references are rejected before engine creation", async () => {

@@ -30,7 +30,7 @@ const world = {
   ],
   scenes: [
     {
-      id: "cabinet-forecourt",
+      id: "cabinet-yard",
       spots: [
         { id: "cabinet-face", cabinetAction: "inspect" },
         {
@@ -39,7 +39,7 @@ const world = {
           archiveRecordId: "photo-02",
         },
         { id: "pickup-tray", action: "collect", objectId: "obj-carbon-slip" },
-        { id: "forecourt-hum", cabinetAction: "listen" },
+        { id: "yard-hum", cabinetAction: "listen" },
         { id: "service-seam", cabinetAction: "follow" },
         { id: "archive-thread-entry", cabinetAction: "compare" },
       ],
@@ -183,7 +183,7 @@ const world = {
 
 function context(overrides = {}) {
   return {
-    sceneId: "cabinet-forecourt",
+    sceneId: "cabinet-yard",
     currentPanel: null,
     panelReturnPanel: null,
     focusedRecordId: null,
@@ -226,7 +226,7 @@ test("the physical bank exposes the same eight ordered verbs in every scene", ()
   }
 });
 
-test("Forecourt resolves stable verbs to the authored machine and archive targets", () => {
+test("Yard resolves stable verbs to the authored machine and archive targets", () => {
   assert.equal(
     resolveCabinetGameAction("inspect", context()).target,
     "cabinet-face",
@@ -237,7 +237,7 @@ test("Forecourt resolves stable verbs to the authored machine and archive target
   );
   assert.equal(
     resolveCabinetGameAction("listen", context()).target,
-    "forecourt-hum",
+    "yard-hum",
   );
   assert.equal(
     resolveCabinetGameAction("compare", context()).target,

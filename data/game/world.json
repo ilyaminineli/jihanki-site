@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "jihanki-cabinet-forecourt",
-  "title": "Cabinet Forecourt — CRT Trace",
+  "id": "jihanki-cabinet-yard",
+  "title": "Cabinet Yard — CRT Trace",
   "description": "An optional fictional machine-world trace reached through the canonical PHOTO archive and rendered entirely inside the original JIHANKI CRT. The physical cabinet remains the persistent world and interface.",
-  "startingSceneId": "cabinet-forecourt",
+  "startingSceneId": "cabinet-yard",
   "archiveRecordIds": [
     "photo-02",
     "photo-251",
@@ -18,12 +18,12 @@
   },
   "scenes": [
     {
-      "id": "cabinet-forecourt",
-      "title": "Cabinet Forecourt",
+      "id": "cabinet-yard",
+      "title": "Cabinet Yard",
       "subtitle": "CRT / SURFACE TRACE",
       "layer": "surface",
       "truthLayer": "fictional",
-      "environment": "crt-forecourt",
+      "environment": "crt-yard",
       "description": "The display shows a vending machine beneath a roadside shelter. Its CRT is on, but there is no clear instruction on the screen.",
       "orientation": "Open PHOTO / photo-02, then select FOLLOW RETURN TRACE to enter or resume this view. HOME returns to JIHANKI home without deleting your game save. Select BACK TO TRACE after browsing an archive record.",
       "entryConditions": [],
@@ -60,7 +60,7 @@
           "shortLabel": "PICKUP TRAY"
         },
         {
-          "id": "forecourt-hum",
+          "id": "yard-hum",
           "label": "Listen to the idle signal",
           "action": "listen",
           "position": { "x": 82, "y": 20 },
@@ -103,9 +103,9 @@
       "truthLayer": "fictional",
       "environment": "crt-return-channel",
       "description": "A small service diagram shows a relay plate, a return pipe and a paper slot. Three marks are stamped beside the relay.",
-      "orientation": "Select BACK TO TRACE to return here after archive browsing. MEMORY / PICK UP opens your Pocket. HOME returns to JIHANKI home without deleting your game save. Select RETURN TO CABINET FORECOURT to leave this view.",
+      "orientation": "Select BACK TO TRACE to return here after archive browsing. MEMORY / PICK UP opens your Pocket. HOME returns to JIHANKI home without deleting your game save. Select RETURN TO CABINET YARD to leave this view.",
       "entryConditions": [],
-      "exits": ["cabinet-forecourt"],
+      "exits": ["cabinet-yard"],
       "spots": [
         {
           "id": "relay-plate",
@@ -165,11 +165,11 @@
         },
         {
           "id": "channel-return",
-          "label": "Return to Cabinet Forecourt",
+          "label": "Return to Cabinet Yard",
           "action": "enter",
-          "targetSceneId": "cabinet-forecourt",
+          "targetSceneId": "cabinet-yard",
           "position": { "x": 90, "y": 82 },
-          "response": "The display returns to Cabinet Forecourt. Your Pocket and discovery progress are unchanged.",
+          "response": "The display returns to Cabinet Yard. Your Pocket and discovery progress are unchanged.",
           "cabinetAction": "return",
           "traceOrder": 6,
           "shortLabel": "RETURN",
@@ -198,8 +198,8 @@
       "truthLayer": "fictional",
       "environment": "crt-memory-weave",
       "description": "A relationship-led index for the named Uno-Misaki Tunnel and its connected field-memory thread. The canonical sources include two dated captures of the same place: the illuminated interior on 25 July and the named portal on 3 August 2026. Follow either authored relationship first; its source records support a specific claim and limitation. No source is hidden behind this scene.",
-      "orientation": "Choose either relationship to explore first. Open the source records that support it, then use COMPARE to preserve its evidence-linked Notebook note. Each relationship is independent. RETURN takes you back to the Cabinet Forecourt; the archive remains browsable at all times.",
-      "exits": ["cabinet-forecourt"],
+      "orientation": "Choose either relationship to explore first. Open the source records that support it, then use COMPARE to preserve its evidence-linked Notebook note. Each relationship is independent. RETURN takes you back to the Cabinet Yard; the archive remains browsable at all times.",
+      "exits": ["cabinet-yard"],
       "archiveRecordIds": [
         "photo-251",
         "photo-206",
@@ -283,12 +283,12 @@
         },
         {
           "id": "return-from-memory-weave",
-          "label": "Return to Cabinet Forecourt",
+          "label": "Return to Cabinet Yard",
           "shortLabel": "RETURN",
           "action": "enter",
-          "targetSceneId": "cabinet-forecourt",
+          "targetSceneId": "cabinet-yard",
           "position": { "x": 92, "y": 80 },
-          "response": "THE CRT RETURNS TO CABINET FORECOURT. THE CONFIRMED CONNECTIONS REMAIN IN YOUR GAME SAVE.",
+          "response": "THE CRT RETURNS TO CABINET YARD. THE CONFIRMED CONNECTIONS REMAIN IN YOUR GAME SAVE.",
           "cabinetAction": "return",
           "traceOrder": 7,
           "symbol": "↩"
@@ -374,7 +374,7 @@
       "stackable": false,
       "persistent": true,
       "useTargets": ["slip-slot"],
-      "availableSceneIds": ["cabinet-forecourt"]
+      "availableSceneIds": ["cabinet-yard"]
     },
     {
       "id": "obj-return-rubbing",

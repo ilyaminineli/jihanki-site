@@ -8,7 +8,7 @@
 
 ## 1. Decision
 
-Do not expand the game with more rooms, quests, lore, collectible categories or interface systems yet. The current playable slice now includes Cabinet Forecourt, Return Channel and Memory Weave. Three Marks has been revised into a causal fictional mechanism, and the Uno-Misaki archive relationship thread is implemented. The immediate task is to evaluate these existing loops together, not to restart them or design a third investigation.
+Do not expand the game with more rooms, quests, lore, collectible categories or interface systems yet. The current playable slice now includes Cabinet Yard, Return Channel and Memory Weave. Three Marks has been revised into a causal fictional mechanism, and the Uno-Misaki archive relationship thread is implemented. The immediate task is to evaluate these existing loops together, not to restart them or design a third investigation.
 
 The current baseline includes source inspection, typed archive connections, endpoint prerequisites, source-linked Notebook discoveries, a separate fictional mechanism, persistent game state and the existing cabinet host. The remaining uncertainty is experiential: whether a new visitor discovers the relevant actions, understands each relationship and its limits, and finds the machine's responses meaningful without coaching.
 
@@ -53,11 +53,11 @@ Fiction is a thin connective membrane between real materials, not a competing my
 
 Keep the physical positions of the eight round buttons fixed. Prefer one stable verb per position; change the target for the active scene, not the basic meaning of the control.
 
-| Button | Stable verb | Cabinet Forecourt example            | Return Channel example                    |
+| Button | Stable verb | Cabinet Yard example            | Return Channel example                    |
 | -----: | ----------- | ------------------------------------ | ----------------------------------------- |
 |      1 | INSPECT     | Inspect cabinet face                 | Inspect relay plate                       |
 |      2 | TRACE       | Open linked photograph               | Follow a pipe signal or linked record     |
-|      3 | LISTEN      | Listen to forecourt signal           | Listen at return pipe                     |
+|      3 | LISTEN      | Listen to yard signal           | Listen at return pipe                     |
 |      4 | OPERATE     | Operate service seam / enter channel | Operate cooling relay                     |
 |      5 | COMPARE     | Compare scene and source photograph  | Compare slip, marks and pulse pattern     |
 |      6 | STATUS      | Read machine / investigation state   | Read mechanism state and known conditions |
@@ -70,12 +70,12 @@ Use concise in-CRT context such as `INSPECT / RELAY PLATE` on focus and activati
 
 ## 5. Rework Three Marks — P0
 
-Keep the existing Cabinet Forecourt / Return Channel motif. Do not replace it with a different quest. Make the paper slip, relay marks, slot and pipe signal part of one understandable mechanism.
+Keep the existing Cabinet Yard / Return Channel motif. Do not replace it with a different quest. Make the paper slip, relay marks, slot and pipe signal part of one understandable mechanism.
 
 ### Required experience
 
 1. Enter contextually from PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE. Keep the documentary photograph accessible and label the internal scene as fictional.
-2. Inspect the Forecourt and retrieve the Carbon Slip through the physical MEMORY / PICK UP control. Show that the pickup aperture changes and that the slip has a meaningful purpose.
+2. Inspect the Yard and retrieve the Carbon Slip through the physical MEMORY / PICK UP control. Show that the pickup aperture changes and that the slip has a meaningful purpose.
 3. In Return Channel, inspect the relay plate. Make the three marks legible as evidence rather than decorative text.
 4. Listen at the pipe. Present the signal as an accessible written/visual pattern; actual playback may enrich the encounter but must remain optional.
 5. Seat the Carbon Slip in the slot. The machine should acknowledge the alignment between the slip's cuts and the marks.
@@ -147,7 +147,7 @@ The following code slices are now present on `game-design`:
 - The responsive artboard scaler has been extracted from `machine.js`; game dialog content has a distinct stylesheet owner.
 - Three Marks now requires pickup, relay inspection, reading the pipe pattern, seating the slip and the cooling relay being active at comparison time. The live engine rechecks that relay state, and the CRT shows a text-first mechanism readout plus missing-step guidance.
 
-- The active world contains three scenes: cabinet-forecourt, machine-interior / Return Channel, and memory-weave.
+- The active world contains three scenes: cabinet-yard, machine-interior / Return Channel, and memory-weave.
 - The Memory Weave scene includes all five Uno-Misaki source records and the two curated connections above.
 - The engine implements connectArchiveRecords with endpoint-view prerequisites, idempotent confirmation, confirmedArchiveConnectionIds, and source-linked connection-discovery Notebook entries. Older version-1 saves receive an empty connection list when the field is absent.
 - tests/game-archive-connections.test.mjs covers endpoint gating, persistence/export-import, idempotency, source provenance, truth layers, caveats, and old-save compatibility.

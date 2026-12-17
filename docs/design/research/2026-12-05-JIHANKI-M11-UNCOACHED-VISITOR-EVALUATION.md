@@ -48,7 +48,7 @@ Use a disposable browser profile where practical. Reset only the game-specific s
 
 Do not manufacture a pre-completed trace or a seeded investigation state. Check that the session begins from ordinary home with a fresh game state. If a legacy save warning appears, stop and resolve the preflight before inviting the participant; do not let an unexpected migration notice become an accidental task prompt.
 
-Verify that the cabinet, CRT, machine-owned artifact window, HOME control, archive selectors and the ordinary return routes are available. Confirm sound is in a known state, but do not require audible playback. Have a muted path available. Use the technical [Cabinet Forecourt QA Guide](../../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) for browser, save, recovery, keyboard, touch and accessibility preflight—not as a script to guide the visitor.
+Verify that the cabinet, CRT, machine-owned artifact window, HOME control, archive selectors and the ordinary return routes are available. Confirm sound is in a known state, but do not require audible playback. Have a muted path available. Use the technical [Cabinet Yard QA Guide](../../qa/CABINET_YARD_PLAYTEST_GUIDE.md) for browser, save, recovery, keyboard, touch and accessibility preflight—not as a script to guide the visitor.
 
 ### Moderator stance
 

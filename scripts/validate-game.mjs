@@ -245,8 +245,8 @@ for (const path of [
     errors.push("referenced local asset does not exist: " + path);
   }
 }
-if (world.startingSceneId !== "cabinet-forecourt")
-  errors.push("the vertical slice must begin at cabinet-forecourt");
+if (world.startingSceneId !== "cabinet-yard")
+  errors.push("the vertical slice must begin at cabinet-yard");
 if (
   world.scenes.find((scene) => scene.id === "machine-interior")?.truthLayer !==
   "fictional"

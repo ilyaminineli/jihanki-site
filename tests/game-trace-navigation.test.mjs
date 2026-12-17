@@ -23,14 +23,14 @@ function sceneDisplay(id) {
   return { ...value, sceneId: value.id };
 }
 
-test("Cabinet Forecourt trace actions fill B1–B6 in the authored priority order", () => {
+test("Cabinet Yard trace actions fill B1–B6 in the authored priority order", () => {
   assert.deepEqual(
-    resolveCabinetTraceActions(sceneDisplay("cabinet-forecourt")).map(
+    resolveCabinetTraceActions(sceneDisplay("cabinet-yard")).map(
       (spot) => spot.id,
     ),
     [
       "photo-two",
-      "forecourt-hum",
+      "yard-hum",
       "service-seam",
       "archive-thread-entry",
       "cabinet-face",
@@ -117,7 +117,7 @@ test("unknown scenes still receive a stable spatial order and no more than eight
 test("physical B1–B8 labels are compact uppercase names and preserve full world descriptions", () => {
   const labels = [
     ["photo-two", "PHOTO-02"],
-    ["forecourt-hum", "IDLE SIGNAL"],
+    ["yard-hum", "IDLE SIGNAL"],
     ["service-seam", "RETURN SEAM"],
     ["archive-thread-entry", "ARCHIVE LINK"],
     ["cabinet-face", "CABINET FACE"],
@@ -140,7 +140,7 @@ test("physical B1–B8 labels are compact uppercase names and preserve full worl
   ];
   for (const [id, label] of labels) {
     const authoredSpot = [
-      ...scene("cabinet-forecourt").spots,
+      ...scene("cabinet-yard").spots,
       ...scene("machine-interior").spots,
       ...scene("memory-weave").spots,
     ].find((spot) => spot.id === id);
@@ -178,14 +178,14 @@ test("physical B1–B8 labels are compact uppercase names and preserve full worl
     "NEW CLUE",
   );
   assert.equal(
-    scene("cabinet-forecourt").spots.find((spot) => spot.id === "photo-two")
+    scene("cabinet-yard").spots.find((spot) => spot.id === "photo-two")
       .label,
     "Open the documentary photograph",
     "the authored description remains unchanged for reading and accessible descriptions",
   );
   assert.equal(
     resolveCabinetTraceSymbol(
-      scene("cabinet-forecourt").spots.find(
+      scene("cabinet-yard").spots.find(
         (spot) => spot.id === "service-seam",
       ),
     ),
@@ -193,7 +193,7 @@ test("physical B1–B8 labels are compact uppercase names and preserve full worl
   );
   assert.equal(
     resolveCabinetTraceSymbol(
-      scene("cabinet-forecourt").spots.find(
+      scene("cabinet-yard").spots.find(
         (spot) => spot.id === "archive-thread-entry",
       ),
     ),
@@ -217,7 +217,7 @@ test("physical B1–B8 labels are compact uppercase names and preserve full worl
   );
   assert.equal(
     resolveCabinetTraceSymbol(
-      scene("cabinet-forecourt").spots.find((spot) => spot.id === "photo-two"),
+      scene("cabinet-yard").spots.find((spot) => spot.id === "photo-two"),
     ),
     "",
   );
@@ -263,7 +263,7 @@ test("Return Seam and Archive Link both enter their declared scenes and return w
   assert.equal(seamReturn.accepted, true);
   assert.equal(
     engine.getSnapshot().machineDisplay.sceneId,
-    "cabinet-forecourt",
+    "cabinet-yard",
   );
 
   const archiveLink = engine.performAction("archive-thread-entry");
@@ -276,7 +276,7 @@ test("Return Seam and Archive Link both enter their declared scenes and return w
   const archiveReturn = engine.performAction("return-from-memory-weave");
   assert.equal(archiveReturn.accepted, true);
   const finalSnapshot = engine.getSnapshot();
-  assert.equal(finalSnapshot.machineDisplay.sceneId, "cabinet-forecourt");
+  assert.equal(finalSnapshot.machineDisplay.sceneId, "cabinet-yard");
   assert.ok(finalSnapshot.visitedSceneIds.includes("machine-interior"));
   assert.ok(finalSnapshot.visitedSceneIds.includes("memory-weave"));
 });

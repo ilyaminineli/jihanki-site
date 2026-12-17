@@ -654,7 +654,7 @@
       return (
         '<section class="atlas-shell" data-atlas-root data-atlas-current-view="' +
         l +
-        '"><header class="atlas-header"><span class="atlas-eyebrow">JIHANKI / LIVING ARCHIVE</span><h1>ATLAS OF TRACES</h1><p>One archive. Four ways to encounter its structure.</p></header>' +
+        '"><header class="atlas-header"><span class="atlas-eyebrow">JIHANKI / LIVING ARCHIVE</span><h1>TRACE ATLAS</h1><p></p></header>' +
         (function (s) {
           return (
             '<nav class="atlas-lenses" aria-label="Atlas perspectives">' +

@@ -507,7 +507,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
       }),
     });
     const screen = elements["screen-content"];
-    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
+    assert.match(screen.innerHTML, /CABINET YARD/i);
     assert.equal(
       bank.hidden,
       false,
@@ -572,7 +572,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
 
     // The scene-specific trace rail is now the upper field of B1–B8. Fixed round-action verbs stay on their lower plaques.
     assert.equal(products.buttons[0].dataset.gameHotspot, "photo-two");
-    assert.equal(products.buttons[1].dataset.gameHotspot, "forecourt-hum");
+    assert.equal(products.buttons[1].dataset.gameHotspot, "yard-hum");
     assert.equal(products.buttons[0].productLabel.textContent, "PHOTO-02");
     assert.match(
       products.buttons[0].getAttribute("aria-label"),
@@ -609,7 +609,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
     );
     assert.equal(
       products.buttons[1].dataset.gameHotspot,
-      "forecourt-hum",
+      "yard-hum",
       "the second bay retains its authored scene action while the record reader is open",
     );
     assert.equal(
@@ -622,7 +622,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
     products.dispatch("click", {
       target: makeTarget({ ".product[data-category]": products.buttons[1] }),
     });
-    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
+    assert.match(screen.innerHTML, /CABINET YARD/i);
     const readTraceSave = JSON.parse(
       storage.getItem("jihanki.game-engine.save.v1"),
     );
@@ -632,7 +632,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
     );
     assert.equal(products.buttons[0].dataset.gameHotspot, "photo-two");
 
-    // The two Forecourt scene-link bays must work through the physical upper fields.
+    // The two Yard scene-link bays must work through the physical upper fields.
     assert.equal(products.buttons[2].dataset.gameHotspot, "service-seam");
     assert.equal(products.buttons[2].productLabel.textContent, "↪");
     assert.match(
@@ -648,7 +648,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
     products.dispatch("click", {
       target: makeTarget({ ".product[data-category]": products.buttons[6] }),
     });
-    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
+    assert.match(screen.innerHTML, /CABINET YARD/i);
 
     assert.equal(
       products.buttons[3].dataset.gameHotspot,
@@ -671,7 +671,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
     products.dispatch("click", {
       target: makeTarget({ ".product[data-category]": products.buttons[7] }),
     });
-    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
+    assert.match(screen.innerHTML, /CABINET YARD/i);
 
     // A same-scene LISTEN update must preserve the current vertical CRT reading position.
     bank.dispatch("click", {
@@ -683,7 +683,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
       74,
     );
 
-    // COMPARE enters Memory Weave from the Forecourt; RETURN restores the parent scene.
+    // COMPARE enters Memory Weave from the Yard; RETURN restores the parent scene.
     assert.equal(bank.buttons[3].disabled, false);
     bank.dispatch("click", {
       target: makeTarget({ "[data-game-control]": bank.buttons[3] }),
@@ -694,13 +694,13 @@ test("the active cabinet host exposes visitor impressions through the physical b
     bank.dispatch("click", {
       target: makeTarget({ "[data-game-control]": bank.buttons[7] }),
     });
-    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
+    assert.match(screen.innerHTML, /CABINET YARD/i);
     assertStableBank();
 
     // MEMORY / PICK UP remains the machine's physical object-transfer path.
     const pickup = elements["memory-button"].click();
     assert.equal(pickup.defaultPrevented, true);
-    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
+    assert.match(screen.innerHTML, /CABINET YARD/i);
     const pickupSave = JSON.parse(
       storage.getItem("jihanki.game-engine.save.v1"),
     );
@@ -710,7 +710,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
     );
     assert.deepEqual(audio.sequences, [["takeOff", "pickupClose"]]);
 
-    // FOLLOW enters Return Channel from the Forecourt without changing its position or label.
+    // FOLLOW enters Return Channel from the Yard without changing its position or label.
     bank.dispatch("click", {
       target: makeTarget({ "[data-game-control]": bank.buttons[1] }),
     });
@@ -982,7 +982,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
         }),
       }),
     });
-    assert.match(elements["screen-content"].innerHTML, /CABINET FORECOURT/i);
+    assert.match(elements["screen-content"].innerHTML, /CABINET YARD/i);
     persistenceStatus.available = false;
     const escaped = document.dispatch("keydown", { key: "Escape" });
     assert.equal(escaped.defaultPrevented, true);

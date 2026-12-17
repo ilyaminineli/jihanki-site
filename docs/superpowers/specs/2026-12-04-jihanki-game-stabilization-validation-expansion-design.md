@@ -51,9 +51,9 @@ A relevant owner-correction brief supersedes conflicting older wording. In parti
 
 At the inspected branch HEAD `dbda27e17ffa9b4e93da07cfd3afe682f79c13a9`:
 
-- The game world data contains three scenes: Cabinet Forecourt, Return Channel / machine-interior, and Memory Weave.
+- The game world data contains three scenes: Cabinet Yard, Return Channel / machine-interior, and Memory Weave.
 - Three Marks is an authored fictional mechanism. The relay controls power/vibration; the cycle selector controls rhythm. Its written/visual clue remains authoritative and the result is reversible.
-- Memory Weave contains five canonical source endpoints: `photo-251`, `photo-206`, `daily-2026-07-25`, `sound-12` and `tunnel`. The game-wide source register also includes the Forecourt entry record `photo-02`, which explains the global 6 / 6 counter.
+- Memory Weave contains five canonical source endpoints: `photo-251`, `photo-206`, `daily-2026-07-25`, `sound-12` and `tunnel`. The game-wide source register also includes the Yard entry record `photo-02`, which explains the global 6 / 6 counter.
 - Two evidence-gated connections are implemented: `uno-misaki-two-views` (documentary) and `uno-misaki-field-to-work` (interpretive). Preserve their distinct caveats.
 - Source-linked Field Notebook entries now expose canonical source-record reopen actions from recent entries and full history. Opening a source returns the visitor to the relevant Notebook context.
 - The Work Board and Feature Registry still identify `4ac0f233d6b94db4a3ce2c048771a5ed903ed4c6` as their tested candidate. The current branch HEAD has moved 28 commits beyond that candidate, so those central records must be reconciled.
@@ -139,10 +139,10 @@ Improve the three existing scenes and their connections only where observation d
 
 **B1. Conduct the existing uncoached evaluation**
 
-- Use `docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md` together with `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`.
+- Use `docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md` together with `docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md`.
 - Begin in ordinary JIHANKI home in a clean/disposable game-save context. Do not launch the compatibility `game.html` endpoint or show the moderator reference to participants.
 - Do not name or direct participants to Three Marks, Return Channel, THREADS, Memory Weave, source endpoints, connections, or Notebook controls before the unprompted observation is complete.
-- Observe the route to the game, the Forecourt/Return Channel transition, Carbon Slip purpose, distinct relay and cycle-selector roles, reversible feedback, natural THREADS discovery, source opening/return, both connection interpretations and caveats, global 6 / 6 source counter, Notebook discovery and source reopening, HOME/BACK TO TRACE return semantics.
+- Observe the route to the game, the Yard/Return Channel transition, Carbon Slip purpose, distinct relay and cycle-selector roles, reversible feedback, natural THREADS discovery, source opening/return, both connection interpretations and caveats, global 6 / 6 source counter, Notebook discovery and source reopening, HOME/BACK TO TRACE return semantics.
 - Capture participant wording, actual actions, confidence, actual time, device/browser/input method, where they pause or abandon, and what they believe is documentary, interpretive, fictional or personally authored.
 - Ask permission before recording. Keep the moderator protocol and expected answers out of participant view.
 - Separate unprompted discovery evidence from any later prompted diagnostic walkthrough. Do not count a guided path as natural discoverability.

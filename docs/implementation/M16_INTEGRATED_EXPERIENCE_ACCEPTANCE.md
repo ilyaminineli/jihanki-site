@@ -18,7 +18,7 @@ The existing JIHANKI cabinet remains the only player-facing application. The gam
 The acceptance target is the implemented archive/machine relationship, not a proposed larger world:
 
 - The Chronicle route currently reaches canonical `photo-251`, exposes its contextual date affordance, opens the focused Atlas Chronicle and returns to the exact source record.
-- The existing cabinet Forecourt and Return Channel scenes are tested as a connected machine space.
+- The existing cabinet Yard and Return Channel scenes are tested as a connected machine space.
 - Three Marks is tested through reversible failure, mechanism-state feedback and the existing successful three-pulse/rest alignment.
 - Memory Weave remains the existing five-source cluster with its two evidence-qualified connections; this milestone verifies source grounding and route comprehension rather than adding more relationships.
 - The Field Notebook records visitor impressions as interpretive, game-local data, separate from canonical archive truth.

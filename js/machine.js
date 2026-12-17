@@ -395,7 +395,7 @@
     ((e.innerHTML =
       '<div class="boot home-boot"><div class="home-wordmark-stack"><div class="boot-japanese">自販機</div><div class="boot-title">JIHANKI</div></div><div class="boot-loading">' +
       s(i) +
-      '</div><div class="home-primary"><button type="button" data-home-action="map">ATLAS OF TRACES</button></div><div class="home-actions"><button type="button" data-home-action="collection">COLLECTION / ' +
+      '</div><div class="home-primary"><button type="button" data-home-action="map">TRACE ATLAS</button></div><div class="home-actions"><button type="button" data-home-action="collection">COLLECTION / ' +
       t +
       '</button><button type="button" data-home-action="search">SEARCH</button><button type="button" class="home-audio" data-home-action="audio" data-muted="' +
       a +
@@ -534,7 +534,7 @@
           : "";
 
     G(
-      "ATLAS OF TRACES",
+      "TRACE ATLAS",
       returnMarkup + window.JIHANKI_ATLAS.render(view, atlasState),
       "reading",
       "atlas",

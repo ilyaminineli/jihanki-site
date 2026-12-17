@@ -72,8 +72,8 @@
 
 - Modify: `docs/project/DEVELOPMENT_MILESTONES.md`
 - Modify: `docs/README.md`
-- Modify: `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`
-- Modify: `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`
+- Modify: `docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md`
+- Modify: `docs/design/CABINET_YARD_GAME_DESIGN.md`
 - Modify: `docs/design/JIHANKI_GAMEPLAY_DIRECTION.md`
 - Modify: `docs/superpowers/specs/2026-12-05-jihanki-unified-navigation-design.md`
 - Modify: `docs/superpowers/plans/2026-12-05-jihanki-shared-action-map.md`
@@ -113,7 +113,7 @@
 
 - [ ] Recruit 6–8 unfamiliar participants.
 - [ ] Run uncoached first-encounter phase before naming any controls.
-- [ ] Run controlled tasks across Forecourt, Return Channel and Memory Weave.
+- [ ] Run controlled tasks across Yard, Return Channel and Memory Weave.
 - [ ] Capture raw counts, quotes, help codes, accessibility and device evidence.
 - [ ] Decide whether to keep, clarify or revise any label/pictogram/interaction.
 - [ ] Re-test any change before marking control comprehension accepted.

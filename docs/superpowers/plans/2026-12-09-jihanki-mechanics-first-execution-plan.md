@@ -102,12 +102,12 @@ Do not change save schema or mechanism semantics merely for architectural tidine
 
 ## M16 — Integrated archive-first slice
 
-The slice uses the existing Forecourt, Return Channel and Memory Weave—not a new room. Prove these routes and transitions:
+The slice uses the existing Yard, Return Channel and Memory Weave—not a new room. Prove these routes and transitions:
 
 - ordinary cabinet → canonical `photo-02` → contextual trace entry;
 - archive/category/Atlas/chronology → canonical record → contextual trace return where applicable;
-- Forecourt → Three Marks → reversible failure/retry → successful trace → Notebook revisit;
-- Forecourt → Memory Weave → five canonical sources → two evidence-qualified connections → source-linked Notebook entries;
+- Yard → Three Marks → reversible failure/retry → successful trace → Notebook revisit;
+- Yard → Memory Weave → five canonical sources → two evidence-qualified connections → source-linked Notebook entries;
 - source record → contextual Atlas relationship view → exact source record return;
 - HOME, BACK TO TRACE, artifact close, reload, save export/import and storage failure recovery;
 - quiet browsing and all required solving with shared audio muted.
@@ -119,7 +119,7 @@ M16 is accepted only when the archive, machine state, visitor-local history and 
 **Validated head:** `76802f869140f6c8e93ae0cf066a31cf597918d2` on `game-design`.
 
 - The archive workflow passed 272/272 tests, 71/71 domain checks and 4/4 supplemental checks. Production game validation, interface validation, archive/reference integrity and the 365-asset media manifest passed.
-- Desktop Chromium (1440 × 960) and mobile/touch Chromium (390 × 844) both passed with **zero browser errors and zero warnings**. The route suite covers Forecourt, Three Marks, all five Memory Weave sources, both evidence-qualified connections, Notebook provenance/reload, HOME/re-entry, Atlas place/Chronicle/Constellations/Trajectories, audio ownership/mute and the Chronicle-to-source contextual return.
+- Desktop Chromium (1440 × 960) and mobile/touch Chromium (390 × 844) both passed with **zero browser errors and zero warnings**. The route suite covers Yard, Three Marks, all five Memory Weave sources, both evidence-qualified connections, Notebook provenance/reload, HOME/re-entry, Atlas place/Chronicle/Constellations/Trajectories, audio ownership/mute and the Chronicle-to-source contextual return.
 - The Chronicle route now explicitly exercises `photo-251` → `OPEN DATE IN CHRONICLE` → focused Atlas Chronicle → exact canonical source return → restoration of the Chronicle view.
 - The Sound Lab captures show the floating window at 90% viewport height on desktop and about 92% on mobile, with its own scroll region, the close control visible and the background cabinet isolated.
 - The M15-B storage integration test carries the Three Marks mechanism flags through export/import and reload, then resets only the game-engine namespace while receipts, archive Collection, Museum state and the canonical record remain unchanged.
@@ -159,7 +159,7 @@ No save-schema, storage-key, archive-record or mechanism-rule change was require
 
 **Browser acceptance added:** from Atlas Chronicle, open canonical `photo-251` (`Uno-Misaki Tunnel — named portal`), invoke its `OPEN DATE IN CHRONICLE` affordance, verify the focused canonical record and the accessible Atlas dialog name, return to the exact source record, then restore the same Chronicle view. The subsequent Constellations search test explicitly uses its own `CONNECTION SEARCH` return control when Atlas has preserved a focused source across lenses.
 
-The exact-head desktop/mobile run passes this route along with the existing Forecourt, Three Marks, five-source Memory Weave, Notebook, HOME/re-entry, Atlas lens, audio/mute and reduced-motion coverage. M16 remains in progress pending the uncoached visitor observations and remaining human/device/assistive-tech evidence; no new room or factual archive relationship was introduced.
+The exact-head desktop/mobile run passes this route along with the existing Yard, Three Marks, five-source Memory Weave, Notebook, HOME/re-entry, Atlas lens, audio/mute and reduced-motion coverage. M16 remains in progress pending the uncoached visitor observations and remaining human/device/assistive-tech evidence; no new room or factual archive relationship was introduced.
 
 ## Performance baseline — scripted cabinet session
 

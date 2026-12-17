@@ -9,13 +9,13 @@
 
 This study evaluates the current stable eight-verb action bank as an interaction candidate. It does not approve the mapping, establish novice comprehension, or authorise a visual redesign. Findings must come from unfamiliar participants using the exact recorded build.
 
-The action bank under test is separate from the eight tall archive selectors and from machine-owned COIN, HOME and MEMORY / PICK UP. See the [current cabinet action design](../CABINET_FORECOURT_GAME_DESIGN.md), [action resolver](../../../js/game/action-map.mjs), and [runtime/visitor map](../../implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md).
+The action bank under test is separate from the eight tall archive selectors and from machine-owned COIN, HOME and MEMORY / PICK UP. See the [current cabinet action design](../CABINET_YARD_GAME_DESIGN.md), [action resolver](../../../js/game/action-map.mjs), and [runtime/visitor map](../../implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md).
 
 ---
 
 ## 1. Research objective
 
-Determine whether someone encountering JIHANKI for the first time can notice, interpret, predict and use the eight round controls without being taught their meanings, and whether those meanings remain understandable as the visitor moves through Cabinet Forecourt, Return Channel and Memory Weave.
+Determine whether someone encountering JIHANKI for the first time can notice, interpret, predict and use the eight round controls without being taught their meanings, and whether those meanings remain understandable as the visitor moves through Cabinet Yard, Return Channel and Memory Weave.
 
 The study evaluates the complete interaction, not just the English verbs. A control is understandable when the visitor can find it, infer a plausible action, anticipate its effect, activate it, understand the response and recover or continue without losing context.
 
@@ -63,16 +63,16 @@ The following table is the implemented candidate on the PR branch. It is the mod
 
 ### Scene resolution in the current code
 
-| Verb     | Cabinet Forecourt                                             | Return Channel                                                          | Memory Weave                                                                  |
+| Verb     | Cabinet Yard                                             | Return Channel                                                          | Memory Weave                                                                  |
 | -------- | ------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | INSPECT  | Inspect cabinet face                                          | Inspect relay plate                                                     | Open next unread source / inspect focused source                              |
 | FOLLOW   | Continue through the service seam                             | Follow the linked photo-02 record                                       | Continue to the next endpoint in the selected relationship                    |
-| LISTEN   | Inspect the Forecourt hum                                     | Listen at the return pipe                                               | Open the bicycle-bell source interaction                                      |
+| LISTEN   | Inspect the Yard hum                                     | Listen at the return pipe                                               | Open the bicycle-bell source interaction                                      |
 | COMPARE  | Open the archive-thread entry                                 | Compare the Three Marks evidence                                        | Confirm an available archive connection after its required endpoints are read |
 | LOCATE   | Open Memory Map                                               | Open Memory Map                                                         | Open Memory Map                                                               |
-| PRESERVE | Save the Forecourt source anchor in the visitor Museum        | Save the relevant source context in the visitor Museum                  | Save the focused/related canonical source in the visitor Museum               |
+| PRESERVE | Save the Yard source anchor in the visitor Museum        | Save the relevant source context in the visitor Museum                  | Save the focused/related canonical source in the visitor Museum               |
 | CONTEXT  | Open shared utility hub                                       | Open utility hub plus Carbon Slip / relay / cycle tools                 | Open shared utility hub                                                       |
-| RETURN   | Unavailable at the entry scene; HOME remains the machine exit | Return from Return Channel to Forecourt, or unwind a nested panel first | Return from Memory Weave to Forecourt, or unwind a nested panel first         |
+| RETURN   | Unavailable at the entry scene; HOME remains the machine exit | Return from Return Channel to Yard, or unwind a nested panel first | Return from Memory Weave to Yard, or unwind a nested panel first         |
 
 The action resolver also uses the Context hub to expose existing Return Channel operations: seat the Carbon Slip, operate the Cooling Relay and select the Pipe Cycle. Their current state is represented in text. These are contextual tools in the existing CRT, not additional permanent round-button verbs.
 
@@ -160,7 +160,7 @@ If a scene was not naturally discovered, the moderator may place the participant
 
 Reset or prepare game state only through the documented test procedure. Never clear all site storage. Do not seed a solved puzzle or a pre-confirmed Memory Weave connection.
 
-#### Cabinet Forecourt tasks
+#### Cabinet Yard tasks
 
 **F1 — Inspect**
 
@@ -447,6 +447,6 @@ At the time this protocol is written, **no first-time participant sessions have 
 
 - [M11 uncoached visitor baseline](2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md) — whole-cabinet discovery, before any control-specific diagnostic.
 - [M11 broad visitor session template](2026-12-05-JIHANKI-M11-VISITOR-SESSION-RECORD-TEMPLATE.md) — general visitor observations.
-- [Technical cabinet playtest guide](../../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) — exact build, save/reset safety and technical device checks.
-- [Cabinet control design](../CABINET_FORECOURT_GAME_DESIGN.md) — implemented candidate action grammar.
+- [Technical cabinet playtest guide](../../qa/CABINET_YARD_PLAYTEST_GUIDE.md) — exact build, save/reset safety and technical device checks.
+- [Cabinet control design](../CABINET_YARD_GAME_DESIGN.md) — implemented candidate action grammar.
 - [JH-UI-001 owner correction ledger](../../implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md) — binding acceptance requirements; do not change its status based on this protocol.

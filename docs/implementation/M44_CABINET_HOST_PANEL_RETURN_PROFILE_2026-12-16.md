@@ -10,7 +10,7 @@
 
 This pass isolates the current CRT visitor path:
 
-`B1 / PHOTO-02 → canonical archive reader → BACK TO TRACE → same Cabinet Forecourt and B1–B8 bank`.
+`B1 / PHOTO-02 → canonical archive reader → BACK TO TRACE → same Cabinet Yard and B1–B8 bank`.
 
 Five repetitions were measured on desktop and five on mobile. The timed operation is the browser-harness wall interval around the delegated action and awaited visible state; callback deltas are synchronous JavaScript attribution, not a partition of the entire wall interval.
 
@@ -20,7 +20,7 @@ Five repetitions were measured on desktop and five on mobile. The timed operatio
 | ---------------------------------- | -----------------------: | -----------------------: | ------: |
 | Panel open                         | 46.50 / 47.40 / 47.40 ms | 52.20 / 63.70 / 63.70 ms |   5 / 5 |
 | Panel close + return to trace      | 62.70 / 64.00 / 64.00 ms | 78.50 / 79.30 / 79.30 ms |   5 / 5 |
-| Scene transition to Forecourt      | 46.00 / 46.40 / 46.40 ms | 46.90 / 47.30 / 47.30 ms |   5 / 5 |
+| Scene transition to Yard      | 46.00 / 46.40 / 46.40 ms | 46.90 / 47.30 / 47.30 ms |   5 / 5 |
 | Scene transition to Return Channel | 32.80 / 46.90 / 46.90 ms | 48.60 / 51.70 / 51.70 ms |   5 / 5 |
 
 Raw panel-return samples:
@@ -64,7 +64,7 @@ Updated five-sample distributions from the same artifact:
 | ----------------------------- | -----------------------: | -----------------------: |
 | Panel open                    | 34.50 / 46.40 / 46.40 ms | 51.90 / 55.80 / 55.80 ms |
 | Panel close + return          | 63.00 / 63.60 / 63.60 ms | 78.50 / 80.90 / 80.90 ms |
-| Scene transition to Forecourt | 35.60 / 45.50 / 45.50 ms | 47.30 / 47.80 / 47.80 ms |
+| Scene transition to Yard | 35.60 / 45.50 / 45.50 ms | 47.30 / 47.80 / 47.80 ms |
 
 The separate trace records two primary click interactions per viewport:
 
@@ -87,7 +87,7 @@ Before and after the dedicated trace, both viewports reported the same:
 - focused element: B1 `#video` (PHOTO-02);
 - focused trace slot: `PHOTO-02 / photo-two`;
 - B1–B8 action/label identities, in the same order;
-- Cabinet Forecourt scene text;
+- Cabinet Yard scene text;
 - page scroll `(0, 0)` and screen-content scroll `0`;
 - artifact closed and fixed action bank visible;
 - 331 document elements, 20 screen-content elements and 101 artifact-content elements.
@@ -120,10 +120,10 @@ The dedicated desktop/mobile panel-return trace and exact before/after state sna
 
 EventTiming includes input queueing and presentation, not only application JavaScript. The mobile-emulated clicks had approximately 15.4–15.6 ms between event timestamp and enqueue to the main thread; desktop was below 0.1 ms. Processing began about 0.8–1.1 ms after enqueue on both. This is Playwright mobile emulation, not physical-device latency evidence.
 
-Before and after the trace, both viewports restored the exact same state: focused element B1 #video (PHOTO-02), focused trace slot, B1–B8 action/label identities and order, Cabinet Forecourt scene text, page scroll (0, 0), screen-content scroll 0, artifact closed, fixed action bank visible, and the same counts (331 document elements, 20 screen-content elements, 101 artifact-content elements).
+Before and after the trace, both viewports restored the exact same state: focused element B1 #video (PHOTO-02), focused trace slot, B1–B8 action/label identities and order, Cabinet Yard scene text, page scroll (0, 0), screen-content scroll 0, artifact closed, fixed action bank visible, and the same counts (331 document elements, 20 screen-content elements, 101 artifact-content elements).
 
 Mobile had one 50 ms Long Task already present before the trace; its count and cumulative duration did not increase during the diagnostic. Desktop had zero before and after. No Long Task was attributed to panel return.
 
 **Decision:** the measured observer cost is approximately 1 ms total in the dedicated trace and 0.3–0.4 ms per timed return. The event callbacks and main-thread tasks do not account for the full wall interval; mobile input queueing/presentation scheduling is a visible contributor. No observer-driven bottleneck or independent panel-return module boundary has been demonstrated. Do not extract or modify production observers, add another host module, or move the B1–B8 bank. Preserve the single integrated host, exact return/focus stack and classic engine ownership.
 
-The stricter exact-state assertion is now part of the passing browser harness. M44.6.1 profiling is closed as a negative extraction result; M44.6.2 Forecourt production-test stabilization and M44.6.3 architecture/interface regression reconciliation are accepted in the same exact-head archive/browser run.
+The stricter exact-state assertion is now part of the passing browser harness. M44.6.1 profiling is closed as a negative extraction result; M44.6.2 Yard production-test stabilization and M44.6.3 architecture/interface regression reconciliation are accepted in the same exact-head archive/browser run.

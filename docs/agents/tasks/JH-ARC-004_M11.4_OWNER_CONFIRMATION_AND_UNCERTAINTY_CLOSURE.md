@@ -68,16 +68,16 @@ This is a documentation/evidence pass. It must not add, remove or renumber canon
 
 ### Evidence-backed cluster cross-checks
 
-| Date / cluster | Current repository evidence | Disposition |
-|---|---|---|
-| 21 July — China transit | Owner confirmed a China stopover; `daily-2026-07-21` already describes Beijing Airport and onward travel to Haneda. | Closed at transit/recollection level only. Do not assign every GPS row or resolve the high-altitude samples from this statement. |
-| 25 July — Uno-Misaki | Owner identifies the tunnel encounter; `daily-2026-07-25` independently describes the Shojiko night drive and first Uno-Misaki Tunnel encounter. | Closed at event/day-cluster level. Exact camera points remain unknown. |
-| Filename time vs. DateTimeOriginal | Owner does not know why the seven matched photo rows are approximately three hours apart. | Closed as an explicit unknown. Preserve both values; no blanket timezone conversion. |
-| 11 August — Kyoto, 35.039 / 135.729 | Published coordinate references place Kinkaku-ji at approximately this coordinate; the August road-trip account confirms a Kinkaku-ji visit. | Strong cluster candidate, not a new photo-to-place assignment. Owner confirmation of the exact cluster association remains open. Other Kyoto clusters are unresolved. |
-| 12 August — 34.687–34.688 / 135.525 | The cluster is consistent with Osaka Castle Park. Existing `photo-196` and `photo-197` are dated 12 August and already identify Osaka Castle / Osaka. | Cross-corroborated against existing records. No new relationship or map point. |
-| 12 August — 34.770 / 136.127 | The cluster matches Iga-Ueno Castle; existing `photo-172` is dated 12 August and already identifies Ueno Castle (Iga-Ueno), Iga City and Mie. | Cross-corroborated against an existing canonical record. No new relationship or map point. |
-| 14 August — 35.247 / 139.161 | Broadly consistent with Miyukihama / Odawara. Existing `photo-91`, `photo-92`, `photo-202`, `photo-247` and `photo-250` already identify the Miyukihama sequence. | Cross-corroborated at the locality level. Exact camera positions and the full route remain unclaimed. |
-| 20 August — Haneda-area / high-altitude sequence | First group is airport-area; later points carry reported altitudes around 6.2–6.9 km. | Keep the later points out of ground-place assignments. Airborne segment is a strong interpretation; exact flight and departure event still need owner confirmation. |
+| Date / cluster                                   | Current repository evidence                                                                                                                                       | Disposition                                                                                                                                                           |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 21 July — China transit                          | Owner confirmed a China stopover; `daily-2026-07-21` already describes Beijing Airport and onward travel to Haneda.                                               | Closed at transit/recollection level only. Do not assign every GPS row or resolve the high-altitude samples from this statement.                                      |
+| 25 July — Uno-Misaki                             | Owner identifies the tunnel encounter; `daily-2026-07-25` independently describes the Shojiko night drive and first Uno-Misaki Tunnel encounter.                  | Closed at event/day-cluster level. Exact camera points remain unknown.                                                                                                |
+| Filename time vs. DateTimeOriginal               | Owner does not know why the seven matched photo rows are approximately three hours apart.                                                                         | Closed as an explicit unknown. Preserve both values; no blanket timezone conversion.                                                                                  |
+| 11 August — Kyoto, 35.039 / 135.729              | Published coordinate references place Kinkaku-ji at approximately this coordinate; the August road-trip account confirms a Kinkaku-ji visit.                      | Strong cluster candidate, not a new photo-to-place assignment. Owner confirmation of the exact cluster association remains open. Other Kyoto clusters are unresolved. |
+| 12 August — 34.687–34.688 / 135.525              | The cluster is consistent with Osaka Castle Park. Existing `photo-196` and `photo-197` are dated 12 August and already identify Osaka Castle / Osaka.             | Cross-corroborated against existing records. No new relationship or map point.                                                                                        |
+| 12 August — 34.770 / 136.127                     | The cluster matches Iga-Ueno Castle; existing `photo-172` is dated 12 August and already identifies Ueno Castle (Iga-Ueno), Iga City and Mie.                     | Cross-corroborated against an existing canonical record. No new relationship or map point.                                                                            |
+| 14 August — 35.247 / 139.161                     | Broadly consistent with Miyukihama / Odawara. Existing `photo-91`, `photo-92`, `photo-202`, `photo-247` and `photo-250` already identify the Miyukihama sequence. | Cross-corroborated at the locality level. Exact camera positions and the full route remain unclaimed.                                                                 |
+| 20 August — Haneda-area / high-altitude sequence | First group is airport-area; later points carry reported altitudes around 6.2–6.9 km.                                                                             | Keep the later points out of ground-place assignments. Airborne segment is a strong interpretation; exact flight and departure event still need owner confirmation.   |
 
 These are source cross-checks, not authority to add location metadata. A coordinate match does not establish a record association unless the archive source and date context also support it.
 
@@ -94,24 +94,24 @@ These are source cross-checks, not authority to add location metadata. A coordin
 
 ### Sixteen photo records without structured location metadata
 
-| Record | What is supported now | What remains unknown / prohibited inference |
-|---|---|---|
-| `photo-43` | Airport-hotel interior sequence; no matching row in the five exports. | Hotel and airport remain unnamed. |
-| `photo-47` | 30 July catalogue date; export GPS at 35.4908917, 138.7430278 (±35.6 m). | Exact grocery branch; do not infer a shop from the coordinate alone. |
-| `photo-55` | Yōkai display figure behind glass; no matching export row. | Venue and exact date. |
-| `photo-106` | Stone marker; matching export has DateTimeOriginal 19:20:26 while filename label is 16:20; no GPS. | Inscription, named place and reason for the timestamp difference. |
-| `photo-107` | BOSS coffee cans; the description preserves Julia’s recollection about the packaging. | Exact vending machine, shop or location; no matching export row. |
-| `photo-108` | Rainy city drive; owner memory favors Osaka over Tokyo. DateTimeOriginal is 18:49 against the 15:49 filename label; no GPS. | Exact route, city and stop. |
-| `photo-117` | 28 July water channel; GPS near Yamakita at 35.3704000, 139.0244917, ±4.7 m, altitude 187.8 m. | Exact bridge/site. Do not attach to the forest/Gokodai recollection. |
-| `photo-118` | 28 July stream; GPS near `photo-117` at 35.3707194, 139.0250083, ±2.0 m, altitude 185.7 m. | Exact waterway/site. Same-stop relationship remains probable, not a named facility. |
-| `photo-125` | 3 August cave-interior image; owner’s broad Aokigahara recollection and Koba-san context. | Exact cave. Funatsu Tainai remains unconfirmed; this image has no GPS. |
-| `photo-204` | Misty lake image; Lake Motosu is only a tentative recollection. | Lake identity and capture date. |
-| `photo-205` | Illuminated boats at night. | Waterbody, event and date. |
-| `photo-218` | Spider on an interior wall; export has no matching filename. | Exact building/place; date-field vs description wording also needs reconciliation. |
-| `photo-229` | Description and `daily-2026-07-31` identify the refrigerator context at SAIKONEON on the eve of Gakupo’s birthday. | Do not create a SAIKONEON map point or new structured location from narrative context alone. Capture date remains broad. |
-| `photo-231` | Laptop and Hatsune Miku figure; related to the Nojima Fujiyoshida laptop-purchase memory. | The description explicitly does not claim the photo was taken inside Nojima. |
-| `photo-246` | Nintendo DS music interface; related to Takismana’s voice record and the August road-trip chapter. | Exact performance/event match and place. |
-| `photo-284` | 26 July campsite notice; linked to `daily-2026-07-26`; export has no GPS. | Specific campsite/facility. Keep the day context, not a guessed venue. |
+| Record      | What is supported now                                                                                                       | What remains unknown / prohibited inference                                                                              |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `photo-43`  | Airport-hotel interior sequence; no matching row in the five exports.                                                       | Hotel and airport remain unnamed.                                                                                        |
+| `photo-47`  | 30 July catalogue date; export GPS at 35.4908917, 138.7430278 (±35.6 m).                                                    | Exact grocery branch; do not infer a shop from the coordinate alone.                                                     |
+| `photo-55`  | Yōkai display figure behind glass; no matching export row.                                                                  | Venue and exact date.                                                                                                    |
+| `photo-106` | Stone marker; matching export has DateTimeOriginal 19:20:26 while filename label is 16:20; no GPS.                          | Inscription, named place and reason for the timestamp difference.                                                        |
+| `photo-107` | BOSS coffee cans; the description preserves Julia’s recollection about the packaging.                                       | Exact vending machine, shop or location; no matching export row.                                                         |
+| `photo-108` | Rainy city drive; owner memory favors Osaka over Tokyo. DateTimeOriginal is 18:49 against the 15:49 filename label; no GPS. | Exact route, city and stop.                                                                                              |
+| `photo-117` | 28 July water channel; GPS near Yamakita at 35.3704000, 139.0244917, ±4.7 m, altitude 187.8 m.                              | Exact bridge/site. Do not attach to the forest/Gokodai recollection.                                                     |
+| `photo-118` | 28 July stream; GPS near `photo-117` at 35.3707194, 139.0250083, ±2.0 m, altitude 185.7 m.                                  | Exact waterway/site. Same-stop relationship remains probable, not a named facility.                                      |
+| `photo-125` | 3 August cave-interior image; owner’s broad Aokigahara recollection and Koba-san context.                                   | Exact cave. Funatsu Tainai remains unconfirmed; this image has no GPS.                                                   |
+| `photo-204` | Misty lake image; Lake Motosu is only a tentative recollection.                                                             | Lake identity and capture date.                                                                                          |
+| `photo-205` | Illuminated boats at night.                                                                                                 | Waterbody, event and date.                                                                                               |
+| `photo-218` | Spider on an interior wall; export has no matching filename.                                                                | Exact building/place; date-field vs description wording also needs reconciliation.                                       |
+| `photo-229` | Description and `daily-2026-07-31` identify the refrigerator context at SAIKONEON on the eve of Gakupo’s birthday.          | Do not create a SAIKONEON map point or new structured location from narrative context alone. Capture date remains broad. |
+| `photo-231` | Laptop and Hatsune Miku figure; related to the Nojima Fujiyoshida laptop-purchase memory.                                   | The description explicitly does not claim the photo was taken inside Nojima.                                             |
+| `photo-246` | Nintendo DS music interface; related to Takismana’s voice record and the August road-trip chapter.                          | Exact performance/event match and place.                                                                                 |
+| `photo-284` | 26 July campsite notice; linked to `daily-2026-07-26`; export has no GPS.                                                   | Specific campsite/facility. Keep the day context, not a guessed venue.                                                   |
 
 For all seven matched filename/EXIF rows (`photo-47`, `photo-106`, `photo-108`, `photo-117`, `photo-118`, `photo-125`, `photo-284`), preserve the filename time and DateTimeOriginal separately. No universal three-hour correction has been established.
 
@@ -145,7 +145,6 @@ For all seven matched filename/EXIF rows (`photo-47`, `photo-106`, `photo-108`, 
 - **Browser/device beyond CI:** physical handset, actual screen reader, audible playback and owner visual review were not performed.
 - **Human/owner confirmation:** no new answer received during this task; outstanding items remain open.
 - **External coordinate cross-check:** links are listed above; they corroborate candidate geography only and do not substitute for owner/source association.
-
 
 ## Tracking and integration
 

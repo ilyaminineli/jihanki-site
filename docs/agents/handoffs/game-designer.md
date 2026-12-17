@@ -17,8 +17,8 @@
   - `cbd1f11dba42e0c63673a05a5eb62a16c883a3a0` — added the Memory Weave global/source-count question to the moderator protocol.
   - `774614267e64f43132c7058f759dbf599c64bb12` — clarified the distinction between the game's global source register and Memory Weave's five connection endpoints.
   - `07b18ef29b0fa61cdd753198d38237b518b4bb1a` — updated the moderator protocol with the completed #1778 browser result.
-  - `85dd5f99e58d7893a054d1f06a34cbb5abe2efe3` — added exact Memory Weave browser/CI evidence and offline-shell limitation to `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`.
-- **Game Designer-owned files changed in this continuation:** `docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md`, `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`, and this handoff. No game runtime, world definition, canonical archive record, CSS, service-worker manifest, QA script/report, Sound/Systems/Web handoff, shared Work Board, Feature Registry or owner-correction ledger was edited by Game Design.
+  - `85dd5f99e58d7893a054d1f06a34cbb5abe2efe3` — added exact Memory Weave browser/CI evidence and offline-shell limitation to `docs/design/CABINET_YARD_GAME_DESIGN.md`.
+- **Game Designer-owned files changed in this continuation:** `docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md`, `docs/design/CABINET_YARD_GAME_DESIGN.md`, and this handoff. No game runtime, world definition, canonical archive record, CSS, service-worker manifest, QA script/report, Sound/Systems/Web handoff, shared Work Board, Feature Registry or owner-correction ledger was edited by Game Design.
 - Other-role changes were preserved. QA's recent commits `e366c43da23d3d004361e6af6e4280b073d0e0b7`, `807565139881374d71944d840901eeca3ff6ed20`, `9a9bf68c64ba2c214c2285b434ee8ac3d865aac5` and `bbe03c3191a0dfea9759b4e9560a05260da84d12` update only QA browser/regression code. Systems' recent provenance/save/handoff changes `55c9727c3a8a87ff8922faa0e3273eca0f76ce2d`, `ea230ec9799483b709e8888a1b36434a01f3b27b` and `2fd7ea51d5634df11e2f159768d5d4e918fc0aec` were preserved.
 - **Local checkout unavailable:** repository inspection and writes used the remote GitHub API with explicit `game-design` targeting. No local `git status`, local test execution or clean-working-tree claim is made. No other branch, force push, reset, history rewrite, PR merge or deployment was used.
 
@@ -31,7 +31,7 @@ The owner-correction index still lists JH-UI-001 as the only detailed correction
 ### 3. Game Designer deliverables
 
 - **`docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md`:** moderator-only, no-spoiler protocol for an uncoached participant evaluation of both Three Marks and Memory Weave. It covers clue reasoning, natural discovery of THREADS, reading the five canonical source records, the two authored connections and their evidence limits, Notebook meaning and evidence revisiting. It separates unprompted observation from later diagnostic prompting and does not claim a participant session has happened.
-- **`docs/design/CABINET_FORECOURT_GAME_DESIGN.md`:** adds a live parallel-round acceptance snapshot and a follow-up verification note. It links the protocol, records the current automated browser result and open offline-shell check, and clarifies the global source counter without changing the source data or connection contract.
+- **`docs/design/CABINET_YARD_GAME_DESIGN.md`:** adds a live parallel-round acceptance snapshot and a follow-up verification note. It links the protocol, records the current automated browser result and open offline-shell check, and clarifies the global source counter without changing the source data or connection contract.
 - **This handoff:** retains all historical entries below and records the latest exact tested-source and role boundaries.
 
 No world data, canonical archive records, scene/object/quest IDs, sourceRecordIds, relationship definitions, truth-layer labels, caveats, interaction map or runtime implementation was changed.
@@ -40,7 +40,7 @@ No world data, canonical archive records, scene/object/quest IDs, sourceRecordId
 
 The current authored data has two relevant ID lists:
 
-- `world.archiveRecordIds` contains six canonical IDs: `photo-02` (the Forecourt entry anchor), plus the five Memory Weave records.
+- `world.archiveRecordIds` contains six canonical IDs: `photo-02` (the Yard entry anchor), plus the five Memory Weave records.
 - The `memory-weave` scene's own `archiveRecordIds` contains exactly five investigation endpoints: `photo-251`, `photo-206`, `daily-2026-07-25`, `sound-12` and `tunnel`.
 
 The current CRT summary calculates the progress count from the world-wide register. When the entry record and all five Memory Weave endpoints have been opened, the global summary reads **6 / 6 SOURCES READ**. This is not a sixth Memory Weave connection endpoint. Each authored connection remains gated only by its own endpoint list. The moderator protocol asks whether visitors understand this difference without explaining it before their observation. QA owns the browser assertion and Web owns the host/rendering; Game Design has not altered either.
@@ -106,11 +106,11 @@ The document is a moderator-only companion protocol for an uncoached evaluation 
 - tests what the game Field Notebook visibly preserves and whether the participant can revisit relevant evidence, without promising a source-link list or endpoint-reopen buttons that are not currently shown;
 - separates unprompted discoveries from later moderator-assisted diagnostic walkthroughs and includes observation/comprehension/friction records.
 
-The document supplements the QA-owned docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md. It does not replace QA's technical setup, save-safety, device/accessibility, audio or archive regression work. The new document is **not player-facing** and adds no control, DOM ID, selector, runtime API or visitor route.
+The document supplements the QA-owned docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md. It does not replace QA's technical setup, save-safety, device/accessibility, audio or archive regression work. The new document is **not player-facing** and adds no control, DOM ID, selector, runtime API or visitor route.
 
 ### 4. Current implementation findings relevant to the next design decision
 
-- The live world data contains three in-CRT scenes: Cabinet Forecourt, Return Channel and Memory Weave; the five Uno-Misaki records and both authored connections are present.
+- The live world data contains three in-CRT scenes: Cabinet Yard, Return Channel and Memory Weave; the five Uno-Misaki records and both authored connections are present.
 - The current engine gates each connection on every endpoint being viewed, stores the confirmed connection ID, creates a game-local connection-discovery Notebook entry with its endpoint IDs, and is idempotent on repeat confirmation.
 - The current Memory Weave state table shows per-connection progress (READ x/y SOURCES), READY TO CONNECT, or CONNECTED / NOTE PRESERVED. A source being marked viewed must not be treated as proof that the player read or understood it.
 - The current Systems commit adds validation of Notebook sourceRecordIds against canonical archive IDs and confirmed connections against known connections and viewed endpoints. This strengthens save provenance validation; Systems owns the implementation and its tests.
@@ -147,7 +147,7 @@ Remote GitHub Actions were inspected; no local tests were run.
 > This snapshot supersedes older handoff passages below wherever they say only two CRT scenes exist, photo-02 is the only archive anchor, or the first archive-led connection thread remains unimplemented.
 
 - Reviewed branch HEAD: 3bf9d7203d68b009e094d5cab5f69e799808533d (game-design).
-- The active world has three in-CRT scenes: cabinet-forecourt, machine-interior / Return Channel, and memory-weave.
+- The active world has three in-CRT scenes: cabinet-yard, machine-interior / Return Channel, and memory-weave.
 - Three Marks is implemented as a fictional mechanism investigation.
 - Memory Weave is implemented as an archive-led Uno-Misaki investigation using photo-251, photo-206, daily-2026-07-25, sound-12 and tunnel.
 - Two authored connections exist: uno-misaki-two-views (documentary) and uno-misaki-field-to-work (interpretive). Their evidence caveats are binding.
@@ -179,7 +179,7 @@ M2 source changes are in `data/game/world.json`, `data/game/schemas.json`, `js/g
 - **Starting shared HEAD inspected for this continuation:** `5144adf114d0319e54093f7fc95218c7a42769cc`.
 - **Latest shared HEAD inspected before this handoff update:** `911f4dfcae84099de90491ea729635860607d8bb`.
 - **Game Designer commits in this continuation:** `911f4dfcae84099de90491ea729635860607d8bb` (refresh the design document's exact integrated evidence snapshot); this handoff update follows on the same locked branch.
-- **Game Designer-owned paths changed:** `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` and `docs/agents/handoffs/game-designer.md` only.
+- **Game Designer-owned paths changed:** `docs/design/CABINET_YARD_GAME_DESIGN.md` and `docs/agents/handoffs/game-designer.md` only.
 - **No local checkout:** no local `git status`, local test execution or clean-working-tree claim is made. Source inspection and branch writes used the remote GitHub repository API with an explicit `game-design` target.
 - No other branch was created or written. No force-push, reset, rebase/history rewrite, PR operation, merge or deployment was performed.
 
@@ -197,13 +197,13 @@ Re-read `docs/README.md`, Work Board, Feature Registry, all five current role ha
 
 The current authored source is the consolidated `data/game/world.json`, not the older three-file layout named in an earlier prompt. It matches the current design specification:
 
-- Two fictional CRT scenes: `cabinet-forecourt` (six hotspots) and `machine-interior` / Return Channel (seven hotspots).
+- Two fictional CRT scenes: `cabinet-yard` (six hotspots) and `machine-interior` / Return Channel (seven hotspots).
 - Two fictional game-local objects: `obj-carbon-slip` and `obj-return-rubbing`, both with empty canonical `sourceRecordIds`.
 - One optional/discoverable fictional quest: `quest-three-marks`, with five readiness prerequisites (Carbon Slip collected, `relay-plate` inspected, LISTEN selected at `return-pipe`, slip seated, cooling relay active at comparison), plus the separate solution flag `three-pulse-cycle-selected` for the THREE / REST rhythm.
 - `sound-heard` represents an accepted Listen action, not evidence that sound was audibly played. The written three-pulse response keeps the clue available when muted or audio is unavailable.
-- Only `photo-02`, “A single machine under shelter”, is a canonical documentary archive anchor. The Forecourt, Return Channel, Carbon Slip, Rubbing and quest remain fictional.
+- Only `photo-02`, “A single machine under shelter”, is a canonical documentary archive anchor. The Yard, Return Channel, Carbon Slip, Rubbing and quest remain fictional.
 
-The current live host's `GAME_ACTIONS_BY_SCENE` in `js/game/cabinet-host.mjs` maps Forecourt to FACE, PHOTO, LISTEN, SEAM, WAIT, STATUS, POCKET and NOTEBOOK; Return Channel maps to RELAY, PIPE, USE SLIP, COOLING, COMPARE, CYCLE, POCKET and NOTEBOOK. The Return Channel CYCLE replaces the no-op `channel-wait` control; Forecourt WAIT remains an M3 no-op. The eight archive selectors remain a separate machine-owned bank. Existing world/object/quest IDs are preserved except the Return Channel wait hotspot is replaced by the new `pulse-cycle-selector` hotspot.
+The current live host's `GAME_ACTIONS_BY_SCENE` in `js/game/cabinet-host.mjs` maps Yard to FACE, PHOTO, LISTEN, SEAM, WAIT, STATUS, POCKET and NOTEBOOK; Return Channel maps to RELAY, PIPE, USE SLIP, COOLING, COMPARE, CYCLE, POCKET and NOTEBOOK. The Return Channel CYCLE replaces the no-op `channel-wait` control; Yard WAIT remains an M3 no-op. The eight archive selectors remain a separate machine-owned bank. Existing world/object/quest IDs are preserved except the Return Channel wait hotspot is replaced by the new `pulse-cycle-selector` hotspot.
 
 The binding architecture remains one JIHANKI application. Entry is PHOTO → `photo-02` → FOLLOW RETURN TRACE inside the existing record viewer; scenes remain inside `#screen-content`. Physical HOME exits game mode to ordinary JIHANKI home while preserving game save; BACK TO TRACE restores the saved game view after archive browsing. Long-form game panel content uses the existing machine-owned `JIHANKI_MACHINE.openGameDialog/closeGameDialog` adapter and `#artifact` window. No separate page, shell, iframe or duplicate modal is part of the design.
 
@@ -211,7 +211,7 @@ The Lead Game Rescue implementation subsequently authorized the bounded M2 mecha
 
 ### 5. Work completed
 
-1. Updated `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` at commit `911f4dfcae84099de90491ea729635860607d8bb` with the integrated source/host reconciliation, current branch and tested-source boundary, QA #317 and Archive/Browser #1588 evidence, the latest QA test-only change, and the remaining owner/role dependencies.
+1. Updated `docs/design/CABINET_YARD_GAME_DESIGN.md` at commit `911f4dfcae84099de90491ea729635860607d8bb` with the integrated source/host reconciliation, current branch and tested-source boundary, QA #317 and Archive/Browser #1588 evidence, the latest QA test-only change, and the remaining owner/role dependencies.
 2. Preserved the three open design acceptance checklist items for real-browser desktop/mobile interaction, integrated machine navigation/archive regression and unfamiliar-player 5–10-minute discovery. Automated test/source presence is not substituted for these acceptance gates.
 3. Confirmed the QA-owned playtest guide was refreshed in commit `a25672b0d8e7020ebc4b2307cf2a9e744575c30c`. It retains the accurate entry instructions, action-bank map, machine-dialog usage, save-only reset keys, separate recovery/ archive regression checks and non-spoiler participant protocol. The guide's browser results are Chromium emulation, not physical-device evidence.
 
@@ -221,7 +221,7 @@ Latest completed CI/browser evidence applies to integrated source/test HEAD `758
 
 - **QA baseline #317 / Actions `46919358894`:** Node.js 22, `node --test tests/*.test.mjs` — **112 tests, 110 passed, 0 failed, 0 skipped, 2 tracked TODO**.
 - **Archive/reference workflow #1588 / Actions `46919358872`:** JavaScript syntax, sitemap/SEO, focused world/game-core tests (**14/14**) and interface hierarchy/shell geometry passed. Archive integrity failed with `Media checksum mismatch: media/video/README.txt`; media-manifest validation was skipped.
-- **Desktop/mobile Chromium job `143596179549`**, artifact `jihanki-browser-qa-1588` / `15625469366`: central entry → Forecourt → pickup → Pocket/details → Return Channel → HOME/reload/re-entry exercised at desktop 1440×960 and mobile/touch emulation 390×844. Desktop Tab order reached all eight action buttons with visible 2px focus rings; Enter activated Return Channel; targets measured 36.38×34.92 CSS px desktop and 27.07×25.99 mobile; reduced-motion transition computed 0.01ms; dialog focus returned to its opener; HOME hid, aria-hid and disabled the game-action bank. No horizontal overflow, page errors or failed local requests were reported.
+- **Desktop/mobile Chromium job `143596179549`**, artifact `jihanki-browser-qa-1588` / `15625469366`: central entry → Yard → pickup → Pocket/details → Return Channel → HOME/reload/re-entry exercised at desktop 1440×960 and mobile/touch emulation 390×844. Desktop Tab order reached all eight action buttons with visible 2px focus rings; Enter activated Return Channel; targets measured 36.38×34.92 CSS px desktop and 27.07×25.99 mobile; reduced-motion transition computed 0.01ms; dialog focus returned to its opener; HOME hid, aria-hid and disabled the game-action bank. No horizontal overflow, page errors or failed local requests were reported.
 - The browser workflow **failed** on a serious axe contrast finding for the 11px Pocket-details `FICTIONAL` label: `#777777` on `#070707`, 4.49:1 versus the 4.5:1 minimum at both viewports. This is Web-owned CSS, not a Game Designer wording/content correction.
 - The archive validator separately **failed** at `media/video/README.txt` checksum; route to Integration Coordinator/archive-content owner without rewriting original text/media.
 - QA commits `4490dd2c...` and `4e34e8c...` replace the stale fake-browser engine-factory TODO with a source-contract assertion for engine export, script order and the canonical host factory call. **No post-change exact-HEAD CI result was available at handoff time**, so that new test is not claimed passed. The remaining tracked TODO is Web-owned ArrowLeft/ArrowRight hotspot focus cycling.
@@ -239,7 +239,7 @@ No local tests, live browser session, physical handset/device, screen-reader ses
 
 ### 8. Owner playtest preparation
 
-The current QA guide is `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`. Start from `game-design`, update the branch, serve the repo root with `python -m http.server 8000` (Windows alternative: `py -m http.server 8000`) and open `http://localhost:8000/`. Enter only through PHOTO → `photo-02` → FOLLOW RETURN TRACE. Do not use `game.html` as a separate game launch.
+The current QA guide is `docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md`. Start from `game-design`, update the branch, serve the repo root with `python -m http.server 8000` (Windows alternative: `py -m http.server 8000`) and open `http://localhost:8000/`. Enter only through PHOTO → `photo-02` → FOLLOW RETURN TRACE. Do not use `game.html` as a separate game launch.
 
 For a clean game-only save, use SAVE / STATUS → RESET GAME SAVE. Never call `localStorage.clear()` or remove archive collection/receipt/credit data. The guide's technical fallback names only the game namespace keys. The 5–10-minute participant path is intentionally non-spoiler; do not instruct the player to inspect a particular clue or reveal the quest conditions. Perform storage recovery, screen-reader, audio, reduced-motion and archive regression as separate test passes.
 
@@ -259,12 +259,12 @@ This section updates `docs/agents/handoffs/game-designer.md`; the design documen
 **Starting remote HEAD for this continuation:** `434553524c4974fefb6ac6fdadb75b42262f6aa8`.  
 **Latest shared HEAD inspected before this handoff update:** `c9110e2dde1fc5db03e93f48a46b4284ba695a81`.  
 **Game Designer commits in this continuation:** `0db811bd3874079174784c6422d3583d97f59843` (restore the selector contract table after the first formatting attempt); `18d3aae1aefcb49a788eb9675db2feee182964cd` (update the design source with the latest game/world reconciliation, automated evidence and browser/owner-correction status). The earlier formatting attempt `0716fb8f66a29424880dc10a77a0d4ca6404f556` was immediately superseded because it inserted replacement text at the document start; `0db811b` restored the original heading and content and normalized only the eight selector rows.  
-**Files changed by Game Design:** `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` and this handoff only. No scene/object/quest data, runtime, archive records, tests, CSS, QA report, Sound file, Systems file, Web host, owner-correction ledger, Work Board, Feature Registry or integration report was changed by this role.  
+**Files changed by Game Design:** `docs/design/CABINET_YARD_GAME_DESIGN.md` and this handoff only. No scene/object/quest data, runtime, archive records, tests, CSS, QA report, Sound file, Systems file, Web host, owner-correction ledger, Work Board, Feature Registry or integration report was changed by this role.  
 **Local checkout:** unavailable. Remote source and commits were inspected/written through the GitHub repository API with an explicit `game-design` branch target. No local `git status`, local test run or clean-working-tree claim is made.
 
 ### 1. Role, owner decisions and boundaries
 
-Reviewed the active parallel-round instruction, `docs/README.md`, the current Work Board and Feature Registry, Agent Delegation Guide, binding Machine Integration Contract, Art Game Design Bible v1.1, Artistic Direction, Machine-World Model, Development Milestones, Experience Terminology, Liminal Art-Game Reference Study, Mechanic Design Template, the full Cabinet Forecourt specification, owner-correction index and complete JH-UI-001 brief.
+Reviewed the active parallel-round instruction, `docs/README.md`, the current Work Board and Feature Registry, Agent Delegation Guide, binding Machine Integration Contract, Art Game Design Bible v1.1, Artistic Direction, Machine-World Model, Development Milestones, Experience Terminology, Liminal Art-Game Reference Study, Mechanic Design Template, the full Cabinet Yard specification, owner-correction index and complete JH-UI-001 brief.
 
 The only registered Game Designer tasks remain JH-DES-001 and JH-DES-002. The Work Board continues to show JH-DES-001 **in-review** and JH-DES-002 **blocked**. The Work Board and Feature Registry still carry an older audit SHA (`904974a15e853c2397c7ab9853884c13f7d28799`); their refresh belongs to the Integration Coordinator and they were not edited.
 
@@ -274,11 +274,11 @@ The original owner-correction brief remains authoritative: **C1 IN_PROGRESS, C2 
 
 The current repository's active content source is the consolidated `data/game/world.json`, not the older three-file layout named by the initial parallel-round prompt. I compared that live JSON against the Game Designer specification and the canonical archive record:
 
-- Two fictional CRT scenes: `cabinet-forecourt` (six hotspots) and `machine-interior` / Return Channel (seven hotspots).
+- Two fictional CRT scenes: `cabinet-yard` (six hotspots) and `machine-interior` / Return Channel (seven hotspots).
 - Two fictional objects: `obj-carbon-slip` and `obj-return-rubbing`; both have empty canonical `sourceRecordIds`.
 - One optional/discoverable fictional quest: `quest-three-marks`; its three deterministic conditions are Carbon Slip collection, inspection of `relay-plate`, and selection of LISTEN at `return-pipe`.
 - The `sound-heard` condition records the accepted Listen interaction, not proof that audio played. The written three-pulse response carries the clue.
-- The world references canonical `photo-02` only. The actual archive record is titled “A single machine under shelter” and describes one bright machine beneath an empty roadside canopy. That record remains documentary; the Forecourt, Return Channel, Carbon Slip, Rubbing and quest remain fictional.
+- The world references canonical `photo-02` only. The actual archive record is titled “A single machine under shelter” and describes one bright machine beneath an empty roadside canopy. That record remains documentary; the Yard, Return Channel, Carbon Slip, Rubbing and quest remain fictional.
 
 The live scene/hotspot, object, quest and truth-layer data match the design specification. No source-world correction was required. The design's eight selector table rows now use the exact canonical row strings asserted by `tests/machine-host-architecture.test.mjs`; the exact-head test no longer reports that assertion as failing.
 
@@ -288,7 +288,7 @@ The live scene/hotspot, object, quest and truth-layer data match the design spec
 
 **Latest archive/reference workflow `46916444403`, same exact HEAD:** focused game validation/core tests **14/14 passed**; the diagnostic full suite reported 110 passed, 0 failed, 2 TODO. Archive/reference integrity failed with `Media checksum mismatch: media/video/README.txt`; media-manifest validation was skipped. The file and manifest are outside Game Designer ownership.
 
-**Latest desktop/mobile Chromium job `143585623311` in archive workflow `46916444403`:** failed on the serious axe `color-contrast` finding in the Pocket details dialog at both desktop and mobile/touch-emulation sizes. The affected `FICTIONAL` label is 11px normal text, `#777777` on `#070707`, measured at 4.49:1 versus the 4.5:1 minimum. The browser path exercised the central contextual entry, Forecourt/Return Channel, visible action bank and accessible names, Carbon Slip pickup, Pocket details open/close and opener-focus return, physical HOME, reload and save-preserving re-entry. It reported no horizontal overflow, JavaScript/page errors or failed local requests. The contrast correction is Web-owned; do not change CSS or tests from Game Design.
+**Latest desktop/mobile Chromium job `143585623311` in archive workflow `46916444403`:** failed on the serious axe `color-contrast` finding in the Pocket details dialog at both desktop and mobile/touch-emulation sizes. The affected `FICTIONAL` label is 11px normal text, `#777777` on `#070707`, measured at 4.49:1 versus the 4.5:1 minimum. The browser path exercised the central contextual entry, Yard/Return Channel, visible action bank and accessible names, Carbon Slip pickup, Pocket details open/close and opener-focus return, physical HOME, reload and save-preserving re-entry. It reported no horizontal overflow, JavaScript/page errors or failed local requests. The contrast correction is Web-owned; do not change CSS or tests from Game Design.
 
 Physical-device touch ergonomics, full keyboard traversal, screen-reader announcements, audible playback/mute restoration, complete Notebook/Save Tools dialog paths and unfamiliar-player pacing remain unverified. The browser workflow is not a project-owner acceptance or release sign-off. The media checksum mismatch must be routed by the Integration Coordinator to the content/archive owner without altering author-written descriptions or source media.
 
@@ -319,18 +319,18 @@ Do not reopen the selector mapping, invent another world-data file split, add sc
 **Starting remote HEAD:** `f2a66da96aa9f2bf0c3e4fc5651abe234853b540`.  
 **Latest shared HEAD inspected before this handoff update:** `0db811bd3874079174784c6422d3583d97f59843`.  
 **Game Designer design-document commit:** `0db811bd3874079174784c6422d3583d97f59843` (latest net design correction; it supersedes the immediately preceding formatting attempt `0716fb8f66a29424880dc10a77a0d4ca6404f556`).  
-**Allowed paths:** `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` and this handoff only. No game runtime, `data/game/world.json`, tests, QA artefacts, owner-correction ledger, Work Board, Feature Registry, integration report or other agent's handoff was changed by Game Design.  
+**Allowed paths:** `docs/design/CABINET_YARD_GAME_DESIGN.md` and this handoff only. No game runtime, `data/game/world.json`, tests, QA artefacts, owner-correction ledger, Work Board, Feature Registry, integration report or other agent's handoff was changed by Game Design.  
 **Local checkout:** unavailable in this session. The repository was inspected and updated remotely; no local `git status`, local test command or clean-working-tree claim is made.
 
 ### 1. Reconstruction and source authority
 
-Reviewed the current documentation index; Work Board and Feature Registry; Agent Delegation Guide; complete Game Designer handoff; the binding Machine Integration Contract; Art Game Design Bible v1.1 (2 December 2026); Artistic Direction; Machine-World Model; Development Milestones; Experience Terminology; Liminal Reference Study; Mechanic Design Template; Cabinet Forecourt design; owner-correction index and the complete JH-UI-001 brief.
+Reviewed the current documentation index; Work Board and Feature Registry; Agent Delegation Guide; complete Game Designer handoff; the binding Machine Integration Contract; Art Game Design Bible v1.1 (2 December 2026); Artistic Direction; Machine-World Model; Development Milestones; Experience Terminology; Liminal Reference Study; Mechanic Design Template; Cabinet Yard design; owner-correction index and the complete JH-UI-001 brief.
 
 The registered scope remains JH-DES-001 and JH-DES-002 only. The Work Board and Feature Registry still describe an older audited HEAD (`904974a15e853c2397c7ab9853884c13f7d28799`); the Integration Coordinator owns refreshing these shared files. They were not edited. The current open PR #20 points from `main` into `game-design`, so it is not a valid integration PR for this branch lock; it was inspected read-only. No PR was created, retargeted, merged or deployed.
 
 ### 2. Game Designer change
 
-The selector contract in §5 of `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` already described all eight correct machine selector IDs, labels and archive categories. Its padded Markdown cell spacing no longer matched the exact selector-row strings asserted by `tests/machine-host-architecture.test.mjs`. I normalized only those eight table rows to the agreed canonical forms:
+The selector contract in §5 of `docs/design/CABINET_YARD_GAME_DESIGN.md` already described all eight correct machine selector IDs, labels and archive categories. Its padded Markdown cell spacing no longer matched the exact selector-row strings asserted by `tests/machine-host-architecture.test.mjs`. I normalized only those eight table rows to the agreed canonical forms:
 
 - `#video` → VIDEO / `video`
 - `#photo` → PHOTO / `photo`
@@ -343,14 +343,14 @@ The selector contract in §5 of `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` a
 
 This is a documentation-format compatibility correction, not a gameplay, content, archive-data or control change. The file opening, section headings and complete eight selector descriptions were checked after the correction. The net design-document change from the starting design blob is limited to the eight table row formats. A first attempt briefly inserted text at the start of the document; this was immediately superseded by commit `0db811bd3874079174784c6422d3583d97f59843`, which restored the original heading/content and applied the intended row-only change. The current file was re-read and its first line and all eight exact row prefixes were verified.
 
-**Actual visitor access path:** unchanged — ordinary JIHANKI cabinet → PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE → Cabinet Forecourt inside `index.html` / `#screen-content`.  
+**Actual visitor access path:** unchanged — ordinary JIHANKI cabinet → PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE → Cabinet Yard inside `index.html` / `#screen-content`.  
 **New controls or visibility changes:** none. No DOM IDs, handlers, labels, accessibility behavior, responsive geometry or state-dependent visibility were changed. The eight selector mappings are design documentation for existing controls; actual machine controls remain Web/Systems-owned.
 
 ### 3. Owner corrections and feature freeze
 
 Reviewed `docs/implementation/owner-correction-briefs/README.md` and the full applicable brief `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md`. It is the only current owner-correction brief. Statuses remain **C1 IN_PROGRESS, C2 IN_PROGRESS, C3 IN_PROGRESS, C4 IN_PROGRESS, C5 BLOCKED**. No correction was marked SOLVED or DEFERRED. The selector-table formatting change does not satisfy or resolve any JH-UI-001 item.
 
-The authored slice remains frozen: two scenes (`cabinet-forecourt` and `machine-interior` / Return Channel), 13 stable hotspots, two fictional objects (`obj-carbon-slip`, `obj-return-rubbing`) and one optional three-condition quest (`quest-three-marks`). No new scene, record, object, quest, progression rule or runtime content was added. Field Impression remains an implemented, optional, game-local interpretive feature whose inclusion/deferment requires JH-OWN-001; JH-DES-002 remains blocked.
+The authored slice remains frozen: two scenes (`cabinet-yard` and `machine-interior` / Return Channel), 13 stable hotspots, two fictional objects (`obj-carbon-slip`, `obj-return-rubbing`) and one optional three-condition quest (`quest-three-marks`). No new scene, record, object, quest, progression rule or runtime content was added. Field Impression remains an implemented, optional, game-local interpretive feature whose inclusion/deferment requires JH-OWN-001; JH-DES-002 remains blocked.
 
 ### 4. Current verification and blockers
 
@@ -387,7 +387,7 @@ Do not redo the two-scene authored slice, selector mapping, machine-dialog desig
 **First HEAD inspected for this final round:** d0c9baf535d0328cfa0fffdeab8962ab4e32fa28.  
 **Latest shared HEAD inspected before this Game Designer documentation update:** 1959907fed5c9fd754d526fdcfe5d609676cef6b.  
 **Latest tested runtime/source HEAD referenced in this handoff:** d87f4330fd7361086179f2b9130b72b1ad441bad. The commit after it, 1959907fed5c9fd754d526fdcfe5d609676cef6b, changes only the Web Developer handoff; no runtime or QA test source changed.  
-**Files changed by this role:** docs/design/CABINET_FORECOURT_GAME_DESIGN.md and docs/agents/handoffs/game-designer.md only. No runtime, world data, tests, QA artefacts, other role handoffs, owner-correction ledger, Work Board or Feature Registry was changed.  
+**Files changed by this role:** docs/design/CABINET_YARD_GAME_DESIGN.md and docs/agents/handoffs/game-designer.md only. No runtime, world data, tests, QA artefacts, other role handoffs, owner-correction ledger, Work Board or Feature Registry was changed.  
 **Local checkout:** unavailable. Repository reads/writes and CI evidence are remote; no local git status, local test execution or clean-working-tree claim is made.
 
 ### Reconstruction and ownership
@@ -400,11 +400,11 @@ Since the earlier Game Designer checkpoint at 8a0089b, the shared branch advance
 - **Web:** commit ce79ea64c7bf3221dd53443066f29e49030ab224 routed Pocket details, full Notebook history and Save / Status tools through that API; 7a89c8f0d9391cd9ea740138ed485cea7bb856a2 preserves the connected opener/underlying CRT for focus return; 2b35576e30b0dd8c1020ae01d038376b7321ec16 styles long-form panels inside the existing artifact window; ae9e173a74fcf4d7e302299ba32a8877ee850b63 refreshes Save Tools after successful import/reset and focuses the equivalent opener. Commit c5ba123e303e34cf3d50a13355cbf0786800de46 stops/rewinds active one-shots on mute and invalidates the queued sequence. Service-worker cache namespaces are v72 after commit 53f2b6d89d93d29c4cb33c2ff1b2df4ac89d6349.
 - **QA:** commits 7d84dd3c93a8ca74e1836951560d215da5779483 and c421c346369daf00c8b443300e402070aa193482 updated the machine-dialog harness; a6f78195c84b6c60a7c775a73fd2ef5db4759e5c made transition/event assertions portable across the VM realm; ed377496bd2819e12a5bb9f2c7fbc0ef81ec7069 added active-one-shot/cancelled-sequence mute coverage; 56344baffd03cc5f384cb2173b6a83eaaa8c2ccd added Save Tools post-import/reset focus assertions. Exact-tested-source QA #228 passes 94/94.
 - **Owner correction:** Web refreshed C4 integration evidence in b2777bafde065891f19f19db7581be2973b8b69e, 498c24cce6b02707dcbc8399968a93a93b271fd5 and d87f4330fd7361086179f2b9130b72b1ad441bad; C4 remains IN_PROGRESS pending browser/device acceptance.
-- **Product direction:** JIHANKI is described in current project docs as one continuous exploratory art-game and memory archive experience. Cabinet Forecourt is its first authored investigation, not an attached second application. This framing does not expand the frozen two-scene slice.
+- **Product direction:** JIHANKI is described in current project docs as one continuous exploratory art-game and memory archive experience. Cabinet Yard is its first authored investigation, not an attached second application. This framing does not expand the frozen two-scene slice.
 
 ### Binding architecture and feature freeze
 
-The original index.html cabinet remains the only player-facing application. The physical cabinet is the persistent frame; Forecourt and Return Channel are scene states inside #screen-content. Longer Pocket, Notebook-history and Save / Status views reuse the existing machine-owned artifact window. No standalone game page, second shell, iframe, separate navigation route or global PLAY launcher was added.
+The original index.html cabinet remains the only player-facing application. The physical cabinet is the persistent frame; Yard and Return Channel are scene states inside #screen-content. Longer Pocket, Notebook-history and Save / Status views reuse the existing machine-owned artifact window. No standalone game page, second shell, iframe, separate navigation route or global PLAY launcher was added.
 
 The final feature freeze remains in force: no new region, scene, quest chain, progression system, inventory mechanic, archive redesign, dependency or rendering framework was introduced by Game Design. No world-data or runtime change was necessary.
 
@@ -412,7 +412,7 @@ The final feature freeze remains in force: no new region, scene, quest chain, pr
 
 The live data/game/world.json at inspected HEAD contains:
 
-- **Two fictional CRT scenes:** cabinet-forecourt (Cabinet Forecourt) and machine-interior (Return Channel).
+- **Two fictional CRT scenes:** cabinet-yard (Cabinet Yard) and machine-interior (Return Channel).
 - **Thirteen stable hotspots** across the two scenes; existing IDs and action mappings remain unchanged.
 - **Two fictional game objects:** obj-carbon-slip and obj-return-rubbing. Both have empty canonical source-record ID lists.
 - **One optional fictional quest:** quest-three-marks, with three deterministic conditions — collect Carbon Slip through the physical MEMORY / PICK UP control; inspect relay-plate; select Listen at return-pipe.
@@ -462,7 +462,7 @@ Exercise all three machine-dialog entries — Pocket details, full Field Noteboo
 
 ### Dependencies and persistent handoff
 
-- **QA Engineer:** update docs/qa/CABINET_FORECOURT_QA_REPORT.md, docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md and docs/agents/handoffs/qa-engineer.md to #228/#1471 and the current dialog/mute/focus tests; replace the obsolete disclosure-only instructions. Keep automated harness, browser/device, screen-reader and audible-playback evidence distinct.
+- **QA Engineer:** update docs/qa/CABINET_YARD_QA_REPORT.md, docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md and docs/agents/handoffs/qa-engineer.md to #228/#1471 and the current dialog/mute/focus tests; replace the obsolete disclosure-only instructions. Keep automated harness, browser/device, screen-reader and audible-playback evidence distinct.
 - **Web Developer:** refresh the Web handoff after the current #228/#1471 validation pair; report browser verification when available.
 - **Systems Engineer:** refresh the Systems handoff to record Web adapter adoption and QA contract coverage; its current section still states those are pending.
 - **Sound Designer:** refresh the Sound handoff to distinguish the earlier mute limitation from the implemented active-one-shot interruption and QA regression; real audible playback still needs audition.
@@ -481,14 +481,14 @@ The registered Work Board status remains JH-DES-001 in-review and JH-DES-002 blo
 **Locked repository/branch:** `ilyaminineli/jihanki-site` / `game-design` only.  
 **Latest shared remote HEAD inspected before this checkpoint:** `8a0089b1980296a553f95cf30950be09feaabe15`.  
 **Base HEAD immediately before this Game Designer documentation refresh:** `8a0089b1980296a553f95cf30950be09feaabe15`.  
-**Allowed paths:** `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` and `docs/agents/handoffs/game-designer.md`. No other role's paths or coordinator-owned tracking were changed.  
+**Allowed paths:** `docs/design/CABINET_YARD_GAME_DESIGN.md` and `docs/agents/handoffs/game-designer.md`. No other role's paths or coordinator-owned tracking were changed.  
 **Local checkout:** unavailable through this session. Reads and writes use the remote GitHub branch; no local `git status`, local test run or clean-working-tree claim is made.
 
 ### Branch synchronization and concurrent changes preserved
 
 Since Game Designer commit `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`, the branch added two Sound-owned documentation commits. The current HEAD `8a0089b` is two commits ahead of that design commit; the compare lists only:
 
-- `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`
+- `docs/sound/CABINET_YARD_SOUND_DESIGN.md`
 - `docs/agents/handoffs/sound-designer.md`
 
 No Game Designer-owned file, runtime, authored world data or QA test source changed in those commits. The Sound handoff records the current sound cue contract, the owner-approval boundary and the outstanding real-browser audible/mute audition. Those contributions were preserved.
@@ -507,12 +507,12 @@ JH-UI-001 still records **C1 IN_PROGRESS, C2 IN_PROGRESS, C3 IN_PROGRESS, C4 IN_
 
 The current runtime uses the combined `data/game/world.json` (rather than the older prompt's three separate world/object/quest JSON filenames). I parsed the current file and confirmed that the design still aligns with it:
 
-- Two fictional scenes: `cabinet-forecourt` and `machine-interior` (presented as Return Channel).
+- Two fictional scenes: `cabinet-yard` and `machine-interior` (presented as Return Channel).
 - Thirteen stable hotspots across those two scenes.
 - Two fictional objects: `obj-carbon-slip` and `obj-return-rubbing`; neither invents a canonical archive source record.
 - One optional quest, `quest-three-marks`, with exactly three conditions: collect `obj-carbon-slip`, inspect `relay-plate`, and select Listen at `return-pipe`.
 - The canonical contextual documentary anchor remains `photo-02`.
-- HOME exits game mode to ordinary JIHANKI home without clearing the game save; BACK TO TRACE restores the game view after archive browsing; `channel-return` is a separate in-world transition to Forecourt.
+- HOME exits game mode to ordinary JIHANKI home without clearing the game save; BACK TO TRACE restores the game view after archive browsing; `channel-return` is a separate in-world transition to Yard.
 
 The `sound-heard` condition records the authored Listen interaction. It must not be documented as proof that the visitor actually heard audible output. The Sound handoff confirms that written information remains available and mute/blocked sound must not block progression.
 
@@ -547,7 +547,7 @@ Continue only JH-DES-001 in the two Game Designer-owned paths unless the Integra
 **Locked repository / branch:** `ilyaminineli/jihanki-site` / `game-design` only.  
 **First remote HEAD inspected this session:** `595e906ab33365f901181ec77fb2eb8b9714b76c`.  
 **Base HEAD immediately before the Game Designer documentation write:** `7fe64b8161a7540ea2965ee586ee39f1094a993b`.  
-**Allowed paths:** `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` and `docs/agents/handoffs/game-designer.md` only. No runtime, test, QA, Web, Systems, Sound, Work Board, Feature Registry or owner-correction ledger files were edited.  
+**Allowed paths:** `docs/design/CABINET_YARD_GAME_DESIGN.md` and `docs/agents/handoffs/game-designer.md` only. No runtime, test, QA, Web, Systems, Sound, Work Board, Feature Registry or owner-correction ledger files were edited.  
 **Local checkout:** unavailable. All repository reads and the branch write use the connected GitHub repository API; no local `git status`, local test run or clean-working-tree claim is made.
 
 ### Shared branch changes preserved during this continuation
@@ -567,11 +567,11 @@ The initial operation-cue test attempt failed in runs #173/#174 because the func
 ### Repository and authored implementation state
 
 - The only player-facing environment remains the original JIHANKI cabinet at `index.html`; access is PHOTO → canonical documentary record `photo-02` → FOLLOW RETURN TRACE → CRT scene. No second game shell or page is used.
-- `data/game/world.json` remains unchanged in this continuation: two fictional scenes (`cabinet-forecourt`, `machine-interior` / Return Channel), thirteen stable hotspot IDs, two fictional object IDs and optional `quest-three-marks`.
+- `data/game/world.json` remains unchanged in this continuation: two fictional scenes (`cabinet-yard`, `machine-interior` / Return Channel), thirteen stable hotspot IDs, two fictional object IDs and optional `quest-three-marks`.
 - Three Marks still has exactly three completion conditions: collect `obj-carbon-slip`, inspect `relay-plate`, and select Listen at `return-pipe`. Selecting Listen is what the `sound-heard` condition records; audible playback is not required. The slip-slot and cooling-switch interactions remain optional.
 - The only canonical archive anchor is `photo-02` (Documentary). Scenes, Carbon Slip, Return-Channel Rubbing and Three Marks remain Fictional. Field Impression is Interpretive and stored only in game-local state.
 - The original eight archive selectors remain distinct from the eight small scene-mapped game-action controls. Their measured 904 × 1656 coordinate model, transparent hit areas, inline pictograms, native accessible names and visibility rules are unchanged. This continuation changes no control, DOM ID, handler, coordinates or responsive rule.
-- Physical HOME exits game mode to normal JIHANKI home while preserving the game save. BACK TO TRACE returns from temporary archive browsing to the saved game view. The in-world `channel-return` hotspot transitions from Return Channel to Forecourt. These behaviours must remain distinct.
+- Physical HOME exits game mode to normal JIHANKI home while preserving the game save. BACK TO TRACE returns from temporary archive browsing to the saved game view. The in-world `channel-return` hotspot transitions from Return Channel to Yard. These behaviours must remain distinct.
 - Compact CRT disclosures exist, but C4 still depends on a machine-owned public dialog adapter for long-form content. The private `openSystemPanel()` must not be called directly; do not manipulate `#artifact` or add a second modal.
 
 ### Owner-correction research and status
@@ -632,7 +632,7 @@ No correction is SOLVED or DEFERRED. Browser/device evidence at representative d
 ### Final-round Game Designer work
 
 1. **Archive validator defects fixed:** the relative Owner-Correction Briefs index links in `docs/design/research/LIMINAL_ART_GAME_REFERENCE_STUDY.md` and `docs/design/templates/ART_GAME_MECHANIC_DESIGN_TEMPLATE.md` now resolve to `../../implementation/owner-correction-briefs/README.md`. The exact design commits are listed above. The subsequent successful archive validator run #1405 confirms Markdown relative links/anchors passed on source snapshot `d9d6b142`.
-2. **Design specification reconciled:** `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` was updated in commit `376232ac021858ee893c772ba37e0fa0c1b834ea`. It now records the current control-bank implementation, completed QA accessibility assertions, exact successful CI evidence, current C1–C5 statuses and remaining browser/device acceptance. It no longer says that the old NOTEBOOK assertion is still failing or that the SVG/accessibility assertions are missing.
+2. **Design specification reconciled:** `docs/design/CABINET_YARD_GAME_DESIGN.md` was updated in commit `376232ac021858ee893c772ba37e0fa0c1b834ea`. It now records the current control-bank implementation, completed QA accessibility assertions, exact successful CI evidence, current C1–C5 statuses and remaining browser/device acceptance. It no longer says that the old NOTEBOOK assertion is still failing or that the SVG/accessibility assertions are missing.
 3. **Feature freeze preserved:** no new scenes, objects, quests, progression, game modes, dependencies or runtime behaviour were introduced. The combined authored data remains `data/game/world.json`; the design's two scenes, thirteen hotspots, two objects and three-condition optional quest remain unchanged.
 4. **Persistent handoff:** this file records the final state, evidence, ownership boundary, playtest entry/reset and next-owner actions.
 
@@ -641,14 +641,14 @@ No correction is SOLVED or DEFERRED. Browser/device evidence at representative d
 The current owner-correction brief records QA baseline run **#165 / ID `46735463025`** and archive/reference validator run **#1405 / ID `46735463064`**, both on runtime/test source commit `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`. I independently inspected their completed GitHub Actions jobs and logs:
 
 - QA job `142958003142`: **89 tests, 89 passed, 0 failed, 0 cancelled, 0 skipped, 0 TODO**. Its regression step completed successfully.
-- Archive job `142958003404`: all stages succeeded, including JavaScript syntax, Cabinet Forecourt world/game-state validation, interface hierarchy/shell geometry, archive/reference integrity and media manifest. The log reports **361 runtime archive records** validated and a current manifest of **341 assets**. The archive/reference stage reports `JIHANKI integrity check passed`.
+- Archive job `142958003404`: all stages succeeded, including JavaScript syntax, Cabinet Yard world/game-state validation, interface hierarchy/shell geometry, archive/reference integrity and media manifest. The log reports **361 runtime archive records** validated and a current manifest of **341 assets**. The archive/reference stage reports `JIHANKI integrity check passed`.
 - The link repair commits are explicitly recognized in the owner-correction ledger as the fix for the earlier archive run #1394 failure.
 
 After `d9d6b142`, the shared branch added only role handoff / owner-ledger documentation changes and this Game Designer design-document reconciliation; no runtime or QA test source changed. The latest branch HEAD inspected before this handoff update is therefore `376232ac...`, while the latest tested runtime/test source snapshot remains `d9d6b142...`. These CI results do not certify real-browser, physical-device, screen-reader, visual-contrast, audible playback or unfamiliar-player behaviour. No local commands were run by Game Design.
 
 ### Authored content and integration state
 
-- `cabinet-forecourt` and `machine-interior` remain the only authored scenes; the Return Channel connects back to Forecourt through `channel-return`.
+- `cabinet-yard` and `machine-interior` remain the only authored scenes; the Return Channel connects back to Yard through `channel-return`.
 - The canonical PHOTO entry still resolves to archive record `photo-02`, “A single machine under shelter”. It is Documentary. The scenes, Carbon Slip, Return-Channel Rubbing and Three Marks are Fictional. Field Impression is Interpretive and game-save-only.
 - `quest-three-marks` remains optional. Its only completion conditions are: collect `obj-carbon-slip`, inspect `relay-plate`, and select Listen at `return-pipe`. The written Listen response carries the information; audible sound is not a prerequisite. The repeat-safe engine grants `obj-return-rubbing` and one fictional discovery note.
 - Physical HOME exits game mode to ordinary JIHANKI home while preserving game save. BACK TO TRACE restores the previous in-mode game view after archive browsing. The Return Channel `channel-return` hotspot is a separate in-world scene transition.
@@ -673,21 +673,21 @@ No correction is SOLVED by this Game Designer update. The successful automated r
 
 ### Remaining work that belongs to other owners
 
-- **QA Engineer:** `docs/qa/CABINET_FORECOURT_QA_REPORT.md`, `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` and `docs/agents/handoffs/qa-engineer.md` still show the older baseline #154/#151 and still say the two documentation links fail. They must be reconciled with run #165 (`46735463025`, 89/89) and archive run #1405 (`46735463064`, success). Preserve the honest statement that real-browser/device acceptance has not been completed. The QA role owns all three files; Game Design did not edit them.
-- **Integration Coordinator:** `docs/agents/WORK_BOARD.md` still labels JH-DES-001 as a placeholder/handoff refresh needed, JH-QA-001 as only 82/82 with no current baseline, JH-QA-002 as unfinished old workflow filters, and JH-SYS-001 / JH-SND-001 as stale handoffs. `docs/agents/FEATURE_REGISTRY.md` still describes the old CRT palette and visible microtext as current defects, claims HOME still returns to Forecourt, and claims no Field Impression route exists. The Owner-Correction Briefs index also still says JH-UI-001 is “ready for specialist assignment”, despite its active C1–C5 ledger. These are coordinator-owned tracking/index files and were not edited by Game Design.
+- **QA Engineer:** `docs/qa/CABINET_YARD_QA_REPORT.md`, `docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md` and `docs/agents/handoffs/qa-engineer.md` still show the older baseline #154/#151 and still say the two documentation links fail. They must be reconciled with run #165 (`46735463025`, 89/89) and archive run #1405 (`46735463064`, success). Preserve the honest statement that real-browser/device acceptance has not been completed. The QA role owns all three files; Game Design did not edit them.
+- **Integration Coordinator:** `docs/agents/WORK_BOARD.md` still labels JH-DES-001 as a placeholder/handoff refresh needed, JH-QA-001 as only 82/82 with no current baseline, JH-QA-002 as unfinished old workflow filters, and JH-SYS-001 / JH-SND-001 as stale handoffs. `docs/agents/FEATURE_REGISTRY.md` still describes the old CRT palette and visible microtext as current defects, claims HOME still returns to Yard, and claims no Field Impression route exists. The Owner-Correction Briefs index also still says JH-UI-001 is “ready for specialist assignment”, despite its active C1–C5 ledger. These are coordinator-owned tracking/index files and were not edited by Game Design.
 - **Web / machine API owner:** C4 needs a public machine-owned dialog adapter with an explicit open/close contract, exact prior scene/panel restoration, focus restoration and Escape/audio suppression. Do not bypass the private `openSystemPanel()`, touch `#artifact` directly or create a second modal.
 - **Project owner:** complete JH-OWN-001 and JH-OWN-002. No agent should mark owner acceptance completed on the owner's behalf.
 - **Sound / QA:** the Sound handoff still identifies a P2 in-flight one-shot tail after mute and missing explicit host call-count coverage for the accepted/rejected/unflagged `operate` cue. Sound owns audio design/source; QA owns its assertions. Browser audio audition is still needed.
 
 ### Owner playtest instructions
 
-Use the QA-owned `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` after QA refreshes its baseline header:
+Use the QA-owned `docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md` after QA refreshes its baseline header:
 
 1. Update the shared branch: `git checkout game-design` then `git pull --ff-only origin game-design`.
 2. From repository root: `python -m http.server 8000` (Windows may use `py -m http.server 8000`).
 3. Open `http://localhost:8000/`. Remain in the original `index.html` cabinet; do not open `game.html` as a player-facing game entry.
 4. Enter with PHOTO → `photo-02` → FOLLOW RETURN TRACE.
-5. Test HOME versus BACK TO TRACE, Return Channel → Forecourt, game save/re-entry, Carbon Slip repeat-safety, the optional Three Marks discovery, all sixteen scene-specific action mappings, archive selector and transaction arbitration, CRT disclosures, keyboard/touch/focus, reduced motion and shared audio/mute.
+5. Test HOME versus BACK TO TRACE, Return Channel → Yard, game save/re-entry, Carbon Slip repeat-safety, the optional Three Marks discovery, all sixteen scene-specific action mappings, archive selector and transaction arbitration, CRT disclosures, keyboard/touch/focus, reduced motion and shared audio/mute.
 
 Reset only game progress using **SAVE / STATUS → RESET GAME SAVE**. Do not clear all site storage. The game-only keys documented in the QA guide are `jihanki.game-engine.save.v1`, `jihanki.game-engine.backup.v1` and `jihanki.game-engine.recovery.v1`. After changing commits, hard reload; unregister only the JIHANKI service worker if an old shell persists.
 
@@ -703,7 +703,7 @@ These are post-playtest candidates, not part of the frozen implementation round:
 
 No suggestion above is implemented or scheduled by this handoff.
 
-**Final recommendation:** Game Design is **READY WITH KNOWN LIMITATIONS** for independent manual owner playtest. Both known documentation-link failures are fixed and the later CI confirms the runtime/test snapshot passes 89/89 plus archive/reference/media validation. The overall Cabinet Forecourt application remains **NOT YET ACCEPTED** until the owner has completed the manual browser/device playtest and the outstanding correction/decision gates are resolved.
+**Final recommendation:** Game Design is **READY WITH KNOWN LIMITATIONS** for independent manual owner playtest. Both known documentation-link failures are fixed and the later CI confirms the runtime/test snapshot passes 89/89 plus archive/reference/media validation. The overall Cabinet Yard application remains **NOT YET ACCEPTED** until the owner has completed the manual browser/device playtest and the outstanding correction/decision gates are resolved.
 
 ---
 
@@ -727,13 +727,13 @@ No suggestion above is implemented or scheduled by this handoff.
 
 ### Current authored-slice verification
 
-- The authoritative combined content file remains data/game/world.json. It contains two scenes (cabinet-forecourt and machine-interior), thirteen hotspots, two fictional game objects and one optional fictional quest (quest-three-marks). Do not create separate game-world, game-objects or game-quests duplicates.
-- Scene exits point to existing scenes in both directions. The Forecourt service-seam enters machine-interior; Return Channel channel-return returns to cabinet-forecourt. The canonical photo-two hotspot references photo-02, which remains present in data/archive.js as “A single machine under shelter”.
+- The authoritative combined content file remains data/game/world.json. It contains two scenes (cabinet-yard and machine-interior), thirteen hotspots, two fictional game objects and one optional fictional quest (quest-three-marks). Do not create separate game-world, game-objects or game-quests duplicates.
+- Scene exits point to existing scenes in both directions. The Yard service-seam enters machine-interior; Return Channel channel-return returns to cabinet-yard. The canonical photo-two hotspot references photo-02, which remains present in data/archive.js as “A single machine under shelter”.
 - The quest has exactly three deterministic completion conditions: collect obj-carbon-slip, inspect relay-plate, and select Listen at return-pipe. The corresponding collect, inspect and listen spots exist in the authored scenes. Engine source records those actions in inventoryObjectIds, inspectedSpotIds and heardSpotIds respectively; compare checks all required conditions before granting obj-return-rubbing and the fictional discovery note.
 - The engine source makes repeated collection repeat-safe and prevents a completed comparison from granting the reward again. Seating slip-slot and operating cooling-switch are optional, not quest requirements. The sound-heard condition records selection of the written Listen interaction; it does not claim audible playback and does not make sound essential to progress.
-- Both authored scene orientation strings now distinguish physical HOME (exit game mode to ordinary JIHANKI home while preserving save) from BACK TO TRACE (restore the in-mode game view after archive browsing). Return Channel’s channel-return hotspot remains the distinct in-world route back to Forecourt.
+- Both authored scene orientation strings now distinguish physical HOME (exit game mode to ordinary JIHANKI home while preserving save) from BACK TO TRACE (restore the in-mode game view after archive browsing). Return Channel’s channel-return hotspot remains the distinct in-world route back to Yard.
 - Truth boundaries remain explicit: photo-02 is Documentary/canonical; authored scenes, objects and reward are Fictional; visitor Field Impression is Interpretive and game-save-only. No game content changes canonical Notes, archive records, collection, credits, purchase receipts or stock.
-- The single-application requirement remains binding: ordinary JIHANKI home → PHOTO → photo-02 → FOLLOW RETURN TRACE enters the Forecourt inside the original cabinet CRT. No separate game shell or page is approved.
+- The single-application requirement remains binding: ordinary JIHANKI home → PHOTO → photo-02 → FOLLOW RETURN TRACE enters the Yard inside the original cabinet CRT. No separate game shell or page is approved.
 
 These checks were performed by remote source inspection and cross-reference, not by executing scripts/validate-game.mjs or the engine tests locally. The latest documented QA baseline remains run #154 / 46732669654: 89 passed, 0 failed, 0 skipped, 0 TODO on source SHA 95876aceb51e0f154372ef2df24359e9cd61a94d. It is GitHub Actions regression evidence, not browser/device acceptance and it predates the documentation corrections and later test-description-only change.
 
@@ -763,7 +763,7 @@ JH-OWN-001 remains BLOCKED: the project owner has not decided whether the alread
 
 ### Owner playtest entry and safe reset
 
-Use the QA-owned docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md. Its current quick-start instructions are:
+Use the QA-owned docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md. Its current quick-start instructions are:
 
 1. Update the shared branch: git checkout game-design; git pull.
 2. From the repository root start the static server: python -m http.server 8000 (Windows: py -m http.server 8000). No package install or build step is required.
@@ -781,7 +781,7 @@ Owner should pay particular attention to HOME versus BACK TO TRACE, re-entry/sav
 - Browser, representative desktop/mobile viewport, touch-device, keyboard, screen-reader, contrast, audible playback and unfamiliar-player verification were not performed by this role.
 - No new design-owned P0 or P1 gameplay/content defect was found by the source audit. No new P2 polish item was introduced. The unresolved archive-validator rerun and C1–C5 browser/device gates are acceptance limitations, not claims of a passing full application.
 
-**Recommendation:** Game Design contribution is READY WITH KNOWN LIMITATIONS for the owner’s independent manual playtest. The game design slice is source-consistent and the two known design-document path defects are fixed. The overall Cabinet Forecourt application remains unverified for browser/device acceptance; do not call the entire project complete, fully verified or release-ready.
+**Recommendation:** Game Design contribution is READY WITH KNOWN LIMITATIONS for the owner’s independent manual playtest. The game design slice is source-consistent and the two known design-document path defects are fixed. The overall Cabinet Yard application remains unverified for browser/device acceptance; do not call the entire project complete, fully verified or release-ready.
 
 ---
 
@@ -819,12 +819,12 @@ Owner should pay particular attention to HOME versus BACK TO TRACE, re-entry/sav
 
 **Starting branch HEAD for this continuation:** `5488d869dfc4f49c1e05788f5860d957f2ebd55d`.  
 **Authored-data commit:** `8c3dabad01f7f0fad075491866eb590fe3d9054f` — changed only `data/game/world.json`.  
-**Design-document status commit:** `0a32f4a5d6da600dbaa3dd64c880f062dd45811d` — refreshed the source-status paragraph in `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`.  
+**Design-document status commit:** `0a32f4a5d6da600dbaa3dd64c880f062dd45811d` — refreshed the source-status paragraph in `docs/design/CABINET_YARD_GAME_DESIGN.md`.  
 **Current branch HEAD before this handoff update:** `0a32f4a5d6da600dbaa3dd64c880f062dd45811d`.
 
-JH-UI-001 C1 requires physical HOME to exit game mode to ordinary JIHANKI home; BACK TO TRACE remains an in-mode archive return and `channel-return` remains the scene exit from Return Channel to Forecourt. Both scene `orientation` strings had still contradicted that decision. This role corrected those authored descriptions in the Game Designer-owned combined world file.
+JH-UI-001 C1 requires physical HOME to exit game mode to ordinary JIHANKI home; BACK TO TRACE remains an in-mode archive return and `channel-return` remains the scene exit from Return Channel to Yard. Both scene `orientation` strings had still contradicted that decision. This role corrected those authored descriptions in the Game Designer-owned combined world file.
 
-The edit preserved the scene IDs (`cabinet-forecourt`, `machine-interior`), all 13 hotspot IDs, both object IDs, `quest-three-marks` and its three deterministic completion conditions. No runtime, schema, engine or QA file was changed. The JSON was parsed and structural invariants were checked from the remote content; the repository validator and test suite were not executed because no local checkout is available.
+The edit preserved the scene IDs (`cabinet-yard`, `machine-interior`), all 13 hotspot IDs, both object IDs, `quest-three-marks` and its three deterministic completion conditions. No runtime, schema, engine or QA file was changed. The JSON was parsed and structural invariants were checked from the remote content; the repository validator and test suite were not executed because no local checkout is available.
 
 JH-DES-002 remains blocked on JH-OWN-001. The current Field Impression source route does not constitute the project owner's decision to include it in the approved slice.
 
@@ -845,7 +845,7 @@ JH-DES-002 remains blocked on JH-OWN-001. The current Field Impression source ro
 
 **Task IDs:** `JH-DES-001`, `JH-DES-002`.  
 **Feature IDs:** `JH-FTR-002`–`JH-FTR-008`, `JH-FTR-013`, `JH-FTR-018`.  
-**Allowed paths for this assignment:** `data/game/world.json` (actual repository path for the combined scene/object/quest definition); `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`; `docs/agents/handoffs/game-designer.md`.
+**Allowed paths for this assignment:** `data/game/world.json` (actual repository path for the combined scene/object/quest definition); `docs/design/CABINET_YARD_GAME_DESIGN.md`; `docs/agents/handoffs/game-designer.md`.
 
 **Data-layout note:** older task wording names separate `data/game-world.json`, `data/game-objects.json` and `data/game-quests.json`. Those separate paths are not present in the current repository. The active content is consolidated in `data/game/world.json`, which contains scenes, objects and quests. Preserve this existing arrangement; do not create duplicate data files.
 
@@ -861,7 +861,7 @@ Reviewed `docs/README.md`, owner-correction index and its full relevant brief, W
 
 Canonical entry is:
 
-**Original JIHANKI home → original PHOTO selector → canonical archive record `photo-02` (“A single machine under shelter”) → `FOLLOW RETURN TRACE` → Cabinet Forecourt inside the same CRT.**
+**Original JIHANKI home → original PHOTO selector → canonical archive record `photo-02` (“A single machine under shelter”) → `FOLLOW RETURN TRACE` → Cabinet Yard inside the same CRT.**
 
 The eight original tall `.product` selectors remain VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF in both modes. They remain machine-owned archive navigation, not game actions. COIN remains archive credit. MEMORY / PICK UP remains the original machine transfer control, with archive transaction and maintenance arbitration preserved.
 
@@ -869,15 +869,15 @@ The eight original tall `.product` selectors remain VIDEO, PHOTO, UTAU, DOCS, MU
 
 **Scenes**
 
-- `cabinet-forecourt` — stable cabinet/forecourt CRT state. The Carbon Slip waits behind the physical pickup shutter. The visitor can inspect the cabinet face, open the canonical documentary photograph, Listen to the Forecourt signal, wait, or enter the Return Channel through the seam.
-- `machine-interior` (Return Channel) — fictional internal machine space, not a separate app/page. The visitor can inspect the relay plate, Listen at the return pipe, optionally use the slip slot or cooling switch, compare three marks, wait, or return to Forecourt through the `channel-return` scene hotspot.
+- `cabinet-yard` — stable cabinet/yard CRT state. The Carbon Slip waits behind the physical pickup shutter. The visitor can inspect the cabinet face, open the canonical documentary photograph, Listen to the Yard signal, wait, or enter the Return Channel through the seam.
+- `machine-interior` (Return Channel) — fictional internal machine space, not a separate app/page. The visitor can inspect the relay plate, Listen at the return pipe, optionally use the slip slot or cooling switch, compare three marks, wait, or return to Yard through the `channel-return` scene hotspot.
 
 **Optional quest:** `quest-three-marks`. Its three deterministic conditions are: collect `obj-carbon-slip` via the machine pickup action; inspect `relay-plate`; select Listen at `return-pipe`. The engine's `sound-heard` flag means the visitor selected the authored Listen action; it is not proof that audio was audible. The fictional reward is `obj-return-rubbing` plus a game-local discovery note. `slip-slot` and `cooling-switch` are optional interactions, not mandatory quest conditions.
 
 **Truth layers and storage**
 
 - `photo-02` is Documentary and must remain the canonical archive record/source.
-- Forecourt, Return Channel, Carbon Slip, Three Marks and Return-Channel Rubbing are Fictional game content.
+- Yard, Return Channel, Carbon Slip, Three Marks and Return-Channel Rubbing are Fictional game content.
 - Visitor Field Impression is Interpretive and stays in the game-local save.
 - Never invent archival facts, dates, provenance or participant relationships. Game objects, rewards and impressions must not mutate canonical Notes, archive collection, credits, receipts or stock.
 
@@ -897,20 +897,20 @@ There is no conventional RPG level/XP grind, combat, leaderboard or compulsory m
 
 **Scene map (all actions reuse existing engine hotspot/panel paths):**
 
-| Button | Forecourt                | Return Channel              |
+| Button | Yard                | Return Channel              |
 | ------ | ------------------------ | --------------------------- |
 | 1      | FACE → `cabinet-face`    | RELAY → `relay-plate`       |
 | 2      | PHOTO → `photo-two`      | PIPE → `return-pipe`        |
-| 3      | LISTEN → `forecourt-hum` | USE SLIP → `slip-slot`      |
+| 3      | LISTEN → `yard-hum` | USE SLIP → `slip-slot`      |
 | 4      | SEAM → `service-seam`    | COOLING → `cooling-switch`  |
-| 5      | WAIT → `forecourt-wait`  | COMPARE → `three-cut-marks` |
+| 5      | WAIT → `yard-wait`  | COMPARE → `three-cut-marks` |
 | 6      | STATUS panel             | WAIT → `channel-wait`       |
 | 7      | POCKET panel             | POCKET panel                |
 | 8      | FIELD NOTEBOOK panel     | FIELD NOTEBOOK panel        |
 
 The host shows/enables the bank only when the engine exists, game mode is active, a supported game CRT view is displayed, the scene mapping exists, maintenance is inactive and the canonical artifact dialog is closed. Outside those conditions the bank is hidden, `aria-hidden`, and its buttons disabled.
 
-**Latest source status:** Web has implemented 13 inline SVG glyph templates covering the 16 Forecourt/Return Channel action names. The eight current buttons receive a per-scene glyph plus complete native `aria-label` and `title`; the SVG is decorative (`aria-hidden="true"`, `focusable="false"`). CSS suppresses microtext and leaves transparent measured hit areas over the original artwork. C2 is **IN_PROGRESS**, not SOLVED: the owner brief still requires QA icon assertions and real-browser visual, focus, keyboard/touch verification.
+**Latest source status:** Web has implemented 13 inline SVG glyph templates covering the 16 Yard/Return Channel action names. The eight current buttons receive a per-scene glyph plus complete native `aria-label` and `title`; the SVG is decorative (`aria-hidden="true"`, `focusable="false"`). CSS suppresses microtext and leaves transparent measured hit areas over the original artwork. C2 is **IN_PROGRESS**, not SOLVED: the owner brief still requires QA icon assertions and real-browser visual, focus, keyboard/touch verification.
 
 Source commits recorded in JH-UI-001: host `e8f3f130d899ae7f7f3190bdeb46cd1211d01968`; HTML icon slots `c7e33629aeca7d91988238a9ef5d82236a18128d`; CSS `a3edfe6a306382b5ac39a13a0956ee9ac3c43e87`.
 
@@ -945,7 +945,7 @@ The live host renders a required **LEAVE A FIELD IMPRESSION** text area inside t
 **Required handoffs**
 
 - **Web Developer / machine owner:** compact CRT source is present, but the public dialog adapter is not. Coordinate a machine-owned API for any long-form `#artifact` content with close/return/focus context; do not toggle `#artifact` directly or create a second modal.
-- **Systems Engineer:** the stale Forecourt/Return Channel HOME descriptions in `data/game/world.json` were corrected by Game Design commit `8c3dabad01f7f0fad075491866eb590fe3d9054f`; no Systems runtime edit is requested for those authored strings. The Systems handoff should still record the `recordImpression()` API, save/read-only/session-only behaviour and the unresolved JH-OWN-001 decision.
+- **Systems Engineer:** the stale Yard/Return Channel HOME descriptions in `data/game/world.json` were corrected by Game Design commit `8c3dabad01f7f0fad075491866eb590fe3d9054f`; no Systems runtime edit is requested for those authored strings. The Systems handoff should still record the `recordImpression()` API, save/read-only/session-only behaviour and the unresolved JH-OWN-001 decision.
 - **QA Engineer:** the stale generic button-8 accessible-name assertion has been corrected and icon-only assertions have been added in QA-owned tests. Latest completed baseline run `46731862060` at `df5c6a35b26f0e47ac06ff33168a68c5785ab9cc` reports 89/89 passing. Continue real-browser desktop/mobile keyboard, touch, focus and icon-visibility acceptance; do not infer visual acceptance from source/automation.
 - **QA Engineer / Integration Coordinator:** QA report and playtest guide still have stale HOME and Field Impression statements; QA owns these documents. Work Board and Feature Registry still have stale HOME/Field Impression status; Integration Coordinator owns those shared tracking files.
 - **Integration Coordinator:** reconcile JH-DES-001 and JH-DES-002 against the refreshed design and this handoff, and update FTR-010 (old HOME path) / FTR-018 (claims no active input route). Do not ask Game Design to edit coordinator-owned tracking.

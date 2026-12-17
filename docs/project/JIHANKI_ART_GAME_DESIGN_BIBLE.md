@@ -526,7 +526,7 @@ These are design categories, not final names or required discrete levels.
 
 ### 6.4 Example region concepts
 
-**The Cabinet Forecourt (CRT view)** — a roadside-machine environment represented within the existing cabinet's CRT/screen, with concrete pad, utility pole, dim road and distant building. The physical vending-machine cabinet remains visible as the persistent outer frame; the roadside environment is not a separate full-page scene. Teaches inspection, ambient sound and the first receipt.
+**The Cabinet Yard (CRT view)** — a roadside-machine environment represented within the existing cabinet's CRT/screen, with concrete pad, utility pole, dim road and distant building. The physical vending-machine cabinet remains visible as the persistent outer frame; the roadside environment is not a separate full-page scene. Teaches inspection, ambient sound and the first receipt.
 
 **The Back of the Display** — a spatial interpretation of the cabinet's internal product system. Rows of slots become rooms; inventory labels become doors; cooling noise becomes weather.
 
@@ -1062,8 +1062,8 @@ Example world scene:
 
 ```json
 {
-  "id": "scene-cabinet-forecourt",
-  "title": "Cabinet Forecourt",
+  "id": "scene-cabinet-yard",
+  "title": "Cabinet Yard",
   "layer": "surface",
   "truthLayer": "interpretive",
   "regionId": "region-route",
@@ -1077,8 +1077,8 @@ Example world scene:
   ],
   "objects": ["obj-receipt-fragment", "obj-weathered-label"],
   "archiveRecordIds": ["photo-example-id"],
-  "soundscapeId": "soundscape-forecourt",
-  "visualProfile": "forecourt-night",
+  "soundscapeId": "soundscape-yard",
+  "visualProfile": "yard-night",
   "tags": ["hub", "machine", "outdoor"]
 }
 ```
@@ -1195,7 +1195,7 @@ Example:
 {
   "schemaVersion": 1,
   "savedAt": "2026-12-01T00:00:00.000Z",
-  "currentSceneId": "scene-cabinet-forecourt",
+  "currentSceneId": "scene-cabinet-yard",
   "visitedSceneIds": [],
   "flags": {},
   "inventoryObjectIds": [],
@@ -1335,7 +1335,7 @@ Integrate local encounter history, receipts, game Pocket, archive Collection, me
 
 ### M5 — Integrated investigations
 
-Complete a polished Cabinet Forecourt / Return Channel / Three Cut Marks vertical slice that uses existing archive material, typed relationships, physical machine controls and game-state logic. Add only internal machine spaces and mechanics that reveal an actual system or a meaningful relationship.
+Complete a polished Cabinet Yard / Return Channel / Three Cut Marks vertical slice that uses existing archive material, typed relationships, physical machine controls and game-state logic. Add only internal machine spaces and mechanics that reveal an actual system or a meaningful relationship.
 
 ### M6 — Shared sound and listening
 

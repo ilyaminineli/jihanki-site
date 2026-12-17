@@ -41,9 +41,9 @@ Saved works, shelves, receipts, visitor history and acoustic traces are stored i
 | `docs/`                                                                      | Artistic direction, living-archive research/specification, milestones, authoring guides, agent workflow and implementation records |
 | `scripts/`                                                                   | Media-manifest generation and integrity/interface validators                                                                       |
 | `tests/game-core.test.mjs`                                                   | Legacy ESM state/save regression tests retained pending M11 runtime/save consolidation                                             |
-| `docs/implementation/archive/CABINET_FORECOURT_IMPLEMENTATION_HISTORICAL.md` | Game architecture decisions, save model and implementation notes                                                                   |
-| `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`                                | Collaborator playtest protocol                                                                                                     |
-| `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`                               | Audio provenance, shared mute contract and sound cues                                                                              |
+| `docs/implementation/archive/CABINET_YARD_IMPLEMENTATION_HISTORICAL.md` | Game architecture decisions, save model and implementation notes                                                                   |
+| `docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md`                                | Collaborator playtest protocol                                                                                                     |
+| `docs/sound/CABINET_YARD_SOUND_DESIGN.md`                               | Audio provenance, shared mute contract and sound cues                                                                              |
 | `.github/workflows/validate-archive.yml`                                     | Automated Node syntax and archive validation                                                                                       |
 | `sw.js`                                                                      | Offline app-shell and runtime caching                                                                                              | -->
 

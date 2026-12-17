@@ -1,10 +1,10 @@
-# Game Designer Handoff — Machine-Hosted Cabinet Forecourt
+# Game Designer Handoff — Machine-Hosted Cabinet Yard
 
 **Role:** Game Designer  
 **Branch:** `game-design`  
 **Latest shared branch inspected before this correction:** `160ae89941dfb0c059e6dad2c7f1b6cb03f31881`  
 **Status:** Design/data aligned to the integrated cabinet host and current QA contract  
-**Owned paths:** `data/game/world.json`, `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`, this handoff
+**Owned paths:** `data/game/world.json`, `docs/design/CABINET_YARD_GAME_DESIGN.md`, this handoff
 
 ## 1. Owner decision applied
 
@@ -18,12 +18,12 @@ All game scenes render inside the original `#screen-content` CRT. The physical c
 - The host mounts game scenes and panels inside the existing CRT.
 - All eight physical selectors retain their original visible labels, IDs, category data and machine-owned click handlers in archive and game mode. The host does not intercept selector clicks. Archive categories remain available; **BACK TO TRACE** restores the active game scene after an archive category temporarily occupies the CRT.
 - Canonical PHOTO record `photo-02` provides the contextual **FOLLOW RETURN TRACE** action.
-- Physical HOME in game mode calls `engine.returnToStart()`, keeps the visitor in game presentation and renders `cabinet-forecourt`. It does not exit game mode, clear progress or navigate away. Outside game mode, the original machine HOME path remains.
+- Physical HOME in game mode calls `engine.returnToStart()`, keeps the visitor in game presentation and renders `cabinet-yard`. It does not exit game mode, clear progress or navigate away. Outside game mode, the original machine HOME path remains.
 - COIN remains owned by `js/machine.js` and calls the original accepted-credit path; it is not game currency.
 - MEMORY / PICK UP is state-aware:
   - ordinary archive mode and maintenance/service pass through to the original machine handler;
   - Return Channel opens the game-local POCKET panel;
-  - Forecourt collects only a pending Carbon Slip through `engine.performAction("pickup-tray")`;
+  - Yard collects only a pending Carbon Slip through `engine.performAction("pickup-tray")`;
   - if the Carbon Slip is already held, the host suppresses another dispense and displays an already-retrieved message;
   - if an archive purchase is pending, the host yields without consuming the event, allowing the original machine dispense handler to proceed;
   - the original maintenance `pointerdown` long-hold remains in `js/machine.js`.
@@ -42,20 +42,20 @@ This is source inspection and automated verification, not a real-browser visual/
 ### `data/game/world.json`
 
 - Preserved the world ID, both scene IDs, all existing hotspot IDs, object IDs, quest ID and canonical source reference `photo-02`.
-- Kept `environment: "crt-forecourt"` and `environment: "crt-return-channel"` as CRT content states.
+- Kept `environment: "crt-yard"` and `environment: "crt-return-channel"` as CRT content states.
 - Updated world/scene orientation to match contextual PHOTO entry, original archive selectors, BACK TO TRACE, physical Carbon Slip pickup, Return Channel Pocket and stable HOME return.
 - Kept Carbon Slip and Return-Channel Rubbing fictional and outside canonical archive data.
 - Preserved the optional Three Marks conditions: collect Carbon Slip, inspect `relay-plate`, select Listen at `return-pipe`.
 - Retained the written pulse response; actual audio playback is not required for progression.
 - Preserved optional `slip-slot` use and `cooling-switch` operation.
 
-### `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`
+### `docs/design/CABINET_YARD_GAME_DESIGN.md`
 
 - Corrected the selector contract: all eight original archive labels/categories and machine-owned handlers remain active in game mode.
 - Defined BACK TO TRACE for returning from archive categories temporarily displayed in the CRT.
-- Corrected HOME to the single `engine.returnToStart()` operation that displays Forecourt while retaining game mode and saved progress.
+- Corrected HOME to the single `engine.returnToStart()` operation that displays Yard while retaining game mode and saved progress.
 - Kept COIN machine-owned and archive-only.
-- Documented MEMORY / PICK UP for pending Forecourt Carbon Slip, Return Channel Pocket, already-held suppression, pending transaction priority and maintenance pass-through.
+- Documented MEMORY / PICK UP for pending Yard Carbon Slip, Return Channel Pocket, already-held suppression, pending transaction priority and maintenance pass-through.
 - Kept Pocket, Field Notebook, inventory, quest state and rewards separate from canonical archive records, collections and purchase receipts.
 
 ### `docs/agents/reports/game-designer/initial-integration-handoff.md`
@@ -86,7 +86,7 @@ No source archive record, source media, original selector markup, archive transa
 
 The new physical bank is separate from the original eight archive selectors:
 
-- Forecourt: button_1 FACE; button_2 PHOTO/photo-02; button_3 LISTEN; button_4 SEAM; button_5 WAIT; button_6 STATUS; button_7 POCKET; button_8 NOTEBOOK.
+- Yard: button_1 FACE; button_2 PHOTO/photo-02; button_3 LISTEN; button_4 SEAM; button_5 WAIT; button_6 STATUS; button_7 POCKET; button_8 NOTEBOOK.
 - Return Channel: button_1 RELAY; button_2 PIPE; button_3 USE SLIP; button_4 COOLING; button_5 COMPARE; button_6 WAIT; button_7 POCKET; button_8 NOTEBOOK.
 
 The functions reuse existing scene hotspots and panels. The physical buttons are inactive outside game mode. The current source does not render them yet, so implementation and tests remain Web/QA work.
@@ -95,8 +95,8 @@ The functions reuse existing scene hotspots and panels. The physical buttons are
 - Original archive selectors remain live during game mode. The existing machine handler opens the requested category.
 - **BACK TO TRACE** returns to the saved game scene after temporary archive browsing.
 - **COIN** uses the original machine-owned accepted-credit handler; it is not game currency.
-- **HOME** in game mode calls `engine.returnToStart()`, keeps game mode active and displays stable `cabinet-forecourt`; it does not reset saves or navigate.
-- **MEMORY / PICK UP** in Forecourt collects a pending Carbon Slip; in Return Channel it opens the game Pocket; already-held state suppresses a second dispense; pending archive purchases and maintenance take priority.
+- **HOME** in game mode calls `engine.returnToStart()`, keeps game mode active and displays stable `cabinet-yard`; it does not reset saves or navigate.
+- **MEMORY / PICK UP** in Yard collects a pending Carbon Slip; in Return Channel it opens the game Pocket; already-held state suppresses a second dispense; pending archive purchases and maintenance take priority.
 
 The Three Marks quest remains optional and fictional. It requires exactly three conditions: collect Carbon Slip, inspect `relay-plate`, and select LISTEN at `return-pipe`. The `sound-heard` condition records the accepted Listen interaction, not proof that a person physically heard audio. The pulse clue is also written in the CRT. Seating the slip and operating the cooling relay remain optional.
 
@@ -110,7 +110,7 @@ Additionally implement the eight new game-action buttons from `css/layout/jihank
 
 ### Systems Engineer
 
-Preserve `returnToStart()` as the progress-preserving return to `cabinet-forecourt`. Keep game inventory, notebook, quest flags and saves separate from archive records, collections, stock, credits and receipts. Preserve stable scene, object, spot, action and condition IDs.
+Preserve `returnToStart()` as the progress-preserving return to `cabinet-yard`. Keep game inventory, notebook, quest flags and saves separate from archive records, collections, stock, credits and receipts. Preserve stable scene, object, spot, action and condition IDs.
 
 ### Sound Designer
 

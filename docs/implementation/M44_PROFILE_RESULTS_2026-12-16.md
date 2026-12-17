@@ -24,11 +24,11 @@ All timings are milliseconds. Each cell is **p50 / p95**.
 | Machine      | Archive record open           |     36.6 / 47.2 |     53.8 / 63.1 |           5 / 5 |
 | Machine      | Atlas open                    |     71.8 / 71.8 |     70.9 / 70.9 |           1 / 1 |
 | Machine      | Atlas view switch             |   109.9 / 120.8 |   119.7 / 131.4 |           9 / 9 |
-| Cabinet host | Forecourt entry               |     49.5 / 49.5 |     68.4 / 68.4 |           1 / 1 |
+| Cabinet host | Yard entry               |     49.5 / 49.5 |     68.4 / 68.4 |           1 / 1 |
 | Cabinet host | Panel open                    |     34.8 / 46.6 |     51.1 / 59.4 |           5 / 5 |
 | Cabinet host | Panel close / return to trace |     62.5 / 63.2 |     78.9 / 80.2 |           5 / 5 |
 | Cabinet host | Scene → Return Channel        |     31.6 / 33.7 |     48.3 / 51.6 |           5 / 5 |
-| Cabinet host | Scene → Forecourt             |     45.6 / 46.5 |     46.8 / 47.7 |           5 / 5 |
+| Cabinet host | Scene → Yard             |     45.6 / 46.5 |     46.8 / 47.7 |           5 / 5 |
 | Soundscape   | Initial Field render          |     49.3 / 49.3 |     75.3 / 75.3 |           1 / 1 |
 | Soundscape   | Location filter               |     34.5 / 34.5 |     65.1 / 65.1 |           1 / 1 |
 | Soundscape   | Location filter reset         |     34.5 / 34.5 |     62.7 / 62.7 |           1 / 1 |
@@ -120,5 +120,5 @@ The production extraction consists of commit `a3fc17d80a777c4fe9c3ffaacbd044c757
 - Desktop and mobile Chromium QA: **passed** on run #3003; 108 artifacts uploaded. [Open browser QA artifacts](https://github.com/ilyaminineli/jihanki-site/actions/runs/49688582722/artifacts/16948943206).
 - Artifact-window lifecycle tests: **7/7 passed** within the branch regression run.
 - Full regression: **257 passed / 45 failed / 302 total**. All 45 remaining failures are outside the new artifact-window tests and are concentrated in the existing Acoustic Field, Atlas and cabinet/game-action-bank/host integration areas.
-- Focused Forecourt production validation: **62 passed / 9 failed / 71 total**. The archive workflow stops at this gate, so its later generated offline-shell validation step is skipped; do not represent that workflow as globally green.
+- Focused Yard production validation: **62 passed / 9 failed / 71 total**. The archive workflow stops at this gate, so its later generated offline-shell validation step is skipped; do not represent that workflow as globally green.
 - JavaScript syntax, sitemap, SEO metadata/routes and media manifest checks passed; the media manifest reports 365 assets. The service-worker shell was regenerated with the helper URL and a new blob-derived fingerprint. Its dedicated validation step remains unexecuted in this workflow because the earlier production gate fails.

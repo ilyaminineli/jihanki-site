@@ -7,7 +7,7 @@
 **Player-facing surface:** Not player-facing. This document is for the moderator only.  
 **Current production runtime:** the classic engine loaded by `index.html`, with `js/game/cabinet-host.mjs` as the CRT adapter. Check the Work Board and Runtime Map for the exact branch head used by a session.
 
-This document is a secondary, moderator-only diagnostic for the two existing investigations. The primary M11 whole-cabinet evaluation is the [Uncoached Visitor Evaluation](research/2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md), which starts at ordinary JIHANKI home and does not name or direct a participant to either investigation. Use this diagnostic only after the uncoached segment has ended, or when a participant independently reaches these investigations; keep guided observations separate. The QA-owned [Cabinet Forecourt Playtest Guide](../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) remains authoritative for technical setup, save/reset safety, device/accessibility checks, archive regression and bug recording. The forward implementation order is the [Living Archive M11–M17 plan](../superpowers/plans/2026-12-05-jihanki-living-archive-plan.md).
+This document is a secondary, moderator-only diagnostic for the two existing investigations. The primary M11 whole-cabinet evaluation is the [Uncoached Visitor Evaluation](research/2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md), which starts at ordinary JIHANKI home and does not name or direct a participant to either investigation. Use this diagnostic only after the uncoached segment has ended, or when a participant independently reaches these investigations; keep guided observations separate. The QA-owned [Cabinet Yard Playtest Guide](../qa/CABINET_YARD_PLAYTEST_GUIDE.md) remains authoritative for technical setup, save/reset safety, device/accessibility checks, archive regression and bug recording. The forward implementation order is the [Living Archive M11–M17 plan](../superpowers/plans/2026-12-05-jihanki-living-archive-plan.md).
 
 ---
 
@@ -72,7 +72,7 @@ Record whether the participant:
 - recognises the original cabinet as the environment rather than a launcher to another game;
 - finds a meaningful first interaction without a tutorial dump;
 - understands that the CRT has changed while the cabinet remains the same machine;
-- discovers the Forecourt-to-Return-Channel transition and can return;
+- discovers the Yard-to-Return-Channel transition and can return;
 - understands the photo-02 contextual RETURN CHANNEL card, including that the photograph is documentary archive material while the invitation into the machine's Return Channel is fictional; notices the placement and label without being shown where to look;
 - finds and retrieves the paper object, and forms an expectation about why it matters;
 - notices a relationship between the three marks, the paper cuts and the written pipe pattern;
@@ -85,7 +85,7 @@ The QA guide already contains the moderator's detailed Three Marks test and its 
 
 ### B. Discovering Memory Weave
 
-If the participant reaches the Forecourt, observe whether they notice and understand the THREADS action without being directed to it.
+If the participant reaches the Yard, observe whether they notice and understand the THREADS action without being directed to it.
 
 If they do not find it during the uncoached session, record **not discovered** and stop treating the later guided path as evidence of natural discoverability. You may run a separately labelled diagnostic walkthrough after the uncoached session, but do not combine its results with the uncoached findings.
 
@@ -99,7 +99,7 @@ Once Memory Weave is entered, do not enumerate the five sources for the particip
 - whether they compare the contents of the sources, rather than simply opening every item to satisfy the gate;
 - whether they can explain what each group of sources contributes to a connection.
 
-**Moderator observation about the current source counter:** the Memory Weave scene has five investigation endpoints, while the shared game-world archive register contains six canonical IDs: the Forecourt entry photograph `photo-02` plus those five Memory Weave endpoints. The CRT evidence-table summary uses the world-wide list. Once the entry record and all five thread endpoints have been opened, the overall progress can read `6 / 6 SOURCES READ`. This does **not** create a sixth Memory Weave connection endpoint; each authored connection still gates only on the five IDs listed in the moderator reference below. Do not explain the distinction to the participant in advance. Record whether they understand the global fraction, whether they mistake it for a sixth hidden Memory Weave record, and whether they can tell the difference between the game-wide source register and the thread's five endpoints. QA's latest browser assertion expects the global `6 / 6` count. Archive workflow #1778 / Actions run `47122508902` passed the desktop/mobile Chromium job on both configured viewports with zero reported errors or warnings; this is automated browser evidence only, not an unfamiliar-player or owner acceptance result.
+**Moderator observation about the current source counter:** the Memory Weave scene has five investigation endpoints, while the shared game-world archive register contains six canonical IDs: the Yard entry photograph `photo-02` plus those five Memory Weave endpoints. The CRT evidence-table summary uses the world-wide list. Once the entry record and all five thread endpoints have been opened, the overall progress can read `6 / 6 SOURCES READ`. This does **not** create a sixth Memory Weave connection endpoint; each authored connection still gates only on the five IDs listed in the moderator reference below. Do not explain the distinction to the participant in advance. Record whether they understand the global fraction, whether they mistake it for a sixth hidden Memory Weave record, and whether they can tell the difference between the game-wide source register and the thread's five endpoints. QA's latest browser assertion expects the global `6 / 6` count. Archive workflow #1778 / Actions run `47122508902` passed the desktop/mobile Chromium job on both configured viewports with zero reported errors or warnings; this is automated browser evidence only, not an unfamiliar-player or owner acceptance result.
 
 Do not equate an endpoint being opened with a participant having read or understood it. Record both the action and what the participant says the source contributed.
 
@@ -137,7 +137,7 @@ If they do not open the Notebook, record that as a discoverability observation. 
 
 ### E. Return, interruption and debrief
 
-Observe whether the participant can return to the ordinary machine context or to the investigation they intended to revisit. Do not confuse physical HOME with the in-world return to Forecourt or BACK TO TRACE after temporary archive browsing.
+Observe whether the participant can return to the ordinary machine context or to the investigation they intended to revisit. Do not confuse physical HOME with the in-world return to Yard or BACK TO TRACE after temporary archive browsing.
 
 Observe the Return Trace navigation at each transition without describing it first: the in-flow card at the top of an archive category; the contextual card immediately after source metadata in an archive record; and the Notebook-specific return after opening a source from a saved discovery. Record whether the participant understands which context will reopen, whether they can tell BACK TO TRACE from BACK TO FIELD NOTEBOOK and physical HOME, whether the copy makes temporary archive browsing clear, and whether the panel appears before or after the information they expect. Do not prompt them to use one of the cards; failure to notice or correctly interpret a return action is an observation, not a reason to coach them.
 
@@ -257,9 +257,9 @@ Do not turn every hesitation into a defect. Productive uncertainty is part of th
 - [Archive-Driven Gameplay Vision](../ARCHIVE_DRIVEN_GAMEPLAY_VISION.md)
 - [Archive-Driven Gameplay Execution Plan](../ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md)
 - [Gameplay Direction and Binding Decisions](JIHANKI_GAMEPLAY_DIRECTION.md)
-- [Cabinet Forecourt Game Design](CABINET_FORECOURT_GAME_DESIGN.md)
-- [QA-owned technical and collaborator Playtest Guide](../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md)
-- [QA Report](../qa/CABINET_FORECOURT_QA_REPORT.md)
+- [Cabinet Yard Game Design](CABINET_YARD_GAME_DESIGN.md)
+- [QA-owned technical and collaborator Playtest Guide](../qa/CABINET_YARD_PLAYTEST_GUIDE.md)
+- [QA Report](../qa/CABINET_YARD_QA_REPORT.md)
 - [Owner-Correction Brief Index](../implementation/owner-correction-briefs/README.md)
 
 ---

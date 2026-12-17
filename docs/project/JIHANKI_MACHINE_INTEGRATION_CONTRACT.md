@@ -107,7 +107,7 @@ Use these terms consistently:
 - **Return:** restoring the cabinet's stable display/state or the previous machine context using HOME or another explicit machine affordance.
 - **Game engine:** the internal state/logic layer. It is not the player-facing application.
 
-The world may depict a roadside forecourt, a tunnel, a memory room, a service channel or an impossible internal space. Such content remains a representation shown by the machine. The visitor does not leave the host application or the persistent cabinet.
+The world may depict a roadside yard, a tunnel, a memory room, a service channel or an impossible internal space. Such content remains a representation shown by the machine. The visitor does not leave the host application or the persistent cabinet.
 
 ## 6. Existing architecture and integration
 
@@ -131,13 +131,13 @@ The Web Developer owns the host/renderer/application integration. The Systems En
 
 Do not independently replace `js/machine.js` or `js/interaction-model.js` without an approved integration design.
 
-## 7. Cabinet Forecourt interpretation
+## 7. Cabinet Yard interpretation
 
-Cabinet Forecourt is the first playable vertical slice **inside the original JIHANKI cabinet experience**.
+Cabinet Yard is the first playable vertical slice **inside the original JIHANKI cabinet experience**.
 
-The outer cabinet remains visible throughout. Its CRT may depict the roadside forecourt, the photographed machine, a display surface, a return channel or an internal mechanism. The visitor operates the original machine controls to inspect, navigate, collect, compare, listen and return.
+The outer cabinet remains visible throughout. Its CRT may depict the roadside yard, the photographed machine, a display surface, a return channel or an internal mechanism. The visitor operates the original machine controls to inspect, navigate, collect, compare, listen and return.
 
-The proposed second space is an internal machine-world view, not a separate website or page. The Cabinet Forecourt flow must be possible without abandoning `index.html`.
+The proposed second space is an internal machine-world view, not a separate website or page. The Cabinet Yard flow must be possible without abandoning `index.html`.
 
 The original archive remains part of the same machine. Documentary records are resolved by stable archive IDs; fictional game objects and scenes remain explicitly classified; visitor-written notes remain interpretive.
 
@@ -151,7 +151,7 @@ The architecture is not accepted until all of the following are true:
 4. Game-world content is rendered within the CRT or the existing machine-owned #artifact window; long-form game interactions may use the latter without leaving the cabinet.
 5. The original selectors and machine controls have coherent roles during gameplay.
 6. No separate game page, app shell, iframe or navigation destination is required.
-7. The player can complete the approved Cabinet Forecourt loop without leaving JIHANKI.
+7. The player can complete the approved Cabinet Yard loop without leaving JIHANKI.
 8. HOME/return restores a stable cabinet state and does not trap the visitor.
 9. Archive browsing and existing machine functions remain available.
 10. Game persistence does not overwrite canonical archive or purchase state.
@@ -192,16 +192,16 @@ This contract changes the implementation boundary, not the artistic thesis: the 
 The latest owner decision clarifies the meaning of HOME:
 
 - The normal JIHANKI home with MEMORY MAP, COLLECTION, SOUND LAB, SEARCH, SOUND and CHRONOLOGY remains the application's main home.
-- Cabinet Forecourt is an authored exploration context within the same JIHANKI art game, entered contextually through the archive-world. It is not a separate product, application or second main experience. Ordinary JIHANKI home and Memory Map remain the stable orientation point within that one work.
+- Cabinet Yard is an authored exploration context within the same JIHANKI art game, entered contextually through the archive-world. It is not a separate product, application or second main experience. Ordinary JIHANKI home and Memory Map remain the stable orientation point within that one work.
 - Physical HOME while game mode is active exits game mode to the normal JIHANKI home through the existing machine-owned JIHANKI_MACHINE.exitGameMode() / EXIT_GAME_MODE path.
 - The game save is preserved. Do not call engine.returnToStart() for physical HOME; that method returns to the game-world starting scene.
 - BACK TO TRACE is a separate in-mode return from an archive view to the saved game scene.
 
-This owner correction supersedes earlier wording in this contract that said HOME returns to the Forecourt/start scene. See [JH-UI-001](../implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md).
+This owner correction supersedes earlier wording in this contract that said HOME returns to the Yard/start scene. See [JH-UI-001](../implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md).
 
 ## 12. Owner direction — archive and game are one experience (2 December 2026)
 
-The latest project-owner direction clarifies the overall product identity and supersedes any interpretation of Cabinet Forecourt as a separate or merely optional game product.
+The latest project-owner direction clarifies the overall product identity and supersedes any interpretation of Cabinet Yard as a separate or merely optional game product.
 
 **JIHANKI is one integrated art game. The archive is its world, documentary substance, evidence, geography, chronology, relationships and audiovisual material. The game is the way visitors operate, explore, inspect, connect, interpret and remember that archive through the machine.**
 

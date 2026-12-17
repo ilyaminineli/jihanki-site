@@ -68,8 +68,8 @@ test("repeated acquisition updates one archive entry but keeps distinct receipt 
 test("field impressions use stable IDs and repeated awards are idempotent", async () => {
   const { api } = await collectionFor();
   const definition = {
-    id: "forecourt-observation",
-    title: "A forecourt observation",
+    id: "yard-observation",
+    title: "A yard observation",
     kind: "memory-trace",
     sourceIds: ["photo-127", "photo-173", "photo-127"],
     stamp: "MEMORY TRACE",

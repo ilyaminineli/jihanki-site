@@ -64,7 +64,7 @@ All evidence below is for implementation commit `24b21c19d42d50efc5d87b4e3bdcde5
 > This snapshot supersedes older handoff passages below wherever they say only two CRT scenes exist, photo-02 is the only archive anchor, or the first archive-led connection thread remains unimplemented.
 
 - Reviewed branch HEAD: 3bf9d7203d68b009e094d5cab5f69e799808533d (game-design).
-- The active world has three in-CRT scenes: cabinet-forecourt, machine-interior / Return Channel, and memory-weave.
+- The active world has three in-CRT scenes: cabinet-yard, machine-interior / Return Channel, and memory-weave.
 - Three Marks is implemented as a fictional mechanism investigation.
 - Memory Weave is implemented as an archive-led Uno-Misaki investigation using photo-251, photo-206, daily-2026-07-25, sound-12 and tunnel.
 - Two authored connections exist: uno-misaki-two-views (documentary) and uno-misaki-field-to-work (interpretive). Their evidence caveats are binding.
@@ -160,7 +160,7 @@ Web implementation already integrated on this branch:
 **Remote GitHub Actions evidence**
 
 - **QA baseline run #165 / ID `46735463025`**, source commit `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`: job and test step completed successfully; workflow command `node --test tests/*.test.mjs`, Node.js 22; log summary: **89 passed, 0 failed, 0 cancelled, 0 skipped, 0 TODO**.
-- **Archive/reference run #1405 / ID `46735463064`**, same source commit: all job stages completed successfully — JavaScript syntax; Cabinet Forecourt world/game-state validation; interface hierarchy/shell geometry; archive, relationships and local assets; media-manifest check. Log confirms **361 runtime archive records** and **341 media assets**; Markdown relative links/anchors, HTML IDs and script references validated.
+- **Archive/reference run #1405 / ID `46735463064`**, same source commit: all job stages completed successfully — JavaScript syntax; Cabinet Yard world/game-state validation; interface hierarchy/shell geometry; archive, relationships and local assets; media-manifest check. Log confirms **361 runtime archive records** and **341 media assets**; Markdown relative links/anchors, HTML IDs and script references validated.
 - Both Actions jobs were independently checked for successful job and step conclusions; the QA and archive job logs were also inspected. These are remote CI results, not locally executed commands or browser/device acceptance.
 - The previous archive validator failure (run #1394 / ID `46732669642` at `95876aceb51e0f154372ef2df24359e9cd61a94d`) came from two Design-owned relative links. Game Design corrected them in commits `fb3501cb14d214773098e763d9d17eb9d3495e73` and `f7ef9ce3a97c2fed348abc281aa59f64fba26a54`; the later archive validator run above passed.
 - The suite includes a legacy fake-browser test for `js/game/app.mjs` (`tests/game-integration.test.mjs` with `tests/helpers/fake-game-browser.mjs`). Its own source explicitly says it is not cabinet-host acceptance. It is not proof of rendering or interaction in a real browser.
@@ -199,7 +199,7 @@ Open `http://localhost:8000/`. This is the canonical `index.html` application.
 1. Confirm the ordinary JIHANKI home appears on first load; game mode is not the default start screen.
 2. Select PHOTO, open canonical record `photo-02`, then activate FOLLOW RETURN TRACE. The cabinet remains the frame and only the CRT content changes.
 3. Check both scenes, mapped physical game controls, in-CRT hotspots, Pocket, Field Notebook and Save / Status.
-4. Verify channel-return returns from Return Channel to Forecourt; physical HOME exits to ordinary JIHANKI home; BACK TO TRACE returns from archive browsing to the prior game scene.
+4. Verify channel-return returns from Return Channel to Yard; physical HOME exits to ordinary JIHANKI home; BACK TO TRACE returns from archive browsing to the prior game scene.
 5. Save progress, reload and re-enter through the same PHOTO → `photo-02` → FOLLOW RETURN TRACE path. Check that game state resumes and archive collection/receipts/credits remain separate.
 6. Exercise original archive selectors, COIN, MEMORY / PICK UP, pending transaction and maintenance arbitration before using any reset.
 
@@ -210,7 +210,7 @@ Open `http://localhost:8000/`. This is the canonical `index.html` application.
 - Never call `localStorage.clear()`, clear all site data or remove the archive/receipt/collection keys. Prefer the in-game reset because it also resets in-memory engine state.
 - After updating to a newer commit, hard reload. If stale shell assets persist, unregister only the JIHANKI service worker in browser developer tools, then reload. Do not clear all browser storage.
 
-**What to capture:** branch/commit SHA, browser/version, viewport dimensions/orientation, first-load home, Forecourt, Return Channel, Pocket, Notebook, Save/Status, artifact overlay and post-HOME state; any failed interaction should include reproduction steps and whether it loses state or traps the visitor.
+**What to capture:** branch/commit SHA, browser/version, viewport dimensions/orientation, first-load home, Yard, Return Channel, Pocket, Notebook, Save/Status, artifact overlay and post-HOME state; any failed interaction should include reproduction steps and whether it loses state or traps the visitor.
 
 ### 7. Dependencies and coordination
 
@@ -244,7 +244,7 @@ Open `http://localhost:8000/`. This is the canonical `index.html` application.
 
 This role owns the game renderer, cabinet-host integration, game-specific presentation CSS, application script/style integration and service-worker integration. The original JIHANKI `index.html` cabinet remains the only player-facing application. Do not introduce or revive `game.html`, another page shell, iframe, route, modal system or standalone game application.
 
-Reviewed `docs/README.md`, the Work Board, Feature Registry, Agent Delegation Guide, the owner-correction index and the full relevant `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief, plus the machine integration contract and the restored current design authority `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` (present at the inspected HEAD). The applicable correction items are C1–C5. The original brief is the resolution ledger; do not duplicate its issue list or edit the shared Board/Registry.
+Reviewed `docs/README.md`, the Work Board, Feature Registry, Agent Delegation Guide, the owner-correction index and the full relevant `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief, plus the machine integration contract and the restored current design authority `docs/design/CABINET_YARD_GAME_DESIGN.md` (present at the inspected HEAD). The applicable correction items are C1–C5. The original brief is the resolution ledger; do not duplicate its issue list or edit the shared Board/Registry.
 
 Current ledger state in JH-UI-001:
 
@@ -296,7 +296,7 @@ Web commits created in this continuation:
 
 Concurrent shared commits preserved:
 
-- Game Designer: `2410f48c1928a238fb90174feed639c37197c3a2` — refreshed the design contract with approved pictogram metaphors/full names and C4 panel-placement rules. A following design commit briefly removed the file; the current branch later restored and completed it at `353abb51a049d34a3fdee2bcfab45b759f64fad3`. The current canonical path is `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`.
+- Game Designer: `2410f48c1928a238fb90174feed639c37197c3a2` — refreshed the design contract with approved pictogram metaphors/full names and C4 panel-placement rules. A following design commit briefly removed the file; the current branch later restored and completed it at `353abb51a049d34a3fdee2bcfab45b759f64fad3`. The current canonical path is `docs/design/CABINET_YARD_GAME_DESIGN.md`.
 - Sound Designer: `0eda845286b255b5f7c38c7bdc7cc29168cf9f28`, `9a44601dbe87ef79fdb131be41d7e90dd236ff04`, `f7e7627c0d9c417e08c6ee2a7a1703a8aafe3aeb` — reconciled accepted machine-operation cue and HOME sound documentation to current host behavior.
 - QA Engineer: `005d6724c2e3d243a48192b6630d35d6ba3bc7c8`, `0bf2e29b47b76c0c041e39d56340004b035dce8e` — QA handoff/workflow records, including current C1 progress; `2629337cb5c84a4b538cda6481c485f699158a37` — per-scene SVG/accessibility regression assertions; `38698bc1e78be6f02122eb7f72fb795c706145aa` — added `css/crt-game.css` to the QA baseline push/PR path filters. The 89/89 baseline run is `46731377174`.
 - Game Designer restore/completion: `353abb51a049d34a3fdee2bcfab45b759f64fad3` — restored the canonical design document and updated it to current icon/C4 status.
@@ -305,7 +305,7 @@ The current shared HEAD above is the source revision inspected before this hando
 
 ### 3. Player access path and current runtime behavior
 
-**Canonical access path:** original JIHANKI home → original PHOTO selector → canonical archive record `photo-02` → `FOLLOW RETURN TRACE` → Cabinet Forecourt inside the original `#screen-content` CRT. This does not change the URL or leave the cabinet.
+**Canonical access path:** original JIHANKI home → original PHOTO selector → canonical archive record `photo-02` → `FOLLOW RETURN TRACE` → Cabinet Yard inside the original `#screen-content` CRT. This does not change the URL or leave the cabinet.
 
 **Game-mode HOME / Escape**
 
@@ -324,7 +324,7 @@ The current shared HEAD above is the source revision inspected before this hando
 - They are separate from the eight tall archive selectors. The original selectors continue to own VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF.
 - Visibility condition: engine exists, game mode is active, a game CRT view is displayed, a scene action map exists, maintenance is inactive and the archive record dialog is closed. Outside those conditions the bank is hidden and `aria-hidden`; each action button is disabled when unavailable.
 - Current measured cabinet-canvas coordinates remain unchanged (left/top, px): 1=(126,883), 2=(282,883), 3=(437,883), 4=(593,883), 5=(126,1213), 6=(282,1213), 7=(437,1213), 8=(593,1213). Each hit area remains 62.76 × 60.24 px and inherits the original 904 × 1656 `#viewport` scale.
-- The host defines 13 inline SVG glyph templates covering the 16 Forecourt/Return Channel action variants. Every SVG is `aria-hidden="true"` and `focusable="false"`; the button itself receives the complete approved `aria-label` and `title`. SVGs are decorative and do not replace semantic names.
+- The host defines 13 inline SVG glyph templates covering the 16 Yard/Return Channel action variants. Every SVG is `aria-hidden="true"` and `focusable="false"`; the button itself receives the complete approved `aria-label` and `title`. SVGs are decorative and do not replace semantic names.
 - The action bank dispatches to the existing hotspot/panel action mapping; it does not introduce new quest state or reward logic.
 
 ### 4. Current implementation and verification status
@@ -360,7 +360,7 @@ The current shared HEAD above is the source revision inspected before this hando
 ### 5. Dependencies and ownership handoffs
 
 - **QA Engineer:** the QA-owned C1 test changes and C2 SVG/accessibility assertions are now present; run the suite at the latest HEAD as needed and complete keyboard/touch/browser/device verification. The latest reported 89/89 run is `46731377174` on `38698bc1`, before this handoff/brief-only continuation. Update the owner playtest guide/report for the compact CRT, and preserve the archive-validator broken-link finding for Design/Coordinator resolution.
-- **Game Designer:** the restored approved mapping and C4 placement contract is in `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` at `353abb51a049d34a3fdee2bcfab45b759f64fad3`. No further C2 mapping is needed.
+- **Game Designer:** the restored approved mapping and C4 placement contract is in `docs/design/CABINET_YARD_GAME_DESIGN.md` at `353abb51a049d34a3fdee2bcfab45b759f64fad3`. No further C2 mapping is needed.
 - **Systems Engineer:** coordinate before moving Field Notebook, Pocket or Save/Status long-form views into `#artifact`; preserve existing save/state APIs and return-context ownership. Field Impression scope remains an owner decision; do not expand it.
 - **Integration Coordinator:** reconcile Work Board/Feature Registry after the owner-correction ledger changes. The brief index still describes the work as “ready for specialist assignment” while its individual ledger now shows C1–C4 IN_PROGRESS and C5 BLOCKED; index/Board alignment belongs to the coordinator. PR #18 status is also inconsistent in older records; no PR was created, merged or deployed by this role. The archive-validator broken links also need routing to the appropriate Design owner.
 
@@ -398,7 +398,7 @@ The current shared HEAD above is the source revision inspected before this hando
 
 The Web Developer contribution is **READY WITH KNOWN LIMITATIONS** for independent owner testing.
 
-The canonical JIHANKI application remains the only player-facing environment. The Cabinet Forecourt and Return Channel render in the original CRT. The new secondary eight-button bank is now implemented as a separate physical control layer, using the supplied layout measurements and the Game Designer's scene-specific mapping.
+The canonical JIHANKI application remains the only player-facing environment. The Cabinet Yard and Return Channel render in the original CRT. The new secondary eight-button bank is now implemented as a separate physical control layer, using the supplied layout measurements and the Game Designer's scene-specific mapping.
 
 Source-level layout, engine, persistence and isolation checks passed. The game engine smoke path completed the optional discovery and confirmed repeat-safe collection/comparison, reload persistence and reset isolation. The full repository test suite was not run in a local checkout, no current CI status was returned for the latest branch head, and no real browser/device playtest was performed. The owner should therefore test this build before accepting it.
 
@@ -437,13 +437,13 @@ The raw `css/layout/jihanki_layout.css` file was not modified or linked. It rema
 
 The layout file measures the eight controls at 62.76 × 60.24 px in the 904 × 1656 machine coordinate system. The live CSS uses the exact measured positions. HTML uses semantic IDs `game-action-1` through `game-action-8` and `data-game-control="button_1"` through `button_8`; the generic layout element names are not reused as HTML IDs.
 
-| Control    | Forecourt                                  | Return Channel              |
+| Control    | Yard                                  | Return Channel              |
 | ---------- | ------------------------------------------ | --------------------------- |
 | `button_1` | FACE → `cabinet-face`                      | RELAY → `relay-plate`       |
 | `button_2` | PHOTO → `photo-two` / canonical `photo-02` | PIPE → `return-pipe`        |
-| `button_3` | LISTEN → `forecourt-hum`                   | USE SLIP → `slip-slot`      |
+| `button_3` | LISTEN → `yard-hum`                   | USE SLIP → `slip-slot`      |
 | `button_4` | SEAM → `service-seam`                      | COOLING → `cooling-switch`  |
-| `button_5` | WAIT → `forecourt-wait`                    | COMPARE → `three-cut-marks` |
+| `button_5` | WAIT → `yard-wait`                    | COMPARE → `three-cut-marks` |
 | `button_6` | STATUS panel                               | WAIT → `channel-wait`       |
 | `button_7` | POCKET panel                               | POCKET panel                |
 | `button_8` | NOTEBOOK panel                             | NOTEBOOK panel              |
@@ -489,7 +489,7 @@ A new QA-owned `tests/game-action-bank-handoff.test.mjs` is present with three t
 
 - Run the complete Node suite against the latest branch HEAD.
 - Keep the three new bank tests and add/retain interaction-level assertions for actual click dispatch, both scene mappings, panel controls, hidden/inert behavior, and the original selector/COIN/HOME/pickup/maintenance regressions.
-- Update `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` with the two scene-specific physical-button label sets.
+- Update `docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md` with the two scene-specific physical-button label sets.
 - Add `css/game-action-buttons.css` to both push and pull-request path filters in `.github/workflows/qa-baseline.yml`. The current workflow watches `index.html`, so this integration change triggers it, but a future CSS-only correction to the new file would not trigger the workflow by itself.
 - Reconcile the older layout-reference test comments with the newer approved mapping. The raw measurement file still contains no semantic labels; the Game Designer's document supplies those semantics.
 
@@ -501,7 +501,7 @@ All results below are source-level checks or direct engine simulations against t
 
 - Parsed `js/game/cabinet-host.mjs` as JavaScript in the available V8 execution environment after replacing the module-only `import.meta.url` expression with a fixed test URL: **PASS**.
 - Confirmed eight HTML game-action buttons, semantic IDs, `data-game-control` values, hidden-by-default bank and label slots: **PASS**.
-- Confirmed Forecourt and Return Channel mapping IDs against the actual `data/game/world.json` scene hotspot IDs: **PASS**, no missing hotspots.
+- Confirmed Yard and Return Channel mapping IDs against the actual `data/game/world.json` scene hotspot IDs: **PASS**, no missing hotspots.
 - Compared all eight live button positions and dimensions to `css/layout/jihanki_layout.css`: **8/8 exact** (left, top, width and height).
 - Compared all original archive selector dimensions and positions to their slot references: **8/8 sizes exact; positions within 1 px**.
 - Compared machine artwork, CRT, COIN, HOME and MEMORY / PICK UP against layout measurements: **5/5 exact** for left/top/width/height.
@@ -516,7 +516,7 @@ The four Systems browser scripts and `data/game/world.json` were evaluated in th
 
 1. FACE / `cabinet-face`
 2. PHOTO / `photo-two`
-3. LISTEN / `forecourt-hum`
+3. LISTEN / `yard-hum`
 4. Carbon Slip pickup / `pickup-tray`
 5. SEAM / `service-seam`
 6. RELAY / `relay-plate`
@@ -526,7 +526,7 @@ The four Systems browser scripts and `data/game/world.json` were evaluated in th
 10. WAIT / `channel-wait`
 11. COMPARE / `three-cut-marks`
 
-All 12 engine actions were accepted; the optional quest reached `complete`, the inventory contained the Carbon Slip and Return-Channel Rubbing, and one discovery note was recorded. `returnToStart()` returned to the Forecourt. Repeated pickup returned `alreadyCollected`; repeating the completed comparison returned `alreadyCompleted` without duplicating inventory or notebook entries. Recreating the engine from the same storage restored the scene, inventory, quest and notebook state.
+All 12 engine actions were accepted; the optional quest reached `complete`, the inventory contained the Carbon Slip and Return-Channel Rubbing, and one discovery note was recorded. `returnToStart()` returned to the Yard. Repeated pickup returned `alreadyCollected`; repeating the completed comparison returned `alreadyCompleted` without duplicating inventory or notebook entries. Recreating the engine from the same storage restored the scene, inventory, quest and notebook state.
 
 The simulation seeded separate archive collection/receipt sentinel keys. Game reset removed only `jihanki.game-engine.save.v1`, `jihanki.game-engine.backup.v1` and `jihanki.game-engine.recovery.v1`; the archive sentinels remained unchanged.
 
@@ -587,20 +587,20 @@ Do not launch `game.html`; it is only a redirect to the canonical application.
 
 ### First checks for the owner
 
-1. In Forecourt, confirm the new bank shows: FACE, PHOTO, LISTEN, SEAM, WAIT, STATUS, POCKET, NOTEBOOK.
+1. In Yard, confirm the new bank shows: FACE, PHOTO, LISTEN, SEAM, WAIT, STATUS, POCKET, NOTEBOOK.
 2. Enter Return Channel and confirm it changes to: RELAY, PIPE, USE SLIP, COOLING, COMPARE, WAIT, POCKET, NOTEBOOK.
 3. Exercise each small button and verify it produces the same state change as the matching CRT hotspot or panel.
 4. Confirm the original eight tall archive selectors remain independent and still browse their archive categories.
 5. Confirm the bank is hidden/inert outside game mode, during archive category/record views, and during maintenance.
 6. Check PHOTO opens the canonical archive record and BACK TO TRACE returns to the same game scene.
-7. Check COIN remains archive credit; HOME returns to Forecourt without resetting game progress; MEMORY / PICK UP retrieves only a pending Carbon Slip and yields to archive purchase/service actions.
+7. Check COIN remains archive credit; HOME returns to Yard without resetting game progress; MEMORY / PICK UP retrieves only a pending Carbon Slip and yields to archive purchase/service actions.
 8. Test keyboard Tab/Enter/Space, visible focus, touch targets, reduced motion, sound mute and the COOLING operation cue.
 9. Reload after progress and verify inventory/quest/notebook persistence. Repeat collection/comparison and confirm no duplicate reward.
 10. For reset testing, use the game-local Status panel and RESET GAME SAVE; then verify archive collection and receipts are unchanged.
 
 ### Reset only game-specific progress
 
-Use the Forecourt **STATUS** game-action button (button 6), or the in-CRT **SAVE / STATUS** panel, then choose **RESET GAME SAVE** and confirm.
+Use the Yard **STATUS** game-action button (button 6), or the in-CRT **SAVE / STATUS** panel, then choose **RESET GAME SAVE** and confirm.
 
 The engine's save namespace consists of:
 
@@ -705,7 +705,7 @@ After the reconstruction entry above, QA commit `162ae890eee72050f83bbe4b02109b3
 Exact-head evidence on `162ae890eee72050f83bbe4b02109b3012df3047`:
 
 - QA baseline run **46746210207** — success; `node --test tests/*.test.mjs`; **90 tests, 90 passed, 0 failed**.
-- Archive/reference validation run **46746210181** — success; JavaScript syntax, Cabinet Forecourt world/game-state tests, interface hierarchy/shell geometry, archive/relationship/local-asset validation and media-manifest validation all passed.
+- Archive/reference validation run **46746210181** — success; JavaScript syntax, Cabinet Yard world/game-state tests, interface hierarchy/shell geometry, archive/relationship/local-asset validation and media-manifest validation all passed.
 
 This updates only the QA test status; it does **not** close JH-UI-001 C1–C5 or provide real-browser/device acceptance. JH-WEB-001 remains **owner-test-needed**. The last Web-owned handoff content commit is `cb8fb4f81a3b07e1770747a699be1a897bf98eaa`; this QA follow-up is a handoff-only status refresh from base `162ae890eee72050f83bbe4b02109b3012df3047`.
 
@@ -746,7 +746,7 @@ The original HTML had `aria-label="Cabinet game actions"` on a generic `div` wit
 - **Visibility predicate:** game mode active, a supported game CRT view displayed, scene action mapping present, maintenance inactive and existing archive artifact closed.
 - **Child controls:** `#game-action-1` through `#game-action-8`, individually disabled when the bank is not visible or the current scene has no corresponding action. Their full accessible names and native `title` values continue to be set from `GAME_ACTIONS_BY_SCENE`.
 - **Handler/API:** no handler changed. The existing delegated click listener on `#game-action-buttons` selects the current scene map and dispatches through the existing `performHotspot()` or `renderGame(action.panel)` paths. No second action map or engine API was introduced.
-- **Visitor access path:** ordinary JIHANKI home → PHOTO → canonical documentary record `photo-02` → FOLLOW RETURN TRACE → Cabinet Forecourt / Return Channel CRT. The bank is not player-visible on normal home or archive pages.
+- **Visitor access path:** ordinary JIHANKI home → PHOTO → canonical documentary record `photo-02` → FOLLOW RETURN TRACE → Cabinet Yard / Return Channel CRT. The bank is not player-visible on normal home or archive pages.
 - **Geometry/responsive rule:** all eight round button hit areas remain at their existing positions on the 904 × 1656 `#viewport` canvas, inheriting the existing `--scale` behaviour. Positions remain: 1=(126,883), 2=(282,883), 3=(437,883), 4=(593,883), 5=(126,1213), 6=(282,1213), 7=(437,1213), 8=(593,1213); size remains 62.76 × 60.24 px. No coordinates, tap areas, SVGs or scene mappings changed.
 
 This is an accessibility semantics improvement to an existing grouped control, not a new visitor action or game mechanic. It does not prove a screen reader announces the group as expected; manual assistive-technology/browser acceptance remains outstanding.
@@ -875,7 +875,7 @@ Both cache namespaces now read `jihanki-shell-v69` and `jihanki-runtime-v69`. Th
 | Systems adapter base                      | QA Actions run `46750425546` and archive validation run `46750425484` on the Systems adapter commit `ba867b7e29d0150f94b6ea2fe85b43fab90e2e02` | Systems recorded 90/90 QA tests and all archive/reference stages passing. The Systems handoff also notes that there was no dedicated behavioural test for the adapter at that point.                                                                                                                                                                                                   |
 | Web integration syntax/archive validation | Archive validation #1450 / run `46751346593`, exact HEAD `ff133a80f985eedf3ee3f2c55476d753d2dbf4cd`                                            | **PASS** — validator completed all stages.                                                                                                                                                                                                                                                                                                                                             |
 | Latest Web integration QA baseline        | QA #227 / run `46753827524`, exact tested shared HEAD `417d829a298fdd4d821a8ad62602d1487a751fba`                                               | **PASS: 94 tests, 94 passed, 0 failed, 0 skipped, 0 TODO.** Covers compact CRT and machine-window placement, accepted/rejected adapter paths, close/backdrop/Escape/focus-return harness, action-bank group semantics, shared mute stopping active one-shots and cancelling the pickup sequence, plus post-import/reset Save / Status re-render and equivalent-opener focus assertion. |
-| Latest source/archive validation          | Archive #1470 / run `46753827529`, exact tested shared HEAD `417d829a298fdd4d821a8ad62602d1487a751fba`                                         | **PASS** — JavaScript syntax, Cabinet Forecourt world/game state, interface hierarchy/shell geometry, archive relationships/local assets and media manifest all passed.                                                                                                                                                                                                                |
+| Latest source/archive validation          | Archive #1470 / run `46753827529`, exact tested shared HEAD `417d829a298fdd4d821a8ad62602d1487a751fba`                                         | **PASS** — JavaScript syntax, Cabinet Yard world/game state, interface hierarchy/shell geometry, archive relationships/local assets and media manifest all passed.                                                                                                                                                                                                                |
 
 The workflow command is `node --test tests/*.test.mjs` on Node.js 22. This session had no local repository checkout, so no local `git status`, local Node test execution or clean-working-tree claim is made. No real browser, mobile viewport, screenshots, screen-reader test, keyboard/touch session, or audible audition was available. CI and source inspection are not substitutes for those tests.
 
@@ -954,7 +954,7 @@ Web source changes:
 
 Design/owner documents updated:
 
-- docs/design/CABINET_FORECOURT_GAME_DESIGN.md
+- docs/design/CABINET_YARD_GAME_DESIGN.md
 - docs/project/JIHANKI_ART_GAME_DESIGN_BIBLE.md
 - docs/project/DEVELOPMENT_MILESTONES.md
 - docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md
@@ -999,7 +999,7 @@ Design/owner documents updated:
 
 - Exact implementation commit: `6bbda1f5cfaaeafbf72d13a56817dff4113ad24d`.
 - QA baseline run **46771321141**: **96 tests passed, 0 failed**, Node.js 22. The run completed successfully against this exact implementation commit.
-- Archive/reference validator run **46771321073**: **14 tests passed, 0 failed**; JavaScript syntax, Cabinet Forecourt world/game-state checks, interface hierarchy/shell geometry, archive/reference integrity and media-manifest validation all completed successfully against the same SHA. The interface validator reports `JIHANKI interface validation passed.`; it validated **361 runtime archive records** and **341 media assets**.
+- Archive/reference validator run **46771321073**: **14 tests passed, 0 failed**; JavaScript syntax, Cabinet Yard world/game-state checks, interface hierarchy/shell geometry, archive/reference integrity and media-manifest validation all completed successfully against the same SHA. The interface validator reports `JIHANKI interface validation passed.`; it validated **361 runtime archive records** and **341 media assets**.
 - These are remote automated checks only. No real-browser visual session, representative desktop/mobile screenshot, scroll observation, keyboard focus, screen-reader, or touch acceptance is claimed. JH-UI-001 C4 remains **IN_PROGRESS** and C5 remains **BLOCKED**.
 
 ## Owner follow-up — cabinet-wide control and label scale (2 December 2026)
@@ -1022,7 +1022,7 @@ Design/owner documents updated:
 
 - Exact latest source HEAD: `4f594e7e558c635a304e47b53d3d112da862c8f7` on `game-design`.
 - QA baseline run **46779258785**: **96 tests passed, 0 failed** (Node.js 22).
-- Archive validator run **46779258864**: JavaScript syntax, Cabinet Forecourt game-state validation and **JIHANKI interface validation passed**. The later archive-integrity stage still fails on the previously observed unrelated `media/video/README.txt` size and checksum mismatch; manifest validation is skipped after that failure. This hotspot pass does not modify that media file.
+- Archive validator run **46779258864**: JavaScript syntax, Cabinet Yard game-state validation and **JIHANKI interface validation passed**. The later archive-integrity stage still fails on the previously observed unrelated `media/video/README.txt` size and checksum mismatch; manifest validation is skipped after that failure. This hotspot pass does not modify that media file.
 - The new interface assertion checks the 2-column stage layout at all viewports and that hotspot markup/CSS no longer contains the decorative dot. Four active controls display as two rows; longer labels wrap at word boundaries.
 - Automated checks do not establish browser visual acceptance. JH-UI-001 remains IN_PROGRESS for browser/device acceptance; C5 remains BLOCKED.
 
@@ -1039,6 +1039,6 @@ Design/owner documents updated:
 
 - Exact runtime/source commit: `9e6b38c9c59591b8abada9cab2e8b404562d9ea1` on `game-design`.
 - QA baseline run **46780904486**: **102 tests passed, 0 failed, 0 skipped**, Node.js 22. The suite includes the new `tests/boot-status.test.mjs` cases for non-repeating start-up variations, action/context selection, bounded text-only search detail, overlay return and actual media play/pause/end events.
-- Archive/reference run **46780904503**: JavaScript syntax, Cabinet Forecourt game-state checks and **JIHANKI interface validation all passed**. The final archive-integrity stage reports the already-known `media/video/README.txt` size and checksum mismatch; media-manifest validation is skipped after that error. No media files were changed by this task.
+- Archive/reference run **46780904503**: JavaScript syntax, Cabinet Yard game-state checks and **JIHANKI interface validation all passed**. The final archive-integrity stage reports the already-known `media/video/README.txt` size and checksum mismatch; media-manifest validation is skipped after that error. No media files were changed by this task.
 - The implementation retains the one-time Quiet Signal priority and Personality fallback, uses only the local event journal plus real media events, and does not overwrite explicit credit/transaction screens. The latest contextual phrase is preserved while the machine window covers the CRT and is restored when it closes or HOME is rendered.
 - Automated evidence is not visual browser acceptance. JH-UI-001 remains **IN_PROGRESS**; C5 remains **BLOCKED** pending the required browser/device and owner acceptance.

@@ -60,7 +60,7 @@ Keep this ledger current as implementation proceeds. Do not mark an item SOLVED 
 
 ## Current implementation update — 1 December 2026 (C2 added)
 
-- **C2 — IN_PROGRESS:** the Web host now renders Game Designer-approved inline SVG pictograms for the existing round action bank. The 13 abstract glyphs cover all 16 Forecourt/Return Channel actions. Each button's native accessible name and `title` use the full scene-specific wording from the design contract. The original eight buttons, transparent hit areas, coordinates, action dispatch and inactive/maintenance/record-open guards are preserved.
+- **C2 — IN_PROGRESS:** the Web host now renders Game Designer-approved inline SVG pictograms for the existing round action bank. The 13 abstract glyphs cover all 16 Yard/Return Channel actions. Each button's native accessible name and `title` use the full scene-specific wording from the design contract. The original eight buttons, transparent hit areas, coordinates, action dispatch and inactive/maintenance/record-open guards are preserved.
 - C2 commits: host `e8f3f130d899ae7f7f3190bdeb46cd1211d01968`; markup `c7e33629aeca7d91988238a9ef5d82236a18128d`; styling `a3edfe6a306382b5ac39a13a0956ee9ac3c43e87`.
 - C2 source check: 8 SVG slots in `index.html`, 13 SVG definitions and 16 full names in `cabinet-host.mjs`; all eight measured left/top positions remain at the design coordinates; the action stylesheet retains transparent hit areas and visible keyboard focus.
 - **QA evidence:** QA added per-scene accessible-name and SVG assertions in `tests/cabinet-host-interaction.test.mjs` at commit `2629337cb5c84a4b538cda6481c485f699158a37`; baseline run `46731377174` at commit `38698bc1e78be6f02122eb7f72fb795c706145aa` reports 89 passed, 0 failed, 0 skipped, 0 TODO. This run includes the C4 compact CRT CSS because QA added `css/crt-game.css` to both workflow path-filter groups in commit `38698bc1e78be6f02122eb7f72fb795c706145aa`. Browser/device keyboard, touch and visual checks remain outstanding. The broader `tests/game-action-bank-handoff.test.mjs` remains QA-owned and was not edited by Web.
@@ -84,19 +84,19 @@ The owner has reviewed the integrated game inside the local working branch and i
 3. The game CRT uses a separate green visual treatment and content layout that does not fit the actual small display comfortably. It must share the original JIHANKI design tokens and layout conventions.
 4. Too many functions are being forced into the small CRT. The existing application already has a large record/system window and established modules. The next implementation must reuse them instead of compressing everything into the CRT or inventing duplicate windows.
 
-The intent is not to redesign JIHANKI. The intent is to make Cabinet Forecourt a coherent optional mode of the existing machine, with the existing application remaining the normal home and all established systems retaining their owners.
+The intent is not to redesign JIHANKI. The intent is to make Cabinet Yard a coherent optional mode of the existing machine, with the existing application remaining the normal home and all established systems retaining their owners.
 
-**This brief records the latest explicit owner correction. Where an older contract, design paragraph, handoff or test expectation says physical HOME returns to the game's Forecourt/start scene, this brief supersedes it. Update conflicting documentation as part of the task.**
+**This brief records the latest explicit owner correction. Where an older contract, design paragraph, handoff or test expectation says physical HOME returns to the game's Yard/start scene, this brief supersedes it. Update conflicting documentation as part of the task.**
 
 ## 2. Binding owner decisions
 
 ### 2.1 JIHANKI home and game mode are different machine states
 
 - **Normal JIHANKI home** is the current machine.js showHome() CRT: JIHANKI wordmark, MEMORY MAP, COLLECTION, SOUND LAB, SEARCH, SOUND / ON-OFF and CHRONOLOGY.
-- **Cabinet Forecourt** is an optional game/machine mode entered through an existing contextual archive path. It is not the site's main home, not a default boot screen and not a replacement title screen.
+- **Cabinet Yard** is an optional game/machine mode entered through an existing contextual archive path. It is not the site's main home, not a default boot screen and not a replacement title screen.
 - First load must continue to show the ordinary JIHANKI home.
 - Entering the game changes CRT content only. The original cabinet remains the physical frame.
-- Physical **HOME exits game mode to normal JIHANKI home**. It must not return to Forecourt and leave the visitor trapped inside game mode.
+- Physical **HOME exits game mode to normal JIHANKI home**. It must not return to Yard and leave the visitor trapped inside game mode.
 - Leaving game mode preserves the game save. It must not reset scene progress, inventory, quest flags, Field Notebook entries or visited history.
 - Re-entering through the contextual trace action resumes the saved game state where the engine supports it.
 - **BACK TO TRACE** is different from HOME: it restores the saved game scene after temporarily opening an archive category/record while game mode is active. It does not exit the game mode.
@@ -140,7 +140,7 @@ The Game Designer must also audit whether other existing archive records or map 
 
 ### Current bug
 
-The active host captures physical HOME and calls engine.returnToStart(). That is a game-engine transition to the starting game scene, currently cabinet-forecourt. It is not a transition back to the JIHANKI application home. The owner therefore remains in game mode and sees the Forecourt again.
+The active host captures physical HOME and calls engine.returnToStart(). That is a game-engine transition to the starting game scene, currently cabinet-yard. It is not a transition back to the JIHANKI application home. The owner therefore remains in game mode and sees the Yard again.
 
 ### Required behavior
 
@@ -192,7 +192,7 @@ Use the positions from css/layout/jihanki_layout.css; do not edit that reference
 - The physical circles in the cabinet artwork are already the button faces. Do not draw replacement circles, metallic rings, filled disks, labels, badges or large hit-area decorations on top of them.
 - The overlay itself should be visually transparent at rest: no opaque background, no heavy border and no visible connector line.
 - Add a small abstract inline SVG pictogram to each button. Keep one consistent stroke weight, silhouette language and scale. Avoid a literal text label inside the 62.76 × 60.24 area.
-- Pictograms may change with the game scene when a button's action changes (for example, Forecourt PHOTO becomes Return Channel PIPE). Use distinctive, simple metaphors rather than tiny detailed illustrations.
+- Pictograms may change with the game scene when a button's action changes (for example, Yard PHOTO becomes Return Channel PIPE). Use distinctive, simple metaphors rather than tiny detailed illustrations.
 - On hover/focus, a subtle focus outline or tiny tooltip is permitted. Do not make the artwork permanently brighter or cover its mechanical texture.
 - Full action names remain in each native button's aria-label and title. SVGs must be aria-hidden="true" and focusable="false"; the button remains keyboard-operable.
 - Use the existing GAME_ACTIONS_BY_SCENE mapping and dispatch paths. Icons are a visual representation only; they do not introduce a second action map or new game mechanics.
@@ -200,13 +200,13 @@ Use the positions from css/layout/jihanki_layout.css; do not edit that reference
 
 ### Existing mapping to preserve
 
-| Button | Cabinet Forecourt               | Return Channel                    |
+| Button | Cabinet Yard               | Return Channel                    |
 | ------ | ------------------------------- | --------------------------------- |
 | 1      | FACE — inspect cabinet face     | RELAY — inspect relay plate       |
 | 2      | PHOTO — open canonical photo-02 | PIPE — listen at return pipe      |
-| 3      | LISTEN — select Forecourt hum   | USE SLIP — optional slip slot     |
+| 3      | LISTEN — select Yard hum   | USE SLIP — optional slip slot     |
 | 4      | SEAM — enter Return Channel     | COOLING — optional cooling switch |
-| 5      | WAIT — Forecourt wait           | COMPARE — Three Marks comparison  |
+| 5      | WAIT — Yard wait           | COMPARE — Three Marks comparison  |
 | 6      | STATUS panel                    | WAIT — Channel wait               |
 | 7      | POCKET panel                    | POCKET panel                      |
 | 8      | FIELD NOTEBOOK panel            | FIELD NOTEBOOK panel              |
@@ -298,7 +298,7 @@ When a machine window is opened while game mode is active:
 - preserve the current game scene and panel context;
 - do not mutate the game save merely because an archive/system window opened;
 - close the window through the established close/return behavior;
-- return to the exact prior game scene/panel, not automatically to Forecourt;
+- return to the exact prior game scene/panel, not automatically to Yard;
 - do not mistake this local window close for physical HOME / exit game mode;
 - restore focus to the control that opened it, where possible.
 
@@ -316,8 +316,8 @@ These are the next corrective milestones. They are a finite integration pass, no
 Work:
 
 - Record the current working-branch HEAD and exact source files being changed.
-- Read this brief, the Machine Integration Contract, Cabinet Forecourt design and current Feature Registry before coding.
-- Mark old HOME-to-Forecourt wording as superseded in contract, design, Systems integration handoff and relevant Web handoff.
+- Read this brief, the Machine Integration Contract, Cabinet Yard design and current Feature Registry before coding.
+- Mark old HOME-to-Yard wording as superseded in contract, design, Systems integration handoff and relevant Web handoff.
 - Confirm jihanki_layout.css remains an unmodified geometry guide.
 - Capture current normal-home and game-mode baseline screenshots for comparison.
 - No runtime source change in this milestone.
@@ -346,8 +346,8 @@ Work:
 Acceptance:
 
 - First load displays the original home.
-- Entering game displays Forecourt in the original CRT.
-- Physical HOME from Forecourt, Return Channel, Pocket, Notebook and Status exits to original home.
+- Entering game displays Yard in the original CRT.
+- Physical HOME from Yard, Return Channel, Pocket, Notebook and Status exits to original home.
 - The normal home controls are usable after exit.
 - Re-entry restores prior game state.
 - No URL change, reload, reset, lost inventory, lost quest flags or archive mutation occurs.
@@ -371,7 +371,7 @@ Acceptance:
 
 - No words are rendered inside small circular physical controls at rest.
 - Eight distinct/recognisable abstract glyphs appear over existing button faces during valid game mode.
-- Forecourt/Return Channel changes glyph and accessible name together.
+- Yard/Return Channel changes glyph and accessible name together.
 - Controls are invisible/inert outside game mode and during maintenance or an open archive record.
 - Original physical button artwork remains visible; overlay does not look like a newly drawn row of replacement buttons.
 - All eight actions still dispatch to existing authored hotspot/panel.
@@ -396,7 +396,7 @@ Acceptance:
 
 - Game CRT uses same palette, font roles, scan-line treatment and visual grammar as normal JIHANKI machine.
 - No new green-only theme remains.
-- Forecourt and Return Channel are usable at native CRT dimensions.
+- Yard and Return Channel are usable at native CRT dimensions.
 - Main hotspot/action area is visible without first scrolling through a long paragraph.
 - Panels can be exited without hunting for a clipped button.
 - Text and controls remain legible at mobile scale and with browser zoom/text scaling.
@@ -437,7 +437,7 @@ Work:
 - Test full cabinet and CRT at native logical size and actual browser viewport sizes.
 - Test phone portrait, phone landscape, tablet and desktop, plus browser zoom/text scaling.
 - Test pointer, touch, keyboard, focus restoration, screen-reader names, reduced motion and audio mute.
-- Record actual screenshots for home, Forecourt, Return Channel, Pocket, Notebook, Status, archive overlay, map/system overlay and post-HOME return.
+- Record actual screenshots for home, Yard, Return Channel, Pocket, Notebook, Status, archive overlay, map/system overlay and post-HOME return.
 
 Acceptance:
 
@@ -452,9 +452,9 @@ Acceptance:
 
 | Test                     | Steps                                                                                                                          | Expected result                                                                           |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| Normal boot              | Reload with an existing game save.                                                                                             | Original JIHANKI home appears, not Cabinet Forecourt.                                     |
-| Contextual entry         | PHOTO → photo-02 → FOLLOW RETURN TRACE.                                                                                        | Forecourt appears inside the existing CRT, no navigation.                                 |
-| HOME from Forecourt      | Press physical HOME.                                                                                                           | Normal JIHANKI main home appears; game save remains.                                      |
+| Normal boot              | Reload with an existing game save.                                                                                             | Original JIHANKI home appears, not Cabinet Yard.                                     |
+| Contextual entry         | PHOTO → photo-02 → FOLLOW RETURN TRACE.                                                                                        | Yard appears inside the existing CRT, no navigation.                                 |
+| HOME from Yard      | Press physical HOME.                                                                                                           | Normal JIHANKI main home appears; game save remains.                                      |
 | HOME from Return Channel | Enter via SEAM, press HOME.                                                                                                    | Normal JIHANKI home appears; game save remains.                                           |
 | Re-entry                 | From home re-open photo-02 and follow trace.                                                                                   | Prior game progress resumes.                                                              |
 | BACK TO TRACE            | In game open an archive selector/record and use BACK TO TRACE.                                                                 | Prior scene/panel is restored; game mode remains active.                                  |
@@ -498,13 +498,13 @@ Do not edit all of these files merely because they are listed. Only change an ow
 ### Documentation that must be reconciled
 
 - docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md
-- docs/design/CABINET_FORECOURT_GAME_DESIGN.md
+- docs/design/CABINET_YARD_GAME_DESIGN.md
 - docs/implementation/JIHANKI_GAME_ENGINE_INTEGRATION.md
 - docs/agents/FEATURE_REGISTRY.md
 - docs/agents/WORK_BOARD.md
 - Web Developer, Systems Engineer, Game Designer and QA handoffs
 
-Remove or amend old language that says physical HOME returns to cabinet-forecourt. It is not the latest owner decision.
+Remove or amend old language that says physical HOME returns to cabinet-yard. It is not the latest owner decision.
 
 ## 12. Agent assignment and handoff protocol
 
@@ -546,7 +546,7 @@ This task is complete only when:
 ### Exact integrated CI evidence
 
 - **QA baseline:** GitHub Actions run `46735463025`, commit `d9d6b142dd07ae7e5867fac4ebdde93a390e462f` — **89 passed, 0 failed, 0 skipped, 0 TODO**. The job and test step both completed successfully. Workflow command: `node --test tests/*.test.mjs`, Node.js 22.
-- **Archive/reference validation:** GitHub Actions run `46735463064`, the same commit — **success**. JavaScript syntax, Cabinet Forecourt world/game-state tests, interface hierarchy/shell geometry, archive/relationship/local-asset integrity and media-manifest checks all completed successfully. This is the passing rerun after the two Design-owned relative links were corrected in commits `fb3501cb14d214773098e763d9d17eb9d3495e73` and `f7ef9ce3a97c2fed348abc281aa59f64fba26a54`.
+- **Archive/reference validation:** GitHub Actions run `46735463064`, the same commit — **success**. JavaScript syntax, Cabinet Yard world/game-state tests, interface hierarchy/shell geometry, archive/relationship/local-asset integrity and media-manifest checks all completed successfully. This is the passing rerun after the two Design-owned relative links were corrected in commits `fb3501cb14d214773098e763d9d17eb9d3495e73` and `f7ef9ce3a97c2fed348abc281aa59f64fba26a54`.
 - These are remote Actions results. Web did not run the commands locally. The current branch tip after the tested commit adds only the Systems role-handoff document; no test or Web runtime source changed after the tested commit. No browser/device evidence is implied by either workflow.
 - The newer `tests/game-integration.test.mjs` / `tests/helpers/fake-game-browser.mjs` content is an isolated legacy `js/game/app.mjs` harness. Its own header explicitly says it is not cabinet-host acceptance. Passing it is not proof of the integrated `index.html`/CRT UI in a real browser.
 
@@ -597,7 +597,7 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - **C4 remains IN_PROGRESS.** The existing machine-owned #artifact window is now explicitly documented as the second approved gameplay surface alongside the compact CRT: it can host full object inspection, evidence/clue detail, multi-part comparisons, game-local history and multi-step game tools without creating a second modal or page.
 - Web adds an optional desktop WIDE VIEW / STANDARD WIDTH toggle to the existing machine window. The default 720px layout remains unchanged; wide mode expands the existing window up to 1600px and is hidden below the desktop breakpoint. Closing any machine window resets the next open to standard width.
 - Long-form archive Markdown, list items, artifact descriptions, media-record descriptions and full game-dialog entries now use larger reading typography (15px body/list content, 14px media descriptions, larger metadata and headings). Text remains centred to a comfortable line measure while media/maps can use the expanded frame. Cabinet geometry, CRT dimensions, the compact game scene and physical button positions are unchanged.
-- Runtime source paths: index.html, js/machine.js, css/artifact.css, sw.js (shell/runtime cache v73). Design updates: docs/design/CABINET_FORECOURT_GAME_DESIGN.md, docs/project/JIHANKI_ART_GAME_DESIGN_BIBLE.md, docs/project/DEVELOPMENT_MILESTONES.md and docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md.
+- Runtime source paths: index.html, js/machine.js, css/artifact.css, sw.js (shell/runtime cache v73). Design updates: docs/design/CABINET_YARD_GAME_DESIGN.md, docs/project/JIHANKI_ART_GAME_DESIGN_BIBLE.md, docs/project/DEVELOPMENT_MILESTONES.md and docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md.
 - Automated acceptance is still required at the new exact HEAD. Real-browser desktop checks must verify reading size, wide toggle, scroll, close, focus return and game-dialog scene restoration; mobile must verify standard-width fallback and no horizontal overflow. Do not mark C4 SOLVED from source or CI alone.
 
 ## Verification update — expanded reading mode automation (2 December 2026)
@@ -637,7 +637,7 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 
 - Exact implementation commit: `6bbda1f5cfaaeafbf72d13a56817dff4113ad24d`.
 - QA baseline run **46771321141**: **96 tests passed, 0 failed**, Node.js 22. The run completed successfully against this exact implementation commit.
-- Archive/reference validator run **46771321073**: **14 tests passed, 0 failed**; JavaScript syntax, Cabinet Forecourt world/game-state checks, interface hierarchy/shell geometry, archive/reference integrity and media-manifest validation all completed successfully against the same SHA. The interface validator reports `JIHANKI interface validation passed.`; it validated **361 runtime archive records** and **341 media assets**.
+- Archive/reference validator run **46771321073**: **14 tests passed, 0 failed**; JavaScript syntax, Cabinet Yard world/game-state checks, interface hierarchy/shell geometry, archive/reference integrity and media-manifest validation all completed successfully against the same SHA. The interface validator reports `JIHANKI interface validation passed.`; it validated **361 runtime archive records** and **341 media assets**.
 - These are remote automated checks only. No real-browser visual session, representative desktop/mobile screenshot, scroll observation, keyboard focus, screen-reader, or touch acceptance is claimed. JH-UI-001 C4 remains **IN_PROGRESS** and C5 remains **BLOCKED**.
 
 ## Follow-up implementation update — 2 December 2026 (cabinet-wide button and label scale)
@@ -662,7 +662,7 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 
 - Exact latest source HEAD: `4f594e7e558c635a304e47b53d3d112da862c8f7` on `game-design`.
 - QA baseline run **46779258785**: **96 tests passed, 0 failed** (Node.js 22).
-- Archive validator run **46779258864**: JavaScript syntax, Cabinet Forecourt game-state validation and **JIHANKI interface validation passed**. The later archive-integrity stage still fails on the previously observed unrelated `media/video/README.txt` size and checksum mismatch; manifest validation is skipped after that failure. This hotspot pass does not modify that media file.
+- Archive validator run **46779258864**: JavaScript syntax, Cabinet Yard game-state validation and **JIHANKI interface validation passed**. The later archive-integrity stage still fails on the previously observed unrelated `media/video/README.txt` size and checksum mismatch; manifest validation is skipped after that failure. This hotspot pass does not modify that media file.
 - The new interface assertion checks the 2-column stage layout at all viewports and that hotspot markup/CSS no longer contains the decorative dot. Four active controls display as two rows; longer labels wrap at word boundaries.
 - Automated checks do not establish browser visual acceptance. JH-UI-001 remains IN_PROGRESS for browser/device acceptance; C5 remains BLOCKED.
 
@@ -679,6 +679,6 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 
 - Exact runtime/source commit: `9e6b38c9c59591b8abada9cab2e8b404562d9ea1` on `game-design`.
 - QA baseline run **46780904486**: **102 tests passed, 0 failed, 0 skipped**, Node.js 22. The suite includes the new `tests/boot-status.test.mjs` cases for non-repeating start-up variations, action/context selection, bounded text-only search detail, overlay return and actual media play/pause/end events.
-- Archive/reference run **46780904503**: JavaScript syntax, Cabinet Forecourt game-state checks and **JIHANKI interface validation all passed**. The final archive-integrity stage reports the already-known `media/video/README.txt` size and checksum mismatch; media-manifest validation is skipped after that error. No media files were changed by this task.
+- Archive/reference run **46780904503**: JavaScript syntax, Cabinet Yard game-state checks and **JIHANKI interface validation all passed**. The final archive-integrity stage reports the already-known `media/video/README.txt` size and checksum mismatch; media-manifest validation is skipped after that error. No media files were changed by this task.
 - The implementation retains the one-time Quiet Signal priority and Personality fallback, uses only the local event journal plus real media events, and does not overwrite explicit credit/transaction screens. The latest contextual phrase is preserved while the machine window covers the CRT and is restored when it closes or HOME is rendered.
 - Automated evidence is not visual browser acceptance. JH-UI-001 remains **IN_PROGRESS**; C5 remains **BLOCKED** pending the required browser/device and owner acceptance.

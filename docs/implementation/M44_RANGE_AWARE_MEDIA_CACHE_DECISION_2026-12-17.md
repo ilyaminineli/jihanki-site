@@ -36,7 +36,7 @@ There is no visitor-facing download/pin action, retention promise, or offline-av
 
 ### 3. The current sound contract makes audio non-essential to progression
 
-`docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md` states that missing, blocked, or muted audio must not block an action or progression. It also keeps the game and archive within one shared audio owner. The requirement is graceful degradation, not guaranteed playback under every network condition.
+`docs/sound/CABINET_YARD_SOUND_DESIGN.md` states that missing, blocked, or muted audio must not block an action or progression. It also keeps the game and archive within one shared audio owner. The requirement is graceful degradation, not guaranteed playback under every network condition.
 
 The Sound Lab remains a meaningful archive-listening surface, but its existence alone does not specify offline availability, cache retention, download behavior, or an offline guarantee.
 

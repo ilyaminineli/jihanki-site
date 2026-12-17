@@ -127,7 +127,7 @@
   pointer-events: none;
   position: absolute;
 }
-#screen-content .crt-game-stage.crt-forecourt:before {
+#screen-content .crt-game-stage.crt-yard:before {
   background: var(--jhk-color-gray-255-a-3400);
   height: 1px;
   bottom: 31px;
@@ -135,7 +135,7 @@
   right: 0;
   transform: rotate(-4deg);
 }
-#screen-content .crt-game-stage.crt-forecourt:after {
+#screen-content .crt-game-stage.crt-yard:after {
   background: var(--jhk-color-gray-255-a-0800);
   width: 36px;
   height: 36px;

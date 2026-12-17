@@ -229,12 +229,12 @@ textarea:focus-visible {
   position: relative;
   overflow: hidden;
 }
-.scene-stage[data-scene="cabinet-forecourt"] {
+.scene-stage[data-scene="cabinet-yard"] {
   background:
     radial-gradient(at 51% 59%, #a9b58c30, #0000 34%),
     linear-gradient(#18211c 0%, #1b211b 45%, #121713 100%);
 }
-.scene-stage[data-scene="cabinet-forecourt"]:before {
+.scene-stage[data-scene="cabinet-yard"]:before {
   content: "";
   z-index: -1;
   background:
@@ -250,7 +250,7 @@ textarea:focus-visible {
   position: absolute;
   inset: 0 0 15%;
 }
-.scene-stage[data-scene="cabinet-forecourt"]:after {
+.scene-stage[data-scene="cabinet-yard"]:after {
   content: "";
   z-index: -1;
   background: repeating-linear-gradient(

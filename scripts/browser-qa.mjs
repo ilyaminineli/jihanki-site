@@ -3683,7 +3683,7 @@ async function runViewport(browser, spec) {
     page,
     moduleOperationSamples,
     "cabinet-host",
-    "forecourt-entry",
+    "yard-entry",
     async () => {
       await activate(traceAction);
       await page.locator("#screen-content .crt-game").waitFor({
@@ -3708,7 +3708,7 @@ async function runViewport(browser, spec) {
     { timeout: 10000 },
   );
 
-  const forecourt = await page.evaluate(() => {
+  const yard = await page.evaluate(() => {
     const bank = document.getElementById("game-action-buttons");
     const buttons = [
       ...(bank?.querySelectorAll("button[data-game-control]") || []),
@@ -3740,55 +3740,55 @@ async function runViewport(browser, spec) {
   });
   if (
     page.url() !== cabinetUrl ||
-    forecourt.path !== new URL(cabinetUrl).pathname
+    yard.path !== new URL(cabinetUrl).pathname
   )
     fail(
       spec.name +
         ": game entry navigated away from the original JIHANKI cabinet.",
     );
   if (
-    forecourt.currentView !== "game" ||
-    !/CABINET FORECOURT/i.test(forecourt.screenText)
+    yard.currentView !== "game" ||
+    !/CABINET YARD/i.test(yard.screenText)
   )
     fail(
       spec.name +
-        ": canonical PHOTO did not open the Cabinet Forecourt in the CRT.",
+        ": canonical PHOTO did not open the Cabinet Yard in the CRT.",
     );
-  if (forecourt.bankHidden || forecourt.bankAriaHidden !== "false")
+  if (yard.bankHidden || yard.bankAriaHidden !== "false")
     fail(
       spec.name +
         ": the game-action bank did not become visible to assistive technology.",
     );
   if (
-    forecourt.bankRole !== "group" ||
-    forecourt.bankLabel !== "Cabinet game actions"
+    yard.bankRole !== "group" ||
+    yard.bankLabel !== "Cabinet game actions"
   )
     fail(spec.name + ": the action bank lost its accessible group semantics.");
   if (
-    forecourt.buttonCount !== 8 ||
-    forecourt.enabledButtons !== 7 ||
-    !forecourt.compareEnabled ||
-    !forecourt.returnDisabled
+    yard.buttonCount !== 8 ||
+    yard.enabledButtons !== 7 ||
+    !yard.compareEnabled ||
+    !yard.returnDisabled
   )
     fail(
       spec.name +
-        ": Forecourt must expose seven enabled verbs and keep entry-scene RETURN disabled.",
+        ": Yard must expose seven enabled verbs and keep entry-scene RETURN disabled.",
     );
   if (
-    !/^COMPARE$/i.test(forecourt.compareName) ||
+    !/^COMPARE$/i.test(yard.compareName) ||
     !/Compare the relevant objects or archive records/i.test(
-      forecourt.compareDescription,
+      yard.compareDescription,
     )
   )
     fail(
       spec.name +
-        ": Forecourt button 4 must expose the visible COMPARE name and its accessible description.",
+        ": Yard button 4 must expose the visible COMPARE name and its accessible description.",
     );
-  if (forecourt.missingNames.length)
+  if (yard.missingNames.length)
     fail(
       spec.name +
         ": action controls are missing accessible names: " +
-        forecourt.missingNames.join(", "),
+        yard.missingNames.join(", "),
     );
 
   const creditHeaderAudit = await page.evaluate(() => {
@@ -3867,11 +3867,11 @@ async function runViewport(browser, spec) {
           controlGaps: captionAudit.controlGaps,
         }),
     );
-  const forecourtMetrics = await inspectOverflow(
+  const yardMetrics = await inspectOverflow(
     page,
-    spec.name + " Cabinet Forecourt",
+    spec.name + " Cabinet Yard",
   );
-  const forecourtAxe = await scanAxe(page, spec.name + " Cabinet Forecourt");
+  const yardAxe = await scanAxe(page, spec.name + " Cabinet Yard");
   const reducedMotion = await page.evaluate(() => {
     const preference = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -4081,7 +4081,7 @@ async function runViewport(browser, spec) {
     )
       fail(
         spec.name +
-          ": Forecourt must expose COMPARE and keep RETURN disabled at entry.",
+          ": Yard must expose COMPARE and keep RETURN disabled at entry.",
       );
     actionBankKeyboard = {
       tested: true,
@@ -4092,16 +4092,16 @@ async function runViewport(browser, spec) {
   }
 
   await page.screenshot({
-    path: resolve(outputDir, spec.name + "-game-forecourt.png"),
+    path: resolve(outputDir, spec.name + "-game-yard.png"),
     fullPage: true,
     animations: "disabled",
   });
 
-  const forecourtActionCoverage = [];
+  const yardActionCoverage = [];
   performanceCheckpoints.push(
     await capturePerformanceCheckpoint(
       page,
-      "cabinet-host:forecourt-enter",
+      "cabinet-host:yard-enter",
       "cabinet-host",
     ),
   );
@@ -4155,7 +4155,7 @@ async function runViewport(browser, spec) {
   if (
     coveredTraceActions.length !== 8 ||
     coveredTraceActions[0].action !== "photo-two" ||
-    coveredTraceActions[1].action !== "forecourt-hum"
+    coveredTraceActions[1].action !== "yard-hum"
   )
     fail(
       spec.name +
@@ -4200,7 +4200,7 @@ async function runViewport(browser, spec) {
   if (
     restoredTraceSlots.length !== 8 ||
     restoredTraceSlots[0].action !== "photo-two" ||
-    restoredTraceSlots[1].action !== "forecourt-hum" ||
+    restoredTraceSlots[1].action !== "yard-hum" ||
     restoredTraceSlots[0].label !== "PHOTO-02" ||
     restoredTraceSlots[1].label !== "IDLE SIGNAL" ||
     restoredTraceSlots[2].label !== "↪" ||
@@ -4217,7 +4217,7 @@ async function runViewport(browser, spec) {
       spec.name +
         ": the fixed round-action bank did not return with the scene.",
     );
-  forecourtActionCoverage.push("B1 / PHOTO-02 / BACK TO TRACE / restore B1–B8");
+  yardActionCoverage.push("B1 / PHOTO-02 / BACK TO TRACE / restore B1–B8");
 
   for (let repetition = 2; repetition <= 5; repetition += 1) {
     await measureModuleOperation(
@@ -4381,7 +4381,7 @@ async function runViewport(browser, spec) {
     panelReturnAfter.traceSlots.length === 8 &&
     panelReturnAfter.traceSlots[0]?.action === "photo-two" &&
     panelReturnAfter.traceSlots[0]?.label === "PHOTO-02" &&
-    panelReturnAfter.traceSlots[1]?.action === "forecourt-hum" &&
+    panelReturnAfter.traceSlots[1]?.action === "yard-hum" &&
     focusRestored &&
     scrollRestored &&
     sceneRestored;
@@ -4407,7 +4407,7 @@ async function runViewport(browser, spec) {
   }
 
   let returnChannelText = "";
-  let forecourtTextAfterSeam = "";
+  let yardTextAfterSeam = "";
   for (let repetition = 0; repetition < 5; repetition += 1) {
     await measureModuleOperation(
       page,
@@ -4439,7 +4439,7 @@ async function runViewport(browser, spec) {
       page,
       moduleOperationSamples,
       "cabinet-host",
-      "scene-transition-to-forecourt",
+      "scene-transition-to-yard",
       async () => {
         await activate(
           page.locator(
@@ -4448,7 +4448,7 @@ async function runViewport(browser, spec) {
         );
         await page.waitForFunction(
           () =>
-            /CABINET FORECOURT/i.test(
+            /CABINET YARD/i.test(
               document.querySelector("#screen-content .crt-game-scene")
                 ?.innerText || "",
             ),
@@ -4458,13 +4458,13 @@ async function runViewport(browser, spec) {
       },
       { repetition: repetition + 1 },
     );
-    forecourtTextAfterSeam = await page
+    yardTextAfterSeam = await page
       .locator("#screen-content .crt-game-scene")
       .innerText();
-    if (!/CABINET FORECOURT/i.test(forecourtTextAfterSeam))
+    if (!/CABINET YARD/i.test(yardTextAfterSeam))
       fail(
         spec.name +
-          ": the Return Channel pictogram did not return to Cabinet Forecourt.",
+          ": the Return Channel pictogram did not return to Cabinet Yard.",
       );
   }
   performanceCheckpoints.push(
@@ -4498,7 +4498,7 @@ async function runViewport(browser, spec) {
         );
         await page.waitForFunction(
           () =>
-            /CABINET FORECOURT/i.test(
+            /CABINET YARD/i.test(
               document.querySelector("#screen-content .crt-game-scene")
                 ?.innerText || "",
             ),
@@ -4524,15 +4524,15 @@ async function runViewport(browser, spec) {
       "#products .product[data-game-hotspot='return-from-memory-weave']",
     ),
   );
-  const forecourtTextAfterWeave = await page
+  const yardTextAfterWeave = await page
     .locator("#screen-content .crt-game-scene")
     .innerText();
-  if (!/CABINET FORECOURT/i.test(forecourtTextAfterWeave))
+  if (!/CABINET YARD/i.test(yardTextAfterWeave))
     fail(
       spec.name +
-        ": the Memory Weave return pictogram did not restore Cabinet Forecourt.",
+        ": the Memory Weave return pictogram did not restore Cabinet Yard.",
     );
-  forecourtActionCoverage.push("B3–B4 / pictogram links / return routing");
+  yardActionCoverage.push("B3–B4 / pictogram links / return routing");
 
   // Physical COIN must update the existing A4 marquee without replacing the active CRT.
   await page.evaluate(() => {
@@ -4575,7 +4575,7 @@ async function runViewport(browser, spec) {
     !coinFeedbackState.readerVisible ||
     !/COIN ACCEPTED/i.test(coinFeedbackState.notice) ||
     coinFeedbackState.fallbackInserted ||
-    !/CABINET FORECOURT/i.test(coinFeedbackState.title) ||
+    !/CABINET YARD/i.test(coinFeedbackState.title) ||
     !coinFeedbackState.activeSlot
   )
     fail(
@@ -4583,7 +4583,7 @@ async function runViewport(browser, spec) {
         ": pressing COIN must preserve the active trace and report through A4. " +
         JSON.stringify(coinFeedbackState),
     );
-  forecourtActionCoverage.push("COIN / A4 feedback / preserve live scene");
+  yardActionCoverage.push("COIN / A4 feedback / preserve live scene");
 
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-return-trace-slots.png"),
@@ -4721,7 +4721,7 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 10000 },
   );
-  forecourtActionCoverage.push("FACE / inspect cabinet");
+  yardActionCoverage.push("FACE / inspect cabinet");
   const updatedInteractionZones = await readInteractionZoneGeometry();
   if (
     !updatedInteractionZones ||
@@ -4766,7 +4766,7 @@ async function runViewport(browser, spec) {
     );
   const openedPhotoText = await page.locator("#artifact-content").innerText();
   if (!/A single machine under shelter/i.test(openedPhotoText))
-    fail(spec.name + ": Forecourt PHOTO did not open canonical photo-02.");
+    fail(spec.name + ": Yard PHOTO did not open canonical photo-02.");
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-return-trace-record.png"),
     fullPage: true,
@@ -4776,7 +4776,7 @@ async function runViewport(browser, spec) {
   await page
     .locator("#screen-content .crt-game-scene")
     .waitFor({ state: "visible", timeout: 10000 });
-  forecourtActionCoverage.push("PHOTO / open photo-02 and return");
+  yardActionCoverage.push("PHOTO / open photo-02 and return");
 
   const memoryWeaveActionCoverage = [];
   await activate(page.locator("#game-action-4"));
@@ -4786,7 +4786,7 @@ async function runViewport(browser, spec) {
   });
   const memoryWeaveIntro = await page.locator("#screen-content").innerText();
   if (!/UNO-MISAKI \/ RELATIONSHIPS/i.test(memoryWeaveIntro))
-    fail(spec.name + ": COMPARE from Forecourt did not open the Memory Weave.");
+    fail(spec.name + ": COMPARE from Yard did not open the Memory Weave.");
   const initialRelationshipRows = await page
     .locator("#screen-content .crt-game-thread-row")
     .evaluateAll((rows) =>
@@ -4951,7 +4951,7 @@ async function runViewport(browser, spec) {
       const atlasTitle = await page
         .locator("#artifact")
         .getAttribute("aria-label");
-      if (!/ATLAS OF TRACES/i.test(atlasTitle || "")) {
+      if (!/TRACE ATLAS/i.test(atlasTitle || "")) {
         fail(
           spec.name +
             ": contextual source action did not open the existing Atlas window.",
@@ -6167,7 +6167,7 @@ async function runViewport(browser, spec) {
     },
   };
 
-  // Return from Memory Weave to Forecourt before checking Forecourt actions.
+  // Return from Memory Weave to Yard before checking Yard actions.
   await activate(page.locator("#game-action-8"));
   await page
     .locator("#screen-content .crt-game-scene")
@@ -6182,7 +6182,7 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 10000 },
   );
-  forecourtActionCoverage.push("LISTEN / forecourt signal");
+  yardActionCoverage.push("LISTEN / yard signal");
 
   // LOCATE opens the existing geographic Memory Map through the machine-owned dialog.
   await activate(page.locator("#game-action-5"));
@@ -6203,7 +6203,7 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 5000 },
   );
-  forecourtActionCoverage.push("LOCATE / open geographic Memory Map");
+  yardActionCoverage.push("LOCATE / open geographic Memory Map");
 
   // PRESERVE writes only to the visitor's Museum and leaves canonical archive data untouched.
   const museumBeforePreserve = await page.evaluate(
@@ -6236,7 +6236,7 @@ async function runViewport(browser, spec) {
   await page.evaluate((ids) => {
     ids.forEach((id) => window.JIHANKI_MUSEUM.toggleKeep(id));
   }, newlyKept);
-  forecourtActionCoverage.push(
+  yardActionCoverage.push(
     "PRESERVE / save canonical source to personal Museum",
   );
 
@@ -6258,7 +6258,7 @@ async function runViewport(browser, spec) {
   await page
     .locator("#screen-content .crt-game-scene")
     .waitFor({ state: "visible", timeout: 10000 });
-  forecourtActionCoverage.push("STATUS / open and return through Context");
+  yardActionCoverage.push("STATUS / open and return through Context");
 
   await activate(page.locator("#game-action-7"));
   await activate(page.locator('#screen-content [data-game-panel="notebook"]'));
@@ -6278,7 +6278,7 @@ async function runViewport(browser, spec) {
   await page
     .locator("#screen-content .crt-game-scene")
     .waitFor({ state: "visible", timeout: 10000 });
-  forecourtActionCoverage.push("NOTEBOOK / open and return through Context");
+  yardActionCoverage.push("NOTEBOOK / open and return through Context");
 
   // MEMORY / PICK UP remains machine-owned; Pocket is reached through CONTEXT.
   await activate(page.locator("#memory-button"));
@@ -6370,7 +6370,7 @@ async function runViewport(browser, spec) {
         ": Escape from Context did not restore focus to the physical CONTEXT action.",
     );
 
-  // FOLLOW enters Return Channel from the Forecourt without leaving the cabinet.
+  // FOLLOW enters Return Channel from the Yard without leaving the cabinet.
   if (spec.mobile) {
     await activate(page.locator("#game-action-2"));
   } else {
@@ -6789,7 +6789,7 @@ async function runViewport(browser, spec) {
   const threeMarksAfterGameReentry = await readThreeMarksEnvelope();
   const restoredSceneText = await page.locator("#screen-content").innerText();
   if (!/RETURN CHANNEL/i.test(restoredSceneText)) {
-    // A new save starts in the Forecourt; an existing save may restore Return Channel.
+    // A new save starts in the Yard; an existing save may restore Return Channel.
     await activate(page.locator("#game-action-2"));
     await page.waitForFunction(
       () =>
@@ -7119,7 +7119,7 @@ async function runViewport(browser, spec) {
     .locator("#artifact #artifact-dialog-title")
     .count();
   if (
-    atlasDialogName !== "ATLAS OF TRACES" ||
+    atlasDialogName !== "TRACE ATLAS" ||
     duplicateDialogHeadingCount !== 0 ||
     atlasShellHeadingCount < 1
   )
@@ -7442,7 +7442,7 @@ async function runViewport(browser, spec) {
     ),
   }));
   if (
-    contextualChronicleReturn.dialogName !== "ATLAS OF TRACES" ||
+    contextualChronicleReturn.dialogName !== "TRACE ATLAS" ||
     contextualChronicleReturn.focusedRecordId !== "photo-251" ||
     contextualChronicleReturn.focusedRecordTitle !==
       "Uno-Misaki Tunnel — named portal" ||
@@ -8365,14 +8365,14 @@ async function runViewport(browser, spec) {
     mapFitAudit,
     atlasAudioAudit,
     chronologyAudit,
-    forecourt,
-    forecourtMetrics,
-    forecourtAxe,
+    yard,
+    yardMetrics,
+    yardAxe,
     arrowHotspotNavigation,
     reducedMotion,
     actionBankTargets,
     actionBankKeyboard,
-    forecourtActionCoverage,
+    yardActionCoverage,
     memoryWeaveActionCoverage,
     memoryWeaveMetrics,
     memoryWeaveAxe,

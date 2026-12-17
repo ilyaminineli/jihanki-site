@@ -1,14 +1,14 @@
-# JIHANKI — Cabinet Forecourt Game Design
+# JIHANKI — Cabinet Yard Game Design
 
 **Role:** Game Designer  
 **Status:** Current Game Designer contract; moderator protocol prepared for Three Marks and Memory Weave; no unfamiliar-player session or owner acceptance has been performed. Current browser and offline-shell blockers remain open.  
 **Branch:** `game-design`
 
-**Current integration snapshot — 3 December 2026:** This design contract remains focused on Cabinet Forecourt and its fictional Three Marks mechanism, but the current world also contains the separate Memory Weave archive investigation. The current playable world therefore has three in-CRT scenes: cabinet-forecourt, machine-interior / Return Channel, and memory-weave. See the current archive integration appendix at the end of this document and the Archive-Driven Gameplay Execution Plan for the verified source and save contract. The Forecourt's photo-02 anchor does not imply that it is the only canonical record used by the game as a whole.
+**Current integration snapshot — 3 December 2026:** This design contract remains focused on Cabinet Yard and its fictional Three Marks mechanism, but the current world also contains the separate Memory Weave archive investigation. The current playable world therefore has three in-CRT scenes: cabinet-yard, machine-interior / Return Channel, and memory-weave. See the current archive integration appendix at the end of this document and the Archive-Driven Gameplay Execution Plan for the verified source and save contract. The Yard's photo-02 anchor does not imply that it is the only canonical record used by the game as a whole.
 
 ## Latest Memory Weave verification — 3 December 2026
 
-The Memory Weave browser path has now passed its latest automated desktop/mobile retest. QA commit `bbe03c3191a0dfea9759b4e9560a05260da84d12` adjusted the browser assertion to expect the **game-wide** source register at `6 / 6 SOURCES READ`, which includes the Forecourt entry record `photo-02` and the five Memory Weave endpoints. The scene-specific investigation still has exactly five endpoints: `photo-251`, `photo-206`, `daily-2026-07-25`, `sound-12` and `tunnel`. No sixth connection endpoint was added.
+The Memory Weave browser path has now passed its latest automated desktop/mobile retest. QA commit `bbe03c3191a0dfea9759b4e9560a05260da84d12` adjusted the browser assertion to expect the **game-wide** source register at `6 / 6 SOURCES READ`, which includes the Yard entry record `photo-02` and the five Memory Weave endpoints. The scene-specific investigation still has exactly five endpoints: `photo-251`, `photo-206`, `daily-2026-07-25`, `sound-12` and `tunnel`. No sixth connection endpoint was added.
 
 **Archive workflow #1778 / Actions run `47122508902`** on QA script HEAD `bbe03c3191a0dfea9759b4e9560a05260da84d12` reports the desktop/mobile Chromium job passed at two configured viewports with **zero reported errors and zero warnings**. The updated script tests the five canonical source openings, both evidence-gated connections, their saved IDs/provenance/caveats, Field Notebook history via the in-game NOTEBOOK control, and save-preserving re-entry. Browser artifact: [jihanki-browser-qa-1778](https://github.com/ilyaminineli/jihanki-site/actions/runs/47122508902/artifacts/15729173131). This is automated browser verification, not a human comprehension test, physical-device acceptance, screen-reader assessment, audible-playback audition or owner sign-off.
 
@@ -24,7 +24,7 @@ The exact-head QA baseline result **#482 / Actions `47120640181` (133/133)** bel
 **Feature scope:** JH-FTR-020 (Memory Weave), JH-FTR-021 (evidence-gated archive connections), JH-FTR-022 (source-linked Field Notebook discoveries)  
 **Related owner correction:** JH-UI-001 (C1–C4 remain IN_PROGRESS; C5 remains BLOCKED). JH-OWN-001 is still unresolved; JH-DES-002 remains BLOCKED.
 
-**Live branch snapshot:** `game-design` at `e366c43da23d3d004361e6af6e4280b073d0e0b7`. The active world remains the three-scene in-CRT experience: Cabinet Forecourt, Return Channel and Memory Weave. The five canonical Uno-Misaki endpoints and both authored connections remain in source. Their truth layers and caveats are unchanged.
+**Live branch snapshot:** `game-design` at `e366c43da23d3d004361e6af6e4280b073d0e0b7`. The active world remains the three-scene in-CRT experience: Cabinet Yard, Return Channel and Memory Weave. The five canonical Uno-Misaki endpoints and both authored connections remain in source. Their truth layers and caveats are unchanged.
 
 **Game Designer contribution:** the moderator-only [Investigation Comprehension Playtest](INVESTIGATION_COMPREHENSION_PLAYTEST.md) is prepared for an uncoached evaluation of Three Marks and Memory Weave. It tests natural discovery, clue reasoning, source-reading comprehension, the documentary/interpretive distinction, both explicit caveats and Notebook revisiting. It is a protocol, not a report of a completed participant session. The detailed expected interpretation is moderator-only and must not be shown before uncoached observations.
 
@@ -49,7 +49,7 @@ The existing `index.html` application is the canonical environment. The physical
 
 The eight physical selectors keep their original labels, IDs, archive categories and machine-owned click handlers in both ordinary archive mode and game mode. They continue to open VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF content inside the same cabinet display. When an archive category temporarily occupies the CRT, the host adds **BACK TO TRACE** to restore the active game scene. Game-specific actions remain in-CRT hotspots and panels; they do not replace the physical archive selector bank.
 
-COIN remains the original machine-owned credit input. **Physical HOME is the machine-mode exit, not an in-game scene return:** while game mode is active it calls the machine-owned `JIHANKI_MACHINE.exitGameMode()` / `EXIT_GAME_MODE` transition and restores ordinary JIHANKI home. The game save is preserved. **BACK TO TRACE** is the separate in-mode return from an archive view to the saved game scene. MEMORY / PICK UP retrieves the Carbon Slip in Forecourt, opens the game Pocket in Return Channel, and yields to archive transactions or maintenance when those systems own the action.
+COIN remains the original machine-owned credit input. **Physical HOME is the machine-mode exit, not an in-game scene return:** while game mode is active it calls the machine-owned `JIHANKI_MACHINE.exitGameMode()` / `EXIT_GAME_MODE` transition and restores ordinary JIHANKI home. The game save is preserved. **BACK TO TRACE** is the separate in-mode return from an archive view to the saved game scene. MEMORY / PICK UP retrieves the Carbon Slip in Yard, opens the game Pocket in Return Channel, and yields to archive transactions or maintenance when those systems own the action.
 
 Separate engine modules, scene data, quest logic, inventory and game save keys are allowed. They are internal implementation boundaries, not player-facing applications.
 
@@ -113,15 +113,15 @@ There is no separate game homepage, launch screen or generic game-launch control
 2. They use the existing **PHOTO** selector.
 3. They browse the canonical photograph record `photo-02`, “A single machine under shelter”.
 4. The existing record viewer offers the contextual action **FOLLOW RETURN TRACE**.
-5. Selecting it changes only the CRT content to the saved `cabinet-forecourt` scene. The cabinet, artwork, controls and surrounding application remain in place.
+5. Selecting it changes only the CRT content to the saved `cabinet-yard` scene. The cabinet, artwork, controls and surrounding application remain in place.
 
 FOLLOW RETURN TRACE is a contextual action on the canonical documentary record, not a link, route, iframe, modal game embed or replacement shell. It does not use browser navigation.
 
-The game engine retains its own scene and save. The entry action resumes the saved game state where supported, or starts at `cabinet-forecourt` on a first visit. While game mode is active, physical HOME calls `JIHANKI_MACHINE.exitGameMode()`, exits game mode and restores ordinary JIHANKI home. The game save is preserved; physical HOME does not call `engine.returnToStart()`. When the visitor is still in game mode but an archive category or record occupies the CRT, **BACK TO TRACE** restores the previously displayed game scene without resetting or advancing quest state.
+The game engine retains its own scene and save. The entry action resumes the saved game state where supported, or starts at `cabinet-yard` on a first visit. While game mode is active, physical HOME calls `JIHANKI_MACHINE.exitGameMode()`, exits game mode and restores ordinary JIHANKI home. The game save is preserved; physical HOME does not call `engine.returnToStart()`. When the visitor is still in game mode but an archive category or record occupies the CRT, **BACK TO TRACE** restores the previously displayed game scene without resetting or advancing quest state.
 
 When game mode is not active, the original machine HOME handler retains its normal behaviour. The visitor can browse the ordinary archive through the original machine controls and re-enter the trace through PHOTO → `photo-02` → FOLLOW RETURN TRACE.
 
-Truth layers remain explicit: `photo-02` is documentary and canonical; Cabinet Forecourt, Return Channel, Carbon Slip and The Three Marks are fictional; visitor-authored impressions are interpretive. The photograph is an archive anchor, not evidence that the real photographed machine contained the fictional mechanism.
+Truth layers remain explicit: `photo-02` is documentary and canonical; Cabinet Yard, Return Channel, Carbon Slip and The Three Marks are fictional; visitor-authored impressions are interpretive. The photograph is an archive anchor, not evidence that the real photographed machine contained the fictional mechanism.
 
 ## 4. Machine and CRT state model
 
@@ -130,7 +130,7 @@ The cabinet is one persistent application. CRT contents change without replacing
 | Machine/display state                             | CRT presentation                                      | Expected behaviour                                                                                                                                                                                                                                                                 |
 | ------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Ordinary machine home                             | Existing JIHANKI home/archive screen                  | Original archive selectors, COIN, HOME, pickup, receipts, collections and service behaviour.                                                                                                                                                                                       |
-| Cabinet Forecourt                                 | Forecourt Signal / surface trace                      | Game hotspots and game-local Status, Pocket and Notebook panels appear inside the CRT. Original physical selectors continue to open archive categories.                                                                                                                            |
+| Cabinet Yard                                 | Yard Signal / surface trace                      | Game hotspots and game-local Status, Pocket and Notebook panels appear inside the CRT. Original physical selectors continue to open archive categories.                                                                                                                            |
 | Return Channel                                    | Internal service diagram / operation view             | In-CRT hotspots inspect the relay, listen to the pipe, seat the slip, operate the relay and compare. Seating the slip and activating the relay are required to complete the optional investigation. Physical selectors continue archive navigation. MEMORY / PICK UP opens Pocket. |
 | Archive category opened during game mode          | Existing archive category content inside the same CRT | Original machine selector handler opens the category. The host adds BACK TO TRACE to restore the previous game scene.                                                                                                                                                              |
 | Canonical archive record opened from a game scene | Existing record viewer/media in the same CRT          | The record remains canonical; FOLLOW RETURN TRACE or BACK TO TRACE restores the saved game display.                                                                                                                                                                                |
@@ -192,7 +192,7 @@ The verb and its position never change between scenes. The current scene and foc
 
 | Scene             | INSPECT                     | FOLLOW                                              | LISTEN                       | COMPARE                                         |
 | ----------------- | --------------------------- | --------------------------------------------------- | ---------------------------- | ----------------------------------------------- |
-| Cabinet Forecourt | Inspect cabinet face        | Enter Return Channel                                | Forecourt signal             | Open Memory Weave                               |
+| Cabinet Yard | Inspect cabinet face        | Enter Return Channel                                | Yard signal             | Open Memory Weave                               |
 | Return Channel    | Inspect relay plate         | Follow its linked archive record                    | Read the return-pipe signal  | Test the Three Marks                            |
 | Memory Weave      | Open the next unread source | Follow the next endpoint of the selected connection | Open the bicycle-bell source | Connect only after all endpoints have been read |
 
@@ -202,7 +202,7 @@ LOCATE always uses the existing Memory Map. PRESERVE uses the visitor's personal
 
 Pocket, Field Notebook and Save / Status are reached from CONTEXT. In Return Channel, the same Context panel additionally exposes the three existing mechanism tools—seat the Carbon Slip, operate the cooling relay and select the pulse cycle. These remain calls to the existing game-engine hotspot handlers; the quest requirements are not changed.
 
-RETURN unwinds one level at a time: utility panel → Context → current scene. From Memory Weave it returns to Cabinet Forecourt; from Return Channel it returns to Cabinet Forecourt. Physical HOME continues to exit to ordinary JIHANKI home through the machine-owned transition.
+RETURN unwinds one level at a time: utility panel → Context → current scene. From Memory Weave it returns to Cabinet Yard; from Return Channel it returns to Cabinet Yard. Physical HOME continues to exit to ordinary JIHANKI home through the machine-owned transition.
 
 #### Physical and accessible presentation
 
@@ -216,15 +216,15 @@ The screen may offer the same scene action as a touch target, but it must dispat
 
 ### COIN — original credit control
 
-The original `#coin-button` and its machine-owned accepted-credit handler remain in force. COIN is not game currency, a quest key, access token, paywall, randomizer or progression gate. Cabinet Forecourt has no coin condition. Credits remain archive credits; game progress, object pickup and notebook entries never consume them, alter catalogue stock or create purchase receipts.
+The original `#coin-button` and its machine-owned accepted-credit handler remain in force. COIN is not game currency, a quest key, access token, paywall, randomizer or progression gate. Cabinet Yard has no coin condition. Credits remain archive credits; game progress, object pickup and notebook entries never consume them, alter catalogue stock or create purchase receipts.
 
 ### HOME — exit game mode to ordinary JIHANKI home
 
 While game mode is active, physical `#home-button` calls the existing machine API `JIHANKI_MACHINE.exitGameMode()`, which applies `EXIT_GAME_MODE` and lets the machine-owned renderer restore the normal JIHANKI home (MEMORY MAP, COLLECTION, SOUND LAB, SEARCH, SOUND and CHRONOLOGY). The game host closes only its transient presentation state; the game engine save, inventory, notebook entries, quest progress, flags and visited-scene history remain intact.
 
-Physical HOME is not a reset, a shortcut to the Forecourt, or an engine scene-navigation action. It must not call `engine.returnToStart()`, reload the page or clear game data. If the machine rejects the transition because an archive transaction is busy, the visitor receives an explicit message and can retry after completing or cancelling that transaction. Outside game mode, the original machine HOME behaviour remains unchanged.
+Physical HOME is not a reset, a shortcut to the Yard, or an engine scene-navigation action. It must not call `engine.returnToStart()`, reload the page or clear game data. If the machine rejects the transition because an archive transaction is busy, the visitor receives an explicit message and can retry after completing or cancelling that transaction. Outside game mode, the original machine HOME behaviour remains unchanged.
 
-The in-CRT `channel-return` hotspot is a local scene transition from Return Channel to Forecourt. It preserves progress. **BACK TO TRACE** restores the saved game scene after temporary archive browsing while game mode remains active. When a record dialog is open, Escape first belongs to the record viewer; a subsequent Escape in the active game scene may use the same game-mode exit as physical HOME.
+The in-CRT `channel-return` hotspot is a local scene transition from Return Channel to Yard. It preserves progress. **BACK TO TRACE** restores the saved game scene after temporary archive browsing while game mode remains active. When a record dialog is open, Escape first belongs to the record viewer; a subsequent Escape in the active game scene may use the same game-mode exit as physical HOME.
 
 ### MEMORY / PICK UP — physical transfer, Pocket access and transaction priority
 
@@ -233,12 +233,12 @@ The same physical `#memory-button` retains the machine's transfer role, with dis
 | Machine context                             | Physical MEMORY / PICK UP behaviour                                                                   |
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | Ordinary archive mode / archive record view | Preserve original archive dispense, credit, stock, receipt and collection behaviour.                  |
-| Forecourt, Carbon Slip pending              | Dispatch `engine.performAction("pickup-tray")`; add `obj-carbon-slip` to game-local inventory only.   |
-| Forecourt, Carbon Slip already held         | Show an already-retrieved message and suppress a second dispense; do not invent another archive item. |
+| Yard, Carbon Slip pending              | Dispatch `engine.performAction("pickup-tray")`; add `obj-carbon-slip` to game-local inventory only.   |
+| Yard, Carbon Slip already held         | Show an already-retrieved message and suppress a second dispense; do not invent another archive item. |
 | Return Channel                              | Open the game-local POCKET panel. Do not invoke archive dispense or consume stock.                    |
 | Maintenance/service gesture                 | Preserve the original machine's maintenance long-hold/sequence; it takes precedence over game pickup. |
 
-In Forecourt, the CRT's `pickup-tray` hotspot explains that the slip is waiting. It does not collect the object by itself. The host may consume the physical click for game collection only when game mode and the Forecourt view are active, the Carbon Slip is not already held, the authored `pickup-tray` action is present, no archive purchase is pending and maintenance is not active.
+In Yard, the CRT's `pickup-tray` hotspot explains that the slip is waiting. It does not collect the object by itself. The host may consume the physical click for game collection only when game mode and the Yard view are active, the Carbon Slip is not already held, the authored `pickup-tray` action is present, no archive purchase is pending and maintenance is not active.
 
 A pending archive transaction has priority: allow the original machine dispense handler to complete it before collecting a game object. When the game view is not displayed because an archive category/record is open, the original archive pickup path remains active. Preserve the original service `pointerdown` long-hold path.
 
@@ -252,15 +252,15 @@ A game pickup is not an archive transaction:
 
 The first accepted Carbon Slip collection may use the shared-audio `takeOff` + `pickupClose` sequence once. It must not use the `ticket` cue reserved for real archive purchases. Return Channel Pocket access and the already-held response should use existing machine button feedback without a purchase sound sequence.
 
-## 7. Cabinet Forecourt: scene states inside the CRT
+## 7. Cabinet Yard: scene states inside the CRT
 
 The original scene IDs remain stable to protect saves and agent integrations.
 
-### `cabinet-forecourt` — surface trace
+### `cabinet-yard` — surface trace
 
 This is the first game-world display state inside the CRT. It presents a restrained roadside signal, the documentary archive connection, the pending game object and an entry to the return path.
 
-It is not a second image of the vending machine and not an outdoor walking simulator. The physical JIHANKI cabinet is already the outer world and must not be duplicated inside the CRT. The world data uses `environment: "crt-forecourt"` to identify the in-CRT display state.
+It is not a second image of the vending machine and not an outdoor walking simulator. The physical JIHANKI cabinet is already the outer world and must not be duplicated inside the CRT. The world data uses `environment: "crt-yard"` to identify the in-CRT display state.
 
 ### `machine-interior` — internal service view
 
@@ -274,17 +274,17 @@ The `position.x` and `position.y` values in `data/game/world.json` are percentag
 
 | Scene / hotspot                    | Meaning                                 | State effect                                                                                                            |
 | ---------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Forecourt / `cabinet-face`         | Inspect cabinet/display status          | Records an inspection in game state.                                                                                    |
-| Forecourt / `photo-two`            | Open documentary `photo-02`             | Opens the canonical archive record in the same application.                                                             |
-| Forecourt / `pickup-tray`          | Carbon Slip waiting at physical shutter | Collected only when MEMORY / PICK UP dispatches the action.                                                             |
-| Forecourt / `forecourt-hum`        | Optional Listen interaction             | Records the Listen action; written response remains available.                                                          |
-| Forecourt / `service-seam`         | Enter internal return path              | Changes CRT scene to `machine-interior`.                                                                                |
+| Yard / `cabinet-face`         | Inspect cabinet/display status          | Records an inspection in game state.                                                                                    |
+| Yard / `photo-two`            | Open documentary `photo-02`             | Opens the canonical archive record in the same application.                                                             |
+| Yard / `pickup-tray`          | Carbon Slip waiting at physical shutter | Collected only when MEMORY / PICK UP dispatches the action.                                                             |
+| Yard / `yard-hum`        | Optional Listen interaction             | Records the Listen action; written response remains available.                                                          |
+| Yard / `service-seam`         | Enter internal return path              | Changes CRT scene to `machine-interior`.                                                                                |
 | Return Channel / `relay-plate`     | Inspect three marks                     | Satisfies one of the required discovery conditions.                                                                     |
 | Return Channel / `return-pipe`     | Listen to written pulse clue            | Satisfies one required condition when Listen is selected; playback is not required.                                     |
 | Return Channel / `slip-slot`       | Seat Carbon Slip beside marks           | Sets `carbon-slip-seated`; required for comparison.                                                                     |
 | Return Channel / `cooling-switch`  | Operate cooling relay                   | Toggles `cooling-relay-on`; relay must be active at comparison time.                                                    |
 | Return Channel / `three-cut-marks` | Compare the three traces                | Rechecks all five live conditions and completes the optional discovery only when the mechanism is correctly configured. |
-| Return Channel / `channel-return`  | Return to Forecourt                     | Local CRT transition; progress is preserved.                                                                            |
+| Return Channel / `channel-return`  | Return to Yard                     | Local CRT transition; progress is preserved.                                                                            |
 
 ## 8. Optional discovery — The Three Marks
 
@@ -314,7 +314,7 @@ The slip gives the player a physical reference; the plate gives it a second refe
 | Material                                      | Truth layer  | State domain                                                                                 |
 | --------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------- |
 | `photo-02` — “A single machine under shelter” | Documentary  | Canonical archive record and source media; referenced by stable ID only.                     |
-| Cabinet Forecourt and Return Channel          | Fictional    | CRT scene definitions and separate game save.                                                |
+| Cabinet Yard and Return Channel          | Fictional    | CRT scene definitions and separate game save.                                                |
 | Carbon Slip                                   | Fictional    | Game inventory; retrieved through physical pickup.                                           |
 | Return-Channel Rubbing                        | Fictional    | Game reward/inventory and discovery note; not a purchase receipt or archive collection item. |
 | The Three Marks                               | Fictional    | Optional quest state in the game engine.                                                     |
@@ -346,7 +346,7 @@ This is the Game Designer's interaction/content placement contract for JH-UI-001
 
 QA contract assertions cover accepted dialog opening, explicit guard rejection, close/mismatched IDs, active game/dialog state, restoration to the connected opener, close/backdrop/Escape lifecycle, shared-mute interruption, and Save Tools focus refresh after import/reset. Exact-HEAD QA run #228 (46753989740) passed 94/94 on source HEAD d87f4330fd7361086179f2b9130b72b1ad441bad; archive validator #1471 (46753989889) passed all stages on the same SHA. The current branch HEAD 1959907fed5c9fd754d526fdcfe5d609676cef6b adds only Web handoff documentation after that verified source SHA.
 
-C4 nevertheless remains IN_PROGRESS. The completed Chromium run on exact HEAD `fcdb90e986b4737436bf5eb2641a2175bb94c63f` exercised the Pocket details dialog on desktop 1440×960 and mobile/touch emulation 390×844, including open/close and focus return to its opener, within the PHOTO → `photo-02` → FOLLOW RETURN TRACE → Forecourt → Return Channel → HOME → reload/re-entry path. It also checked the visible action bank and accessible names, no horizontal overflow, no JavaScript/page errors and no failed local requests. However, that browser job failed on one serious axe `color-contrast` violation in the Pocket details `FICTIONAL` label: foreground `#777777`, background `#070707`, 11px normal text, measured 4.49:1 against the 4.5:1 minimum. This is a real browser finding, not a solved correction. A newer browser retest on current HEAD `e41deb51a5a7d2bfa2e0d2dfaba120c2fb349040` (archive workflow `46916217594`) is still in progress at this snapshot. Mobile emulation is not physical-device testing; full keyboard traversal, screen-reader announcements, audible playback/mute restoration, all Notebook/Save Tools dialog paths and unfamiliar-player pacing remain unverified. The owner-correction ledger must remain open until the outstanding checks record exact browser/device, viewport, commit and evidence. Keep game objects separate from Collection/Museum, Field Impression separate from canonical Notes, and Save Tools scoped to game save only.
+C4 nevertheless remains IN_PROGRESS. The completed Chromium run on exact HEAD `fcdb90e986b4737436bf5eb2641a2175bb94c63f` exercised the Pocket details dialog on desktop 1440×960 and mobile/touch emulation 390×844, including open/close and focus return to its opener, within the PHOTO → `photo-02` → FOLLOW RETURN TRACE → Yard → Return Channel → HOME → reload/re-entry path. It also checked the visible action bank and accessible names, no horizontal overflow, no JavaScript/page errors and no failed local requests. However, that browser job failed on one serious axe `color-contrast` violation in the Pocket details `FICTIONAL` label: foreground `#777777`, background `#070707`, 11px normal text, measured 4.49:1 against the 4.5:1 minimum. This is a real browser finding, not a solved correction. A newer browser retest on current HEAD `e41deb51a5a7d2bfa2e0d2dfaba120c2fb349040` (archive workflow `46916217594`) is still in progress at this snapshot. Mobile emulation is not physical-device testing; full keyboard traversal, screen-reader announcements, audible playback/mute restoration, all Notebook/Save Tools dialog paths and unfamiliar-player pacing remain unverified. The owner-correction ledger must remain open until the outstanding checks record exact browser/device, viewport, commit and evidence. Keep game objects separate from Collection/Museum, Field Impression separate from canonical Notes, and Save Tools scoped to game save only.
 
 Satyam 1 remains outside this vertical slice. Do not substitute it for `photo-02` or merge its documentary trace into the fictional Return Channel.
 
@@ -356,7 +356,7 @@ There is one sound owner: the original application's `window.JIHANKI_AUDIO` in `
 
 | CRT / machine state                        | Existing profile |
 | ------------------------------------------ | ---------------- |
-| Stable Cabinet Forecourt                   | `idle`           |
+| Stable Cabinet Yard                   | `idle`           |
 | Return Channel / internal service view     | `service`        |
 | Close inspection or archive record reading | `reading`        |
 | Ordinary archive categories                | `browsing`       |
@@ -390,7 +390,7 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 4. Keep entry contextual: PHOTO → canonical `photo-02` record → FOLLOW RETURN TRACE.
 5. In game mode, route physical HOME to `JIHANKI_MACHINE.exitGameMode()` / `EXIT_GAME_MODE`; restore ordinary JIHANKI home and preserve the game save. Keep BACK TO TRACE as the separate return from archive views to the saved game scene.
 6. In Return Channel, physical MEMORY / PICK UP opens the game Pocket and must not call archive `dispense()`.
-7. In Forecourt, physical MEMORY / PICK UP collects only a pending Carbon Slip. If already held, stop the event from reaching archive dispense and show an already-held status.
+7. In Yard, physical MEMORY / PICK UP collects only a pending Carbon Slip. If already held, stop the event from reaching archive dispense and show an already-held status.
 8. If an archive purchase is pending, yield the click to the original archive transaction handler. In ordinary/archive view or maintenance, preserve the original dispense/service handlers. Never interfere with the maintenance `pointerdown` hold.
 9. Keep COIN on its original machine-owned credit handler; it is not game currency.
 10. Keep the Pocket, Field Notebook, archive collection, purchase receipts and maintenance state logically separate.
@@ -406,7 +406,7 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 1. Preserve the public engine API and stable scene/object/quest/action IDs.
 2. Keep game inventory, notebook, quest state and save keys isolated from credits, archive collection, receipts, stock and machine view state.
 3. Keep `pickup-tray` dispatchable through `performAction("pickup-tray")`; repeated calls must not duplicate the object.
-4. Keep engine scene navigation and machine-mode lifecycle separate. The Return Channel's `channel-return` hotspot returns to Forecourt as an in-game scene transition. Physical HOME is owned by the machine host and must call `JIHANKI_MACHINE.exitGameMode()`; it must not be wired to `returnToStart()`.
+4. Keep engine scene navigation and machine-mode lifecycle separate. The Return Channel's `channel-return` hotspot returns to Yard as an in-game scene transition. Physical HOME is owned by the machine host and must call `JIHANKI_MACHINE.exitGameMode()`; it must not be wired to `returnToStart()`.
 
 ### Sound Designer — shared machine audio
 
@@ -439,7 +439,7 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 - [x] The optional Three Marks investigation requires five conditions, including a seated slip and the cooling relay active at comparison time; switching the relay off invalidates readiness, and the written Listen clue remains sufficient without audio playback.
 - [x] The Field Notebook and game reward remain separate from purchase receipts and canonical archive collections.
 - [x] The supplied layout geometry and responsive scale contract are documented.
-- [x] The eight additional game-action buttons have a complete Forecourt/Return Channel mapping separate from archive selectors.
+- [x] The eight additional game-action buttons have a complete Yard/Return Channel mapping separate from archive selectors.
 - [x] The eight additional physical buttons exist in the current HTML/CSS/host source, with per-scene dispatch and automated host-test coverage.
 - [x] Current host/HTML/CSS source renders the scene-specific inline SVG pictograms over transparent action hit areas, suppresses visible microtext and assigns complete accessible names/titles.
 - [x] The eight-button bank is a labelled semantic group (role="group", accessible name "Cabinet game actions") and starts hidden/aria-hidden outside active gameplay.
@@ -456,11 +456,11 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 
 The active authored payload is the consolidated `data/game/world.json`. The live payload and the Game Designer specification reconcile as follows:
 
-- Two fictional CRT scene states: `cabinet-forecourt` (six hotspots) and `machine-interior` / Return Channel (seven hotspots).
+- Two fictional CRT scene states: `cabinet-yard` (six hotspots) and `machine-interior` / Return Channel (seven hotspots).
 - Two fictional game-local objects: `obj-carbon-slip` and `obj-return-rubbing`; both have empty canonical source-record ID lists.
 - One optional/discoverable fictional quest: `quest-three-marks`, completed by collecting Carbon Slip, inspecting `relay-plate` and selecting LISTEN at `return-pipe`. The `sound-heard` condition records the accepted interaction, not proof of audible playback; the written pulse response preserves clue accessibility.
-- In the Forecourt scene, `photo-02` (“A single machine under shelter”) remains the documentary entry anchor. The full game world also registers the five canonical Uno-Misaki records used by Memory Weave: `photo-251`, `photo-206`, `daily-2026-07-25`, `sound-12` and `tunnel`. None of those records is evidence for the fictional Three Marks mechanism.
-- The live host's `GAME_ACTIONS_BY_SCENE` mapping in `js/game/cabinet-host.mjs` matches the design and owner playtest guide: eight Forecourt actions and eight Return Channel actions, with Pocket and Notebook available in both scenes. Stable hotspot, object and quest IDs remain unchanged.
+- In the Yard scene, `photo-02` (“A single machine under shelter”) remains the documentary entry anchor. The full game world also registers the five canonical Uno-Misaki records used by Memory Weave: `photo-251`, `photo-206`, `daily-2026-07-25`, `sound-12` and `tunnel`. None of those records is evidence for the fictional Three Marks mechanism.
+- The live host's `GAME_ACTIONS_BY_SCENE` mapping in `js/game/cabinet-host.mjs` matches the design and owner playtest guide: eight Yard actions and eight Return Channel actions, with Pocket and Notebook available in both scenes. Stable hotspot, object and quest IDs remain unchanged.
 
 No scene, object, quest, archive record, world-data or runtime change was needed in this Game Designer continuation. The feature freeze remains in force.
 
@@ -474,7 +474,7 @@ No scene, object, quest, archive record, world-data or runtime change was needed
 
 - QA baseline run **#317 / `46919358894`** completed successfully on Node.js 22. Command: `node --test tests/*.test.mjs`. Result: **112 tests, 110 passed, 0 failed, 0 skipped, 2 tracked TODO**. At that tested SHA, TODOs covered Web-owned ArrowLeft/ArrowRight hotspot-focus cycling and the legacy fake-browser factory assertion. QA has since replaced the latter with a source-level canonical-host assertion verifying engine export, script order and the active host's `JIHANKI_GAME_ENGINE.create()` call; that assertion remains pending CI. Arrow-key hotspot focus remains the outstanding Web-owned TODO.
 - Archive/reference workflow **#1588 / `46919358872`** passed JavaScript syntax, sitemap/SEO, focused world/game-core validation (**14/14**) and interface hierarchy/shell geometry. Archive/reference integrity failed at `Media checksum mismatch: media/video/README.txt`; media-manifest validation was skipped. The README/manifest are outside Game Designer ownership.
-- The desktop/mobile Chromium job **`143596179549`** in workflow #1588 exercised the contextual PHOTO → `photo-02` → FOLLOW RETURN TRACE path, Forecourt and Return Channel, Carbon Slip pickup, Pocket details, HOME and save-preserving re-entry at desktop 1440×960 and mobile/touch-emulation 390×844. Extended QA checks also verified sequential Tab access to all eight controls, visible 2px focus rings, Enter activation, target dimensions (36.38×34.92 CSS px desktop; 27.07×25.99 mobile), reduced-motion 0.01ms transition, dialog focus return and hidden/disabled action-bank state after HOME. It reported no horizontal overflow, page errors or failed local requests.
+- The desktop/mobile Chromium job **`143596179549`** in workflow #1588 exercised the contextual PHOTO → `photo-02` → FOLLOW RETURN TRACE path, Yard and Return Channel, Carbon Slip pickup, Pocket details, HOME and save-preserving re-entry at desktop 1440×960 and mobile/touch-emulation 390×844. Extended QA checks also verified sequential Tab access to all eight controls, visible 2px focus rings, Enter activation, target dimensions (36.38×34.92 CSS px desktop; 27.07×25.99 mobile), reduced-motion 0.01ms transition, dialog focus return and hidden/disabled action-bank state after HOME. It reported no horizontal overflow, page errors or failed local requests.
 - The Chromium job remains **FAILED** on one serious axe Pocket-details contrast violation: the 11px `FICTIONAL` truth-layer label at `section > ul > li > .crt-game-list-heading > span`, `#777777` on `#070707`, measured 4.49:1 against the 4.5:1 minimum at both viewports. The browser artifact is `jihanki-browser-qa-1588` / `15625469366`. This correction belongs to Web; Game Design must preserve the truth-layer wording and not edit CSS.
 - These CI/browser checks are not physical-device, screen-reader, audible-playback or unfamiliar-player acceptance. The three manual acceptance checklist items above remain unchecked.
 
@@ -505,9 +505,9 @@ This section supersedes the Three Marks condition count and optional-operation w
 
 **Verification boundary:** automated regression assertions and validator rules were added/updated with these changes, but no fresh GitHub Actions run has been returned for the current branch HEAD, and no real browser/device, assistive-technology, physical cabinet or unfamiliar-player acceptance has been completed on this reworked source. Do not treat the historical QA results above as evidence for the new mechanic.
 
-## 14. Role of Cabinet Forecourt in the integrated art game
+## 14. Role of Cabinet Yard in the integrated art game
 
-Cabinet Forecourt is the first authored investigation in JIHANKI's one continuous art-game experience. It is not a separate game product, an optional app attached to the archive or a destination that visitors reach after leaving the machine.
+Cabinet Yard is the first authored investigation in JIHANKI's one continuous art-game experience. It is not a separate game product, an optional app attached to the archive or a destination that visitors reach after leaving the machine.
 
 Its purpose is to demonstrate how an actual archive encounter can deepen into exploration:
 
@@ -526,7 +526,7 @@ The vertical slice should prove that the game uses the archive rather than merel
 
 All text and content follow the five rules in the Art Game Design Bible and Development Milestones: show material before interpreting it; distinguish documentary, recollection, interpretation and fiction; reserve machine voice for machine communication; make connections concrete; reward attention rather than completionism.
 
-Cabinet Forecourt is successful when a visitor feels they have explored a part of JIHANKI itself, and when the archive remains present in every step—not when the visitor feels they have entered a second application.
+Cabinet Yard is successful when a visitor feels they have explored a part of JIHANKI itself, and when the archive remains present in every step—not when the visitor feels they have entered a second application.
 
 ## Owner-correction briefs — current owner decisions and verification
 
@@ -557,13 +557,13 @@ The selector and cooling state are separate saved flags. A wrong comparison does
 
 ### Action-bank dependency adjustment
 
-The Return Channel's button_6 is CYCLE, replacing the earlier inert control mapping so the new mechanism can be operated through the existing physical game-action bank. Button_5 is scene-specific: THREADS opens the Uno-Misaki archive relationship table in Forecourt, while COMPARE invokes the Three Marks comparison in Return Channel. Both actions remain available only in the scene where they have an authored destination. The active world, schema and engine no longer expose WAIT. All eight original archive selectors and the measured round-control geometry remain unchanged. Automated control-state and browser checks cover this mapping; physical-device ergonomics and assistive-technology acceptance remain open.
+The Return Channel's button_6 is CYCLE, replacing the earlier inert control mapping so the new mechanism can be operated through the existing physical game-action bank. Button_5 is scene-specific: THREADS opens the Uno-Misaki archive relationship table in Yard, while COMPARE invokes the Three Marks comparison in Return Channel. Both actions remain available only in the scene where they have an authored destination. The active world, schema and engine no longer expose WAIT. All eight original archive selectors and the measured round-control geometry remain unchanged. Automated control-state and browser checks cover this mapping; physical-device ergonomics and assistive-technology acceptance remain open.
 
 ## M11.5 — First-time physical-control comprehension
 
 The fixed eight-verb bank is implemented as a candidate on PR #23. Its human-facing acceptance is not inferred from source or browser automation. Run the dedicated [M11 Physical-Control Comprehension Study](research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-COMPREHENSION.md) and use its [anonymous session record](research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-SESSION-RECORD-TEMPLATE.md) before proposing another remap or visual treatment.
 
-The study covers round-bank discovery and grouping, all eight verbs in Cabinet Forecourt, Return Channel and Memory Weave, Context hub findability, disabled-state feedback, RETURN / HOME / BACK TO TRACE distinctions, input accessibility and actual physical ergonomics where real hardware exists. It is a protocol only; no participant result is recorded here.
+The study covers round-bank discovery and grouping, all eight verbs in Cabinet Yard, Return Channel and Memory Weave, Context hub findability, disabled-state feedback, RETURN / HOME / BACK TO TRACE distinctions, input accessibility and actual physical ergonomics where real hardware exists. It is a protocol only; no participant result is recorded here.
 
 Do not show moderator-only target mappings before the uncoached phase. Preserve the original eight archive selectors and machine-owned COIN, HOME and MEMORY / PICK UP. The current PR candidate and automated evidence do not close outstanding owner/physical-device gates in JH-UI-001.
 
@@ -571,7 +571,7 @@ Do not show moderator-only target mappings before the uncoached phase. Preserve 
 
 ## Current archive integration appendix — Memory Weave (3 December 2026)
 
-The active world now contains the separate `memory-weave` scene inside the existing CRT. It is entered from Cabinet Forecourt through the THREADS action. This scene is not a new browser page, cabinet panel, physical-control bank, or replacement for Forecourt / Return Channel.
+The active world now contains the separate `memory-weave` scene inside the existing CRT. It is entered from Cabinet Yard through the THREADS action. This scene is not a new browser page, cabinet panel, physical-control bank, or replacement for Yard / Return Channel.
 
 It references five canonical records through stable IDs:
 

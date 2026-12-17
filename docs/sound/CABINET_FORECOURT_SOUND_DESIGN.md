@@ -1,4 +1,4 @@
-# JIHANKI — Cabinet Forecourt Sound Design / Final Handoff
+# JIHANKI — Cabinet Yard Sound Design / Final Handoff
 
 **Role:** Sound Designer  
 **Branch:** `game-design`  
@@ -57,7 +57,7 @@ The physical selectors retain their archive meanings in both ordinary archive mo
 | Selector 8                | `#other` — PERF / `performance` | Same one `button` cue                                                                                   | Opens the performance archive                                                                                                                                                  |
 | COIN                      | `#coin-button`                  | `coinDrop` only after the original `INSERT_CREDIT` transition is accepted; then `dispensing` for 850 ms | Still inserts archive credit. It is not game currency or a quest shortcut                                                                                                      |
 | HOME                      | `#home-button`                  | One `home` cue after an accepted mode exit, then `idle`                                                 | In game mode, HOME delegates to `JIHANKI_MACHINE.exitGameMode()`; the original machine renders normal JIHANKI home and the game save is preserved. Rejected exits do not sound |
-| MEMORY / PICK UP          | `#memory-button`                | Archive mode: existing button cue and archive dispense path                                             | Forecourt: button cue, then Carbon Slip pickup sequence on first accepted collection. Return Channel: button cue and opens Pocket. Already-held Carbon Slip: button cue only   |
+| MEMORY / PICK UP          | `#memory-button`                | Archive mode: existing button cue and archive dispense path                                             | Yard: button cue, then Carbon Slip pickup sequence on first accepted collection. Return Channel: button cue and opens Pocket. Already-held Carbon Slip: button cue only   |
 
 All eight selectors are handled by the original `js/machine.js` click handler. Their categories do not change in game mode. BACK TO TRACE restores the active game scene after temporary archive browsing.
 
@@ -65,7 +65,7 @@ All eight selectors are handled by the original `js/machine.js` click handler. T
 
 The actual game pickup path is in `js/game/cabinet-host.mjs`:
 
-1. The visitor activates the physical MEMORY / PICK UP control while in Forecourt.
+1. The visitor activates the physical MEMORY / PICK UP control while in Yard.
 2. The host checks game mode, scene, pending archive transaction, maintenance state and whether the Carbon Slip is already held.
 3. For a pending pickup, it plays `JIHANKI_AUDIO.sfx("button")`.
 4. It calls `engine.performAction("pickup-tray")`.
@@ -91,7 +91,7 @@ The game-mode HOME and Escape handlers use the host's `exitGameModeFromHost(sour
 
 | In-machine display state            | Existing profile           | Source-level behaviour                    |
 | ----------------------------------- | -------------------------- | ----------------------------------------- |
-| Cabinet Forecourt                   | `idle`                     | Stable cabinet/Forecourt state            |
+| Cabinet Yard                   | `idle`                     | Stable cabinet/Yard state            |
 | Return Channel (`machine-interior`) | `service`                  | Existing quieter internal/service profile |
 | Game Pocket                         | `collection`               | Panel state inside the CRT                |
 | Game Field Notebook                 | `collection`               | Panel state inside the CRT                |
@@ -133,7 +133,7 @@ The selected machine-cue records are attributed to Eli. No participant voice rec
 
 ### Optional roadside recording
 
-`eli-texture-road-crickets` remains disabled. Its archive description says it was recorded alongside a road but does not identify the exact road or establish that it belongs to this particular Forecourt. It must not be presented as documentary sound from this exact site.
+`eli-texture-road-crickets` remains disabled. Its archive description says it was recorded alongside a road but does not identify the exact road or establish that it belongs to this particular Yard. It must not be presented as documentary sound from this exact site.
 
 Do not enable it until it has been auditioned and a scene-scoped player can respect the shared mute control and stop promptly. It remains optional and must never be required to complete a clue or quest.
 
@@ -142,12 +142,12 @@ Do not enable it until it has been auditioned and a scene-scoped player can resp
 - Archive and game modes share `jihanki.audio.muted.v1`; there is no game-only mute control or preference.
 - Reduced-motion and audio preferences remain independent.
 - Selector and physical-control sounds occur only on explicit activation; not on hover or focus.
-- The forecourt-hum and return-pipe Listen interactions record `sound-heard` and provide written responses. They do not start another field recording.
+- The yard-hum and return-pipe Listen interactions record `sound-heard` and provide written responses. They do not start another field recording.
 - Missing, blocked or muted audio does not block any action or progression.
 - Archive and game modes share `jihanki.audio.muted.v1`; there is no game-only mute control or preference.
 - Reduced-motion and audio preferences remain independent.
 - Selector and physical-control sounds occur only on explicit activation; not on hover or focus.
-- The forecourt-hum and return-pipe Listen interactions record `sound-heard` and provide written responses. They do not start another field recording.
+- The yard-hum and return-pipe Listen interactions record `sound-heard` and provide written responses. They do not start another field recording.
 - Missing, blocked or muted audio does not block any action or progression.
 - The Web-owned `js/audio.js` implementation now tracks active one-shot `Audio` instances. When the shared mute setting changes from off to on, it advances the event-sequence generation, pauses and rewinds active one-shots, and invalidates the rest of any in-progress `eventSequence()`. Re-enabling sound does not resume a sequence cancelled by mute.
 - QA's current soundscape handoff test verifies that active `sfx()`, event-cue and sequence instances stop/rewind, that an interrupted Carbon Slip pickup sequence does not resume after unmute, and that new cues remain blocked while muted.
@@ -194,8 +194,8 @@ The current source revisions checked were:
 - The mapped action events remain exact: `object-collected` with `detail.objectId === "obj-carbon-slip"`, and `machine-operated` with `detail.hotspotId === "cooling-switch"`. The engine remains audio-agnostic; the Web host emits cues from accepted command results, not a second subscription listener.
 - `performHotspot()` returns before audio on rejected actions. After acceptance it emits one `sfx("button")` only for `spot.action === "operate"` with a truthy `spot.flagId`. The current authored cooling switch satisfies that condition.
 - The first accepted physical Carbon Slip pickup emits the button cue followed by `eventSequence(["takeOff", "pickupClose"])`. Archive ticket dispense remains a separate machine transaction; repeat pickup does not replay the sequence.
-- All five soundscape source IDs were resolved in `data/archive.js`; their referenced media paths are present in `data/media-manifest.json`. No source recording or provenance metadata was changed. `eli-texture-road-crickets` remains disabled because its record does not establish the Cabinet Forecourt as its exact location.
-- Scene/panel mapping still uses the existing profiles: Forecourt `idle`, Return Channel `service`, Pocket/Notebook/Save-Status `collection`, archive categories `browsing` and archive records `reading`. No new loop or scene-transition sting is introduced.
+- All five soundscape source IDs were resolved in `data/archive.js`; their referenced media paths are present in `data/media-manifest.json`. No source recording or provenance metadata was changed. `eli-texture-road-crickets` remains disabled because its record does not establish the Cabinet Yard as its exact location.
+- Scene/panel mapping still uses the existing profiles: Yard `idle`, Return Channel `service`, Pocket/Notebook/Save-Status `collection`, archive categories `browsing` and archive records `reading`. No new loop or scene-transition sting is introduced.
 - The shared audio module reads and persists the existing mute preference. Mute prevents new `sfx` / sequence cues and mutes the loop. It does not retain references to one-shot Audio objects already playing, so a short one-shot tail may continue after mute; muting during a sequence suppresses its next cue but does not cancel the active cue.
 
 ### Automated evidence on the exact inspected HEAD
@@ -245,8 +245,8 @@ The current source revisions inspected from `game-design` are:
 - `js/audio.js`: `af93927f996321de5353d18da882858e0db4ed79` (Web-owned; read-only inspection).
 - `js/game/cabinet-host.mjs`: `9c87754ba2ca3f71ed0202e286e8186414630bf9` (Web-owned; read-only inspection).
 - `tests/soundscape-handoff.test.mjs`: `875a0eaf68305fa0cfe7ca013f9544fc83bb359c` (QA-owned; read-only inspection).
-- `docs/qa/CABINET_FORECOURT_QA_REPORT.md`: `a65e40311a425f1d4d2d0ae5c8894dffffef8fad` (QA-owned; read-only inspection).
-- `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`: `0e0bbc6f4f33e4a6a08c147b16a5a8bf9325feb3` (QA-owned; read-only inspection).
+- `docs/qa/CABINET_YARD_QA_REPORT.md`: `a65e40311a425f1d4d2d0ae5c8894dffffef8fad` (QA-owned; read-only inspection).
+- `docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md`: `0e0bbc6f4f33e4a6a08c147b16a5a8bf9325feb3` (QA-owned; read-only inspection).
 
 #### Current shared-mute behaviour
 
@@ -274,12 +274,12 @@ The remaining Sound acceptance is real-browser/device verification of first-gest
 #### Assignment, ownership and corrections
 
 - Registered task / feature: `JH-SND-001` / `JH-FTR-016`.
-- Sound-owned paths: `data/game-soundscape.json`, `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`, and `docs/agents/handoffs/sound-designer.md`. The handoff is maintained separately in the Sound role file.
+- Sound-owned paths: `data/game-soundscape.json`, `docs/sound/CABINET_YARD_SOUND_DESIGN.md`, and `docs/agents/handoffs/sound-designer.md`. The handoff is maintained separately in the Sound role file.
 - Visitor access path: **not player-facing**. The JSON remains declarative cue/source/profile metadata and is not runtime-loaded. No DOM selector, visitor control, label, handler, position or responsive rule was added or changed.
 - The shared owner is still Web-owned `window.JIHANKI_AUDIO` in `js/audio.js`; the Systems engine remains audio-agnostic. The cue map still binds `machine-operated` / `cooling-switch` to one accepted-result `button` cue, and `object-collected` / `obj-carbon-slip` to first accepted Carbon Slip pickup `takeOff → pickupClose`. No cue, source ID, archive provenance or profile mapping was changed.
 - Reviewed `docs/implementation/owner-correction-briefs/README.md` and the complete `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief. No individual correction item directly changes the Sound-owned cue map. C1–C4 remain `IN_PROGRESS`; C5 remains `BLOCKED` pending integrated browser/device acceptance. Sound did not edit the owner-correction ledger.
 - `JH-SND-001` remains `owner-test-needed`: mute interruption is now implemented and automated-test-covered, but real-browser audible playback and device acceptance are still open. The Work Board and Feature Registry remain Integration-Coordinator-owned; Sound did not edit them.
-- `eli-texture-road-crickets` remains disabled. Its archive provenance does not establish the Cabinet Forecourt as the recording location, and no optional scene-scoped playback adapter has been approved.
+- `eli-texture-road-crickets` remains disabled. Its archive provenance does not establish the Cabinet Yard as the recording location, and no optional scene-scoped playback adapter has been approved.
 
 ## 8A. Final stabilization audit — 2 December 2026
 
@@ -302,13 +302,13 @@ The current cue map matches the active Web host and shared audio API:
 
 - One original loop owner remains `window.JIHANKI_AUDIO` in `js/audio.js`, activated by the first explicit document pointer gesture. The mute preference remains `jihanki.audio.muted.v1`.
 - Existing API cue keys include `button`, `home`, `coinDrop`, `ticket`, `takeOff` and `pickupClose`; the seven shared profiles remain `idle`, `browsing`, `reading`, `dispensing`, `service`, `collection` and `anomaly`.
-- Forecourt uses `idle`; Return Channel uses `service`; Pocket, Notebook and Save / Status use `collection`; archive browsing and reading retain `browsing` and `reading`.
+- Yard uses `idle`; Return Channel uses `service`; Pocket, Notebook and Save / Status use `collection`; archive browsing and reading retain `browsing` and `reading`.
 - The eight original archive selectors issue one `button` cue on explicit activation. COIN uses `coinDrop` only after accepted archive credit. A successful archive purchase retains `ticket → takeOff → pickupClose`.
 - The first accepted Carbon Slip pickup gives physical `button` feedback followed by `takeOff → pickupClose`; repeat pickup, rejected collection, pending purchase and maintenance arbitration do not replay that sequence or mutate archive receipts/stock/credits/collection.
 - An accepted flagged `operate` hotspot (the authored `cooling-switch`) receives one `button` cue after accepted `performHotspot()`; rejected, unflagged and non-`operate` hotspots remain silent. The engine subscription is not used as a second audio dispatcher.
 - Accepted physical HOME exit plays one `home` cue and sets `idle`; BACK TO TRACE remains a separate in-mode return. The `sound-heard` Listen action provides a written clue and does not imply audible playback.
 - All five referenced archive source IDs resolve in `data/archive.js`, and their media paths are present in `data/media-manifest.json`. The runtime's generic button/home/loop and additional machine cue files are also present in the manifest. Original source recordings and provenance metadata were not changed.
-- `eli-texture-road-crickets` remains disabled: its archive entry says roadside, but does not identify the Cabinet Forecourt as the recording location. It must not be described as documentary audio from that exact place or enabled without an audited scene-scoped player that obeys shared mute.
+- `eli-texture-road-crickets` remains disabled: its archive entry says roadside, but does not identify the Cabinet Yard as the recording location. It must not be described as documentary audio from that exact place or enabled without an audited scene-scoped player that obeys shared mute.
 
 ### Shared mute: implementation and regression
 
@@ -349,7 +349,7 @@ The current branch tip `9df67373bf95571cbcfc341716d8efa4b8def662` is one Systems
 
 - Preserve the single `JIHANKI_AUDIO` owner, selector cues, accepted-coin cue, accepted flagged `operate` button cue, machine-owned HOME exit cue and separate game/archive pickup sequences.
 - Avoid emitting a second `machine-operated` cue from the engine subscription; the host already calls it once after an accepted flagged operation.
-- The current HOME destination is normal JIHANKI home via `JIHANKI_MACHINE.exitGameMode()`, not the game's Forecourt scene.
+- The current HOME destination is normal JIHANKI home via `JIHANKI_MACHINE.exitGameMode()`, not the game's Yard scene.
 - Use `css/layout/jihanki_layout.css` only as a geometry reference; the file is not currently loaded and does not itself define DOM control identities or working scale rules.
 
 **Systems Engineer**
@@ -377,7 +377,7 @@ No `js/audio.js`, machine/host, engine, Game Designer, Web Developer, Systems, Q
 
 - Registered task: `JH-SND-001`; feature: `JH-FTR-016` (shared machine audio).
 - Reviewed the current owner-correction index and full `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief. No correction item directly changes the soundscape event map. `JH-UI-001-C1` through C4 remain `IN_PROGRESS`; C5 remains `BLOCKED` pending integrated browser/device acceptance. Sound's HOME wording follows C1 and does not treat `machine-home` as the physical HOME route.
-- The canonical game world now carries the corrected HOME orientation: physical HOME exits to ordinary JIHANKI home; `channel-return` remains the in-world Return Channel → Forecourt transition; BACK TO TRACE is the archive-view return.
+- The canonical game world now carries the corrected HOME orientation: physical HOME exits to ordinary JIHANKI home; `channel-return` remains the in-world Return Channel → Yard transition; BACK TO TRACE is the archive-view return.
 - The live soundscape remains internal machine metadata, not a separate player-facing destination. The only audio owner and mute preference remain the original JIHANKI `js/audio.js` subsystem.
 
 ## Owner-correction briefs — current owner decisions and verification
@@ -463,7 +463,7 @@ This distinction follows the existing control label (“background ambience and 
 
 ### Memory Weave source-count context
 
-The Game Designer's current moderator protocol distinguishes **five investigation endpoints** from the **six game-wide source IDs**: the Forecourt entry photograph `photo-02` plus those five Memory Weave endpoints. The CRT's global source counter can therefore read `6 / 6 SOURCES READ` after all six records are opened. This does not create a sixth Memory Weave connection endpoint. The authored documentary and interpretive connections retain their own endpoint lists, with `sound-12` only in the interpretive field-to-work connection. Preserve the existing caveat about the finished `TUNNEL` video's audio.
+The Game Designer's current moderator protocol distinguishes **five investigation endpoints** from the **six game-wide source IDs**: the Yard entry photograph `photo-02` plus those five Memory Weave endpoints. The CRT's global source counter can therefore read `6 / 6 SOURCES READ` after all six records are opened. This does not create a sixth Memory Weave connection endpoint. The authored documentary and interpretive connections retain their own endpoint lists, with `sound-12` only in the interpretive field-to-work connection. Preserve the existing caveat about the finished `TUNNEL` video's audio.
 
 ### Live source reconciliation
 

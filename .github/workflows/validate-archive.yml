@@ -100,7 +100,7 @@ jobs:
           git diff --exit-code -- sw-shell.js
           node scripts/build-service-worker-shell.mjs --check
 
-      - name: Validate Cabinet Forecourt world, experience profiles and production tests
+      - name: Validate Cabinet Yard world, experience profiles and production tests
         run: |
           node scripts/validate-game.mjs
           node scripts/validate-experience.mjs

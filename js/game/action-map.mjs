@@ -180,7 +180,7 @@ function a(e, n) {
   ).some((e) => String("object" == typeof e && e ? e.id : e) === String(n));
 }
 function d(t) {
-  const r = e(t.world, t.sceneId || "cabinet-forecourt");
+  const r = e(t.world, t.sceneId || "cabinet-yard");
   if (!r) return [];
   const o = t.snapshot || {},
     i = o.flags || {},
@@ -253,7 +253,7 @@ function d(t) {
 export function resolveCabinetGameAction(n, r = {}) {
   if (!CABINET_GAME_ACTIONS.find((e) => e.id === n))
     return o(String(n || ""), "Unknown cabinet action.");
-  const s = r.sceneId || "cabinet-forecourt",
+  const s = r.sceneId || "cabinet-yard",
     a = e(r.world, s),
     l = r.currentPanel || null,
     u = r.panelReturnPanel || null;

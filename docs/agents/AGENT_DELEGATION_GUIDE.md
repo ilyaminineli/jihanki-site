@@ -64,7 +64,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 
 ### B. Game designer / vertical-slice designer
 
-**Purpose:** Evaluate and improve the implemented Cabinet Forecourt / Return Channel / Memory Weave slice; design the next smallest correction from player evidence.
+**Purpose:** Evaluate and improve the implemented Cabinet Yard / Return Channel / Memory Weave slice; design the next smallest correction from player evidence.
 
 **Allowed work:** Design documents assigned by the lead; scene flow, interaction list, quest conditions, clue fairness, object affordances, rewards, return paths and playtest script.
 
@@ -84,7 +84,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 
 ### C. World / environment designer
 
-**Purpose:** Define how the Cabinet Forecourt and one connected space belong to the machine-world.
+**Purpose:** Define how the Cabinet Yard and one connected space belong to the machine-world.
 
 **Allowed work:** Scene diagrams, hotspot placement, exits, visual hierarchy, navigation landmarks, spatial composition and scene metadata proposals.
 

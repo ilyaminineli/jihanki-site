@@ -121,7 +121,7 @@ Use a single semantic visual per scene:
 
 - **Three Marks:** a clear three-part strip or simple mechanism sequence. Each part has a readable word and state, not microtext floating over a miniature machine drawing. The current authored conditions, object use, reversibility and written/visual clue remain unchanged.
 - **Memory Weave:** a compact source-to-relationship view. Show the two or three required canonical endpoints as readable rows, then the relationship being considered and its documentary/interpretive boundary. Do not imply that an interpretive relationship is a proven historical fact.
-- **Cabinet Forecourt:** one clear invitation and one primary route into the trace. Avoid displaying every possible interaction as if all were equally important.
+- **Cabinet Yard:** one clear invitation and one primary route into the trace. Avoid displaying every possible interaction as if all were equally important.
 
 Do not add 3D navigation, more rooms, more lore or new collectibles to solve a display problem.
 

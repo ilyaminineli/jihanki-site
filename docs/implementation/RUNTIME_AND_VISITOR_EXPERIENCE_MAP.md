@@ -51,8 +51,8 @@ The rest of the application modules loaded by `index.html` include boot status, 
 | COIN and dispensing               | The machine controller arbitrates the physical credit and purchase flow; successful purchases use receipt/collection owners                            | COIN is not game currency; receipts are not Notebook entries or game objects                             |
 | Maintenance                       | The existing pickup control can enter the hidden service gesture only when armed; `js/maintenance.js` owns the service presentation                    | Exiting service returns to ordinary machine home; maintenance does not become a separate application     |
 | Memory traces / field impressions | Curated checks use the local visit trail and typed archive relationships, then add a field pass/trace to Collection                                    | These are optional archive responses, not global quest progression or claims about other visitors        |
-| Game entry                        | From canonical archive record `photo-02`, the contextual FOLLOW RETURN TRACE action enters the Cabinet Forecourt in the same CRT                       | The source photograph remains a documentary archive record                                               |
-| Game scenes                       | `data/game/world.json` currently defines `cabinet-forecourt`, `machine-interior` (Return Channel) and `memory-weave`                                   | In-world exits and `engine.returnToStart()` preserve game-local progress                                 |
+| Game entry                        | From canonical archive record `photo-02`, the contextual FOLLOW RETURN TRACE action enters the Cabinet Yard in the same CRT                       | The source photograph remains a documentary archive record                                               |
+| Game scenes                       | `data/game/world.json` currently defines `cabinet-yard`, `machine-interior` (Return Channel) and `memory-weave`                                   | In-world exits and `engine.returnToStart()` preserve game-local progress                                 |
 | Game evidence and Notebook        | Memory Weave opens canonical records in the ordinary archive viewer; the Field Notebook stores game-local discoveries and links back to source records | BACK TO TRACE restores the active scene; BACK TO FIELD NOTEBOOK restores the Notebook context            |
 
 ### B1–B8 trace rail and the fixed round-action bank
@@ -61,7 +61,7 @@ During an active game scene, the eight upper rectangular cabinet slots become th
 
 | Scene             | B1–B8 trace-action labels                                                                         |
 | ----------------- | ------------------------------------------------------------------------------------------------- |
-| Cabinet Forecourt | PHOTO-02 · IDLE SIGNAL · ↪ RETURN SEAM · ⛓ ARCHIVE LINK · CABINET FACE · PICKUP TRAY              |
+| Cabinet Yard | PHOTO-02 · IDLE SIGNAL · ↪ RETURN SEAM · ⛓ ARCHIVE LINK · CABINET FACE · PICKUP TRAY              |
 | Return Channel    | CARBON SLIP · RELAY PLATE · RETURN PIPE · COOL RELAY · PIPE CYCLE · THREE MARKS · ↩               |
 | Memory Weave      | PORTAL PHOTO · INNER PHOTO · FIELD DIARY · BELL AUDIO · TUNNEL WORK · LINK VIEWS · FIELD LINK · ↩ |
 
@@ -161,7 +161,7 @@ At exact source baseline `d020a9c9cac17c8988cae0c8c657ca61b7bce05a`:
 
 A preceding red test-first commit (`a093a0d`) demonstrated that the validator still depended on the unmounted ESM core; the follow-up implementation commit (`d020a9c`) made that regression test and the complete suite pass.
 
-**Not established by automation:** uncoached player comprehension, physical-device behavior, real screen-reader support, audible playback quality and project-owner visual acceptance. The moderator-only [Investigation Comprehension Playtest](../design/INVESTIGATION_COMPREHENSION_PLAYTEST.md), [Cabinet Forecourt QA guide](../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) and [JH-UI-001 owner brief](owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md) remain required references. The owner-correction brief still records C1–C4 IN_PROGRESS and C5 BLOCKED.
+**Not established by automation:** uncoached player comprehension, physical-device behavior, real screen-reader support, audible playback quality and project-owner visual acceptance. The moderator-only [Investigation Comprehension Playtest](../design/INVESTIGATION_COMPREHENSION_PLAYTEST.md), [Cabinet Yard QA guide](../qa/CABINET_YARD_PLAYTEST_GUIDE.md) and [JH-UI-001 owner brief](owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md) remain required references. The owner-correction brief still records C1–C4 IN_PROGRESS and C5 BLOCKED.
 
 ## 8. M11 exit checklist
 

@@ -235,7 +235,7 @@ No machine navigation boundary is ready to extract until M17-N01 through M17-N09
 ## M17.1 — Behavioral Navigation Harness
 
 **Date:** 16 December 2026  
-**Implementation:** State and behavior layers are extracted. M17.1 browser acceptance passed 14/14 desktop/mobile scenario executions on run #3051 (commit `1aeb7d973d0f3c661379feecdfe6f3df1aac000d`); the focused navigation gate passed 32/32 and the offline shell validated. The broader Cabinet Forecourt production regression remains separately open.
+**Implementation:** State and behavior layers are extracted. M17.1 browser acceptance passed 14/14 desktop/mobile scenario executions on run #3051 (commit `1aeb7d973d0f3c661379feecdfe6f3df1aac000d`); the focused navigation gate passed 32/32 and the offline shell validated. The broader Cabinet Yard production regression remains separately open.
 
 ### Deconsolidated ownership
 
@@ -284,7 +284,7 @@ The harness writes `artifacts/browser-qa/navigation-qa.json` for the CI artifact
 
 ### Acceptance gate
 
-M17.1 is behaviorally accepted: all seven scenario groups passed at both desktop (1440×1000) and mobile (390×844) viewports, for 14/14 executions and zero failures on workflow run #3051. The dedicated coordinator/controller/Atlas gate passed 32/32; syntax and offline-shell regeneration/check also passed on that code line. The wider Cabinet Forecourt/Game production gate still fails on unrelated pre-existing integration assertions, and the later aggregate tests in that job are skipped; this does not invalidate the focused navigation evidence. M17.1 acceptance does not imply the entire repository regression suite is green.
+M17.1 is behaviorally accepted: all seven scenario groups passed at both desktop (1440×1000) and mobile (390×844) viewports, for 14/14 executions and zero failures on workflow run #3051. The dedicated coordinator/controller/Atlas gate passed 32/32; syntax and offline-shell regeneration/check also passed on that code line. The wider Cabinet Yard/Game production gate still fails on unrelated pre-existing integration assertions, and the later aggregate tests in that job are skipped; this does not invalidate the focused navigation evidence. M17.1 acceptance does not imply the entire repository regression suite is green.
 
 ## M44 — purchase/dispense ownership extraction
 
@@ -292,7 +292,7 @@ M17.1 is behaviorally accepted: all seven scenario groups passed at both desktop
 
 The controller contains no machine state, DOM rendering/listeners, receipt storage or audio lifecycle. It does not implement a second credit balance or decide whether a transaction may be completed: all state changes still pass through `JIHANKI_INTERACTION`. Inventory, Receipts and Collection retain their existing data ownership. COIN insertion, credit UI and physical controls remain in `js/machine.js`.
 
-The new focused test suite covers transaction ordering, live and non-live records, stock rejection, abort/refund and rejected completion. CI also reruns `tests/interaction-model.test.mjs` to protect the underlying transition owner. The transaction module is loaded before the machine host and present in the generated offline shell. Focused orchestration/model tests passed 15/15. Workflow run [#3065](https://github.com/ilyaminineli/jihanki-site/actions/runs/49700047232) passed the live desktop and mobile purchase paths, each verifying a completed matching transaction, persisted and visible receipt, changed Collection, zero credits and no browser/local-request errors. The same run passed 14/14 deterministic M17.1 desktop/mobile navigation scenarios. Syntax and offline-shell checks passed. M44 extraction 3 is behaviorally accepted; the unrelated Cabinet Forecourt production gate remains red and the later aggregate stages are skipped.
+The new focused test suite covers transaction ordering, live and non-live records, stock rejection, abort/refund and rejected completion. CI also reruns `tests/interaction-model.test.mjs` to protect the underlying transition owner. The transaction module is loaded before the machine host and present in the generated offline shell. Focused orchestration/model tests passed 15/15. Workflow run [#3065](https://github.com/ilyaminineli/jihanki-site/actions/runs/49700047232) passed the live desktop and mobile purchase paths, each verifying a completed matching transaction, persisted and visible receipt, changed Collection, zero credits and no browser/local-request errors. The same run passed 14/14 deterministic M17.1 desktop/mobile navigation scenarios. Syntax and offline-shell checks passed. M44 extraction 3 is behaviorally accepted; the unrelated Cabinet Yard production gate remains red and the later aggregate stages are skipped.
 
 ## M44.4 — Maintenance access and lifecycle orchestration — accepted
 
@@ -300,7 +300,7 @@ The new focused test suite covers transaction ordering, live and non-live record
 
 `js/maintenance.js` remains the renderer. Inventory, Receipts, Collection, Events, Atlas, Temporal, shared audio and physical controls retain their owners. The exact hidden sequence and visitor-facing behavior are unchanged.
 
-The focused maintenance/interaction-model gate passed 20/20. Workflow run [#3083](https://github.com/ilyaminineli/jihanki-site/actions/runs/49701497576) passed the real maintenance sequence on desktop and mobile, including suppressed entry click and explicit exit; both ended idle with zero page errors or failed local requests. Purchase desktop/mobile and M17.1 navigation 14/14 passed in the same Chromium run. Syntax and 94-dependency offline-shell validation passed. The unrelated Cabinet Forecourt test gate remains 62/71 and prevents aggregate workflow acceptance.
+The focused maintenance/interaction-model gate passed 20/20. Workflow run [#3083](https://github.com/ilyaminineli/jihanki-site/actions/runs/49701497576) passed the real maintenance sequence on desktop and mobile, including suppressed entry click and explicit exit; both ended idle with zero page errors or failed local requests. Purchase desktop/mobile and M17.1 navigation 14/14 passed in the same Chromium run. Syntax and 94-dependency offline-shell validation passed. The unrelated Cabinet Yard test gate remains 62/71 and prevents aggregate workflow acceptance.
 
 ## M44.5 — Thin public machine API façade — accepted
 
@@ -308,7 +308,7 @@ The focused maintenance/interaction-model gate passed 20/20. Workflow run [#3083
 
 `js/machine.js` continues to implement the operations through its existing closures and passes those references to the façade. The façade has no interaction state, DOM, rendering, event, audio or persistence ownership.
 
-Six contract tests passed. Workflow run [#3093](https://github.com/ilyaminineli/jihanki-site/actions/runs/49702196340) on `2df03403942f8235b1fcf0dad0219dad300e0a1d` passed the façade gate, syntax check and 95-dependency offline-shell regeneration/check. Desktop/mobile Chromium passed the full visitor journey, including both purchase paths, both maintenance paths and 14/14 navigation scenarios. The broader Cabinet Forecourt gate remains separately red at 62/71. M44.5 is behaviorally accepted.
+Six contract tests passed. Workflow run [#3093](https://github.com/ilyaminineli/jihanki-site/actions/runs/49702196340) on `2df03403942f8235b1fcf0dad0219dad300e0a1d` passed the façade gate, syntax check and 95-dependency offline-shell regeneration/check. Desktop/mobile Chromium passed the full visitor journey, including both purchase paths, both maintenance paths and 14/14 navigation scenarios. The broader Cabinet Yard gate remains separately red at 62/71. M44.5 is behaviorally accepted.
 
 ## M44.6 — Cabinet Host panel-return and observer lifecycle profiling — in progress
 

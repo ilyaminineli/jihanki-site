@@ -73,7 +73,7 @@ Track each correction item in its original brief; do not create a duplicate issu
 
 The repository already has a canonical catalogue (data/archive.js), completed M10 modular documents and generated indexes (data/documents/), date-oriented event/diary bodies with a generated event projection (data/events/), editorial/provenance sidecars, one typed relationship graph, game definitions/schemas and existing archive/machine/game runtime modules. Do not treat generic recommendations as evidence that these are absent. Do not redo M10.
 
-The existing in-cabinet baseline includes Cabinet Forecourt, Return Channel and Memory Weave. Three Marks is already an authored fictional mechanism. The two Uno-Misaki relationships already exist: uno-misaki-two-views (documentary) and uno-misaki-field-to-work (interpretive). Preserve their current source caveats; do not rebuild them or add another cluster before the evaluation gate.
+The existing in-cabinet baseline includes Cabinet Yard, Return Channel and Memory Weave. Three Marks is already an authored fictional mechanism. The two Uno-Misaki relationships already exist: uno-misaki-two-views (documentary) and uno-misaki-field-to-work (interpretive). Preserve their current source caveats; do not rebuild them or add another cluster before the evaluation gate.
 
 The latest documented automated source verification is tied to d020a9c9cac17c8988cae0c8c657ca61b7bce05a and Archive/Browser workflow 47553781271: 150/150 Node tests and recorded production, index, offline-shell, interface, media and desktop/mobile Chromium checks passed. This is not unfamiliar-player, physical-device, screen-reader, audible-playback or owner visual acceptance. The unmounted ESM game/save path remains legacy material pending a tested compatibility decision.
 
@@ -187,15 +187,15 @@ Produce a concise audit with:
 
 Do not spend the entire task writing documents. Once the audit is sufficient and the baseline is safe, proceed with implementation using the Bible's recommended defaults.
 
-### Phase 1 — Vertical slice: Cabinet Forecourt
+### Phase 1 — Vertical slice: Cabinet Yard
 
-The Bible's default first vertical slice is **Cabinet Forecourt**. Do not silently replace it with another scene or project concept.
+The Bible's default first vertical slice is **Cabinet Yard**. Do not silently replace it with another scene or project concept.
 
 Build one small, polished, playable area that proves the machine-world thesis.
 
 Required scope:
 
-- recognizable cabinet / forecourt starting environment;
+- recognizable cabinet / yard starting environment;
 - consistent inspect/focus interaction model;
 - at least one transition into a second internal or adjacent space;
 - meaningful interactive hotspots rather than making every pixel clickable;
@@ -209,7 +209,7 @@ Required scope:
 
 Target experience: a new visitor can explore for roughly 5–10 minutes, discover one optional secret, understand that the machine is the world, and return to the hub without help.
 
-Use existing archive content through stable IDs where appropriate. The previously discussed Satyam 1 trace may be used as a later archive-integration test after verifying its records and relationships. It is not an automatic substitute for Cabinet Forecourt.
+Use existing archive content through stable IDs where appropriate. The previously discussed Satyam 1 trace may be used as a later archive-integration test after verifying its records and relationships. It is not an automatic substitute for Cabinet Yard.
 
 Do not build a large map, many rooms, a complete quest catalogue or extensive fictional lore before this slice is playable and evaluated.
 
@@ -365,7 +365,7 @@ If subagents are unavailable, perform the work sequentially and use the same rol
 
 ## 11. Required deliverables for the first implementation pass
 
-1. A playable Cabinet Forecourt vertical slice.
+1. A playable Cabinet Yard vertical slice.
 2. Repository and architecture audit.
 3. ADR for rendering and significant architecture decisions.
 4. Scene/object/quest data definitions and validation schema.

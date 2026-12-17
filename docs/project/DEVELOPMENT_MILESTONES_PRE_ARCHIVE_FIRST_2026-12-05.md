@@ -18,7 +18,7 @@ The project should feel like one continuous work: a visitor operates JIHANKI, en
 
 ## Current implementation snapshot — 5 December 2026
 
-The roadmap must be read against the live implementation, not as a list of unbuilt concepts. At branch HEAD 3bf9d7203d68b009e094d5cab5f69e799808533d, the active game world contains three in-CRT scenes: Cabinet Forecourt, Return Channel, and Memory Weave.
+The roadmap must be read against the live implementation, not as a list of unbuilt concepts. At branch HEAD 3bf9d7203d68b009e094d5cab5f69e799808533d, the active game world contains three in-CRT scenes: Cabinet Yard, Return Channel, and Memory Weave.
 
 - Three Marks is an implemented fictional mechanism investigation with distinct power/vibration and cycle/rhythm conditions, recoverable wrong-state feedback, a game-local Carbon Slip and Return-Channel Rubbing. It is not documentary material.
 - Memory Weave is an implemented archive-led investigation using photo-251, photo-206, daily-2026-07-25, sound-12, and tunnel.
@@ -297,7 +297,7 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
   - **Audiovisual:** listen to field recordings, recognize a sound, compare audio with photographs/video, or use Sound Lab to examine source families.
   - **Archival:** compare dates, records, testimony, documents, related works and source provenance.
 - Treat a quest as an authored path through material, not a checklist of tasks. Each condition must have a reason grounded in the machine-world or archive.
-- Treat Cabinet Forecourt, Return Channel and Memory Weave as the current integrated three-scene slice. Preserve the existing source-to-scene and machine-world implementations; do not rebuild the host or create a parallel application.
+- Treat Cabinet Yard, Return Channel and Memory Weave as the current integrated three-scene slice. Preserve the existing source-to-scene and machine-world implementations; do not rebuild the host or create a parallel application.
 - Treat Three Marks as the P0 design task: replace checklist-like completion with a causal mechanism interaction. Meaningful slip placement and relay operation must affect the outcome when they are central to the puzzle.
 - Define the exact slip / relay / pipe relationship before coding. Make correct and incorrect states deterministic, visibly different, informative and reversible.
 - Show mechanism state in the CRT diagram and provide an equivalent written/visual clue. Actual sound playback remains optional; the sound-heard event is not proof of audible playback.
@@ -503,7 +503,7 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 - Run an uncoached human baseline using the existing playtest protocol as a starting point. Expand it beyond puzzle completion to cover browsing, transitions, affordances, return paths and the perceived connection between the archive and machine.
 - Re-audit the classic runtime used by the live cabinet and the parallel ES-module path. Reconcile state, condition/action contracts, persistence keys and save migrations before declaring one authoritative runtime.
 - Preserve the current public machine APIs and existing saves through adapters until production-path tests cover equivalent behaviour.
-- **11.5 — Physical-control comprehension:** evaluate the implemented eight-verb candidate with unfamiliar visitors using the [M11 Physical-Control Comprehension Study](../design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-COMPREHENSION.md). Keep the whole-cabinet cold-start observation separate from control-neutral tasks in Forecourt, Return Channel and Memory Weave. Recruit 6–8 unfamiliar participants and use one anonymous session record per participant.
+- **11.5 — Physical-control comprehension:** evaluate the implemented eight-verb candidate with unfamiliar visitors using the [M11 Physical-Control Comprehension Study](../design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-COMPREHENSION.md). Keep the whole-cabinet cold-start observation separate from control-neutral tasks in Yard, Return Channel and Memory Weave. Recruit 6–8 unfamiliar participants and use one anonymous session record per participant.
 - Test round-bank discovery and grouping, prediction and interpretation of each verb, CONTEXT hub discovery, disabled-state feedback, RETURN vs HOME vs BACK TO TRACE, input accessibility and physical ergonomics. Do not rename or reassign controls before the first participant round.
 - Keep actual-hardware ergonomics, touchscreen-overlay comfort, remote-live interaction and first-click prototype findings as separate evidence classes. Do not add telemetry or remote behavioural tracking.
 

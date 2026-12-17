@@ -480,7 +480,7 @@ function oe() {
   if (!A) return;
   if (
     !window.confirm(
-      "Reset your Cabinet Forecourt progress only? Your archive collection, receipts and credits will remain unchanged.",
+      "Reset your Cabinet Yard progress only? Your archive collection, receipts and credits will remain unchanged.",
     )
   )
     return;
@@ -732,10 +732,10 @@ function le(e) {
                       ? "crt-memory-weave"
                       : a
                         ? "crt-return-channel"
-                        : "crt-forecourt",
+                        : "crt-yard",
                     i = String(t.truthLayer || "fictional").toUpperCase(),
                     s = String(t.description || "").trim(),
-                    r = K(t.title || "CABINET FORECOURT"),
+                    r = K(t.title || "CABINET YARD"),
                     c = K(t.subtitle || t.layer || "CRT TRACE"),
                     l = e.currentScene?.orientation || s,
                     d = n
@@ -826,7 +826,7 @@ function le(e) {
                       ? "ARCHIVE / RELATIONSHIPS"
                       : a
                         ? "RETURN / INTERNAL"
-                        : "SURFACE / FORECOURT") +
+                        : "SURFACE / YARD") +
                     '</span></section><section class="crt-game-preview-state" aria-label="Additional scene and relationship status"><p class="crt-game-preview-full-description">' +
                     K(s) +
                     "</p>" +
@@ -938,7 +938,7 @@ function pe() {
   const e = V().machineDisplay?.sceneId;
   return (
     {
-      "cabinet-forecourt": "CABINET FORECOURT",
+      "cabinet-yard": "CABINET YARD",
       "machine-interior": "RETURN CHANNEL",
       "memory-weave": "MEMORY WEAVE",
     }[e] || "SAVED SCENE"
@@ -1659,7 +1659,7 @@ function he(e) {
             window.JIHANKI_AUDIO && window.JIHANKI_AUDIO.sfx("button"),
             void ge("pocket", E)
           );
-        if ("cabinet-forecourt" !== n) return;
+        if ("cabinet-yard" !== n) return;
         if (o)
           return (
             e.preventDefault(),
@@ -1674,7 +1674,7 @@ function he(e) {
           !i ||
           !(function (e = V()) {
             return (
-              "cabinet-forecourt" === e.machineDisplay?.sceneId &&
+              "cabinet-yard" === e.machineDisplay?.sceneId &&
               !(e.inventory || []).some((e) => "obj-carbon-slip" === e.id) &&
               (e.machineDisplay.hotspots || []).some(
                 (e) => "pickup-tray" === e.id,

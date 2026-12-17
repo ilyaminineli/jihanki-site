@@ -69,8 +69,8 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
   const manifestPaths = new Set(manifest.files.map((entry) => entry.path));
 
   assert.equal(config.schemaVersion, 1);
-  assert.equal(config.id, "cabinet-forecourt-soundscape");
-  assert.equal(config.sceneId, "cabinet-forecourt");
+  assert.equal(config.id, "cabinet-yard-soundscape");
+  assert.equal(config.sceneId, "cabinet-yard");
   assert.equal(config.classification, "interpretive");
   assert.equal(config.activation.application, "index.html");
   assert.match(

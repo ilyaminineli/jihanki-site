@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "cabinet-forecourt-soundscape",
+  "id": "cabinet-yard-soundscape",
   "status": "crt-host-integrated-source-audited",
-  "sceneId": "cabinet-forecourt",
+  "sceneId": "cabinet-yard",
   "classification": "interpretive",
   "intent": "One restrained sound identity for the original JIHANKI cabinet. The existing machine loop and controls remain the audio world across archive and CRT game states. No second game player, game-only mute preference, conventional level music, random ambience or decorative sound layer.",
   "activation": {
@@ -50,11 +50,11 @@
   ],
   "sceneProfiles": [
     {
-      "sceneId": "cabinet-forecourt",
-      "sceneRole": "stable-cabinet-forecourt-crt-view",
+      "sceneId": "cabinet-yard",
+      "sceneRole": "stable-cabinet-yard-crt-view",
       "api": "JIHANKI_AUDIO.setState",
       "state": "idle",
-      "runtimeCondition": "cabinet-host.mjs renderGame() calls audioProfileForScene() for the Forecourt snapshot; machine.enterGameMode() also sets idle on entry.",
+      "runtimeCondition": "cabinet-host.mjs renderGame() calls audioProfileForScene() for the Yard snapshot; machine.enterGameMode() also sets idle on entry.",
       "reason": "The cabinet is present without demanding attention."
     },
     {
@@ -221,8 +221,8 @@
   ],
   "listeningActions": [
     {
-      "spotId": "forecourt-hum",
-      "sceneId": "cabinet-forecourt",
+      "spotId": "yard-hum",
+      "sceneId": "cabinet-yard",
       "runtimeAction": "sound-heard",
       "audioPlayback": "existing machine-bed only",
       "note": "The accepted Listen action records attention and shows a written response; it does not start another recording."
@@ -249,7 +249,7 @@
       "required": false,
       "soundAloneMustNotUnlockEssentialProgression": true
     },
-    "provenanceNote": "The archive describes crickets recorded alongside a road in the Field textures / Roadside group. It does not identify the exact road or establish that it was recorded at the Cabinet Forecourt. Treat it only as an interpretive candidate.",
+    "provenanceNote": "The archive describes crickets recorded alongside a road in the Field textures / Roadside group. It does not identify the exact road or establish that it was recorded at the Cabinet Yard. Treat it only as an interpretive candidate.",
     "activationGate": "Keep disabled until the recording is auditioned and a mute-safe, scene-scoped playback adapter can stop an active clip when the shared mute control is used."
   },
   "runtimeIntegration": {
@@ -317,7 +317,7 @@
         "note": "The host delegates EXIT_GAME_MODE and normal-home rendering to the original machine. Rejected exits do not play the cue; the game save is preserved."
       },
       {
-        "trigger": "Physical MEMORY / PICK UP in Forecourt with a pending Carbon Slip",
+        "trigger": "Physical MEMORY / PICK UP in Yard with a pending Carbon Slip",
         "function": "js/game/cabinet-host.mjs capture handler",
         "condition": "The pickup-tray hotspot exists, the Carbon Slip is not already held, no archive purchase is pending, and engine.performAction('pickup-tray') is accepted.",
         "calls": [
@@ -343,7 +343,7 @@
         "trigger": "Game scene or panel render",
         "function": "js/game/cabinet-host.mjs renderGame(panel)",
         "calls": ["JIHANKI_AUDIO.setState"],
-        "note": "Forecourt=idle; Return Channel=service; Pocket/Notebook/Save-Status=collection. No loop restart or scene-entry sting."
+        "note": "Yard=idle; Return Channel=service; Pocket/Notebook/Save-Status=collection. No loop restart or scene-entry sting."
       },
       {
         "trigger": "Archive record open and category browsing",
@@ -411,7 +411,7 @@
     "The eight original product selectors retain their existing VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF categories in both archive and game modes; each explicit activation plays one shared button cue.",
     "COIN stays machine-owned and inserts archive credit only. Its coinDrop cue plays only after the canonical credit transition is accepted; it is not game currency or a quest shortcut.",
     "In game mode, physical HOME calls the machine-owned JIHANKI_MACHINE.exitGameMode() transition. On acceptance the original machine renders normal JIHANKI home, the game save is preserved, and the host emits one home cue plus the idle profile. Rejected exits do not sound; BACK TO TRACE remains a separate in-mode return.",
-    "In game-mode Forecourt, the first accepted Carbon Slip pickup plays button then takeOff/pickupClose. It never plays ticket and never mutates archive stock, credits, receipts or collection.",
+    "In game-mode Yard, the first accepted Carbon Slip pickup plays button then takeOff/pickupClose. It never plays ticket and never mutates archive stock, credits, receipts or collection.",
     "In Return Channel the pickup control opens Pocket and plays only button; an already-held Carbon Slip also gives button feedback only.",
     "A successful archive purchase retains its own ticket/takeOff/pickupClose sequence. Do not confuse that receipt sequence with the game's fictional Carbon Slip.",
     "After engine.performAction(spotId) is accepted, an authored hotspot with spot.action === 'operate' and a truthy spot.flagId emits exactly one JIHANKI_AUDIO.sfx('button') from cabinet-host.mjs performHotspot(). Rejected, unflagged or non-operate hotspots remain silent; do not duplicate this cue through the engine subscription.",
@@ -436,7 +436,7 @@
   },
   "architectureStatus": "original-cabinet-crt-host-integrated-real-browser-audio-verification-pending",
   "cabinetHostProfiles": {
-    "idle": "Stable ordinary JIHANKI home and Cabinet Forecourt profile; accepted game-mode exit restores ordinary home and retains idle. The legacy engine machine-home event is not the physical HOME route.",
+    "idle": "Stable ordinary JIHANKI home and Cabinet Yard profile; accepted game-mode exit restores ordinary home and retains idle. The legacy engine machine-home event is not the physical HOME route.",
     "browsing": "Archive category, location and exploration browsing",
     "reading": "Archive record, clue or detailed inspection",
     "dispensing": "Transient accepted archive credit or successful archive receipt/dispense transaction only",
@@ -469,7 +469,7 @@
         "type": "scene-entered",
         "audio": "profile-change-only",
         "profileBySceneId": {
-          "cabinet-forecourt": "idle",
+          "cabinet-yard": "idle",
           "machine-interior": "service"
         },
         "rules": [
