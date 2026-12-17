@@ -234,8 +234,8 @@ test("alphabetical document shards reproduce the exact former monolithic index",
       (total, [key, shard]) =>
         total +
         Buffer.byteLength(
-          JSON.stringify({ schemaVersion: 1, prefix: key, grams: shard.grams }, null, 2) +
-            "\\n",
+          JSON.stringify({ schemaVersion: 1, prefix: key, grams: shard.grams }) +
+            "\n",
         ),
       0,
     );
