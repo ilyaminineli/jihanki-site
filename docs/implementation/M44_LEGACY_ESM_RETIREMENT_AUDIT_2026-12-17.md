@@ -39,16 +39,16 @@ The generated `sw-shell.js` includes `js/game/cabinet-host.mjs` and `js/game/act
 
 Relevant source identities at the audited head:
 
-| File | Blob SHA | Production disposition |
-| --- | --- | --- |
-| `index.html` | `e601d46436d48453777c3ea0a7a36e3ba63006f2` | Sole player-facing entry point |
-| `js/game-conditions.js` | `8394f9416671c8637c38ea0fe888c309ecf499be` | Active classic dependency |
-| `js/game-state.js` | `e5bf20c0cee0defc61b17d5b457feea77bcf7ae1` | Active classic state owner |
-| `js/game-save.js` | `d68a8961f60596f3ceb9802139f20a81981e3ae1` | Active classic save and migration owner |
-| `js/game-engine.js` | `aceb7fc0a2be977ce105d39448bb9363cea3d52c` | Active classic engine |
-| `js/game/cabinet-host.mjs` | `d0ff3e5cd2aa5c4206facad6cceda977dd57f08d` | Active integrated CRT host |
-| `js/game/action-map.mjs` | `754f57d68f799101f4b808437ca068c6709d23e4` | Active host dependency |
-| `sw-shell.js` | `2ee06f9d2e50ddce3d33d6105a9acaa250747856` | Includes only the active host/action-map modules from this ESM area |
+| File                       | Blob SHA                                   | Production disposition                                              |
+| -------------------------- | ------------------------------------------ | ------------------------------------------------------------------- |
+| `index.html`               | `e601d46436d48453777c3ea0a7a36e3ba63006f2` | Sole player-facing entry point                                      |
+| `js/game-conditions.js`    | `8394f9416671c8637c38ea0fe888c309ecf499be` | Active classic dependency                                           |
+| `js/game-state.js`         | `e5bf20c0cee0defc61b17d5b457feea77bcf7ae1` | Active classic state owner                                          |
+| `js/game-save.js`          | `d68a8961f60596f3ceb9802139f20a81981e3ae1` | Active classic save and migration owner                             |
+| `js/game-engine.js`        | `aceb7fc0a2be977ce105d39448bb9363cea3d52c` | Active classic engine                                               |
+| `js/game/cabinet-host.mjs` | `d0ff3e5cd2aa5c4206facad6cceda977dd57f08d` | Active integrated CRT host                                          |
+| `js/game/action-map.mjs`   | `754f57d68f799101f4b808437ca068c6709d23e4` | Active host dependency                                              |
+| `sw-shell.js`              | `2ee06f9d2e50ddce3d33d6105a9acaa250747856` | Includes only the active host/action-map modules from this ESM area |
 
 ## 2. Legacy ESM application graph and remaining references
 
@@ -74,14 +74,14 @@ The source/test/build reference review covered the repository's JavaScript modul
 
 File dispositions:
 
-| File | References found | Disposition |
-| --- | --- | --- |
-| `js/game/app.mjs` | Loaded dynamically only by `tests/helpers/fake-game-browser.mjs`; imports old core/save | Unmounted legacy UI; retire only with its fake-browser test dependency |
-| `js/game/core.mjs` | Imported by old app and old save; imported directly by `tests/game-core.test.mjs`; read by one static WAIT-action test | Unmounted legacy engine core; remove only after test coverage reconciliation |
-| `js/game/save.mjs` | Imported by old app and directly by `tests/game-core.test.mjs`; owns the old ESM save API/keys | Unmounted legacy save implementation; not used by the live migration adapter |
-| `js/game/entry.mjs` | No reference found in the scanned executable source, tests, scripts, HTML entry points or service-worker shell | Unreferenced cleanup candidate; verify external/document references, then remove in a separate narrow commit |
-| `js/game/action-map.mjs` | Imported by active Cabinet Host and used directly by focused tests; listed in generated shell | Active module; retain |
-| `js/game/cabinet-host.mjs` | Loaded by `index.html`, included in generated shell, exercised by production browser/host tests | Active module; retain |
+| File                       | References found                                                                                                       | Disposition                                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `js/game/app.mjs`          | Loaded dynamically only by `tests/helpers/fake-game-browser.mjs`; imports old core/save                                | Unmounted legacy UI; retire only with its fake-browser test dependency                                       |
+| `js/game/core.mjs`         | Imported by old app and old save; imported directly by `tests/game-core.test.mjs`; read by one static WAIT-action test | Unmounted legacy engine core; remove only after test coverage reconciliation                                 |
+| `js/game/save.mjs`         | Imported by old app and directly by `tests/game-core.test.mjs`; owns the old ESM save API/keys                         | Unmounted legacy save implementation; not used by the live migration adapter                                 |
+| `js/game/entry.mjs`        | No reference found in the scanned executable source, tests, scripts, HTML entry points or service-worker shell         | Unreferenced cleanup candidate; verify external/document references, then remove in a separate narrow commit |
+| `js/game/action-map.mjs`   | Imported by active Cabinet Host and used directly by focused tests; listed in generated shell                          | Active module; retain                                                                                        |
+| `js/game/cabinet-host.mjs` | Loaded by `index.html`, included in generated shell, exercised by production browser/host tests                        | Active module; retain                                                                                        |
 
 The legacy integration test does still execute a broad old standalone UI flow. That is valuable as historical coverage, but it is not evidence that the old UI is mounted in the current cabinet. Its current fixture uses the retired standalone DOM IDs and writes the legacy `jihanki.game.save.v1` key. The same file also contains assertions about the canonical entry point; those assertions should be preserved in an active-host architecture test if the old harness is retired.
 

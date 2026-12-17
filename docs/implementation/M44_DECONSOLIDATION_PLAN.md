@@ -30,17 +30,17 @@ Every change stays on game-design, identifies state ownership before moving code
 
 ## Decision record
 
-| Candidate                                             | Evidence required                                                                            | Decision                                                                                                                                                                                                                         |
-| ----------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Machine artifact lifecycle                            | Focus capture/restore, ARIA/open state, Tab/Escape behavior and shared audio/return contract | DOM/focus owner extracted; seven isolated tests pass; desktop/mobile browser validation is running on the exact commit                                                                                                           |
-| Machine navigation + Atlas/Temporal renderer boundary | Direct API timing plus machine navigation UI samples and renderer traces                     | State lifetime remains in navigation-coordinator; behavior routing is in navigation-controller. Renderers remain in js/atlas.js/js/temporal.js. Inclusive machine-registered click time is not exclusive machine CPU attribution |
-| Cabinet host observers                                | callback count and total/p95/max duration, refresh work, retained lifecycle                  | Dedicated trace #3135: 5 deliveries / 1.20 ms desktop and 5 / 1.00 ms mobile; no new Long Tasks. No observer extraction warranted. |
-| Cabinet host render/action projection                 | scene/panel duration and DOM/frame deltas                                                    | Five-sample close/return p95 63.6 ms desktop / 80.9 ms mobile; exact state restoration. No independent production extraction justified; keep the integrated adapter. |
-| M44.6.2 Forecourt production-test stabilization       | Production interaction tests against current runtime owners                                  | Accepted: 71/71 production game tests pass on run #3135. |
-| M44.6.3 architecture/interface regression reconciliation | Regression tests and static validators against current module contracts                     | Accepted: 347/347 full regression tests and all archive/interface validators pass on run #3135.                                                                                                                                                                                                             |
-| Soundscape read model/field renderer                  | Five-repeat field/filter/layer-add distributions and dedicated layer-add trace               | No >10 ms main-thread task in layer-add trace; investigate selection/layer lifecycle, not a proven CPU hotspot                                                                                                                   |
-| Soundscape audio lifecycle                            | playback outcome, layer count, sustain, stop/dispose, retained media                         | Pending measurements                                                                                                                                                                                                             |
-| Legacy ESM duplicate                                  | import graph and migration/fixture contract                                                  | Separate retirement gate                                                                                                                                                                                                         |
+| Candidate                                                | Evidence required                                                                            | Decision                                                                                                                                                                                                                         |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Machine artifact lifecycle                               | Focus capture/restore, ARIA/open state, Tab/Escape behavior and shared audio/return contract | DOM/focus owner extracted; seven isolated tests pass; desktop/mobile browser validation is running on the exact commit                                                                                                           |
+| Machine navigation + Atlas/Temporal renderer boundary    | Direct API timing plus machine navigation UI samples and renderer traces                     | State lifetime remains in navigation-coordinator; behavior routing is in navigation-controller. Renderers remain in js/atlas.js/js/temporal.js. Inclusive machine-registered click time is not exclusive machine CPU attribution |
+| Cabinet host observers                                   | callback count and total/p95/max duration, refresh work, retained lifecycle                  | Dedicated trace #3135: 5 deliveries / 1.20 ms desktop and 5 / 1.00 ms mobile; no new Long Tasks. No observer extraction warranted.                                                                                               |
+| Cabinet host render/action projection                    | scene/panel duration and DOM/frame deltas                                                    | Five-sample close/return p95 63.6 ms desktop / 80.9 ms mobile; exact state restoration. No independent production extraction justified; keep the integrated adapter.                                                             |
+| M44.6.2 Forecourt production-test stabilization          | Production interaction tests against current runtime owners                                  | Accepted: 71/71 production game tests pass on run #3135.                                                                                                                                                                         |
+| M44.6.3 architecture/interface regression reconciliation | Regression tests and static validators against current module contracts                      | Accepted: 347/347 full regression tests and all archive/interface validators pass on run #3135.                                                                                                                                  |
+| Soundscape read model/field renderer                     | Five-repeat field/filter/layer-add distributions and dedicated layer-add trace               | No >10 ms main-thread task in layer-add trace; investigate selection/layer lifecycle, not a proven CPU hotspot                                                                                                                   |
+| Soundscape audio lifecycle                               | playback outcome, layer count, sustain, stop/dispose, retained media                         | Pending measurements                                                                                                                                                                                                             |
+| Legacy ESM duplicate                                     | import graph and migration/fixture contract                                                  | Separate retirement gate                                                                                                                                                                                                         |
 
 Only refactor for a stable responsibility or measured user impact. Do not invent a performance bottleneck to justify architectural cleanup.
 
@@ -125,13 +125,11 @@ Exact-head run [#3135](https://github.com/ilyaminineli/jihanki-site/actions/runs
 
 Repeat five-sample measurements for Field render, place filtering, record selection, layer add/remove, playback start/sustain/stop/disposal, and trace restore on desktop and mobile. Keep `js/audio.js` as the shared audio/mute owner. Do not extract a Soundscape module until repeated source-attributed traces establish a stable owner or measurable user impact.
 
-
 ## M44.7 — Soundscape lifecycle profiling — accepted
 
 The browser QA harness measures five repetitions of record selection, layer add/remove and playback start/stop; the fifth playback cycle retains the five-second sustain observation. A dedicated one-source trace exercises local preservation/restoration, source/settings parity, and final media disposal. See [M44 Soundscape lifecycle profiling](M44_SOUNDscape_LIFECYCLE_PROFILE_2026-12-17.md).
 
 The trace snapshot-order harness defect was corrected, and exact-head run [#3140](https://github.com/ilyaminineli/jihanki-site/actions/runs/49909398293) passed archive/reference validation and desktop/mobile Chromium QA on commit `b6839f6`. M44.7 browser acceptance is closed. No production audio code, ownership or interface styling changed.
-
 
 ## M44.8 — Soundscape evidence review — no production extraction
 
@@ -159,7 +157,6 @@ The final QA harness is documented in [M44.10 Cache and Frame-Boundary Validatio
 
 **Architecture decision:** no production changes, no service-worker change, no audio/runtime extraction, and no UI redesign. Preserve `sw.js`, `js/audio.js`, and `js/soundscape.js` as-is. The QA-only workflow and browser-harness changes are the complete M44.10 implementation.
 
-
 ## M44.11 — Range-aware media caching product decision — deferred
 
 The product-requirement assessment is recorded in [M44.11 — Range-aware media caching product decision](M44_RANGE_AWARE_MEDIA_CACHE_DECISION_2026-12-17.md), committed as [`db1728e`](https://github.com/ilyaminineli/jihanki-site/commit/db1728e2555160691a0a85daa36a517d3f83aeec).
@@ -171,7 +168,6 @@ Keep the existing `sw.js` Range bypass. M44.10's CI origin did not implement HTT
 Any future implementation requires a separate strategy decision (complete-representation caching with synthesized partial responses versus segment caching), tests for HTTP Range/validator/error semantics against a Range-capable origin, and production-origin verification. No worker, audio, Soundscape, UI or media-manifest changes are authorized by M44.11.
 
 **M44.11 is closed as a product decision only; no production implementation or runtime test run was required.**
-
 
 ## M44.12 — Legacy ESM runtime and save retirement audit — accepted; no deletion
 
@@ -189,19 +185,18 @@ Exact-head verification on audited baseline `96186f4`: Archive/Browser [#3151](h
 
 **M44.12 closes as a read-only retirement audit.** It authorizes no runtime deletion, test removal, save-format change or UI change.
 
-
 ## M44.13 — Legacy ESM production-isolation guard — accepted; test-only
 
 A focused architecture regression was added to `tests/machine-host-architecture.test.mjs`. It verifies that `app.mjs`, `core.mjs`, `save.mjs`, and `entry.mjs` are absent from the canonical `index.html`, unreachable from the active ESM host import graph, and absent from the generated offline shell. It also asserts that the live `cabinet-host.mjs` and `action-map.mjs` remain part of the production entry/shell contract.
 
 Exact-head verification on [commit `a1948c7`](https://github.com/ilyaminineli/jihanki-site/commit/a1948c71e37860d98c75aaa2ab493c7d90f4e46e):
+
 - QA baseline [#1194](https://github.com/ilyaminineli/jihanki-site/actions/runs/49926077896): **348/348** regression tests passed, including the new production-isolation assertion.
 - Archive/Browser [#3158](https://github.com/ilyaminineli/jihanki-site/actions/runs/49926077886): both jobs passed; generated shell, production game, interface, archive/reference and 365-asset media checks passed; desktop/mobile Chromium passed with zero browser errors/warnings; navigation QA **14/14**. Browser artifact: [`jihanki-browser-qa-3158`](https://github.com/ilyaminineli/jihanki-site/actions/runs/49926077886/artifacts/17057352896).
 
 **Scope:** test-only. No production modules, save code, compatibility keys, fixtures, UI, media or service-worker behavior changed. M44.13 proves the legacy runtime remains outside production loading; it does not prove the remaining legacy tests can be removed.
 
 **Next gate:** map the old standalone fake-browser/core test assertions to current production engine/host coverage, preserve unmatched invariants, and retire/quarantine the old harness only after replacement evidence passes. Keep the legacy save format fixtures and the classic migration reader.
-
 
 ## M44.14 — Remove a stale legacy-core dependency from the action-bank test — accepted
 

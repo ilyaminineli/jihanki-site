@@ -36,13 +36,11 @@ The second desktop/mobile run is #2999 (measured commit `8e8683920bfd8642ae0ff0a
 
 The first production extraction moved only artifact DOM/focus mechanics into `js/machine/artifact-window.js`. Audio suppression/media cleanup, overlay state, machine return context and Escape's machine close callback remain in `js/machine.js`. The helper is loaded immediately before the machine coordinator and is listed in the generated offline shell.
 
-
 ## M44.7 lifecycle profiling — instrumentation prepared, run pending
 
 The QA-only Soundscape profile adds five-sample record-selection, layer-removal and playback-stop timings beside the existing Field render, location filter/reset, layer-add and playback-start measurements. A dedicated one-source fixture checks local trace preservation/restoration with exact source/settings parity, then measures public lifecycle disposal and verifies that layer state, layer media and active playback are cleared. Production Soundscape and shared audio ownership remain unchanged.
 
 The measurement contract is recorded in [M44 Soundscape lifecycle profiling](implementation/M44_SOUNDscape_LIFECYCLE_PROFILE_2026-12-17.md). M44.7 is not accepted until the exact-head desktop/mobile Chromium run and raw trace review are complete.
-
 
 ## M44.8 — Soundscape evidence review
 

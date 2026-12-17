@@ -109,14 +109,14 @@ The current harness revision adds explicit equality checks for focus, scroll, sc
 
 The dedicated desktop/mobile panel-return trace and exact before/after state snapshot passed in workflow run [#3135](https://github.com/ilyaminineli/jihanki-site/actions/runs/49898977120). The timed five-sample close/return p95 is **63.6 ms desktop / 80.9 ms mobile** (p50 63.0 / 78.5 ms).
 
-| Trace measure | Desktop | Mobile touch-emulated |
-| --- | ---: | ---: |
-| Click EventTiming, first / second | 20.79 / 22.56 ms | 35.54 / 36.03 ms |
-| Click EventDispatch, first / second | 5.83 / 3.03 ms | 5.62 / 2.89 ms |
-| Largest main-thread RunTask | 7.77 ms | 6.74 ms |
-| Layout-tree update + Layout + PrePaint + Paint inclusive event sum | 9.58 ms | 9.58 ms |
-| MutationObserver deliveries / inclusive time | 5 / 1.20 ms | 5 / 1.00 ms |
-| New Long Tasks during trace | 0 | 0 |
+| Trace measure                                                      |          Desktop | Mobile touch-emulated |
+| ------------------------------------------------------------------ | ---------------: | --------------------: |
+| Click EventTiming, first / second                                  | 20.79 / 22.56 ms |      35.54 / 36.03 ms |
+| Click EventDispatch, first / second                                |   5.83 / 3.03 ms |        5.62 / 2.89 ms |
+| Largest main-thread RunTask                                        |          7.77 ms |               6.74 ms |
+| Layout-tree update + Layout + PrePaint + Paint inclusive event sum |          9.58 ms |               9.58 ms |
+| MutationObserver deliveries / inclusive time                       |      5 / 1.20 ms |           5 / 1.00 ms |
+| New Long Tasks during trace                                        |                0 |                     0 |
 
 EventTiming includes input queueing and presentation, not only application JavaScript. The mobile-emulated clicks had approximately 15.4–15.6 ms between event timestamp and enqueue to the main thread; desktop was below 0.1 ms. Processing began about 0.8–1.1 ms after enqueue on both. This is Playwright mobile emulation, not physical-device latency evidence.
 

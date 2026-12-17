@@ -1175,7 +1175,10 @@ test("scene trace actions are mapped to the eight cabinet bays while fixed round
       { id: "middle", traceOrder: 1, shortLabel: "Middle", symbol: "" },
     ],
   });
-  assert.deepEqual(trace.map((spot) => spot.id), ["first", "middle", "later"]);
+  assert.deepEqual(
+    trace.map((spot) => spot.id),
+    ["first", "middle", "later"],
+  );
   assert.equal(resolveCabinetTraceLabel(trace[0]), "FIRST");
   assert.equal(resolveCabinetTraceSymbol(trace[0]), "↩");
   assert.doesNotMatch(
@@ -1338,9 +1341,10 @@ test("Sound Lab uses a full-viewport machine workspace and exits through the art
   assert.doesNotMatch(soundCss, /width: min\(1240px, calc\(100vw - 48px\)\)/);
   assert.doesNotMatch(soundCss, /height: (?:90|92)dvh;/);
   assert.ok(soundCss.includes("overflow: hidden auto;"));
-  const soundOverlay = soundCss.match(
-    /#artifact:has\(\.sound-installation\)\s*\{([^}]+)\}/,
-  )?.[1] || "";
+  const soundOverlay =
+    soundCss.match(
+      /#artifact:has\(\.sound-installation\)\s*\{([^}]+)\}/,
+    )?.[1] || "";
   assert.match(
     soundOverlay,
     /background:\s*0 0/,
@@ -1355,19 +1359,16 @@ test("Sound Lab uses a full-viewport machine workspace and exits through the art
     machine,
     /soundLabHomeControlSnapshot|toolbar\.insertBefore\(home/,
   );
-  assert.match(machine, /function D\(e\)\s*\{\s*document\.body\.classList\.toggle\("sound-lab-open", Boolean\(e\)\)/);
+  assert.match(
+    machine,
+    /function D\(e\)\s*\{\s*document\.body\.classList\.toggle\("sound-lab-open", Boolean\(e\)\)/,
+  );
   assert.match(
     machine,
     /document\.body\.classList\.toggle\("sound-lab-open", Boolean\(e\)\)/,
   );
-  assert.match(
-    machine,
-    /D\(!1\);[\s\S]*?JIHANKI_SOUNDSCAPE\.dispose/,
-  );
-  assert.match(
-    machine,
-    /D\(!0\)[\s\S]*?suppressForPanel/,
-  );
+  assert.match(machine, /D\(!1\);[\s\S]*?JIHANKI_SOUNDSCAPE\.dispose/);
+  assert.match(machine, /D\(!0\)[\s\S]*?suppressForPanel/);
   assert.match(html, /id="artifact-close"[\s\S]*?aria-label="Close"/);
   assert.ok(
     soundCss.includes("#artifact:has(.sound-installation) .artifact-window"),

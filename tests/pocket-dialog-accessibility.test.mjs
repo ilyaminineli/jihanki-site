@@ -5,13 +5,13 @@ const read = (name) => readFile(new URL("../" + name, import.meta.url), "utf8");
 function luminance(hex) {
   const raw = hex.replace("#", "");
   const normalized =
-    raw.length === 3 ? [...raw].map((channel) => channel + channel).join("") : raw;
+    raw.length === 3
+      ? [...raw].map((channel) => channel + channel).join("")
+      : raw;
   if (!/^[0-9a-f]{6}$/i.test(normalized)) {
     throw new TypeError("Expected a three- or six-digit hexadecimal color.");
   }
-  const rgb = normalized
-    .match(/.{2}/g)
-    .map((v) => parseInt(v, 16) / 255);
+  const rgb = normalized.match(/.{2}/g).map((v) => parseInt(v, 16) / 255);
   const linear = rgb.map((v) =>
     v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4,
   );
@@ -41,7 +41,10 @@ test("system panels name the shared dialog without injecting a duplicate visible
     /function G\(e, i, r, s, c = \{\}\)[\s\S]*?a\.innerHTML = '<div class="exploration-panel">' \+ i/,
   );
   assert.doesNotMatch(machine, /artifact-dialog-title|exploration-heading/);
-  assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.open\(\{ label: e \}\)/);
+  assert.match(
+    machine,
+    /window\.JIHANKI_ARTIFACT_WINDOW\.open\(\{ label: e \}\)/,
+  );
   assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.focusInitial\(\)/);
   assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.close\(\)/);
   const artifactWindow = await read("js/machine/artifact-window.js");

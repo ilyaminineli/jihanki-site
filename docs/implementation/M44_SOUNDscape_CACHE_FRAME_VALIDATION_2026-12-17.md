@@ -2,7 +2,7 @@
 
 **Branch:** `game-design`  
 **Status:** complete — exact-head CI passed; cache path and frame-boundary causes established
-  
+
 **Production changes:** none
 
 ## M44.9 finding and test-environment cause
@@ -29,6 +29,7 @@ The service worker's current fetch handler deliberately returns without `respond
 The DOM observer now marks when the Instrument row appears, when rAF is requested and when its callback begins. It measures `getBoundingClientRect()` synchronously in that callback and schedules a second rAF to measure the following frame boundary.
 
 Reported intervals are separate:
+
 - DOM mutation to first rAF callback.
 - First rAF callback to geometry-read start.
 - Synchronous geometry-read duration.
@@ -46,11 +47,11 @@ Both browser sessions were controlled by the activated JIHANKI service worker at
 
 The result distinguishes three request paths:
 
-| Probe | Request path | Cache result |
-|---|---|---|
-| Legacy detached-`Audio` metadata preload | `GET` with `Range: bytes=0-` | Bypasses the service worker; does not populate runtime CacheStorage |
-| Explicit same-origin GET without Range | Intercepted by the service worker; network fallback | Stores the 37,510-byte response in `jihanki-runtime-v-55be8b18`, with `X-Jihanki-Cache-Size: 37510` |
-| Actual Soundscape layer-add media element | `GET` with `Range: bytes=0-` | Bypasses the service worker even when the exact CacheStorage entry already exists |
+| Probe                                     | Request path                                        | Cache result                                                                                        |
+| ----------------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Legacy detached-`Audio` metadata preload  | `GET` with `Range: bytes=0-`                        | Bypasses the service worker; does not populate runtime CacheStorage                                 |
+| Explicit same-origin GET without Range    | Intercepted by the service worker; network fallback | Stores the 37,510-byte response in `jihanki-runtime-v-55be8b18`, with `X-Jihanki-Cache-Size: 37510` |
+| Actual Soundscape layer-add media element | `GET` with `Range: bytes=0-`                        | Bypasses the service worker even when the exact CacheStorage entry already exists                   |
 
 For both desktop and mobile, all five cold samples began with no matching CacheStorage entry and all five warm samples began with the 37,510-byte entry present. Nevertheless, **all five warm media requests per viewport carried `Range: bytes=0-` and none was served by the service worker or its runtime cache**. Each media request transferred 37,698 encoded bytes; aggregate transfer was 188,490 bytes for each five-sample group and viewport.
 
@@ -62,13 +63,13 @@ The M44.9 test had two separate limitations: it used `127.0.0.1`, so the page's 
 
 Ten samples per viewport produced these p50 / p95 / maximum intervals:
 
-| Frame phase | Desktop (ms) | Mobile (ms) |
-|---|---:|---:|
-| DOM mutation → first rAF callback | 10.5 / 11.4 / 11.4 | 10.3 / 10.9 / 10.9 |
-| rAF callback → geometry read start | 0.0 / 0.1 / 0.1 | 0.0 / 0.1 / 0.1 |
-| Synchronous geometry read | 0.0 / 0.1 / 0.1 | 0.0 / 0.1 / 0.1 |
-| Geometry read → next rAF callback | 16.6 / 16.7 / 16.7 | 16.6 / 16.7 / 16.7 |
-| DOM mutation → next rAF callback | 27.2 / 28.1 / 28.1 | 26.9 / 27.6 / 27.6 |
+| Frame phase                        |       Desktop (ms) |        Mobile (ms) |
+| ---------------------------------- | -----------------: | -----------------: |
+| DOM mutation → first rAF callback  | 10.5 / 11.4 / 11.4 | 10.3 / 10.9 / 10.9 |
+| rAF callback → geometry read start |    0.0 / 0.1 / 0.1 |    0.0 / 0.1 / 0.1 |
+| Synchronous geometry read          |    0.0 / 0.1 / 0.1 |    0.0 / 0.1 / 0.1 |
+| Geometry read → next rAF callback  | 16.6 / 16.7 / 16.7 | 16.6 / 16.7 / 16.7 |
+| DOM mutation → next rAF callback   | 27.2 / 28.1 / 28.1 | 26.9 / 27.6 / 27.6 |
 
 The representative Chrome traces corroborate the separation. Desktop recorded 8 `Layout` events (9.522 ms total, 3.620 ms maximum) and 23 `UpdateLayoutTree` events (1.624 ms total, 0.214 ms maximum). Mobile recorded 6 `Layout` events (8.936 ms total, 3.474 ms maximum) and 14 `UpdateLayoutTree` events (1.297 ms total, 0.203 ms maximum). Maximum `RunTask` was 7.788 ms desktop and 7.549 ms mobile, with no task above 50 ms.
 

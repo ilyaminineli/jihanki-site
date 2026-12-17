@@ -12,17 +12,17 @@ M44.8 found a 219 ms mobile p95 for the user-action-to-Instrument-visible interv
 
 The browser-only probe observes the existing implementation boundaries:
 
-| Phase | Observation |
-|---|---|
-| Archive source lookup | Timed matching `Map.get(recordId)` returning the canonical archive record from `JIHANKI_ARCHIVE_CATALOGUE` |
-| Audio element and source | `Document.createElement("audio")` and the native media `src` setter |
-| Audio-bank insertion | The new audio element appended to `[data-sound-audio-bank]` |
-| Processor setup | Duration of `JIHANKI_AUDIO.createSoundLabLayer(audio)` |
-| Layer state | `JIHANKI_EVENTS.record("sound-layer-added", ...)`, emitted after the layer state is appended |
-| DOM insertion | MutationObserver detection of the new `[data-sound-layer-row]` |
-| Layout | `getBoundingClientRect()` in the following animation frame to force geometry calculation |
-| Visible settlement | Existing browser assertion that the new row exists and INSTRUMENT is active |
-| Media readiness | `loadedmetadata`/`error` outcome plus the matching Resource Timing entry |
+| Phase                    | Observation                                                                                                |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Archive source lookup    | Timed matching `Map.get(recordId)` returning the canonical archive record from `JIHANKI_ARCHIVE_CATALOGUE` |
+| Audio element and source | `Document.createElement("audio")` and the native media `src` setter                                        |
+| Audio-bank insertion     | The new audio element appended to `[data-sound-audio-bank]`                                                |
+| Processor setup          | Duration of `JIHANKI_AUDIO.createSoundLabLayer(audio)`                                                     |
+| Layer state              | `JIHANKI_EVENTS.record("sound-layer-added", ...)`, emitted after the layer state is appended               |
+| DOM insertion            | MutationObserver detection of the new `[data-sound-layer-row]`                                             |
+| Layout                   | `getBoundingClientRect()` in the following animation frame to force geometry calculation                   |
+| Visible settlement       | Existing browser assertion that the new row exists and INSTRUMENT is active                                |
+| Media readiness          | `loadedmetadata`/`error` outcome plus the matching Resource Timing entry                                   |
 
 All monkey-patches and observers exist only for one QA sample and are restored before the next operation. Audio-element timestamps are correlated by the expected canonical source URL and are only captured for audio elements created after the target click; this excludes unrelated page/button audio. The first matching catalogue Map lookup is used, and a timestamp-order assertion rejects contaminated or impossible phase sequences. No instrumentation is shipped in production files.
 
@@ -53,18 +53,18 @@ Each viewport completed ten add/remove samples, with five configured cache-disab
 
 The table reports p50 / maximum across all ten samples per viewport. Values are rounded to 0.1 ms; catalogue lookup values below the display resolution appear as 0.0 ms.
 
-| Phase | Desktop (ms) | Mobile (ms) |
-|---|---:|---:|
-| Archive catalogue lookup | <0.1 / <0.1 | <0.1 / <0.1 |
-| Lookup to audio-element creation | <0.1 / 0.2 | <0.1 / 0.1 |
-| Audio element to source assignment | 0.1 / 0.4 | 0.1 / 0.4 |
-| Source assignment to audio-bank insertion | 0.2 / 0.3 | 0.3 / 0.3 |
-| Audio processor setup | 0.3 / 1.4 | 0.4 / 1.4 |
-| Audio-bank insertion to layer-state event | 0.4 / 1.5 | 0.4 / 1.5 |
-| Layer-state event to row insertion | 1.2 / 1.6 | 1.4 / 1.6 |
-| DOM mutation to next-frame geometry read | 11.4 / 11.6 | 11.3 / 11.9 |
-| Click to visible Instrument state | 6.0 / 12.3 | 5.6 / 8.4 |
-| Audio-bank insertion to `loadedmetadata` | 19.6 / 21.9 | 18.5 / 19.4 |
+| Phase                                     | Desktop (ms) | Mobile (ms) |
+| ----------------------------------------- | -----------: | ----------: |
+| Archive catalogue lookup                  |  <0.1 / <0.1 | <0.1 / <0.1 |
+| Lookup to audio-element creation          |   <0.1 / 0.2 |  <0.1 / 0.1 |
+| Audio element to source assignment        |    0.1 / 0.4 |   0.1 / 0.4 |
+| Source assignment to audio-bank insertion |    0.2 / 0.3 |   0.3 / 0.3 |
+| Audio processor setup                     |    0.3 / 1.4 |   0.4 / 1.4 |
+| Audio-bank insertion to layer-state event |    0.4 / 1.5 |   0.4 / 1.5 |
+| Layer-state event to row insertion        |    1.2 / 1.6 |   1.4 / 1.6 |
+| DOM mutation to next-frame geometry read  |  11.4 / 11.6 | 11.3 / 11.9 |
+| Click to visible Instrument state         |   6.0 / 12.3 |   5.6 / 8.4 |
+| Audio-bank insertion to `loadedmetadata`  |  19.6 / 21.9 | 18.5 / 19.4 |
 
 Playwright operation wall time for layer-add was 30.9 / 46.2 ms desktop and 48.0 / 73.8 ms mobile (p50 / maximum, n=10). This includes the browser automation action and visible-state wait; it is not JavaScript CPU time and is not directly comparable with M44.8's earlier protocol, which also changed the record-selection and layer-add sequence.
 

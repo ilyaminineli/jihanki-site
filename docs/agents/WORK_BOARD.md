@@ -146,7 +146,6 @@ No item is SOLVED or DEFERRED. A code commit, source file, unit test, passing ax
 - **Tests:** QA [47367726952](https://github.com/ilyaminineli/jihanki-site/actions/runs/47367726952) passed 139/139. Archive/Browser [47367726895](https://github.com/ilyaminineli/jihanki-site/actions/runs/47367726895) passed 14/14 game-core, shell, interface, 361 archive records/relationships/local paths, 341 media assets and Chromium at two viewports with zero errors/warnings.
 - **Correction scope:** owner-correction index reviewed; JH-UI-001 is unrelated and remains unchanged. No geography-specific brief exists. No source media, narrative text, dates, relationships, game runtime or feature registry entry changed.
 
-
 ## M44 technical continuation — current evidence and next gate
 
 The current M44 evidence sequence is recorded in [M44 Deconsolidation Plan](../implementation/M44_DECONSOLIDATION_PLAN.md). M44.10 established the CacheStorage Range-bypass and frame-scheduling findings; M44.11 deferred Range-aware service-worker caching as a product requirement. Neither changed production runtime.

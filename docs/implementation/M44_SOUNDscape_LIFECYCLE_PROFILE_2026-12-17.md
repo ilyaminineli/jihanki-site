@@ -25,7 +25,6 @@ This does not test physical output routing, a physical handset, or long-duration
 
 No production Soundscape or shared audio-owner code changed. Keep `JIHANKI_AUDIO` as the shared media/mute owner. Do not extract Soundscape modules on the basis of Playwright wall-time distributions alone. Review exact-head raw Chromium traces and repeated callback attribution first; only a reproducible ownership boundary or measurable user-facing regression can justify a production extraction.
 
-
 ## M44.8 evidence review
 
 Run [#3139](https://github.com/ilyaminineli/jihanki-site/actions/runs/49907633795) produced desktop/mobile operation distributions, callback-owner profiles and raw Soundscape layer-add/view-switch traces. Layer-add wall time reaches 144.3 ms desktop p95 and 219.0 ms mobile p95, but the corresponding longest Chromium RunTask is 6.57 / 7.03 ms and no Soundscape operation-correlated Long Task was recorded. Trace restoration reproduced the expected source/settings and disposal left no layer media or active playback. The browser run's only errors were the QA harness reading Instrument row controls after switching to Trace; the snapshot is now moved before that switch and the rerun remains the acceptance gate.

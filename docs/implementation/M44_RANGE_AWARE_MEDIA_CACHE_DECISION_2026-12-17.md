@@ -25,6 +25,7 @@ The observed cache miss is therefore not, by itself, a product defect. It identi
 ### 2. Runtime media caching is opportunistic and bounded
 
 The current `sw.js` runtime cache:
+
 - considers same-origin audio files with a per-asset ceiling of 8 MiB;
 - enforces a total runtime-cache budget of 48 MiB and a maximum of 40 entries;
 - stores eligible successful responses only when the response exposes a usable positive `Content-Length`;
@@ -51,14 +52,14 @@ Consequently, the measured full-body transfer in M44.10 is not a valid basis for
 
 The current visitor-facing contract should be understood as follows:
 
-| Area | Current contract |
-| --- | --- |
-| Application shell and declared dependencies | Offline-capable through the generated shell cache |
-| Machine cue/ambient assets included in that shell | Available from the shell cache after successful installation |
-| Dynamically selected archive recordings | Network/browser availability; best-effort runtime caching where the request qualifies |
-| Sound Lab playback after a Range request | Not guaranteed by the service worker's runtime cache |
-| Actions and game progression when audio is unavailable | Must remain usable; no audio-only progression dependency |
-| Explicitly saved offline recordings | No such product capability is currently defined |
+| Area                                                   | Current contract                                                                      |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| Application shell and declared dependencies            | Offline-capable through the generated shell cache                                     |
+| Machine cue/ambient assets included in that shell      | Available from the shell cache after successful installation                          |
+| Dynamically selected archive recordings                | Network/browser availability; best-effort runtime caching where the request qualifies |
+| Sound Lab playback after a Range request               | Not guaranteed by the service worker's runtime cache                                  |
+| Actions and game progression when audio is unavailable | Must remain usable; no audio-only progression dependency                              |
+| Explicitly saved offline recordings                    | No such product capability is currently defined                                       |
 
 Do not market, document, or test the current opportunistic runtime cache as an offline Sound Lab guarantee.
 
@@ -71,6 +72,7 @@ Reopen this decision only when at least one of these product needs is explicit:
 3. **Explicit media preservation:** JIHANKI gains a visitor-facing action to save/pin selected recordings for later offline listening, with a visible availability and storage policy.
 
 Before implementation, the requirement must identify:
+
 - which catalogue families and formats are in scope (Sound Lab field recordings, Archive Listening works, record-level previews, or a smaller curated set);
 - whether availability is automatic, best-effort, or explicitly user-pinned;
 - what counts as a completed download and which playback/seek actions must work offline;
@@ -102,6 +104,7 @@ The test origin must implement real Range behavior rather than emulate it with a
 ## Scope boundary
 
 This decision does not authorize:
+
 - a change to the current service-worker Range guard;
 - pre-caching the entire archive media catalogue;
 - increasing the existing storage budgets;

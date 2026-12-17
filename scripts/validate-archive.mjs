@@ -30,7 +30,9 @@ function checkUniqueLiteralKeys(source, startMarker, endMarker, label) {
   const keys = [
     ...source
       .slice(start, end)
-      .matchAll(/^\s*(?:"([^"]+)"|([\p{ID_Start}_$][\p{ID_Continue}$]*))\s*:/gmu),
+      .matchAll(
+        /^\s*(?:"([^"]+)"|([\p{ID_Start}_$][\p{ID_Continue}$]*))\s*:/gmu,
+      ),
   ].map((match) => match[1] || match[2]);
   const seen = new Set();
   keys.forEach((key) => {
@@ -1954,7 +1956,9 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
           );
         }
         if (
-          !acousticField.includes("window.JIHANKI_ARCHIVE_CATALOGUE?.all?.()") ||
+          !acousticField.includes(
+            "window.JIHANKI_ARCHIVE_CATALOGUE?.all?.()",
+          ) ||
           !acousticField.includes('"audio" === t?.type') ||
           !acousticField.includes('"sound" === t.category') ||
           acousticField.includes("eventCollectionMarkup")

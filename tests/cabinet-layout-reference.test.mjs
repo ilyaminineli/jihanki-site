@@ -131,10 +131,14 @@ test("round physical buttons remain a separate game-only action bank", async () 
   const common = cssRule(controls, ".game-action-button");
   assert.equal(px(common, "width"), 62.76);
   assert.equal(px(common, "height"), 60.24);
-  const physicalButtons = [...bank.matchAll(/<button\b[^>]*data-game-control="button_[1-8]"[^>]*>/g)];
+  const physicalButtons = [
+    ...bank.matchAll(/<button\b[^>]*data-game-control="button_[1-8]"[^>]*>/g),
+  ];
   assert.equal(physicalButtons.length, 8);
   assert.ok(
-    physicalButtons.every((match) => /\bdisabled(?:="disabled")?/.test(match[0])),
+    physicalButtons.every((match) =>
+      /\bdisabled(?:="disabled")?/.test(match[0]),
+    ),
     "all eight physical game controls begin disabled until the game host admits them",
   );
 });

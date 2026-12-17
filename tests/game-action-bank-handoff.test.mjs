@@ -179,13 +179,24 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
     'o.setAttribute("aria-labelledby", d.id)',
     'o.setAttribute("aria-describedby", p.id)',
   ])
-    assert.ok(sync.includes(contract), "missing current action-bank sync contract " + contract);
+    assert.ok(
+      sync.includes(contract),
+      "missing current action-bank sync contract " + contract,
+    );
   assert.match(sync, /"unavailable" === r\.kind/);
-  const handlerStart = host.indexOf('g &&\n    g.addEventListener(\n      "click"');
-  const handlerEnd = host.indexOf("\n  c &&\n    c.addEventListener", handlerStart);
+  const handlerStart = host.indexOf(
+    'g &&\n    g.addEventListener(\n      "click"',
+  );
+  const handlerEnd = host.indexOf(
+    "\n  c &&\n    c.addEventListener",
+    handlerStart,
+  );
   assert.ok(handlerStart >= 0 && handlerEnd > handlerStart);
   const handler = host.slice(handlerStart, handlerEnd);
-  assert.match(handler, /!N[\s\S]*!h[\s\S]*J\(\)[\s\S]*classList\.contains\("open"\)/);
+  assert.match(
+    handler,
+    /!N[\s\S]*!h[\s\S]*J\(\)[\s\S]*classList\.contains\("open"\)/,
+  );
   assert.match(handler, /i = e\[o\]/);
   assert.match(handler, /a\(e, G\(\)\)/);
   assert.match(handler, /Ee\(n\.target\)/);
@@ -241,7 +252,10 @@ test("physical round-button activation uses one shared button cue and dispatches
   const hotspot = host.slice(hotspotStart, hotspotEnd);
   assert.match(hotspot, /A\.performAction\(e\)/);
   assert.match(hotspot, /"operate" === o\.action && o\.flagId/);
-  assert.match(hotspot, /const acceptedFlagValue = Boolean\(V\(\)\.flags\?\.\[o\.flagId\]\)/);
+  assert.match(
+    hotspot,
+    /const acceptedFlagValue = Boolean\(V\(\)\.flags\?\.\[o\.flagId\]\)/,
+  );
   const actionResult = hotspot.indexOf("A.performAction(e)");
   const operationCue = hotspot.indexOf('window.JIHANKI_AUDIO?.sfx?.("button")');
   assert.ok(actionResult >= 0 && operationCue > actionResult);
@@ -289,7 +303,10 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
     .map((name) => ({ name, index: glyphBlock.indexOf(name + ":") }))
     .sort((left, right) => left.index - right.index);
   assert.ok(glyphNames.every((entry) => entry.index >= 0));
-  assert.deepEqual(glyphNames.map((entry) => entry.name), expectedGlyphNames);
+  assert.deepEqual(
+    glyphNames.map((entry) => entry.name),
+    expectedGlyphNames,
+  );
   const svgTemplates = [
     ...glyphBlock.matchAll(/'(<svg\b[\s\S]*?<\/svg>)'/g),
   ].map((match) => match[1]);
@@ -331,19 +348,30 @@ test("compact CRT panels route long-form content through the machine-owned game 
   const machine = await readProjectFile("js/machine.js");
   const css = await readProjectFile("css/crt-game.css");
 
-  assert.match(host, /function le\(e\)/, "one Cabinet Host projection selects the active compact panel");
+  assert.match(
+    host,
+    /function le\(e\)/,
+    "one Cabinet Host projection selects the active compact panel",
+  );
   const panelStart = host.indexOf("function le(e)");
   const panelEnd = host.indexOf("\nfunction ", panelStart + 12);
   const panel = host.slice(panelStart, panelEnd);
   for (const panelName of ["pocket", "notebook", "status", "context"]) {
-    assert.ok(panel.includes('"' + panelName + '"'), "current projection includes " + panelName);
+    assert.ok(
+      panel.includes('"' + panelName + '"'),
+      "current projection includes " + panelName,
+    );
   }
   assert.match(panel, /data-game-dialog="pocket-details"/);
   assert.match(panel, /data-game-dialog="notebook-history"/);
   assert.match(panel, /data-game-dialog="save-tools"/);
   assert.match(panel, /data-game-return/);
 
-  assert.match(host, /function Z\(e\)/, "Pocket full-detail HTML belongs to the Cabinet Host item projector");
+  assert.match(
+    host,
+    /function Z\(e\)/,
+    "Pocket full-detail HTML belongs to the Cabinet Host item projector",
+  );
   assert.match(host, /function Q\(e, t, a, n\)/);
   assert.match(host, /window\.JIHANKI_MACHINE\?\.openGameDialog\?\.\(\{/);
   assert.match(host, /Z\(e\)/);
@@ -351,15 +379,25 @@ test("compact CRT panels route long-form content through the machine-owned game 
   assert.match(machine, /closeGameDialog: function \(e\)/);
   assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.setReturnFocus\(s\)/);
 
-  const actionBank = html.match(/<div\s+id="game-action-buttons"[\s\S]*?<\/div>/)?.[0] || "";
-  assert.equal((actionBank.match(/data-game-control="button_[1-8]"/g) || []).length, 8);
-  assert.equal((actionBank.match(/data-game-action-caption="button_[1-8]"/g) || []).length, 8);
+  const actionBank =
+    html.match(/<div\s+id="game-action-buttons"[\s\S]*?<\/div>/)?.[0] || "";
+  assert.equal(
+    (actionBank.match(/data-game-control="button_[1-8]"/g) || []).length,
+    8,
+  );
+  assert.equal(
+    (actionBank.match(/data-game-action-caption="button_[1-8]"/g) || []).length,
+    8,
+  );
   assert.match(host, /g &&\s*g\.addEventListener\(\s*"click"/);
   assert.match(host, /function ge\(e, t\)/);
   assert.match(host, /function Ie\(\)/);
   assert.match(host, /me\(t\)/);
   assert.match(css, /\.game-action-caption/);
-  assert.match(css, /#screen-content \.crt-game-panel \.crt-game-back\s*\{[^}]*position:\s*static/);
+  assert.match(
+    css,
+    /#screen-content \.crt-game-panel \.crt-game-back\s*\{[^}]*position:\s*static/,
+  );
   assert.match(host, /resolveCabinetTraceActions as o/);
 });
 test("the existing home CRT and canonical PHOTO record route remain unchanged without a duplicate timeline control", async () => {
@@ -373,8 +411,13 @@ test("the existing home CRT and canonical PHOTO record route remain unchanged wi
   assert.match(home, /data-home-action="map"/);
   assert.doesNotMatch(home, /data-home-action="temporal"/);
   assert.match(home, /ATLAS OF TRACES/);
-  const navigationController = await readProjectFile("js/machine/navigation-controller.js");
-  assert.match(navigationController, /closest\(target, "\[data-temporal-open\]"\)/);
+  const navigationController = await readProjectFile(
+    "js/machine/navigation-controller.js",
+  );
+  assert.match(
+    navigationController,
+    /closest\(target, "\[data-temporal-open\]"\)/,
+  );
   assert.match(machine, /navigationController\.handleClick\(e\.target\)/);
   assert.match(machine, /function z\(e = "territory"/);
 });
@@ -465,14 +508,22 @@ function createGameDialogHarness(machineSource, options = {}) {
   let returnFocusTarget = null;
   const artifact = {
     classList: {
-      contains(name) { return classes.has(name); },
-      add(name) { classes.add(name); },
-      remove(name) { classes.delete(name); },
+      contains(name) {
+        return classes.has(name);
+      },
+      add(name) {
+        classes.add(name);
+      },
+      remove(name) {
+        classes.delete(name);
+      },
     },
     setAttribute(name, value) {
       calls.artifactAttributes[name] = String(value);
     },
-    removeAttribute(name) { delete calls.artifactAttributes[name]; },
+    removeAttribute(name) {
+      delete calls.artifactAttributes[name];
+    },
   };
   function focusTarget(name) {
     return {
@@ -488,8 +539,12 @@ function createGameDialogHarness(machineSource, options = {}) {
   const artifactClose = focusTarget("artifact-close");
   const artifactContent = {
     innerHTML: "",
-    querySelector() { return null; },
-    querySelectorAll() { return []; },
+    querySelector() {
+      return null;
+    },
+    querySelectorAll() {
+      return [];
+    },
   };
   let currentAudioState = options.audioState || "service";
   const interactionState = {
@@ -499,7 +554,9 @@ function createGameDialogHarness(machineSource, options = {}) {
   };
   const window = {
     JIHANKI_AUDIO: {
-      getState() { return { state: currentAudioState }; },
+      getState() {
+        return { state: currentAudioState };
+      },
       setState(state) {
         calls.audioStates.push(state);
         currentAudioState = state;
@@ -507,27 +564,43 @@ function createGameDialogHarness(machineSource, options = {}) {
       suppressForPanel(id, enabled) {
         calls.panelSuppression.push([id, enabled]);
       },
-      clearMedia() { calls.clearMedia += 1; },
+      clearMedia() {
+        calls.clearMedia += 1;
+      },
     },
     JIHANKI_EVENTS: {
-      record(name, detail) { calls.events.push({ name, detail }); },
+      record(name, detail) {
+        calls.events.push({ name, detail });
+      },
     },
     JIHANKI_ARTIFACT_WINDOW: {
-      isOpen() { return classes.has("open"); },
-      captureReturnFocus(target) { returnFocusTarget = target || null; },
-      setReturnFocus(target) { returnFocusTarget = target || null; },
+      isOpen() {
+        return classes.has("open");
+      },
+      captureReturnFocus(target) {
+        returnFocusTarget = target || null;
+      },
+      setReturnFocus(target) {
+        returnFocusTarget = target || null;
+      },
       open({ label } = {}) {
         classes.add("open");
         artifact.setAttribute("aria-hidden", "false");
         artifact.removeAttribute("aria-labelledby");
-        artifact.setAttribute("aria-label", String(label || "JIHANKI machine window"));
+        artifact.setAttribute(
+          "aria-label",
+          String(label || "JIHANKI machine window"),
+        );
       },
       focusInitial() {
         artifactClose.focus();
         return true;
       },
       close() {
-        const result = { wasOpen: classes.has("open"), returnFocus: returnFocusTarget };
+        const result = {
+          wasOpen: classes.has("open"),
+          returnFocus: returnFocusTarget,
+        };
         classes.delete("open");
         artifact.setAttribute("aria-hidden", "true");
         artifact.removeAttribute("aria-labelledby");
@@ -536,14 +609,21 @@ function createGameDialogHarness(machineSource, options = {}) {
         return result;
       },
       restoreFocus(target) {
-        if (!target || target.isConnected !== true || typeof target.focus !== "function") return false;
+        if (
+          !target ||
+          target.isConnected !== true ||
+          typeof target.focus !== "function"
+        )
+          return false;
         target.focus();
         return true;
       },
     },
   };
   const context = {
-    maintenanceController: { isActive: () => Boolean(options.maintenanceActive) },
+    maintenanceController: {
+      isActive: () => Boolean(options.maintenanceActive),
+    },
     m: interactionState,
     h: options.currentView || "game",
     K: null,
@@ -553,14 +633,17 @@ function createGameDialogHarness(machineSource, options = {}) {
     artifact,
     artifactContent,
     artifactClose,
-    P() { return "service"; },
+    P() {
+      return "service";
+    },
     G(title, content, audioState, view) {
       calls.transitions.push({ type: "OPEN_PANEL", payload: { view } });
       interactionState.overlay = "panel";
       window.JIHANKI_AUDIO.setState(audioState);
       window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", true);
       window.JIHANKI_ARTIFACT_WINDOW.captureReturnFocus(document.activeElement);
-      artifactContent.innerHTML = '<div class="exploration-panel">' + content + "</div>";
+      artifactContent.innerHTML =
+        '<div class="exploration-panel">' + content + "</div>";
       window.JIHANKI_ARTIFACT_WINDOW.open({ label: title });
       window.JIHANKI_ARTIFACT_WINDOW.focusInitial();
     },
@@ -578,31 +661,67 @@ function createGameDialogHarness(machineSource, options = {}) {
       if (wasOpen && closed.returnFocus) {
         window.JIHANKI_ARTIFACT_WINDOW.restoreFocus(closed.returnFocus);
       }
-      if (id) window.JIHANKI_EVENTS.record("game-dialog-closed", { dialogId: id });
+      if (id)
+        window.JIHANKI_EVENTS.record("game-dialog-closed", { dialogId: id });
     },
   };
   Object.defineProperties(context, {
-    currentView: { get() { return this.h; } },
-    interactionState: { get() { return this.m; } },
-    activeGameDialogId: { get() { return this.K; } },
-    gameModeOverlayAudioState: { get() { return this._; } },
-    lastFocusedElement: { get() { return returnFocusTarget; } },
+    currentView: {
+      get() {
+        return this.h;
+      },
+    },
+    interactionState: {
+      get() {
+        return this.m;
+      },
+    },
+    activeGameDialogId: {
+      get() {
+        return this.K;
+      },
+    },
+    gameModeOverlayAudioState: {
+      get() {
+        return this._;
+      },
+    },
+    lastFocusedElement: {
+      get() {
+        return returnFocusTarget;
+      },
+    },
   });
 
   const openMarker = "openGameDialog: function (e = {})";
   const closeMarker = "closeGameDialog: function (e)";
   const openProperty = machineSource.indexOf(openMarker);
   const closeProperty = machineSource.indexOf(closeMarker, openProperty);
-  const nextProperty = machineSource.indexOf("\n      canOpenAtlasFromRecord:", closeProperty);
-  assert.ok(openProperty >= 0 && closeProperty > openProperty && nextProperty > closeProperty,
-    "public machine API must expose the game-dialog open and close methods");
+  const nextProperty = machineSource.indexOf(
+    "\n      canOpenAtlasFromRecord:",
+    closeProperty,
+  );
+  assert.ok(
+    openProperty >= 0 &&
+      closeProperty > openProperty &&
+      nextProperty > closeProperty,
+    "public machine API must expose the game-dialog open and close methods",
+  );
   const openStart = machineSource.indexOf("function ", openProperty);
   const closeStart = machineSource.indexOf("function ", closeProperty);
-  const openExpression = machineSource.slice(openStart, closeProperty).trim().replace(/,\s*$/, "");
-  const closeExpression = machineSource.slice(closeStart, nextProperty).trim().replace(/,\s*$/, "");
+  const openExpression = machineSource
+    .slice(openStart, closeProperty)
+    .trim()
+    .replace(/,\s*$/, "");
+  const closeExpression = machineSource
+    .slice(closeStart, nextProperty)
+    .trim()
+    .replace(/,\s*$/, "");
   const api = vm.runInNewContext(
-    "(function () {\nconst openGameDialog = " + openExpression +
-      ";\nconst closeGameDialog = " + closeExpression +
+    "(function () {\nconst openGameDialog = " +
+      openExpression +
+      ";\nconst closeGameDialog = " +
+      closeExpression +
       ";\nreturn { openGameDialog, closeGameDialog, dismiss: se };\n})()",
     context,
     { filename: "js/machine.js#public-game-dialog-api" },
@@ -794,18 +913,19 @@ test("existing machine close, backdrop and Escape routes close game dialogs thro
     }).accepted,
     true,
   );
-  assert.equal(
-    harness.api.closeGameDialog("game-save-tools").accepted,
-    true,
-  );
+  assert.equal(harness.api.closeGameDialog("game-save-tools").accepted, true);
   assert.equal(harness.artifact.classList.contains("open"), false);
   assert.equal(harness.context.m.overlay, "none");
   assert.equal(harness.context.K, null);
   assert.equal(opener.focusCalls, 1);
   assert.equal(harness.document.activeElement, opener);
-  assert.ok(harness.calls.events.some(
-    (event) => event.name === "game-dialog-closed" && event.detail.dialogId === "game-save-tools",
-  ));
+  assert.ok(
+    harness.calls.events.some(
+      (event) =>
+        event.name === "game-dialog-closed" &&
+        event.detail.dialogId === "game-save-tools",
+    ),
+  );
 
   assert.match(html, /id="artifact-close"/);
   assert.match(

@@ -244,7 +244,10 @@ test("the legacy standalone ESM engine is absent from the production graph and o
   const shellMatch = shellSource.match(
     /self\.JIHANKI_SHELL\s*=\s*Object\.freeze\(([\s\S]*?)\);/,
   );
-  assert.ok(shellMatch, "the generated offline shell must expose its dependency list");
+  assert.ok(
+    shellMatch,
+    "the generated offline shell must expose its dependency list",
+  );
   const shellUrls = JSON.parse(shellMatch[1]);
   const legacyModules = [
     "js/game/app.mjs",
@@ -358,7 +361,9 @@ test("physical HOME exits game mode through the machine owner while preserving g
 });
 test("the eight physical selectors preserve archive navigation and map to game traces only in active gameplay", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
-  const design = await readProjectFile("docs/design/CABINET_FORECOURT_GAME_DESIGN.md");
+  const design = await readProjectFile(
+    "docs/design/CABINET_FORECOURT_GAME_DESIGN.md",
+  );
   const html = await readProjectFile("index.html");
   const machine = await readProjectFile("js/machine.js");
 
@@ -417,7 +422,10 @@ test("physical MEMORY pickup arbitrates game delivery without consuming archive 
     "the Cabinet Host listens to the existing physical MEMORY control",
   );
   assert.match(host, /if \(!N \|\| !h \|\| J\(\)\) return/);
-  assert.match(host, /t\?\.purchasePending \|\| "pending" === t\?\.transaction\?\.status/);
+  assert.match(
+    host,
+    /t\?\.purchasePending \|\| "pending" === t\?\.transaction\?\.status/,
+  );
   assert.match(host, /"machine-interior" === n[\s\S]*?ge\("pocket", E\)/);
   assert.match(host, /"cabinet-forecourt" !== n\) return/);
   assert.match(host, /A\.performAction\("pickup-tray"\)/);
@@ -444,7 +452,10 @@ test("MEMORY / PICK UP opens the game Pocket in Return Channel without entering 
 });
 test("a second Forecourt pickup reports the already-held Carbon Slip and suppresses archive dispense", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
-  assert.match(host, /if \(o\)\s*return\s*\([\s\S]*?THE CARBON SLIP IS ALREADY IN YOUR POCKET\./);
+  assert.match(
+    host,
+    /if \(o\)\s*return\s*\([\s\S]*?THE CARBON SLIP IS ALREADY IN YOUR POCKET\./,
+  );
   const heldStart = host.indexOf("if (o)");
   const heldEnd = host.indexOf("const i =", heldStart);
   assert.ok(heldStart >= 0 && heldEnd > heldStart);
@@ -548,14 +559,19 @@ test("Atlas Chronicle routes timeline activation through the extracted navigatio
   const machine = await readProjectFile("js/machine.js");
   const atlas = await readProjectFile("js/atlas.js");
   const temporal = await readProjectFile("js/temporal.js");
-  const controller = await readProjectFile("js/machine/navigation-controller.js");
+  const controller = await readProjectFile(
+    "js/machine/navigation-controller.js",
+  );
   assert.match(atlas, /JIHANKI_TEMPORAL/);
   assert.match(atlas, /a\.render\(\)/);
   assert.match(temporal, /data-temporal-open=/);
   assert.match(controller, /closest\(target, "\[data-temporal-open\]"\)/);
   assert.match(controller, /captureAtlasReturn\(\)/);
   assert.match(machine, /navigationController\.handleClick\(e\.target\)/);
-  assert.doesNotMatch(machine, /rememberTemporalReturn|returnToTemporal|data-return-temporal/);
+  assert.doesNotMatch(
+    machine,
+    /rememberTemporalReturn|returnToTemporal|data-return-temporal/,
+  );
 });
 test("the machine opens the geographic Places map by default", async () => {
   const machine = await readProjectFile("js/machine.js");
