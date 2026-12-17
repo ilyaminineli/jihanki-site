@@ -1,0 +1,1376 @@
+{
+  "schemaVersion": 1,
+  "prefix": "m",
+  "grams": [
+    {
+      "gram": "m-",
+      "documentIds": [
+        "daily-2026-08-road-trip"
+      ]
+    },
+    {
+      "gram": "m-s",
+      "documentIds": [
+        "daily-2026-08-road-trip"
+      ]
+    },
+    {
+      "gram": "m'",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip"
+      ]
+    },
+    {
+      "gram": "m's",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip"
+      ]
+    },
+    {
+      "gram": "m3",
+      "documentIds": [
+        "daily-2026-07-23"
+      ]
+    },
+    {
+      "gram": "m3v",
+      "documentIds": [
+        "daily-2026-07-23"
+      ]
+    },
+    {
+      "gram": "ma",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-21",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-07-27",
+        "daily-2026-07-28",
+        "daily-2026-07-29",
+        "daily-2026-07-31",
+        "daily-2026-08-01",
+        "daily-2026-08-03",
+        "daily-2026-08-18",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "event-2026-08-15-nagahama-furusato-festival",
+        "first-jihanki-note",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "kadoya-shoten-miura",
+        "shiawase-ga-kowai",
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "ma-",
+      "documentIds": [
+        "event-2026-08-15-nagahama-furusato-festival"
+      ]
+    },
+    {
+      "gram": "mac",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-28",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "first-jihanki-note",
+        "japan-trip-2026",
+        "takismana-fujisan"
+      ]
+    },
+    {
+      "gram": "mad",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-29",
+        "daily-2026-08-road-trip",
+        "first-jihanki-note",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mag",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-21",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-07-28",
+        "daily-2026-08-01",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "first-jihanki-note",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "shiawase-ga-kowai",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mai",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-26",
+        "daily-2026-07-28",
+        "daily-2026-07-31",
+        "daily-2026-08-01",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "japan-trip-2026",
+        "shiawase-ga-kowai",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "maj",
+      "documentIds": [
+        "daily-2026-07-23",
+        "daily-2026-08-03"
+      ]
+    },
+    {
+      "gram": "mak",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mal",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-26",
+        "daily-2026-07-27",
+        "daily-2026-07-29",
+        "daily-2026-07-31",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "first-jihanki-note",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "kadoya-shoten-miura",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mam",
+      "documentIds": [
+        "daily-2026-07-24"
+      ]
+    },
+    {
+      "gram": "man",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-21",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-07-27",
+        "daily-2026-07-28",
+        "daily-2026-07-31",
+        "daily-2026-08-01",
+        "daily-2026-08-03",
+        "daily-2026-08-18",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "first-jihanki-note",
+        "japan-trip-2026",
+        "kadoya-shoten-miura",
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "map",
+      "documentIds": [
+        "daily-2026-07-23",
+        "daily-2026-07-26",
+        "daily-2026-07-31"
+      ]
+    },
+    {
+      "gram": "mar",
+      "documentIds": [
+        "daily-2026-07-21",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-31",
+        "daily-2026-08-03",
+        "daily-2026-08-18",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "japan-trip-2026",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mas",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "kadoya-shoten-miura"
+      ]
+    },
+    {
+      "gram": "mat",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-25",
+        "daily-2026-07-31",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "first-jihanki-note",
+        "japan-trip-2026",
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "may",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-27",
+        "daily-2026-07-28",
+        "daily-2026-08-road-trip",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "maz",
+      "documentIds": [
+        "daily-2026-08-road-trip"
+      ]
+    },
+    {
+      "gram": "mb",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-07-27",
+        "daily-2026-07-31",
+        "daily-2026-08-01",
+        "daily-2026-08-03",
+        "daily-2026-08-18",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "event-2026-08-16-mt-fuji-lantern-floating",
+        "first-jihanki-note",
+        "japan-trip-2026",
+        "kadoya-shoten-miura",
+        "shiawase-ga-kowai",
+        "takismana-fujisan"
+      ]
+    },
+    {
+      "gram": "mbe",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-27",
+        "daily-2026-07-31",
+        "daily-2026-08-01",
+        "daily-2026-08-18",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "event-2026-08-16-mt-fuji-lantern-floating",
+        "first-jihanki-note",
+        "japan-trip-2026",
+        "kadoya-shoten-miura",
+        "shiawase-ga-kowai",
+        "takismana-fujisan"
+      ]
+    },
+    {
+      "gram": "mbi",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-24",
+        "daily-2026-07-26",
+        "daily-2026-07-27",
+        "daily-2026-08-01",
+        "dynakyris-japan-corroborations",
+        "japan-trip-2026",
+        "takismana-fujisan"
+      ]
+    },
+    {
+      "gram": "mbl",
+      "documentIds": [
+        "daily-2026-08-03"
+      ]
+    },
+    {
+      "gram": "mbo",
+      "documentIds": [
+        "daily-2026-07-24",
+        "daily-2026-07-26"
+      ]
+    },
+    {
+      "gram": "mbr",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "event-2026-08-16-mt-fuji-lantern-floating"
+      ]
+    },
+    {
+      "gram": "mc",
+      "documentIds": [
+        "daily-2026-07-24",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "takismana-fujisan"
+      ]
+    },
+    {
+      "gram": "mcd",
+      "documentIds": [
+        "daily-2026-07-24",
+        "daily-2026-08-road-trip",
+        "takismana-fujisan"
+      ]
+    },
+    {
+      "gram": "mco",
+      "documentIds": [
+        "daily-2026-08-03"
+      ]
+    },
+    {
+      "gram": "me",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-20",
+        "daily-2026-07-21",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-07-27",
+        "daily-2026-07-28",
+        "daily-2026-07-29",
+        "daily-2026-07-31",
+        "daily-2026-08-01",
+        "daily-2026-08-02",
+        "daily-2026-08-03",
+        "daily-2026-08-18",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "event-2026-08-15-nagahama-furusato-festival",
+        "event-2026-08-16-mt-fuji-lantern-floating",
+        "first-jihanki-note",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "kadoya-shoten-miura",
+        "shiawase-ga-kowai",
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "me-",
+      "documentIds": [
+        "daily-2026-07-24",
+        "dynakyris-japan-corroborations"
+      ]
+    },
+    {
+      "gram": "mea",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-24",
+        "daily-2026-07-26",
+        "daily-2026-07-29",
+        "daily-2026-07-31",
+        "daily-2026-08-road-trip",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mec",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-25",
+        "first-jihanki-note"
+      ]
+    },
+    {
+      "gram": "med",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-21",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-27",
+        "daily-2026-08-02",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "japan-trip-2026",
+        "kadoya-shoten-miura",
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mee",
+      "documentIds": [
+        "daily-2026-07-21",
+        "daily-2026-07-22",
+        "daily-2026-07-24"
+      ]
+    },
+    {
+      "gram": "mel",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-24",
+        "daily-2026-07-27",
+        "daily-2026-08-road-trip"
+      ]
+    },
+    {
+      "gram": "mem",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-27",
+        "daily-2026-07-29",
+        "daily-2026-07-31",
+        "daily-2026-08-02",
+        "daily-2026-08-03",
+        "daily-2026-08-18",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "event-2026-08-15-nagahama-furusato-festival",
+        "event-2026-08-16-mt-fuji-lantern-floating",
+        "first-jihanki-note",
+        "japan-trip-2026",
+        "kadoya-shoten-miura",
+        "shiawase-ga-kowai"
+      ]
+    },
+    {
+      "gram": "men",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-20",
+        "daily-2026-07-21",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-07-29",
+        "daily-2026-08-03",
+        "daily-2026-08-18",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "event-2026-08-16-mt-fuji-lantern-floating",
+        "first-jihanki-note",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "kadoya-shoten-miura",
+        "shiawase-ga-kowai",
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "meo",
+      "documentIds": [
+        "daily-2026-07-22"
+      ]
+    },
+    {
+      "gram": "mer",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-28",
+        "daily-2026-07-31",
+        "daily-2026-08-02",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "event-2026-08-15-nagahama-furusato-festival",
+        "first-jihanki-note",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mes",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-21",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-07-28",
+        "daily-2026-08-01",
+        "daily-2026-08-18",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "event-2026-08-16-mt-fuji-lantern-floating",
+        "first-jihanki-note",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "kadoya-shoten-miura",
+        "shiawase-ga-kowai",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "met",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-20",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-07-27",
+        "daily-2026-07-28",
+        "daily-2026-08-02",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "first-jihanki-note",
+        "japan-trip-2026",
+        "shiawase-ga-kowai",
+        "takismana-fujisan"
+      ]
+    },
+    {
+      "gram": "mew",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-24",
+        "daily-2026-07-29",
+        "japan-trip-2026",
+        "shiawase-ga-kowai",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mf",
+      "documentIds": [
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mfo",
+      "documentIds": [
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mi",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-21",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-07-27",
+        "daily-2026-07-28",
+        "daily-2026-07-29",
+        "daily-2026-07-31",
+        "daily-2026-08-01",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "event-2026-08-16-mt-fuji-lantern-floating",
+        "first-jihanki-note",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "kadoya-shoten-miura",
+        "shiawase-ga-kowai",
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mi-",
+      "documentIds": [
+        "daily-2026-07-22",
+        "daily-2026-08-road-trip",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mic",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-25",
+        "daily-2026-07-28",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "japan-trip-2026",
+        "takismana-fujisan"
+      ]
+    },
+    {
+      "gram": "mid",
+      "documentIds": [
+        "daily-2026-07-29",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mie",
+      "documentIds": [
+        "daily-2026-08-road-trip",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mig",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-23",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-08-03"
+      ]
+    },
+    {
+      "gram": "mik",
+      "documentIds": [
+        "daily-2026-07-21",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-31",
+        "daily-2026-08-03",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mil",
+      "documentIds": [
+        "daily-2026-07-21",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-26",
+        "daily-2026-07-31",
+        "daily-2026-08-road-trip",
+        "event-2026-08-16-mt-fuji-lantern-floating",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "min",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-21",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-26",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "first-jihanki-note",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "shiawase-ga-kowai",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mir",
+      "documentIds": [
+        "daily-2026-07-27"
+      ]
+    },
+    {
+      "gram": "mis",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-28",
+        "daily-2026-07-31",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mit",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-24",
+        "daily-2026-08-01",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "japan-trip-2026",
+        "shiawase-ga-kowai",
+        "takismana-fujisan"
+      ]
+    },
+    {
+      "gram": "miu",
+      "documentIds": [
+        "kadoya-shoten-miura"
+      ]
+    },
+    {
+      "gram": "mix",
+      "documentIds": [
+        "aokigahara-pentalogy"
+      ]
+    },
+    {
+      "gram": "miy",
+      "documentIds": [
+        "daily-2026-07-24"
+      ]
+    },
+    {
+      "gram": "ml",
+      "documentIds": [
+        "daily-2026-08-road-trip",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mli",
+      "documentIds": [
+        "daily-2026-08-road-trip"
+      ]
+    },
+    {
+      "gram": "mm",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-29",
+        "daily-2026-07-31",
+        "daily-2026-08-01",
+        "daily-2026-08-02",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "takismana-fujisan"
+      ]
+    },
+    {
+      "gram": "mma",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-08-03",
+        "dynakyris-japan-corroborations",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mme",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-29",
+        "daily-2026-08-02",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "takismana-fujisan"
+      ]
+    },
+    {
+      "gram": "mmi",
+      "documentIds": [
+        "daily-2026-07-24",
+        "daily-2026-08-01",
+        "japan-trip-2026",
+        "takismana-fujisan"
+      ]
+    },
+    {
+      "gram": "mmo",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-31",
+        "daily-2026-08-road-trip",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mmu",
+      "documentIds": [
+        "daily-2026-07-22",
+        "daily-2026-07-24"
+      ]
+    },
+    {
+      "gram": "mn",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mne",
+      "documentIds": [
+        "aokigahara-pentalogy"
+      ]
+    },
+    {
+      "gram": "mni",
+      "documentIds": [
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mo",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-20",
+        "daily-2026-07-21",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-07-27",
+        "daily-2026-07-28",
+        "daily-2026-07-29",
+        "daily-2026-07-31",
+        "daily-2026-08-01",
+        "daily-2026-08-02",
+        "daily-2026-08-03",
+        "daily-2026-08-18",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "event-2026-08-15-nagahama-furusato-festival",
+        "event-2026-08-16-mt-fuji-lantern-floating",
+        "first-jihanki-note",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "kadoya-shoten-miura",
+        "shiawase-ga-kowai",
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "moa",
+      "documentIds": [
+        "daily-2026-08-road-trip",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mob",
+      "documentIds": [
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mod",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-27",
+        "daily-2026-07-31",
+        "daily-2026-08-road-trip",
+        "first-jihanki-note"
+      ]
+    },
+    {
+      "gram": "moj",
+      "documentIds": [
+        "daily-2026-08-03"
+      ]
+    },
+    {
+      "gram": "mol",
+      "documentIds": [
+        "daily-2026-08-03"
+      ]
+    },
+    {
+      "gram": "mom",
+      "documentIds": [
+        "daily-2026-07-25"
+      ]
+    },
+    {
+      "gram": "mon",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "first-jihanki-note",
+        "japan-trip-2026",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "moo",
+      "documentIds": [
+        "daily-2026-07-24",
+        "daily-2026-07-26",
+        "daily-2026-07-28",
+        "shiawase-ga-kowai"
+      ]
+    },
+    {
+      "gram": "mor",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-27",
+        "daily-2026-07-29",
+        "daily-2026-07-31",
+        "daily-2026-08-02",
+        "daily-2026-08-03",
+        "daily-2026-08-18",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "event-2026-08-15-nagahama-furusato-festival",
+        "event-2026-08-16-mt-fuji-lantern-floating",
+        "first-jihanki-note",
+        "japan-trip-2026",
+        "kadoya-shoten-miura",
+        "shiawase-ga-kowai",
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mos",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-20",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-28",
+        "daily-2026-07-29",
+        "daily-2026-08-02",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "japan-trip-2026",
+        "takismana-fujisan"
+      ]
+    },
+    {
+      "gram": "mot",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-08-02",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mou",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-26",
+        "daily-2026-07-27",
+        "daily-2026-07-29",
+        "daily-2026-07-31",
+        "daily-2026-08-01",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "first-jihanki-note",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "takismana-fujisan"
+      ]
+    },
+    {
+      "gram": "mov",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-20",
+        "daily-2026-07-21",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-08-03",
+        "daily-2026-08-18",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "shiawase-ga-kowai",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mp",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-21",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-26",
+        "daily-2026-07-27",
+        "daily-2026-07-28",
+        "daily-2026-07-31",
+        "daily-2026-08-02",
+        "daily-2026-08-03",
+        "daily-2026-08-18",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "first-jihanki-note",
+        "fuji-six-yokai",
+        "japan-trip-2026",
+        "shiawase-ga-kowai",
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mpa",
+      "documentIds": [
+        "daily-2026-07-24",
+        "daily-2026-07-31",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "japan-trip-2026",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mpe",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mph",
+      "documentIds": [
+        "daily-2026-07-23"
+      ]
+    },
+    {
+      "gram": "mpl",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-26",
+        "daily-2026-07-27",
+        "daily-2026-07-28",
+        "daily-2026-07-31",
+        "daily-2026-08-03",
+        "daily-2026-08-18",
+        "daily-2026-08-road-trip",
+        "japan-trip-2026",
+        "shiawase-ga-kowai",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mpo",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-21",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-27",
+        "daily-2026-08-02",
+        "daily-2026-08-03",
+        "japan-trip-2026",
+        "takismana-fujisan"
+      ]
+    },
+    {
+      "gram": "mpr",
+      "documentIds": [
+        "daily-2026-07-24",
+        "daily-2026-07-26",
+        "daily-2026-07-27",
+        "daily-2026-08-road-trip",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mps",
+      "documentIds": [
+        "daily-2026-07-26"
+      ]
+    },
+    {
+      "gram": "mpt",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-24",
+        "daily-2026-07-26",
+        "daily-2026-07-28",
+        "daily-2026-08-road-trip",
+        "first-jihanki-note",
+        "fuji-six-yokai",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mpu",
+      "documentIds": [
+        "daily-2026-07-24",
+        "daily-2026-07-26"
+      ]
+    },
+    {
+      "gram": "ms",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-07-31",
+        "daily-2026-08-02",
+        "daily-2026-08-road-trip",
+        "event-2026-08-15-nagahama-furusato-festival",
+        "japan-trip-2026",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mse",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-08-02"
+      ]
+    },
+    {
+      "gram": "mt",
+      "documentIds": [
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "event-2026-08-16-mt-fuji-lantern-floating",
+        "japan-trip-2026",
+        "shiawase-ga-kowai"
+      ]
+    },
+    {
+      "gram": "mt-",
+      "documentIds": [
+        "event-2026-08-16-mt-fuji-lantern-floating"
+      ]
+    },
+    {
+      "gram": "mth",
+      "documentIds": [
+        "shiawase-ga-kowai"
+      ]
+    },
+    {
+      "gram": "mto",
+      "documentIds": [
+        "daily-2026-07-24",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mu",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-22",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-07-28",
+        "daily-2026-07-31",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "first-jihanki-note",
+        "japan-trip-2026",
+        "shiawase-ga-kowai",
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "muc",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-28",
+        "daily-2026-08-03",
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "mul",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-07-28"
+      ]
+    },
+    {
+      "gram": "mun",
+      "documentIds": [
+        "daily-2026-07-22",
+        "daily-2026-07-24",
+        "japan-trip-2026"
+      ]
+    },
+    {
+      "gram": "mur",
+      "documentIds": [
+        "daily-2026-07-31",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip"
+      ]
+    },
+    {
+      "gram": "mus",
+      "documentIds": [
+        "aokigahara-pentalogy",
+        "daily-2026-07-23",
+        "daily-2026-07-24",
+        "daily-2026-07-26",
+        "daily-2026-07-28",
+        "daily-2026-07-31",
+        "daily-2026-08-03",
+        "daily-2026-08-road-trip",
+        "dynakyris-japan-corroborations",
+        "first-jihanki-note",
+        "japan-trip-2026",
+        "shiawase-ga-kowai"
+      ]
+    },
+    {
+      "gram": "mut",
+      "documentIds": [
+        "aokigahara-pentalogy"
+      ]
+    },
+    {
+      "gram": "my",
+      "documentIds": [
+        "daily-2026-07-22",
+        "daily-2026-07-24",
+        "daily-2026-07-27",
+        "daily-2026-08-03",
+        "japan-trip-2026",
+        "takismana-fujisan",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "my-",
+      "documentIds": [
+        "daily-2026-08-03"
+      ]
+    },
+    {
+      "gram": "mys",
+      "documentIds": [
+        "daily-2026-07-22",
+        "daily-2026-07-27",
+        "takismana-katori"
+      ]
+    },
+    {
+      "gram": "myt",
+      "documentIds": [
+        "daily-2026-07-24",
+        "japan-trip-2026"
+      ]
+    }
+  ]
+}

@@ -346,7 +346,7 @@
       .join("");
   }
   async function m(e) {
-    await p;
+    if (!(await ensureReady())) return null;
     const a = String(e || "");
     if (!a) return null;
     const o = n.get(a);
@@ -372,65 +372,285 @@
       .finally(() => r.delete(a));
     return (r.set(a, i), i);
   }
-  const p = Promise.all([
-    fetch("data/documents/index.json", { cache: "no-cache" }),
-    fetch("data/documents/search-index.json", { cache: "no-cache" }),
-  ])
-    .then(async ([e, t]) => {
-      if (!e.ok || !t.ok)
-        throw new Error("Document indexes could not be fetched");
-      const [r, o] = await Promise.all([e.json(), t.json()]);
+  const documentShardRequests = new Map();
+  const termShardRequests = new Map();
+  const termPostings = new Map();
+  const documentShardDescriptors = new Map();
+  const termShardDescriptors = new Map();
+  let p = null;
+
+  async function fetchJsonWithRetry(resource) {
+    let lastError;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        const response = await fetch(resource, { cache: "no-cache" });
+        if (!response.ok) throw new Error("HTTP " + response.status + " for " + resource);
+        return await response.json();
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    throw lastError || new Error("Unable to fetch " + resource);
+  }
+
+  function shardKeyForId(id) {
+    const first = [...String(id || "").normalize("NFC").toLocaleLowerCase()][0] || "";
+    return /^[a-z]$/u.test(first) ? first : /^[0-9]$/u.test(first) ? "0-9" : "other";
+  }
+
+  function shardKeyForGram(gram) {
+    const first = [...String(gram || "").normalize("NFC").toLocaleLowerCase()][0] || "";
+    return /^[a-z]$/u.test(first) ? first : /^[0-9]$/u.test(first) ? "0-9" : "other";
+  }
+
+  function queryGrams(token) {
+    const chars = [...String(token || "")];
+    const size = chars.length === 2 ? 2 : 3;
+    const grams = new Set();
+    if (chars.length < size) return [];
+    for (let i = 0; i <= chars.length - size; i += 1)
+      grams.add(chars.slice(i, i + size).join(""));
+    return [...grams];
+  }
+
+  function initialize() {
+    if (p) return p;
+    p = Promise.all([
+      fetchJsonWithRetry("data/documents/index.json"),
+      fetchJsonWithRetry("data/documents/search-index/index.json"),
+    ]).then(([manifest, searchManifest]) => {
       if (
-        2 !== r?.schemaVersion ||
-        !Array.isArray(r.documents) ||
-        1 !== o?.schemaVersion ||
-        !Array.isArray(o.documents)
+        2 !== manifest?.schemaVersion ||
+        !Array.isArray(manifest.documents) ||
+        1 !== searchManifest?.schemaVersion ||
+        "alphabetical-document-shards-with-ngram-postings" !== searchManifest.strategy ||
+        !Array.isArray(searchManifest.documentShards) ||
+        !Array.isArray(searchManifest.termShards)
       )
-        throw new Error("Unsupported modular document index");
-      (r.documents.forEach((e) => {
+        throw new Error("Unsupported modular document/search index");
+
+      manifest.documents.forEach((entry) => {
         if (
-          !e ||
-          "string" != typeof e.id ||
-          !e.id.trim() ||
-          n.has(e.id) ||
-          "string" != typeof e.path ||
-          (!e.path.startsWith("events/") && !e.path.startsWith("documents/"))
+          !entry ||
+          "string" != typeof entry.id ||
+          !entry.id.trim() ||
+          n.has(entry.id) ||
+          "string" != typeof entry.path ||
+          (!entry.path.startsWith("events/") && !entry.path.startsWith("documents/"))
         )
           throw new Error("Invalid or duplicate document manifest entry");
-        n.set(e.id, e);
-      }),
-        o.documents.forEach((e) => {
-          if (
-            !e ||
-            !n.has(e.id) ||
-            "internal" === n.get(e.id).visibility ||
-            !Array.isArray(e.terms) ||
-            a.has(e.id) ||
-            e.terms.some((e) => "string" != typeof e)
-          )
-            throw new Error("Invalid or duplicate document search entry");
-          a.set(e.id, e.terms);
-        }));
-      for (const [e, t] of n) {
-        if ("internal" !== t.visibility && !a.has(e))
-          throw new Error("Missing public search terms: " + e);
-        if ("internal" === t.visibility && a.has(e))
-          throw new Error("Internal document leaked into public search: " + e);
+        n.set(entry.id, entry);
+      });
+
+      const publicIds = new Set(
+        [...n.values()]
+          .filter((entry) => "internal" !== entry.visibility)
+          .map((entry) => entry.id),
+      );
+      let documentTotal = 0;
+      searchManifest.documentShards.forEach((entry) => {
+        if (
+          !entry ||
+          !/^(?:[a-z]|0-9|other)$/u.test(entry.key) ||
+          entry.path !== "documents/search-index/documents/" + entry.key + ".json" ||
+          !Number.isInteger(entry.count) ||
+          entry.count < 1 ||
+          documentShardDescriptors.has(entry.key)
+        )
+          throw new Error("Invalid document search shard descriptor");
+        documentShardDescriptors.set(entry.key, entry);
+        documentTotal += entry.count;
+      });
+      if (documentTotal !== publicIds.size || searchManifest.documentCount !== publicIds.size)
+        throw new Error("Document search shard count does not match public document manifest");
+
+      for (const id of publicIds) {
+        if (!documentShardDescriptors.has(shardKeyForId(id)))
+          throw new Error("Missing document search shard for " + id);
       }
-      return !0;
-    })
-    .catch(
-      (e) => (
-        console.error(
-          "JIHANKI modular document indexes could not be loaded:",
-          e,
-        ),
-        !1
-      ),
-    );
-  ((window.JIHANKI_DOCUMENTS_READY = p),
+
+      let termTotal = 0;
+      searchManifest.termShards.forEach((entry) => {
+        if (
+          !entry ||
+          !/^(?:[a-z]|0-9|other)$/u.test(entry.key) ||
+          entry.path !== "documents/search-index/terms/" + entry.key + ".json" ||
+          !Number.isInteger(entry.count) ||
+          entry.count < 1 ||
+          termShardDescriptors.has(entry.key)
+        )
+          throw new Error("Invalid term search shard descriptor");
+        termShardDescriptors.set(entry.key, entry);
+        termTotal += entry.count;
+      });
+      if (
+        searchManifest.termShardCount !== termShardDescriptors.size ||
+        termTotal < termShardDescriptors.size
+      )
+        throw new Error("Term search shard count mismatch");
+      return true;
+    }).catch((error) => {
+      p = null;
+      n.clear();
+      documentShardDescriptors.clear();
+      termShardDescriptors.clear();
+      throw error;
+    });
+    return p;
+  }
+
+  async function ensureReady() {
+    try {
+      await initialize();
+      return true;
+    } catch (error) {
+      console.error("JIHANKI modular document indexes could not be loaded:", error);
+      return false;
+    }
+  }
+
+  function loadDocumentShard(key) {
+    if (documentShardRequests.has(key)) return documentShardRequests.get(key);
+    const descriptor = documentShardDescriptors.get(key);
+    if (!descriptor) return Promise.resolve(false);
+    const request = fetchJsonWithRetry("data/" + descriptor.path)
+      .then((shard) => {
+        if (
+          1 !== shard?.schemaVersion ||
+          shard.prefix !== key ||
+          !Array.isArray(shard.documents) ||
+          shard.documents.length !== descriptor.count
+        )
+          throw new Error("Invalid document search shard: " + key);
+        const ids = new Set();
+        for (const entry of shard.documents) {
+          if (
+            !entry ||
+            !publicDocumentId(entry.id) ||
+            shardKeyForId(entry.id) !== key ||
+            !Array.isArray(entry.terms) ||
+            ids.has(entry.id) ||
+            a.has(entry.id) ||
+            entry.terms.some((term) => "string" != typeof term)
+          )
+            throw new Error("Invalid or duplicate document entry in shard: " + key);
+          ids.add(entry.id);
+        }
+        for (const entry of shard.documents) a.set(entry.id, entry.terms);
+        return true;
+      })
+      .catch((error) => {
+        documentShardRequests.delete(key);
+        console.error("JIHANKI document search shard could not be loaded:", key, error);
+        return false;
+      });
+    documentShardRequests.set(key, request);
+    return request;
+  }
+
+  function publicDocumentId(id) {
+    const entry = n.get(id);
+    return Boolean(entry && "internal" !== entry.visibility);
+  }
+
+  function loadTermShard(key) {
+    if (termShardRequests.has(key)) return termShardRequests.get(key);
+    const descriptor = termShardDescriptors.get(key);
+    if (!descriptor) return Promise.resolve(false);
+    const request = fetchJsonWithRetry("data/" + descriptor.path)
+      .then((shard) => {
+        if (
+          1 !== shard?.schemaVersion ||
+          shard.prefix !== key ||
+          !Array.isArray(shard.grams) ||
+          shard.grams.length !== descriptor.count
+        )
+          throw new Error("Invalid term search shard: " + key);
+        const grams = new Set();
+        for (const entry of shard.grams) {
+          if (
+            !entry ||
+            "string" != typeof entry.gram ||
+            shardKeyForGram(entry.gram) !== key ||
+            !Array.isArray(entry.documentIds) ||
+            grams.has(entry.gram) ||
+            termPostings.has(entry.gram) ||
+            entry.documentIds.some((id) => !publicDocumentId(id))
+          )
+            throw new Error("Invalid term posting in shard: " + key);
+          grams.add(entry.gram);
+        }
+        for (const entry of shard.grams)
+          termPostings.set(entry.gram, entry.documentIds);
+        return true;
+      })
+      .catch((error) => {
+        termShardRequests.delete(key);
+        console.error("JIHANKI term search shard could not be loaded:", key, error);
+        return false;
+      });
+    termShardRequests.set(key, request);
+    return request;
+  }
+
+  async function prepareQuery(query) {
+    if (!(await ensureReady())) return false;
+    const tokens = String(query || "")
+      .toLocaleLowerCase()
+      .trim()
+      .split(/\s+/u)
+      .filter((term) => term.length > 1);
+    if (!tokens.length) return true;
+
+    const candidateIds = new Set();
+    const gramsToLoad = new Set();
+    for (const token of tokens) {
+      for (const gram of queryGrams(token)) gramsToLoad.add(gram);
+    }
+    const termKeys = new Set([...gramsToLoad].map(shardKeyForGram));
+    const loadedTerms = await Promise.all([...termKeys].map(loadTermShard));
+    if (loadedTerms.some((loaded) => !loaded)) return false;
+
+    for (const token of tokens) {
+      const grams = queryGrams(token);
+      if (!grams.length) continue;
+      let candidates = null;
+      for (const gram of grams) {
+        const ids = termPostings.get(gram) || [];
+        const current = new Set(ids);
+        candidates = candidates === null
+          ? current
+          : new Set([...candidates].filter((id) => current.has(id)));
+        if (!candidates.size) break;
+      }
+      // Posting intersections are a candidate filter; searchText() performs
+      // the final substring check, preserving the former exact matching rule.
+      for (const id of candidates || []) candidateIds.add(id);
+    }
+
+    const documentKeys = new Set([...candidateIds].map(shardKeyForId));
+    const loadedDocuments = await Promise.all([...documentKeys].map(loadDocumentShard));
+    return !loadedDocuments.some((loaded) => !loaded);
+  }
+
+  async function retryIndexes() {
+    p = null;
+    documentShardRequests.clear();
+    termShardRequests.clear();
+    termPostings.clear();
+    documentShardDescriptors.clear();
+    termShardDescriptors.clear();
+    n.clear();
+    a.clear();
+    return ensureReady();
+  }
+
+  const initialReady = ensureReady();
+  ((window.JIHANKI_DOCUMENTS_READY = initialReady),
     (window.JIHANKI_DOCUMENTS = {
       get: (e) => t.get(String(e || "")) || null,
+      prepareQuery,
+      retry: retryIndexes,
       load: m,
       getAsync: m,
       searchText: function (e) {
@@ -441,29 +661,33 @@
         return o ? o.join(" ") : "";
       },
       search: async function (e, t) {
-        await p;
-        const r = String(e || "")
+        if (!(await ensureReady())) return [];
+        const queryTerms = String(e || "")
           .toLocaleLowerCase()
           .trim()
           .split(/\s+/u)
-          .filter((e) => e.length > 1);
-        if (!r.length) return [];
-        const o = Math.max(1, Math.min(100, Number(t?.limit) || 30));
+          .filter((term) => term.length > 1);
+        if (!queryTerms.length) return [];
+        if (!(await prepareQuery(e))) return [];
+        const limit = Math.max(1, Math.min(100, Number(t?.limit) || 30));
         return [...a.entries()]
-          .filter(([, e]) => r.every((t) => e.some((e) => e.includes(t))))
-          .map(([e]) => {
-            const t = n.get(e);
+          .filter(([, terms]) =>
+            queryTerms.every((term) => terms.some((candidate) => candidate.includes(term))),
+          )
+          .map(([id]) => {
+            const entry = n.get(id);
             return {
-              id: e,
-              title: t?.title || e,
-              date: t?.date || null,
-              documentType: t?.documentType || null,
+              id,
+              title: entry?.title || id,
+              date: entry?.date || null,
+              documentType: entry?.documentType || null,
             };
           })
-          .sort((e, t) =>
-            String(t.date || "").localeCompare(String(e.date || "")),
+          .sort((left, right) =>
+            String(right.date || "").localeCompare(String(left.date || "")) ||
+            left.id.localeCompare(right.id),
           )
-          .slice(0, o);
+          .slice(0, limit);
       },
       render: function (n) {
         const r = t.get(String(n || ""));

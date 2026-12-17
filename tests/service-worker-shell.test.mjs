@@ -45,8 +45,23 @@ async function createFixture(t) {
     JSON.stringify({ schemaVersion: 2, documents: [] }),
   );
   await writeFixture(
-    "data/documents/search-index.json",
-    JSON.stringify({ schemaVersion: 1, documents: [] }),
+    "data/documents/search-index/index.json",
+    JSON.stringify({
+      schemaVersion: 1,
+      strategy: "alphabetical-document-shards-with-ngram-postings",
+      documentCount: 1,
+      documentShards: [{ key: "a", path: "documents/search-index/documents/a.json", count: 1 }],
+      termShardCount: 1,
+      termShards: [{ key: "f", path: "documents/search-index/terms/f.json", count: 1 }],
+    }),
+  );
+  await writeFixture(
+    "data/documents/search-index/documents/a.json",
+    JSON.stringify({ schemaVersion: 1, prefix: "a", documents: [] }),
+  );
+  await writeFixture(
+    "data/documents/search-index/terms/f.json",
+    JSON.stringify({ schemaVersion: 1, prefix: "f", grams: [] }),
   );
   await writeFixture(
     "data/events/index.json",
@@ -115,7 +130,9 @@ test("discovers fixed, audio, world and transitive CSS dependencies", async (t) 
     "./",
     "./index.html",
     "./data/documents/index.json",
-    "./data/documents/search-index.json",
+    "./data/documents/search-index/index.json",
+    "./data/documents/search-index/documents/a.json",
+    "./data/documents/search-index/terms/f.json",
     "./data/events/index.json",
     "./data/media-manifest.json",
     "./data/game/world.json",

@@ -7,7 +7,7 @@ The archive is split into independently addressable catalogue, event, document a
 - `../js/archive-catalogue.js` publishes `window.JIHANKI_ARCHIVE_CATALOGUE`, a read/query surface with `groups`, `all()`, `get(id)`, `group(name)`, `byCategory(category)` and `count()`. The returned arrays are copies; the record objects remain canonical shared references and must not be mutated by consumers.
 - The catalogue access migration is staged. `machine.js`, `relationships.js`, `discovery.js`, `temporal.js` and `soundscape.js` prefer the new API and retain legacy-global fallbacks. Do not assume every runtime caller has migrated yet.
 - `documents/index.json` maps stable long-form document IDs to individual content files and editorial sidecars.
-- `documents/search-index.json` is generated from visitor-facing document content. It contains per-document search terms, not document prose.
+- `documents/search-index/index.json` describes alphabetic document shards under `documents/search-index/documents/` and Unicode n-gram posting buckets under `documents/search-index/terms/`. Both are generated from visitor-facing document content; neither stores document prose.
 - `events/index.json` is a generated date-oriented projection of event and diary documents.
 - `events/YYYY/MM/` stores dated diaries and event accounts at the date precision already supported by the source.
 - `documents/` stores function-organised project dossiers, creative works, people/place memories, journeys, first-person accounts, field notes and research.
@@ -42,6 +42,8 @@ After changing document paths or date/title metadata, regenerate both derived in
 The migration moves only these fields out of visitor-facing document bodies: `sourceDocuments`, `sourceProvenance`, `companionAccountProvenance`, `claims` and `citations`. Their values are retained verbatim in the corresponding sidecar. Visitor-facing disclaimers, testimony, notes and typed sections remain in the document body unless they are explicitly marked as internal-only documents.
 
 ## Index generation and validation
+
+The search index is generated into alphabetic document shards and n-gram posting buckets. On the first `--write` migration, the builder compares the existing monolithic search index against the flat projection rebuilt from canonical document bodies and refuses to proceed on any mismatch. The migration test additionally fingerprints the exact pre-migration Git blob and compares a flattened shard reconstruction against the rebuilt flat projection. The old `documents/search-index.json` and obsolete root-level shard are retired only after this parity gate passes.
 
 The one-time migration utility can import an externally supplied schemaVersion 1 snapshot into a separate empty output directory: `node scripts/migrate-legacy-documents.mjs --source path/to/legacy-schema-v1.json --output-root path/to/empty-data`. It refuses to overwrite existing files. The active archive is already modular; do not rerun the utility against the live `data/` tree.
 

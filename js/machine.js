@@ -479,6 +479,7 @@
   async function W(e) {
     await (window.JIHANKI_DOCUMENTS_READY || Promise.resolve(!1));
     const t = String(e || "");
+    await window.JIHANKI_DOCUMENTS?.prepareQuery?.(t);
     (G(
       "ARCHIVE SEARCH",
       '<label class="archive-search-label" for="archive-search-input">SEARCH THE ARCHIVE</label><input id="archive-search-input" type="search" autocomplete="off" placeholder="A place, voice, sound, title…" aria-label="Search full archive text, citations, places and contributors" value="' +
@@ -503,7 +504,7 @@
       window.JIHANKI_MAP.bind(a),
       t && window.JIHANKI_MAP.restore(a, t));
   }
-  function z(e = "territory", o, n = {}) {
+  async function z(e = "territory", o, n = {}) {
     const availableViews = (window.JIHANKI_ATLAS?.views?.() || []).map(
         (view) => view.id,
       ),
@@ -532,6 +533,9 @@
             s(experienceReturn.title || experienceReturn.recordId) +
             "</button></div>"
           : "";
+
+    if ("constellations" === view && atlasState.query)
+      await window.JIHANKI_DOCUMENTS?.prepareQuery?.(atlasState.query);
 
     G(
       "TRACE ATLAS",
@@ -1925,14 +1929,22 @@
     }),
     a.addEventListener("input", (e) => {
       if ("archive-search-input" === e.target.id) {
-        const t = a.querySelector("#archive-search-results");
-        (t &&
-          (t.innerHTML = window.JIHANKI_DISCOVERY.renderSearchResults(
-            e.target.value,
-          )),
-          window.JIHANKI_BOOT_STATUS?.signal("search", {
-            query: e.target.value,
-          }));
+        const input = e.target;
+        const results = a.querySelector("#archive-search-results");
+        const query = input.value;
+        const requestId = String((Number(input.dataset.searchRequest) || 0) + 1);
+        input.dataset.searchRequest = requestId;
+        if (results) results.innerHTML = '<div class="exploration-empty">SEARCHING THE ARCHIVE…</div>';
+        window.JIHANKI_BOOT_STATUS?.signal("search", { query });
+        void window.JIHANKI_DOCUMENTS?.prepareQuery?.(query).then(() => {
+          if (
+            !results ||
+            !input.isConnected ||
+            input.value !== query ||
+            input.dataset.searchRequest !== requestId
+          ) return;
+          results.innerHTML = window.JIHANKI_DISCOVERY.renderSearchResults(query);
+        });
       }
       if ("museum-search" === e.target.id) {
         const t = a.querySelector("#museum-category")?.value || "all",

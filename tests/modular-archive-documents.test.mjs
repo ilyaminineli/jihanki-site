@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
@@ -9,9 +10,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (relative) =>
   JSON.parse(readFileSync(path.join(root, relative), "utf8"));
 
-function createRuntime() {
+function createRuntime({ failures = {} } = {}) {
   const requested = [];
   const errors = [];
+  const remainingFailures = new Map(Object.entries(failures));
   const context = vm.createContext({
     window: {},
     URL,
@@ -19,6 +21,11 @@ function createRuntime() {
     fetch: async (resource) => {
       const relative = String(resource).replace(/^\.\//, "");
       requested.push(relative);
+      const remaining = Number(remainingFailures.get(relative) || 0);
+      if (remaining > 0) {
+        remainingFailures.set(relative, remaining - 1);
+        return { ok: false, status: 503, json: async () => null };
+      }
       const target = path.resolve(root, relative);
       if (!target.startsWith(root + path.sep) || !existsSync(target))
         return { ok: false, status: 404, json: async () => null };
@@ -55,7 +62,7 @@ test("document boot fetches indexes only and leaves every body unloaded", async 
   assert.equal(await runtime.ready, true);
   assert.deepEqual(runtime.requested, [
     "data/documents/index.json",
-    "data/documents/search-index.json",
+    "data/documents/search-index/index.json",
   ]);
   assert.equal(runtime.api.isLoaded("daily-2026-07-25"), false);
   assert.equal(
@@ -94,6 +101,8 @@ test("editorial proof stays in its sidecar and outside visitor search/rendering"
       (item) => item.url === "https://fujisan.ne.jp/sightseeing/1860/",
     ),
   );
+  assert.equal(await runtime.api.prepareQuery("fujisan"), true);
+  assert.notEqual(runtime.api.searchText(id), "");
   assert.equal(
     runtime.api.searchText(id).includes("fujisan.ne.jp/sightseeing/1860"),
     false,
@@ -183,4 +192,69 @@ test("internal review documents are not loadable or searchable through the visit
   assert.equal(await runtime.api.load(id), null);
   assert.equal(runtime.api.searchText(id), "");
   assert.equal(runtime.api.isLoaded(id), false);
+});
+
+
+test("alphabetical document shards reproduce the exact former monolithic index", async () => {
+  const { buildIndexes } = await import("../scripts/build-document-index.mjs");
+  const generated = await buildIndexes(path.join(root, "data"));
+  const legacyText = JSON.stringify(generated.searchIndex, null, 2);
+  const gitBlobSha = createHash("sha1")
+    .update("blob " + Buffer.byteLength(legacyText) + "\0")
+    .update(legacyText)
+    .digest("hex");
+  assert.equal(
+    gitBlobSha,
+    "554236c25a8f2ec828a079e3857b9c4733a30437",
+    "the rebuilt flat index must match the exact pre-migration Git blob",
+  );
+
+  const flattened = Object.values(generated.searchShards.documentShards)
+    .flatMap((shard) => shard.documents)
+    .sort((left, right) => left.id.localeCompare(right.id));
+  assert.deepEqual(flattened, generated.searchIndex.documents);
+  assert.equal(
+    generated.searchShards.manifest.documentCount,
+    generated.searchIndex.documents.length,
+  );
+  assert.equal(
+    flattened.some((entry) => entry.id.startsWith("julia-photo-review-entry-")),
+    false,
+    "internal review documents must never enter public shards",
+  );
+});
+
+test("Japanese and Unicode substring search preserve the previous term matching", async () => {
+  const runtime = createRuntime();
+  assert.equal(await runtime.ready, true);
+
+  const japanese = await runtime.api.search("青木ヶ原");
+  assert.ok(japanese.some((entry) => entry.id === "aokigahara-pentalogy"));
+
+  const cjkSubstring = await runtime.api.search("富士山");
+  assert.ok(cjkSubstring.some((entry) => entry.id === "aokigahara-pentalogy"));
+
+  const latinCaseInsensitive = await runtime.api.search("FUJI");
+  assert.ok(latinCaseInsensitive.some((entry) => entry.id === "aokigahara-pentalogy"));
+
+  const internal = await runtime.api.search("julia");
+  assert.equal(
+    internal.some((entry) => entry.id.startsWith("julia-photo-review-entry-")),
+    false,
+  );
+});
+
+test("query shard requests are cached and failed shard fetches can be retried", async () => {
+  const failedPath = "data/documents/search-index/terms/f.json";
+  const runtime = createRuntime({ failures: { [failedPath]: 2 } });
+  assert.equal(await runtime.ready, true);
+
+  assert.equal(await runtime.api.prepareQuery("fuji"), false);
+  assert.equal(await runtime.api.prepareQuery("fuji"), true);
+  const retries = runtime.requested.filter((path) => path === failedPath).length;
+  assert.equal(retries, 3, "two transient failures should be retried on the next query");
+
+  const before = runtime.requested.length;
+  assert.equal(await runtime.api.prepareQuery("fuji"), true);
+  assert.equal(runtime.requested.length, before, "successful shards remain cached");
 });

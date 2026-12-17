@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Generate deterministic public search terms and date-indexed event pointers. */
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -142,6 +142,87 @@ export function createTerms(value) {
     .sort((a, b) => a.localeCompare(b));
 }
 
+export function searchShardKey(id) {
+  const first = [...String(id || "").normalize("NFC").toLocaleLowerCase()][0] || "";
+  return /^[a-z]$/u.test(first) ? first : /^[0-9]$/u.test(first) ? "0-9" : "other";
+}
+
+export function termShardKey(gram) {
+  const first = [...String(gram || "").normalize("NFC").toLocaleLowerCase()][0] || "";
+  return /^[a-z]$/u.test(first) ? first : /^[0-9]$/u.test(first) ? "0-9" : "other";
+}
+
+export function createNgrams(value) {
+  const chars = [...String(value || "")];
+  const grams = new Set();
+  for (const size of [2, 3]) {
+    for (let i = 0; i <= chars.length - size; i += 1)
+      grams.add(chars.slice(i, i + size).join(""));
+  }
+  return [...grams];
+}
+
+export function buildSearchShards(searchDocuments) {
+  const documentGroups = new Map();
+  const gramGroups = new Map();
+  for (const entry of searchDocuments) {
+    const key = searchShardKey(entry.id);
+    if (!documentGroups.has(key)) documentGroups.set(key, []);
+    documentGroups.get(key).push(entry);
+    for (const term of entry.terms) {
+      for (const gram of createNgrams(term)) {
+        if (!gramGroups.has(gram)) gramGroups.set(gram, new Set());
+        gramGroups.get(gram).add(entry.id);
+      }
+    }
+  }
+
+  const documentShards = [...documentGroups.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([key, documents]) => ({
+      key,
+      path: "documents/search-index/documents/" + key + ".json",
+      documents: documents.sort((a, b) => a.id.localeCompare(b.id)),
+    }));
+  const termBuckets = new Map();
+  for (const [gram, ids] of gramGroups) {
+    const key = termShardKey(gram);
+    if (!termBuckets.has(key)) termBuckets.set(key, []);
+    termBuckets.get(key).push({
+      gram,
+      documentIds: [...ids].sort((a, b) => a.localeCompare(b)),
+    });
+  }
+  const termShards = [...termBuckets.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([key, grams]) => ({
+      key,
+      path: "documents/search-index/terms/" + key + ".json",
+      grams: grams.sort((a, b) => a.gram.localeCompare(b.gram)),
+    }));
+
+  return {
+    manifest: {
+      schemaVersion: 1,
+      strategy: "alphabetical-document-shards-with-ngram-postings",
+      documentCount: searchDocuments.length,
+      documentShards: documentShards.map(({ key, path, documents }) => ({
+        key, path, count: documents.length,
+      })),
+      termShardCount: termShards.length,
+      termShards: termShards.map(({ key, path, grams }) => ({
+        key, path, count: grams.length,
+      })),
+    },
+    documentShards: Object.fromEntries(documentShards.map(({ key, documents }) => [
+      key, { schemaVersion: 1, prefix: key, documents },
+    ])),
+    termShards: Object.fromEntries(termShards.map(({ key, grams }) => [
+      key, { schemaVersion: 1, prefix: key, grams },
+    ])),
+  };
+}
+
 export async function buildIndexes(root) {
   const dataRoot = path.resolve(root);
   const manifest = await readJson(path.join(dataRoot, "documents/index.json"));
@@ -187,28 +268,83 @@ export async function buildIndexes(root) {
       a.id.localeCompare(b.id),
   );
   searchDocuments.sort((a, b) => a.id.localeCompare(b.id));
+  const searchIndex = { schemaVersion: 1, documents: searchDocuments };
   return {
-    searchIndex: { schemaVersion: 1, documents: searchDocuments },
+    searchIndex,
+    searchShards: buildSearchShards(searchDocuments),
     eventIndex: { schemaVersion: 1, events },
   };
 }
 
 async function writeOrCheck(root, mode) {
-  const generated = await buildIndexes(root);
-  const files = [
-    ["documents/search-index.json", generated.searchIndex],
-    ["events/index.json", generated.eventIndex],
-  ];
-  for (const [relative, value] of files) {
-    const target = path.join(path.resolve(root), relative);
-    const expected =
-      relative === "documents/search-index.json"
-        ? JSON.stringify(value) + "\n"
-        : JSON.stringify(value, null, 2) + "\n";
-    if (mode === "write") {
+  const dataRoot = path.resolve(root);
+  const generated = await buildIndexes(dataRoot);
+  const shardRoot = path.join(dataRoot, "documents/search-index");
+  const expectedFiles = new Map();
+
+  expectedFiles.set(
+    "events/index.json",
+    JSON.stringify(generated.eventIndex, null, 2) + "\n",
+  );
+  for (const [key, value] of Object.entries(generated.searchShards.documentShards))
+    expectedFiles.set(
+      "documents/search-index/documents/" + key + ".json",
+      JSON.stringify(value, null, 2) + "\n",
+    );
+  for (const [key, value] of Object.entries(generated.searchShards.termShards))
+    expectedFiles.set(
+      "documents/search-index/terms/" + key + ".json",
+      JSON.stringify(value, null, 2) + "\n",
+    );
+  // Write the descriptor last: it is the commit point for the shard set.
+  const manifestText = JSON.stringify(generated.searchShards.manifest, null, 2) + "\n";
+  expectedFiles.set("documents/search-index/index.json", manifestText);
+
+  const legacyPath = path.join(dataRoot, "documents/search-index.json");
+  if (mode === "write") {
+    // Before retiring the old projection, prove that it is exactly the flat
+    // index rebuilt from canonical document bodies. This is the migration gate.
+    let legacyText = null;
+    try {
+      legacyText = await readFile(legacyPath, "utf8");
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+    if (legacyText !== null) {
+      let legacy;
+      try {
+        legacy = JSON.parse(legacyText);
+      } catch {
+        throw new Error("Legacy monolithic search index is not valid JSON.");
+      }
+      if (JSON.stringify(legacy) !== JSON.stringify(generated.searchIndex))
+        throw new Error(
+          "Legacy search-index parity failed; no files were changed. Rebuild/review the old index before migrating.",
+        );
+    }
+
+    // Data files first, term postings next, and the manifest last.
+    for (const [relative, expected] of expectedFiles) {
+      if (relative === "documents/search-index/index.json") continue;
+      const target = path.join(dataRoot, relative);
       await mkdir(path.dirname(target), { recursive: true });
       await writeFile(target, expected);
-    } else {
+    }
+    const manifestTarget = path.join(dataRoot, "documents/search-index/index.json");
+    await mkdir(path.dirname(manifestTarget), { recursive: true });
+    await writeFile(manifestTarget, manifestText);
+
+    // Remove only the obsolete generated root-level alphabet shard and the
+    // legacy aggregate after the replacement projection is complete.
+    for (const key of "abcdefghijklmnopqrstuvwxyz") {
+      await rm(path.join(shardRoot, key + ".json"), { force: true });
+    }
+    await rm(path.join(shardRoot, "0-9.json"), { force: true });
+    await rm(path.join(shardRoot, "other.json"), { force: true });
+    await rm(legacyPath, { force: true });
+  } else {
+    for (const [relative, expected] of expectedFiles) {
+      const target = path.join(dataRoot, relative);
       let actual;
       try {
         actual = await readFile(target, "utf8");
@@ -218,13 +354,36 @@ async function writeOrCheck(root, mode) {
         throw error;
       }
       if (actual !== expected)
-        throw new Error(
-          "Stale generated index: " + relative + " (run with --write)",
-        );
+        throw new Error("Stale generated index: " + relative + " (run with --write)");
+    }
+    try {
+      await readFile(legacyPath, "utf8");
+      throw new Error("Legacy monolithic search index still exists.");
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+    const { readdir } = await import("node:fs/promises");
+    for (const name of await readdir(shardRoot)) {
+      if (/^(?:[a-z]|0-9|other)\.json$/u.test(name))
+        throw new Error("Obsolete root-level search shard remains: " + name);
+    }
+    for (const subdirectory of ["documents", "terms"]) {
+      const directory = path.join(shardRoot, subdirectory);
+      const expected = new Set(
+        [...expectedFiles.keys()]
+          .filter((relative) => relative.startsWith("documents/search-index/" + subdirectory + "/"))
+          .map((relative) => path.basename(relative)),
+      );
+      for (const name of await readdir(directory)) {
+        if (/^(?:[a-z]|0-9|other)\.json$/u.test(name) && !expected.has(name))
+          throw new Error("Stale search-index shard: " + subdirectory + "/" + name);
+      }
     }
   }
   return {
     documents: generated.searchIndex.documents.length,
+    documentShards: generated.searchShards.manifest.documentShards.length,
+    termShards: generated.searchShards.manifest.termShardCount,
     events: generated.eventIndex.events.length,
   };
 }
@@ -250,7 +409,11 @@ if (
           (args.mode === "write" ? "written" : "checked") +
           ": " +
           result.documents +
-          " public documents, " +
+          " public documents across " +
+          result.documentShards +
+          " document shards and " +
+          result.termShards +
+          " term shards, " +
           result.events +
           " dated events.\n",
       );
