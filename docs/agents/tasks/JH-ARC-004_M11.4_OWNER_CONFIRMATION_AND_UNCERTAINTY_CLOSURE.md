@@ -136,11 +136,16 @@ For all seven matched filename/EXIF rows (`photo-47`, `photo-106`, `photo-108`, 
 
 ## Verification
 
-- **Repository inspection:** GitHub source files on `game-design` at base `e4202f93a55ee5abac1ce64d231b410f951856ae`.
-- **Automated tests:** not run; documentation-only task, no runtime/archive/generated files changed.
-- **Browser/device:** not run; no player-facing files changed.
-- **Human/owner confirmation:** no new answer received in this task; outstanding items remain open.
+- **Repository inspection:** GitHub source files on `game-design`; source candidate verified at `e7f06548dcd06b0b8a0460821c7266088fafb2d2`.
+- **Direct local commands:** not run in this connected GitHub review session.
+- **QA baseline:** [run #50066255910](https://github.com/ilyaminineli/jihanki-site/actions/runs/50066255910) passed on candidate `e7f0654`; Node regression suite **330/330 passed, 0 failed**.
+- **Desktop/mobile Chromium:** [Archive/Browser run #50066255663](https://github.com/ilyaminineli/jihanki-site/actions/runs/50066255663) completed its browser job successfully: **2 viewports, 14/14 navigation checks, 0 reported failures**. Artifact: [jihanki-browser-qa-3198](https://github.com/ilyaminineli/jihanki-site/actions/runs/50066255663/artifacts/17123315441).
+- **Archive/reference job:** the same run failed at the **Regenerate and validate generated offline shell** step. Syntax, sitemap, SEO, M17.1 machine-navigation, M44 transaction/maintenance/public-machine-API checks before it passed; media-manifest validation also passed. Later game validation, generated document-index checks, document-reader contract, full regression, interface and archive/reference steps were skipped after the shell-step failure.
+- **Inherited blocker check:** the same generated offline-shell step had already failed on the untouched starting branch head `e4202f93a55ee5abac1ce64d231b410f951856ae` in [run #50062591250](https://github.com/ilyaminineli/jihanki-site/actions/runs/50062591250). The M11.4 diff contains only documentation files and does not touch shell inputs or `sw-shell.js`; this pass did not attempt an unrelated shell regeneration.
+- **Browser/device beyond CI:** physical handset, actual screen reader, audible playback and owner visual review were not performed.
+- **Human/owner confirmation:** no new answer received during this task; outstanding items remain open.
 - **External coordinate cross-check:** links are listed above; they corroborate candidate geography only and do not substitute for owner/source association.
+
 
 ## Tracking and integration
 
