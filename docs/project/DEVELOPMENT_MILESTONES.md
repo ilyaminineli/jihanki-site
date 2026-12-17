@@ -252,6 +252,12 @@ M11.4 is **IN PROGRESS / NOT ACCEPTED**. No canonical archive IDs, media bytes/p
 
 M15 remains **IN PROGRESS**. O1/O2 are resolved in the Web host and ambient restoration diagnostics are observable in QA. Human/device recovery, real assistive-technology, audible-output and owner acceptance remain separate external gates.
 
+**Current source-owner rebase — 18 December 2026:** the M15 ownership matrix now reflects the post-M44 implementation rather than the original monolithic machine audit. Artifact-window DOM/focus/keyboard behavior is owned by `js/machine/artifact-window.js`; Atlas caller snapshots and delegated routes are split between `navigation-coordinator.js` and `navigation-controller.js`; purchase sequencing is in `transaction-controller.js`; the transient service unlock/hold protocol is in `maintenance-controller.js`; and the frozen machine facade is in `public-api.js`. Persistent machine transitions remain in `JIHANKI_INTERACTION`, with `js/machine.js` composing physical controls and side effects. Game save and shared audio remain in their existing owners. This is a source/ownership audit, not another runtime extraction.
+
+Exact-head candidate `0e2301f796e2e660db5815f91c4080b701616e48` passed QA baseline [#3214](https://github.com/ilyaminineli/jihanki-site/actions/runs/50180202813) and Archive/Reference Integrity + desktop/mobile Chromium [#3215](https://github.com/ilyaminineli/jihanki-site/actions/runs/50180202818). The run reports **334/334** regressions and **71/71** production game tests; focused navigation, transaction, maintenance and public machine API suites pass, the M14 experience validator reports 5 profiles / 9 affordances / 2 handlers, and archive/index/interface/offline-shell/media checks pass. The current matrix test now checks that the documented extracted owners exist and expose their expected module APIs.
+
+This exact-head automation does not close external acceptance. H01–H07 remain NOT RUN on physical hardware/target devices, real assistive technology or actual audio outputs; no unfamiliar visitor or owner visual session is claimed.
+
 ## M16 — Integrated archive-first immersive-sim slice
 
 **Purpose:** Prove that the archive, machine and contextual interactions form one explorable world through a single, well-supported source cluster.

@@ -4,7 +4,7 @@
 **Status:** Current-source audit / working contract; human and device acceptance remains open  
 **Working branch:** game-design only  
 **Initial audit branch HEAD (historical):** 1d3ecc553c0471301753a693554c6c19023c14c4  
-**Latest fully verified runtime/test candidate:** `077d4cf35d3631f27f25436ccbad45f33c8ef998`  
+**Latest exact-head source and automated verification candidate:** `0e2301f796e2e660db5815f91c4080b701616e48`  
 **Binding architecture:** [Machine-Hosted Gameplay Integration Contract](../project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md)  
 **Related owner correction:** [JH-UI-001](owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md)
 
@@ -16,20 +16,23 @@ The central rule is one owner per state domain. A subsystem may request a transi
 
 | State / responsibility                                                                             | Canonical owner                                                                         | Boundary and non-owner rule                                                                                                                                                                 |
 | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Machine view, overlay, selected archive item, credits and purchase transaction                     | `js/interaction-model.js` defines transitions; `js/machine.js` applies and renders them | The machine controller owns the physical cabinet controls and ordinary HOME. The game engine does not own credits, stock, purchases or receipts.                                            |
-| Machine dialog / artifact window                                                                   | `js/machine.js`                                                                         | The public game boundary is `JIHANKI_MACHINE.openGameDialog()` / `closeGameDialog(id)`. The Web host must not create a second modal or call private `openSystemPanel()`.                    |
-| Game-mode presentation, action bank, in-CRT panels, panel history and contextual archive returns   | `js/game/cabinet-host.mjs`                                                              | The host adapts the game to the cabinet. It requests machine transitions through the public machine API; it does not own physical HOME, COIN, maintenance or the artifact dialog lifecycle. |
+| Machine view, overlay, selected archive item and persistent transaction state | `js/interaction-model.js` owns legal view/transaction transitions; `js/machine.js` coordinates physical controls and presentation | `js/machine/transaction-controller.js` sequences purchase preflight, reserve, receipt/Collection adapters, completion/abort and event/audio callbacks. It owns no credits, stock, receipt storage or persistent transaction state. |
+| Machine dialog / artifact window | `js/machine.js` + `js/machine/artifact-window.js` | `machine.js` owns overlay admission, media/audio suppression and close routing; the window module owns `#artifact` DOM/ARIA, initial focus, Tab wrapping, Escape handling and connected-opener focus restoration. `js/machine/public-api.js` exposes the frozen public adapter contract. |
+| Game-mode presentation, action bank and in-CRT panel history | `js/game/cabinet-host.mjs` | The host owns game presentation, panel history and source-record return. It requests machine transitions through the public machine API; physical HOME, COIN, maintenance and the artifact-window lifecycle remain outside the host. |
 | Game world, scene, quest, inventory, viewed-source state and Notebook discoveries                  | `js/game-engine.js`, validated by `js/game-state.js`                                    | Stable archive IDs are references only. The engine must not mutate canonical archive records or archive Collection.                                                                         |
 | Game save, migration, backup, recovery, import/export and game-only reset                          | `js/game-save.js` through the engine API                                                | The versioned game namespace is isolated from machine credits, receipts, archive Collection and audio preferences. The UI must not clear all browser storage.                               |
 | Global mute, ambient profiles, foreground audio sessions, one-shots and Acoustic Field audio graph | `js/audio.js`                                                                           | This is the only sound/mute owner. Game scenes and machine views request profiles/cues; they do not create a parallel audio preference or audio lifecycle.                                  |
 | Canonical archive catalogue, documents, events and typed relationships                             | Existing archive data/document/relationship modules                                     | Game progression may point to canonical IDs; it cannot edit documentary truth or create duplicate source records.                                                                           |
 | Archive Collection / Museum, saved works and collected objects                                     | Existing Collection / Museum subsystem                                                  | Separate from the game save and transaction receipts.                                                                                                                                       |
 | Purchase receipts, stock and machine transaction history                                           | Existing receipt / inventory / machine subsystems                                       | COIN is archive transaction credit, not game currency. A game reward is not a dispensed archive item.                                                                                       |
-| Hidden service-mode trigger and maintenance presentation                                           | `js/machine.js` and `js/maintenance.js`                                                 | Service mode is machine-owned and temporarily suppresses normal/game controls. It does not become another application or a game scene.                                                      |
+| Hidden service-mode sequence and maintenance presentation | `js/machine/maintenance-controller.js`, `js/interaction-model.js` and `js/maintenance.js` | The maintenance controller owns only transient sequence/authorization/hold/cancel/click-suppression state; `JIHANKI_INTERACTION` owns the persistent service view/transition; `js/maintenance.js` renders the terminal. |
+| Atlas/Chronicle return snapshots and delegated navigation routes | `js/machine/navigation-coordinator.js` + `js/machine/navigation-controller.js` | The coordinator alone owns clone-safe Atlas state and one-shot `L/R/H` return contexts; the behavior controller routes Atlas/Temporal click actions through injected machine adapters. Atlas and Temporal remain renderer/domain owners. |
+| Purchase/dispense sequencing | `js/machine/transaction-controller.js` | The controller delegates every state change to `JIHANKI_INTERACTION` and delegates inventory, receipt, Collection, audio, event and record-open effects to injected machine adapters. It creates no parallel credit or persistence owner. |
+| Public machine API contract | `js/machine/public-api.js` | The facade publishes the fixed, frozen method list from machine-owned closures. It owns no machine state, DOM, rendering, audio, event or persistence behavior. |
 
-### Authoritative source snapshot
+### Initial ownership audit snapshot — historical
 
-The following files were fetched from the named branch at the audit HEAD. These blob SHAs identify the source reviewed for this matrix.
+The following SHAs preserve the provenance of the original, pre-deconsolidation M15 audit. They are not the current source map; the current map follows below.
 
 | Source                     | Blob SHA                                   |
 | -------------------------- | ------------------------------------------ |
@@ -40,6 +43,41 @@ The following files were fetched from the named branch at the audit HEAD. These 
 | `js/game-state.js`         | `da1fac50befedeae5d6d80a930a2e1d47656a97b` |
 | `js/game-save.js`          | `07f2343113be12802bb059f09e948ffab11eaf2e` |
 | `js/audio.js`              | `c68b1deddeaa6c599a6c7dd881301eb85737b18d` |
+
+### Current source-owner snapshot — 18 December 2026
+
+The M15 matrix is rebased to the M44-deconsolidated source tree. The modules below are the current implementation owners, fetched from `game-design` at the verified branch head.
+
+| Responsibility | Current source | Blob SHA |
+| --- | --- | --- |
+| Persistent machine transition rules | `js/interaction-model.js` | `9d68b52c6447b923f439a2548f7199981a0c58b2` |
+| Machine composition / physical controls / overlay orchestration | `js/machine.js` | `da7f4436a0d7f53a5675368989fe8b1b93aaaaca` |
+| Artifact-window DOM, ARIA and focus/keyboard lifecycle | `js/machine/artifact-window.js` | `65dab8dd23dc5101691e12706a8eb98e5d87c08d` |
+| Atlas state snapshots and one-shot return contexts | `js/machine/navigation-coordinator.js` | `59b4bd879cabdb29d1c7c342841fdff753096b50` |
+| Atlas / Chronicle delegated interaction routing | `js/machine/navigation-controller.js` | `78d8f0e6f5e52e3edb598b1e7f14cc28810d2f47` |
+| Purchase / dispense sequencing adapter | `js/machine/transaction-controller.js` | `7ed9a18899ab6df2c66944451abc0d4d150c7254` |
+| Hidden maintenance sequence / transient hold state | `js/machine/maintenance-controller.js` | `31ed18fa70292e50d3617968e59b548c367a37e1` |
+| Frozen public machine adapter | `js/machine/public-api.js` | `1601c8f8234302d381215755c7708bc15b42a654` |
+| Game presentation / in-CRT host | `js/game/cabinet-host.mjs` | `133660847db2a05bd199e09dab3b1a8fb71c7cff` |
+| Game-state validation | `js/game-state.js` | `e5bf20c0cee0defc61b17d5b457feea77bcf7ae1` |
+| Game persistence, import/export and recovery | `js/game-save.js` | `d68a8961f60596f3ceb9802139f20a81981e3ae1` |
+| Game engine and deterministic mechanism transitions | `js/game-engine.js` | `aceb7fc0a2be977ce105d39448bb9363cea3d52c` |
+| Shared mute, ambient and foreground audio | `js/audio.js` | `ae351c5a1ac87e7f274e6a65651a70039785ba6a` |
+| Maintenance terminal renderer | `js/maintenance.js` | `87be7dab47f3a5ae9dff98cbc8172463e1428a17` |
+
+**Owner boundaries:** these helpers are coordination/behavior modules, not replacement state machines. Persistent machine view and transaction transitions remain in `JIHANKI_INTERACTION`; machine side effects remain composed by `js/machine.js`; the game host does not own physical machine controls; the game engine/save namespace remains distinct from receipts, Collection, credits and canonical archive facts; and `js/audio.js` remains the only global sound/mute owner.
+
+### Exact-head automated verification — 18 December 2026
+
+Current candidate: [`0e2301f796e2e660db5815f91c4080b701616e48`](https://github.com/ilyaminineli/jihanki-site/commit/0e2301f796e2e660db5815f91c4080b701616e48).
+
+- [Archive / Reference Integrity and Desktop / Mobile Chromium — run #3215](https://github.com/ilyaminineli/jihanki-site/actions/runs/50180202818): both jobs passed.
+- [QA baseline — run #3214](https://github.com/ilyaminineli/jihanki-site/actions/runs/50180202813): passed.
+- Full regression: **334/334**; production game: **71/71**; focused machine navigation: **32/32**; transaction/interaction: **15/15**; maintenance: **20/20**; public machine API: **6/6**.
+- Experience validator: **5 profiles / 9 affordances / 2 finite handlers**. Generated document indexes, modular reader, offline shell, interface geometry, archive/reference/local assets and the **365-asset** media manifest passed.
+- Desktop and mobile Chromium completed successfully. These are automated browser checks, not physical-device or assistive-technology sign-off.
+
+This is an exact-head source/automation refresh, not an M15 completion claim. H01–H07 in the [physical-device, recovery and assistive acceptance protocol](M15_HUMAN_DEVICE_ACCEPTANCE.md) remain external work. No unfamiliar-visitor session, physical cabinet/handset test, real screen-reader session, audible-output audition or owner visual acceptance is claimed.
 
 ### M15 closure implementation and verification snapshot
 
@@ -310,10 +348,10 @@ The focused maintenance/interaction-model gate passed 20/20. Workflow run [#3083
 
 Six contract tests passed. Workflow run [#3093](https://github.com/ilyaminineli/jihanki-site/actions/runs/49702196340) on `2df03403942f8235b1fcf0dad0219dad300e0a1d` passed the façade gate, syntax check and 95-dependency offline-shell regeneration/check. Desktop/mobile Chromium passed the full visitor journey, including both purchase paths, both maintenance paths and 14/14 navigation scenarios. The broader Cabinet Yard gate remains separately red at 62/71. M44.5 is behaviorally accepted.
 
-## M44.6 — Cabinet Host panel-return and observer lifecycle profiling — in progress
+## M44 — Deconsolidation status — M44.1–M44.16 closed
 
-The first five-sample attribution pass is documented in [`M44_CABINET_HOST_PANEL_RETURN_PROFILE_2026-12-16.md`](M44_CABINET_HOST_PANEL_RETURN_PROFILE_2026-12-16.md), using workflow run #3093. Panel close/return is p95 64.0 ms desktop / 79.3 ms mobile, versus panel-open p95 47.4 / 63.7 ms and scene-transition p95 below 52 ms.
+The previous M44.6 “in progress” note is a historical snapshot. The authoritative current status is [M44 Refactoring and Deconsolidation Plan](M44_DECONSOLIDATION_PLAN.md): M44.1–M44.6.3 accepted; M44.7–M44.11 profiling/cache decisions closed; M44.12–M44.16 legacy ESM audit, test-contract reconciliation and removal of the unmounted standalone runtime completed.
 
-Cabinet Host observer callbacks account for two callbacks and 0.3–0.4 ms per close/return sample; zero Long Tasks and stable DOM counts were recorded. This is not evidence for disabling or extracting the observers. A new unmeasured panel-return Chromium trace is being added per viewport, outside the five-sample distribution, with focus, scroll, exact B1–B8 identity, callback totals and artifact/action-bank state snapshots.
+The final M44 decisions preserve `js/soundscape.js` and `js/audio.js` without extraction, keep the Range-aware media-cache feature deferred, retain the classic `js/game-engine.js` / `js/game-save.js` production path and its legacy-save compatibility reader, and keep the M17.1 navigation coordinator/controller as dedicated behavior owners. No additional runtime extraction is approved without fresh measured visitor impact and a demonstrable ownership boundary.
 
-Inspect the Main/Renderer trace before deciding whether any panel-return/focus-stack helper is warranted. An observer-isolated control is conditional on evidence of significant observer cost. Preserve the integrated CRT host, physical B1–B8 bank, scene engine state and visitor behavior.
+M44 is closed as an engineering/deconsolidation track. This does not close M15's external physical-device/assistive/audible acceptance, M16's uncoached slice acceptance, or M17's human acceptance.
