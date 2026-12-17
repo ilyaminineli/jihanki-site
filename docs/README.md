@@ -35,7 +35,7 @@ This directory is organised by the purpose of each document. **Keep the document
 
 - [AI-assisted Source-based Cognitive Walkthrough — 4 December 2026](design/research/2026-12-04-AI-COGNITIVE-WALKTHROUGH.md) — supplemental implementation/source review; candidate friction hypotheses for B1, not a human playtest.
 
-- [Cabinet Yard Game Design](design/CABINET_YARD_GAME_DESIGN.md) — current vertical-slice design and control mapping.
+- [Cabinet Yard Game Design](design/CABINET_FORECOURT_GAME_DESIGN.md) — current vertical-slice design and control mapping.
 - [Gameplay Direction and Binding Decisions](design/JIHANKI_GAMEPLAY_DIRECTION.md) — owner-approved direction, Three Marks rework, interaction grammar and playtest gates.
 - [Mechanic Design Template](design/templates/ART_GAME_MECHANIC_DESIGN_TEMPLATE.md) — template for proposing new mechanics.
 - [Liminal Art Game Reference Study](design/research/LIMINAL_ART_GAME_REFERENCE_STUDY.md) — research and design references.
@@ -49,10 +49,10 @@ This directory is organised by the purpose of each document. **Keep the document
 - [Machine Integration Contract](project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md) — binding cabinet-host and physical-control rules.
 - [Front-End Ownership Map](implementation/FRONTEND_OWNERSHIP_MAP.md) — CSS/JavaScript responsibilities, service-worker ownership and staged controller extraction.
 - [Owner-Correction Briefs](implementation/owner-correction-briefs/README.md) — mandatory pre-task research source for owner-approved corrections and acceptance evidence.
-- [QA Report](qa/CABINET_YARD_QA_REPORT.md) — automated evidence, known defects and verification boundaries.
-- [Playtest Guide](qa/CABINET_YARD_PLAYTEST_GUIDE.md) — technical moderator guide and device/browser checks.
+- [QA Report](qa/CABINET_FORECOURT_QA_REPORT.md) — automated evidence, known defects and verification boundaries.
+- [Playtest Guide](qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) — technical moderator guide and device/browser checks.
 - [Investigation Comprehension Playtest](design/INVESTIGATION_COMPREHENSION_PLAYTEST.md) — secondary moderator-only diagnostic for Three Marks and Memory Weave; use only after the uncoached segment or in a separately labelled diagnostic.
-- [Sound Design](sound/CABINET_YARD_SOUND_DESIGN.md) — source provenance, cue mapping and shared-audio contract.
+- [Sound Design](sound/CABINET_FORECOURT_SOUND_DESIGN.md) — source provenance, cue mapping and shared-audio contract.
 - [Field-recording Provenance](sound/RECORDING_PROVENANCE.md) — owner-corrected locations, source confidence and listening notes.
 
 ## Authoring and content maintenance

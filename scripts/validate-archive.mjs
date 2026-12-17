@@ -1445,6 +1445,9 @@ if (documentManifestText && documentSearchIndexManifestText && documentEventInde
             }
           }
         }
+        await documentContext.window.JIHANKI_DOCUMENTS?.prepareQuery?.(
+          "nagahama furusato festival",
+        );
         const festivalSearchText =
           documentContext.window.JIHANKI_DOCUMENTS?.searchText?.(
             festivalEventId,
@@ -1542,6 +1545,7 @@ if (documentManifestText && documentSearchIndexManifestText && documentEventInde
           ["aokigahara-pentalogy", "strong but absent"],
         ];
         for (const [id, phrase] of searchChecks) {
+          await documentContext.window.JIHANKI_DOCUMENTS?.prepareQuery?.(phrase);
           const indexedText = searchText?.(id) || "";
           const terms = (
             phrase.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []
@@ -2060,20 +2064,19 @@ if (documentManifestText && documentSearchIndexManifestText && documentEventInde
             "Event recordings must remain browsable in the unified Acoustic Field catalogue, not a separate player.",
           );
         }
-        const tripSearch = searchText?.("japan-trip-2026") || "";
-        ["Akatsuki", "SPIDER / ガラス蜘蛛", "recorded in Japan"].forEach(
-          (phrase) => {
-            const terms = phrase
-              .toLowerCase()
-              .split(/\s+/u)
-              .filter((term) => term.length > 1);
-            if (!terms.every((term) => tripSearch.includes(term)))
-              report(
-                "Japan voicebank recording detail is missing from full-text search: " +
-                  phrase,
-              );
-          },
-        );
+        for (const phrase of ["Akatsuki", "SPIDER / ガラス蜘蛛", "recorded in Japan"]) {
+          await documentContext.window.JIHANKI_DOCUMENTS?.prepareQuery?.(phrase);
+          const tripSearch = searchText?.("japan-trip-2026") || "";
+          const terms = phrase
+            .toLowerCase()
+            .split(/\s+/u)
+            .filter((term) => term.length > 1);
+          if (!terms.every((term) => tripSearch.includes(term)))
+            report(
+              "Japan voicebank recording detail is missing from full-text search: " +
+                phrase,
+            );
+        }
         const archiveCss = read("css/archive-system.css");
         [
           ".archive-block-meta",

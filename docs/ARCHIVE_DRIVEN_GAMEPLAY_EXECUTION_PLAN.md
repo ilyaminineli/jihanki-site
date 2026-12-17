@@ -8,7 +8,7 @@ Use these current references:
 - [Archive-first Event and Catalogue Execution Plan](superpowers/plans/2026-12-07-jihanki-archive-authoring-and-modularisation-plan.md) for the active phase-by-phase execution steps.
 - [Archive-to-Immersive-Sim Architecture](superpowers/specs/2026-12-07-jihanki-archive-to-immersive-sim-architecture.md) for data, event/day/place/route, provenance and interaction architecture.
 - [Runtime and Visitor Experience Map](implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md) for current source/runtime facts.
-- [Gameplay Direction and Binding Decisions](design/JIHANKI_GAMEPLAY_DIRECTION.md), [Cabinet Yard Game Design](design/CABINET_YARD_GAME_DESIGN.md) and the [moderator playtest protocol](design/INVESTIGATION_COMPREHENSION_PLAYTEST.md) for existing-slice constraints and evaluation.
+- [Gameplay Direction and Binding Decisions](design/JIHANKI_GAMEPLAY_DIRECTION.md), [Cabinet Yard Game Design](design/CABINET_FORECOURT_GAME_DESIGN.md) and the [moderator playtest protocol](design/INVESTIGATION_COMPREHENSION_PLAYTEST.md) for existing-slice constraints and evaluation.
 
 The 5 December Living Archive research and implementation plan remain historical design context where compatible. They do not override the 7 December milestones and plan.
 

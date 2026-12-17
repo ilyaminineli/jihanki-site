@@ -10,6 +10,6 @@ Use these current references:
 - [Living Archive and Systemic Experience Research — 5 December](design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md) — prior repository-specific design research.
 - [Runtime and Visitor Experience Map](implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md) — current production boot and visitor routes.
 - [Gameplay Direction and Binding Decisions](design/JIHANKI_GAMEPLAY_DIRECTION.md) — owner-approved interaction and playtest constraints.
-- [Cabinet Yard Game Design](design/CABINET_YARD_GAME_DESIGN.md) — current playable slice.
+- [Cabinet Yard Game Design](design/CABINET_FORECOURT_GAME_DESIGN.md) — current playable slice.
 
 Archive relationships and evidence-led discoveries remain part of the project. The former single investigation-loop framing is not the required overall visitor journey. The 7 December M11–M17 milestones and architecture supersede this file for current direction.
