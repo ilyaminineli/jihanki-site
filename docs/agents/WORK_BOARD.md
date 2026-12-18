@@ -180,3 +180,6 @@ The only M11.6 participant activity is an optional, separately coded static conc
 
 
 **M11.6 source-preflight update — 18 December 2026:** the effective JavaScript graph recount is recorded in [M11.6 Graph Recount and Candidate Preflight](../design/research/2026-12-18-JIHANKI-M11.6-GRAPH-RECOUNT-AND-CANDIDATE-001.md). It identifies four redundant directed rows, which reduce the number of unique unordered record pairs to 306 (not 310). PAIR-001 (`photo-23` → `photo-22`) passes source-metadata and graph-structure preflight but still requires visual inspection and editorial approval; it is not cleared for participant display. M11.6 remains NOT RUN.
+
+
+**M11.6 visual-preflight update — 18 December 2026:** PAIR-001 (`photo-23` → `photo-22`) has now been visually inspected at the exact `5458a4c` branch content. The shop interior and the separate physical-media photograph form a coherent static research candidate, but the transaction itself is not pictured and the first image's shop identity depends on catalogue metadata. See [PAIR-001 Static Concept Stimulus](../design/research/2026-12-18-JIHANKI-M11.6-PAIR-001-STIMULUS.md). Truth-layer/limitation and owner approval remain pending; do not show it to participants before the existing M11 uncoached round and explicit participant agreement.

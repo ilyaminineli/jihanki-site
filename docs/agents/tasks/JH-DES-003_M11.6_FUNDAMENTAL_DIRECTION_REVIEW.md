@@ -61,3 +61,8 @@ No runtime JavaScript, CSS, HTML, tests or build configuration; no archive or re
 ## Source-preflight checkpoint — PAIR-001
 
 A static candidate (`photo-23` → `photo-22`, `same-shop-and-exchange`) is documented in [M11.6 Graph Recount and Candidate Preflight](../../design/research/2026-12-18-JIHANKI-M11.6-GRAPH-RECOUNT-AND-CANDIDATE-001.md). Repository metadata confirms both canonical endpoints, a unique one-way label and no star/clique duplication. Visual media review, editorial truth-layer/limitation approval and participant testing remain NOT RUN. Do not use it in a session before those checks and the existing M11 uncoached round are complete.
+
+
+## PAIR-001 visual-preflight checkpoint
+
+The two media assets have been inspected at `5458a4c0ea178096ac6d1b8069c0e84b732da44a`. The static pair is coherent enough to retain, but the images do not show the exchange taking place and the interior's shop identity relies on archive caption/metadata. The stimulus and staged moderator sequence are documented in [PAIR-001 Static Concept Stimulus](../../design/research/2026-12-18-JIHANKI-M11.6-PAIR-001-STIMULUS.md). Truth-layer approval, owner approval and participant display remain NOT RUN. No runtime or canonical source-data changes are authorised.
