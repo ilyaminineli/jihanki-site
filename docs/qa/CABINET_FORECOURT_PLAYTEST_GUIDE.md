@@ -1,16 +1,18 @@
 # JIHANKI — Cabinet Yard Collaborator Playtest Guide
 
-## Current candidate and participant protocol — 9 December 2026
+## Current candidate and participant protocol — 19 December 2026
 
 **Repository:** ilyaminineli/jihanki-site  
 **Shared working branch:** `game-design`  
-**Exact candidate:** `eea10a9081f1976cafcc6f2c22d4ad35916f7536`  
-**Exact-head regression workflow:** [#48302929597](https://github.com/ilyaminineli/jihanki-site/actions/runs/48302929597) — 272/272 tests passed.  
-**Exact-head archive/browser workflow:** [#48302929469](https://github.com/ilyaminineli/jihanki-site/actions/runs/48302929469) — archive/reference integrity, interface validation, media manifest and desktop/mobile Chromium passed; the browser report contained zero errors and zero warnings. This is automated evidence only.
+**Exact source-verified runtime candidate:** [`3792594592b057c35817680987725bbbc9f8e4fc`](https://github.com/ilyaminineli/jihanki-site/commit/3792594592b057c35817680987725bbbc9f8e4fc)  
+**Exact-head QA baseline:** [run #50412853926](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853926) — 336/336 regression tests passed.  
+**Exact-head archive/browser workflow:** [run #50412853903](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903) — 72/72 production game tests, 10/10 additional game validation tests, 336/336 full regression tests, 384 runtime archive records and relationships, Markdown links/anchors, local assets, generated indexes, offline shell, interface and 365-asset media manifest passed. Desktop/mobile Chromium passed 14/14 checks with zero reported errors or warnings. [Browser QA artifact](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903/artifacts/17278341821).
+
+These are automated results for the source-verified runtime candidate only. At session time, re-check the branch head, open that exact build, and record its SHA and corresponding CI run in the participant record. Documentation-only updates after this candidate do not constitute a new runtime test.
 
 The current browser flow covers the original cabinet in `index.html`, photo-02 trace entry, Yard, Three Marks / Return Channel, all five Memory Weave investigation sources, both evidence-qualified connections, Field Notebook, HOME/reload/PHOTO re-entry, Atlas place/Chronicle/Constellations/Trajectories and exact contextual source returns. The Chronicle path specifically opens canonical `photo-251`, follows its date affordance and returns to the same source record. Desktop/mobile Chromium emulation is not physical-device evidence.
 
-The browser run also records performance diagnostics. Across the full scripted cabinet session, it observed 135 same-origin resources / 9.76 MB desktop and 185 / 22.58 MB mobile, with a maximum long task of 84 ms in each viewport. These are cumulative scripted-session measurements on a local static server, not production network or cold-first-paint budgets; use them as a comparison baseline, not as a visitor-performance claim.
+**Historical performance reference — 9 December 2026 candidate:** the scripted cabinet session observed 135 same-origin resources / 9.76 MB desktop and 185 / 22.58 MB mobile, with a maximum long task of 84 ms in each viewport. These are cumulative scripted-session measurements on a local static server, not production network or cold-first-paint budgets, and have not been remeasured for the 19 December candidate.
 
 **Human evaluation is still pending.** The whole-cabinet [M11 Uncoached Visitor Evaluation](../design/research/2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md) remains the primary cold-start protocol. The new [M11 Physical-Control Comprehension Study](../design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-COMPREHENSION.md) adds a separate controlled task phase for the eight stable verbs across all three scenes. Use its [control session record](../design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-SESSION-RECORD-TEMPLATE.md). Do not name or explain controls before the uncoached phase ends. No participant session is claimed.
 
@@ -21,10 +23,10 @@ The Memory Weave scene has five investigation endpoints: photo-251, photo-206, d
 ## 0. Owner quick start
 
 **Shared working branch:** `game-design`  
-**Exact candidate baseline:** `eea10a9081f1976cafcc6f2c22d4ad35916f7536`  
+**Exact source-verified runtime candidate:** `3792594592b057c35817680987725bbbc9f8e4fc`  
 **Player entry point:** `index.html` in the original cabinet. Do not open `game.html` or use a separate game shell.
 
-**Automated baseline:** [Regression run 48302929597](https://github.com/ilyaminineli/jihanki-site/actions/runs/48302929597) passed 272/272 tests. [Archive/Browser run 48302929469](https://github.com/ilyaminineli/jihanki-site/actions/runs/48302929469) passed archive/reference integrity and desktop/mobile Chromium on the same SHA. Automated tests do not establish novice comprehension, physical feel or assistive-technology acceptance.
+**Automated baseline:** [QA run #50412853926](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853926) passed 336/336 tests. [Archive/Browser run #50412853903](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903) passed archive/reference integrity and desktop/mobile Chromium on the source-verified runtime candidate above. The browser artifact is [jihanki-browser-qa-3237](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903/artifacts/17278341821). Automated tests do not establish novice comprehension, physical feel or assistive-technology acceptance.
 
 **Participant flow:** begin at ordinary JIHANKI home in a clean disposable profile with only the game save reset. Run the general M11 uncoached segment before the control-specific diagnostic. The detailed control tasks live in the [M11 Physical-Control Comprehension Study](../design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-COMPREHENSION.md).
 
