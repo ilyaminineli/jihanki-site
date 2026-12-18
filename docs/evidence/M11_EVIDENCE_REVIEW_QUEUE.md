@@ -108,3 +108,25 @@ Still open:
 - EXIF/location/event owner-confirmation questions retained in the M11 source-review documents.
 
 M15 Escape hierarchy and persistence-aware HOME copy are resolved in the production host and covered by integration tests. Ambient restoration now reports a bounded browser play-rejection diagnostic; headless Chromium confirms the Atlas close/restoration route, but physical audio output is still untested. M16's automated route and Notebook/Field Impression persistence checks do not substitute for the uncoached visitor route or owner acceptance.
+
+## F. Exact-head pre-session readiness — 19 December 2026
+
+**Source-verified runtime candidate:** [`3792594592b057c35817680987725bbbc9f8e4fc`](https://github.com/ilyaminineli/jihanki-site/commit/3792594592b057c35817680987725bbbc9f8e4fc), branch `game-design`.
+
+**Automated preflight on that exact candidate:**
+
+- QA baseline [run #50412853926](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853926): **336/336** regression tests passed.
+- Archive/Browser [run #50412853903](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903): archive/reference integrity passed; **72/72** production game tests, **10/10** additional game validation tests and **336/336** full regression tests passed.
+- Archive integrity verified **384 runtime archive records**, relationships, local asset paths, Markdown relative links/anchors and HTML/script references. Generated offline shell, document indexes, interface validation and the **365-asset** media manifest passed.
+- Desktop/mobile Chromium passed **14/14** browser checks with zero reported errors or warnings. Artifact: [jihanki-browser-qa-3237](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903/artifacts/17278341821).
+
+This is a ready technical baseline, not a participant result and not an M11 exit decision. The latest primary whole-cabinet protocol, secondary Three Marks / Memory Weave diagnostic, M11.5 physical-control study and record templates remain **prepared; no participant sessions have been conducted**. The moderator must re-check branch HEAD immediately before each session and write the exact SHA, CI run, device, browser, input method, save preflight, consent and actual session conditions into the matching record.
+
+**Next execution order:**
+
+1. Conduct the existing M11-HUM-001 cold-start whole-cabinet session from ordinary `index.html` home, uncoached, with the existing initial target of 3–5 unfamiliar participants. Use the [M11 uncoached visitor evaluation](../design/research/2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md) and its [session record](../design/research/2026-12-05-JIHANKI-M11-VISITOR-SESSION-RECORD-TEMPLATE.md). Do not reveal the investigation names, action matrix, AI walkthrough or moderator answers.
+2. Keep the M11.5 physical-control comprehension round separate (target 6–8 unfamiliar participants). It may use the M11 cold-start protocol for its own Phase A, but its Phase B control tasks, prompts and results must be separately recorded. Use the [physical-control study](../design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-COMPREHENSION.md) and [control session template](../design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-SESSION-RECORD-TEMPLATE.md).
+3. Run the optional M11.6 pair concept probe only after the M11 uncoached round, post-session debrief, editorial truth-layer/limitation approval and explicit participant agreement. M11.6 remains **PROPOSED / NOT RUN**.
+4. Run physical-device, real keyboard/screen-reader and audible-output acceptance as separate evidence categories. Chromium emulation, DOM/axe checks and successful mute-state automation do not close them.
+
+**No gate is closed by this preflight:** M11-HUM-001 / 002, M11-DEV-001, M11-A11Y-001, M11-SND-001 and M11-OWN-001 retain their existing statuses. M16-A09 remains open; M17 remains blocked. No runtime, archive, relationship, media or visitor-facing changes are authorised by this readiness update.
