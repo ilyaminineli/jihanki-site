@@ -4,7 +4,8 @@
 **Study ID:** JH-UX-001  
 **Milestone:** M11 — Experience rebaseline and runtime truth  
 **Focus:** First-time understanding of the eight round game-action controls  
-**Runtime under evaluation:** Existing JIHANKI cabinet in `index.html`; candidate navigation implementation in PR #23  
+**Runtime under evaluation:** Original JIHANKI cabinet in `index.html`; production game engine in `js/game-engine.js`, CRT adapter in `js/game/cabinet-host.mjs`, and shared action registry in `js/game/action-map.mjs`  
+**Last source-alignment check:** 19 December 2026, branch `game-design`, commit [`3792594592b057c35817680987725bbbc9f8e4fc`](https://github.com/ilyaminineli/jihanki-site/commit/3792594592b057c35817680987725bbbc9f8e4fc). Re-check the branch head and record the exact SHA actually opened for each session.  
 **Protocol owner:** Integration Coordinator, with Game Designer and QA support
 
 This study evaluates the current stable eight-verb action bank as an interaction candidate. It does not approve the mapping, establish novice comprehension, or authorise a visual redesign. Findings must come from unfamiliar participants using the exact recorded build.
@@ -48,7 +49,7 @@ Do not alter wording, geometry, iconography or action targets before the first r
 
 ## 2. Exact control model being evaluated
 
-The following table is the implemented candidate on the PR branch. It is the moderator's reference, not an explanation to show participants before the uncoached tasks.
+The following table is the production action registry at the last source-alignment check above. It is the moderator's reference, not an explanation to show participants before the uncoached tasks. Verify it against the exact session SHA before use.
 
 | Position | Fixed verb | Candidate intent                                       |
 | -------: | ---------- | ------------------------------------------------------ |
