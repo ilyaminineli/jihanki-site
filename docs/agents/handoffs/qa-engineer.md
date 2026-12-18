@@ -1,19 +1,53 @@
 # QA Engineer — Live Handoff
 
-**Updated:** 3 December 2026  
+**Updated:** 19 December 2026  
 **Repository:** ilyaminineli/jihanki-site  
 **Locked write branch:** game-design only  
 **Role:** QA Engineer  
-**Task IDs:** JH-QA-001 (exact-head regression and integrated browser/device QA); JH-QA-003 (QA evidence/report and role handoff refresh). JH-QA-002 remains accepted; workflow path filters were not changed.  
-**Feature IDs:** broad current game coverage JH-FTR-001–022; focused Memory Weave coverage JH-FTR-020, JH-FTR-021 and JH-FTR-022.  
-**Starting live remote HEAD:** 99e8e63d39f69bacb3163cfcf468314e62b6b332.  
-**Latest inspected/tested HEAD:** 1c3afc5ffbe2c8a6b9194025a941763d42f80faf.  
-**QA implementation commits:** e366c43da23d3d004361e6af6e4280b073d0e0b7; 807565139881374d71944d840901eeca3ff6ed20; 9a9bf68c64ba2c214c2285b434ee8ac3d865aac5; bbe03c3191a0dfea9759b4e9560a05260da84d12; 1c3afc5ffbe2c8a6b9194025a941763d42f80faf. Concurrent Game Designer, Systems, Sound and Web changes were preserved.  
-**QA documentation snapshot commit:** c602e743c8c7d7d88c0538d8be50f90f183c0ef1 (publishes the current QA report, playtest guide and live handoff). The follow-up metadata update is documentation-only; executable source remains the tested 1c3afc5 candidate.  
-**Local checkout:** unavailable. No local working-tree cleanliness, git status or local Node execution is claimed. Remote GitHub reads/writes used exact game-design refs and expected-HEAD guards.  
+**Task IDs:** JH-QA-001 (exact-head regression and integrated browser QA) and JH-QA-003 (QA evidence/report/handoff refresh). JH-QA-002 remains accepted; workflow path filters were not changed.  
+**Latest source-verified runtime candidate:** [`3792594592b057c35817680987725bbbc9f8e4fc`](https://github.com/ilyaminineli/jihanki-site/commit/3792594592b057c35817680987725bbbc9f8e4fc)  
+**QA baseline:** [run #50412853926](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853926) — 336/336 tests passed.  
+**Archive/Browser:** [run #50412853903](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903) — 72/72 production game tests, 10/10 additional validation tests, 336/336 regression tests, 384 runtime archive records, 365 media assets and desktop/mobile Chromium 14/14 passed; zero browser errors/warnings. Artifact [jihanki-browser-qa-3237](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903/artifacts/17278341821).  
+**Feature coverage:** broad game/machine regression; focused Memory Weave, evidence-gated connections, source-linked Notebook, save/reload, machine navigation and responsive browser flows.  
+**Current QA documentation:** the QA report, playtest guide and this handoff are aligned to the source-verified runtime candidate. Commits after the candidate in this refresh are documentation-only.  
+**Local checkout:** unavailable. No local working-tree cleanliness, git status or local Node execution is claimed.  
 **PR/release:** no PR creation/merge, deployment, release or write to main/another branch was performed.
 
-## Current responsibility and status
+## Current QA responsibility and status — 19 December 2026
+
+The current tested baseline is ready for the project's human/device acceptance stages, not a declaration of overall acceptance. The only player-facing application remains `index.html`; the active game engine and cabinet host retain their existing ownership boundaries. This refresh changed QA documentation only; it did not modify runtime modules, tests or browser automation.
+
+### Verified source-level interaction facts
+
+- The cabinet round-action registry has the fixed labels INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT and RETURN. Scene and panel context determine targets and availability; labels are not remapped scene by scene.
+- CONTEXT opens PERSONAL TOOLS, including POCKET, FIELD NOTEBOOK and SAVE / STATUS. The Field Notebook can be opened from this context without first returning to Yard.
+- The implementation labels differ from the preferred verb table in Gameplay Direction. QA does not choose or silently apply a remapping; that remains an owner/design decision and a real-cabinet evaluation question.
+- The current-source reconciliation is recorded in the [AI-assisted cognitive walkthrough](../../design/research/2026-12-04-AI-COGNITIVE-WALKTHROUGH.md). Its AI-WALK-02 and AI-WALK-06 source premises are superseded; visitor comprehension and discoverability remain untested.
+
+### Remaining external acceptance
+
+1. **M11-HUM-001 / M16-A09:** complete the primary uncoached whole-cabinet evaluation from ordinary home using the M11 protocol unchanged; initial target 3–5 unfamiliar participants. Do not expose investigation names, expected answers, the action matrix or AI walkthrough during the uncoached window.
+2. **M11.5 / JH-UX-001:** separately conduct the 6–8 participant physical-control comprehension study. Its control-neutral tasks and findings must remain distinct from the primary M11 cold-start result.
+3. **M11-DEV-001:** test actual physical desktop/mobile devices and, only if available, real cabinet hardware. Chromium emulation is not physical ergonomics.
+4. **M11-A11Y-001:** run real keyboard-only and screen-reader sessions; axe and Playwright focus checks are not substitutes.
+5. **M11-SND-001:** audition real audio output and mute/transition behavior on speakers/headphones.
+6. **M11-OWN-001:** obtain the explicit owner decision on Field Impression scope. Do not infer approval from the implementation.
+
+M11 and M16 remain in progress. M11.6 pair probing remains proposed/not run and must wait until the M11 cold-start round, post-session debrief, editorial truth-layer/limitation approval and explicit participant agreement. M17 remains blocked by the frozen M16 acceptance gate.
+
+### QA-owned files refreshed
+
+- `docs/qa/CABINET_FORECOURT_QA_REPORT.md` — exact-head evidence and acceptance boundaries.
+- `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` — latest verified runtime candidate, preflight and session flow.
+- `docs/agents/handoffs/qa-engineer.md` — this handoff and current external gates.
+
+No QA test/script or production runtime code changed in this documentation refresh.
+
+---
+
+## Historical QA handoff snapshot — 3 December 2026 (superseded; retained for traceability)
+
+## Historical responsibility and status — 3 December 2026
 
 Independent QA for the existing cabinet route from photo-02 through Cabinet Yard, Three Marks / Return Channel and Memory Weave, including its five canonical source records, two gated relationships, game Field Notebook, persistence, BACK TO TRACE, HOME and re-entry. QA also maintains independent browser regression and verifies Web-owned keyboard navigation. No new game system or player-facing UI control was created. No production runtime file was modified by QA.
 
