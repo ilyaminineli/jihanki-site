@@ -328,6 +328,10 @@ This is browser-test instrumentation, not a production media change: canonical i
 
 ## M17 — Human acceptance, stewardship and careful expansion
 
+**Status: BLOCKED BY M16 — preparation only. No M17 expansion or new runtime work is authorised.** The next milestone's operational sequence is prepared in the [M17 Human Acceptance and Stewardship runbook](../implementation/M17_HUMAN_ACCEPTANCE_AND_STEWARDSHIP.md). It reuses the existing M11 uncoached-visitor, M16 integrated-slice and M15 physical-device/assistive-technology protocols; it does not replace them.
+
+M17 execution remains gated until M16 A01–A09 and its external participant, device, assistive-technology, audible-output and owner gates have actual evidence and an explicit owner acceptance decision. Preparation of the runbook is documentation only and does not close any gate.
+
 **Purpose:** Validate the experience with real visitors and establish the evidence-based process for future additions.
 
 **Work**
