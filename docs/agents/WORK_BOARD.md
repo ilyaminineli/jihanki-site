@@ -177,3 +177,6 @@ M11.6 depends on the existing M11 uncoached cold-start round (initial 3–5 part
 The only M11.6 participant activity is an optional, separately coded static concept probe after exploration and debrief, with explicit agreement. No pair stimulus may be treated as implemented gameplay. The current decision remains open; pair discovery is a secondary-action candidate, not an approved primary loop. M16 acceptance and M17 frozen scope prohibit a new mechanism/UI surface at this stage.
 
 **Next action:** complete the existing M11/M16 uncoached round and record its actual evidence. Until then, do not run the concept probe or implement the pair direction.
+
+
+**M11.6 source-preflight update — 18 December 2026:** the effective JavaScript graph recount is recorded in [M11.6 Graph Recount and Candidate Preflight](../design/research/2026-12-18-JIHANKI-M11.6-GRAPH-RECOUNT-AND-CANDIDATE-001.md). It identifies four redundant directed rows, which reduce the number of unique unordered record pairs to 306 (not 310). PAIR-001 (`photo-23` → `photo-22`) passes source-metadata and graph-structure preflight but still requires visual inspection and editorial approval; it is not cleared for participant display. M11.6 remains NOT RUN.

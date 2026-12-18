@@ -222,7 +222,7 @@ Before further renaming or remapping, conduct the [M11 Physical-Control Comprehe
 
 The working concept, **The Machine Answers in Pairs**, would let the machine offer two canonical records with their authored relationship label and an editorially authored limitation. A visitor inspects the source material and may preserve the association as personal interest or send it back. That choice does not validate or mutate archive truth.
 
-The evidence was corrected on recheck: 385 directed edges become 310 unordered record pairs, 235 label-connected observations and 234 distinct label strings. The graph has no stable edge IDs, truth layers, limitations or evidence-basis fields. Repeated stars/cliques and reciprocal labels make a naive swipe deck misleading.
+The effective-graph recount records 385 edge rows, 381 unique directed source/target pairs, 306 unique unordered record pairs and 234 exact-label connected components. It also finds four redundant duplicate rows across three directed pairs, 75 reciprocal pairs (47 with differing labels), and 195 rows sharing a label. The graph has no stable edge IDs, truth layers, limitations or evidence-basis fields. The [M11.6 graph recount](research/2026-12-18-JIHANKI-M11.6-GRAPH-RECOUNT-AND-CANDIDATE-001.md) defines the counting method and records a candidate pair that is not yet approved for participant display. Repeated stars/cliques and reciprocal labels make a naive swipe deck misleading.
 
 **Current assessment:** strong candidate for a secondary archive-led action; not supported as the primary repeatable interaction. No mechanism, UI surface, control remapping, save field, archive edit or Feature Registry entry is authorised. M16 acceptance and M17 frozen experience scope remain binding.
 

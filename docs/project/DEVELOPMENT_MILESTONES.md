@@ -470,7 +470,7 @@ The [M16 Integrated Experience Acceptance brief](../implementation/M16_INTEGRATE
 
 **M11.6 owns:** an optional static pair concept probe after uncoached exploration and debrief, explicit participant agreement, a separately coded record, and an explicit Project Owner decision.
 
-**Current status:** PROPOSED / NOT RUN. The 385 directed edges recounted to 310 unordered pairs, 235 label-connected observations and 234 distinct label strings. The graph has no edge IDs, truth layer, limitation or evidence-basis fields. Repeated stars/cliques, conflicting reciprocal labels and diary/overview endpoints must be screened before any stimulus is shown.
+**Current status:** PROPOSED / NOT RUN. The effective graph contains 385 edge rows, 381 unique directed source/target pairs, 306 unique unordered record pairs and 234 exact-label components; 75 reciprocal pairs include 47 label disagreements, and four redundant directed rows occur in three exact duplicate pairs. The graph has no edge IDs, truth layer, limitation or evidence-basis fields. Repeated stars/cliques, conflicting reciprocal labels and diary/overview endpoints must be screened before any stimulus is shown.
 
 **Hold:** no pair dispenser, new mechanism, UI surface, control remapping, save field, archive/relationship edit or Feature Registry entry while M16 acceptance remains open. M17's frozen scope remains binding. The present recommendation is secondary-action candidate, not primary loop.
 

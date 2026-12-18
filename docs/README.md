@@ -96,3 +96,5 @@ Do not create new documents directly in this directory root. Do not create a sec
 - [JH-DES-003 M11.6 Task](agents/tasks/JH-DES-003_M11.6_FUNDAMENTAL_DIRECTION_REVIEW.md) — dependencies, scope and acceptance.
 - [Relationship Pair Stimulus Template](design/templates/RELATIONSHIP_PAIR_STIMULUS_TEMPLATE.md) — source and graph-structure checks before any probe.
 - [Relationship Kind Review CSV](design/templates/RELATIONSHIP_KIND_REVIEW_TEMPLATE.csv) — blank template only; no taxonomy or owner approval implied.
+
+- [M11.6 Graph Recount and Candidate Preflight](design/research/2026-12-18-JIHANKI-M11.6-GRAPH-RECOUNT-AND-CANDIDATE-001.md) — effective-object recount, duplicate-edge correction and one static pair candidate pending visual/editorial review.

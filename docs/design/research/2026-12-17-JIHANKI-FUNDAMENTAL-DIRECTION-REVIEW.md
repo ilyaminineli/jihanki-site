@@ -96,3 +96,10 @@ A later bounded slice should be considered only if real visitors:
 Revise or reject the concept if labels read as generic noise, visitors overstate claims, the limitation is ignored, or interest disappears once novelty/compliance is removed.
 
 **No participant, owner, device, screen-reader or audible-output result is recorded by this document.** Automated source analysis and AI review are not human acceptance.
+
+
+## Independent effective-graph recount — 18 December 2026
+
+A second source-level recount applied JavaScript object-literal semantics to `data/relationships/record-links.js` and compared all endpoints with the nine canonical collection files. This supersedes the preliminary counts in §2 above where they differ. There are 124 literal source-key definitions but only 122 effective keys because `daily-2026-08-01` and `takismana-fujisan` are each defined twice and the earlier one-edge array is overwritten. The effective graph has 385 edge rows, 381 unique directed source/target pairs, **4 redundant duplicate rows across 3 exact directed pairs**, 75 reciprocal pairs (47 with different labels), and **306 unique unordered record pairs**. The four repeated rows are three `endless-road` → voicebank links with the exact same `shared-voice / UTAU VOICE` entries. There are 234 exact-label connected components, 195 repeated-label rows, 41 exact-label groups spanning more than two records (189 directed rows), 140 diary/overview/event endpoint rows, and 215 distinct canonical endpoint records. See [M11.6 Graph Recount and Candidate Preflight](2026-12-18-JIHANKI-M11.6-GRAPH-RECOUNT-AND-CANDIDATE-001.md) for definitions, evidence and a source-verified but not participant-cleared candidate.
+
+The original package's 310-pair figure subtracts 75 reciprocal pairs from 385 edge rows but does not remove four duplicate directed rows. Its 235 observation count is not reproduced under exact-label connected-component grouping; this review now avoids using “observation” without an explicit grouping definition. The graph itself still has no edge ID, truth layer, limitation or evidence-basis field.

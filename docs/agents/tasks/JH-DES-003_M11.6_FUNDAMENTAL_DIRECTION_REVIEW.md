@@ -56,3 +56,8 @@ No runtime JavaScript, CSS, HTML, tests or build configuration; no archive or re
 - Explicit owner decision recorded.
 
 **Current status: NOT RUN.** There are no participant records in this task. The package's automated checks and audit are not participant evidence.
+
+
+## Source-preflight checkpoint — PAIR-001
+
+A static candidate (`photo-23` → `photo-22`, `same-shop-and-exchange`) is documented in [M11.6 Graph Recount and Candidate Preflight](../../design/research/2026-12-18-JIHANKI-M11.6-GRAPH-RECOUNT-AND-CANDIDATE-001.md). Repository metadata confirms both canonical endpoints, a unique one-way label and no star/clique duplication. Visual media review, editorial truth-layer/limitation approval and participant testing remain NOT RUN. Do not use it in a session before those checks and the existing M11 uncoached round are complete.
