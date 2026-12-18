@@ -103,3 +103,26 @@ The [QA Playtest Guide](https://github.com/ilyaminineli/jihanki-site/blob/game-d
 **B1 remains BLOCKED pending an unfamiliar human participant and an owner/moderator-led uncoached session.** This walkthrough supplies candidate questions only. It is not participant evidence, does not satisfy human acceptance, does not authorize B2 implementation and does not authorize new mechanics or content in C.
 
 No game runtime, world data, canonical archive facts, source relationships, CSS or save behavior were changed for this walkthrough.
+
+## 7. Current-source reconciliation — 19 December 2026
+
+**Rechecked branch:** `game-design`  
+**Exact source head:** [`ee4c2525c4ff70569ef8ca4f3d33daac8d2dd617`](https://github.com/ilyaminineli/jihanki-site/commit/ee4c2525c4ff70569ef8ca4f3d33daac8d2dd617)  
+**Method:** Read-only inspection of the current action registry, action resolver and cabinet-host panel renderer. This is not a participant session and does not revise the original 4 December source snapshot.
+
+The two findings below need a current-source status alongside their original historical wording. The original rows are retained so the dated walkthrough is not silently rewritten.
+
+| Finding | Current-source status | Verified implementation | What remains untested |
+| --- | --- | --- | --- |
+| **AI-WALK-02 — round-button meanings vary by scene** | **Superseded as an implementation description.** | `CABINET_GAME_ACTIONS` declares one global set of eight labels — INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT and RETURN. `resolveCabinetGameAction` resolves each action against the active scene and panel, changing its target, availability or return destination rather than remapping the bank's label. See [action registry](../../../../js/game/action-map.mjs#L1-L55) and [contextual resolver](../../../../js/game/action-map.mjs#L253-L323). | Whether a first-time visitor understands these labels and their scene-specific targets remains a human-comprehension question. A separate design mismatch also remains: the current implementation's eight labels do not match the preferred verb table in [Gameplay Direction](../JIHANKI_GAMEPLAY_DIRECTION.md#L52-L69) (INSPECT, TRACE, LISTEN, OPERATE, COMPARE, STATUS, POCKET, NOTEBOOK). Do not silently remap either set; owner review and real-cabinet testing remain necessary. |
+| **AI-WALK-06 — Notebook revisiting requires leaving Memory Weave for Yard** | **Superseded as a navigation-path description.** | The global CONTEXT action opens the machine context panel. That panel includes PERSONAL TOOLS cards for POCKET, FIELD NOTEBOOK and SAVE / STATUS; it also lists applicable scene tools. The same Field Notebook panel is available without first returning to Yard. See [CONTEXT panel construction](../../../../js/game/cabinet-host.mjs#L660-L710) and [panel rendering](../../../../js/game/cabinet-host.mjs#L562-L635). | Whether visitors notice CONTEXT, infer that it contains personal tools, and discover the Notebook/source-reopen flow without coaching remains untested. The source-level path does not establish discoverability. |
+
+### Acceptance boundary
+
+These corrections supersede only the two implementation premises above. They do not invalidate the broader questions in AI-WALK-01 and AI-WALK-03–08, and they do not establish that any action is discoverable, comfortable or understandable to a first-time visitor.
+
+The fixed action-label set also does **not** resolve the difference between the current registry and the owner-preferred control grammar. No control remapping is authorised by this recheck. The 17 December M11.6 task remains **PROPOSED / NOT RUN**; its static pair candidate is not an approved runtime feature or a substitute for the M11 uncoached round.
+
+**B1 remains BLOCKED** pending the existing unfamiliar-participant session. Record the current source head and session conditions when that session is run. Do not show this source-reconciliation appendix to participants before the uncoached observation window.
+
+No runtime JavaScript, CSS, HTML, world data, archive records, relationship data, media, save behavior or visitor-facing interface was changed by this reconciliation.
