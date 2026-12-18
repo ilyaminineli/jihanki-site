@@ -1159,7 +1159,7 @@
           }
           if ("listen" === o)
             return N(
-              "clue-acknowledged",
+              "listen-selected",
               { hotspotId: s.id },
               (e) => (
                 e.heardHotspotIds.includes(s.id) ||

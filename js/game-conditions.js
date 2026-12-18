@@ -7,7 +7,7 @@
     "object-collected",
     "object-used",
     "action-performed",
-    "clue-acknowledged",
+    "listen-selected",
     "archive-record-viewed",
     "flag-set",
   ]);
@@ -45,10 +45,10 @@
           state.performedActionIds,
           condition.actionId || condition.hotspotId,
         );
-      case "clue-acknowledged":
+      case "listen-selected":
       case "sound-heard":
         // heardHotspotIds is retained as the v1 persisted field. The action
-        // acknowledges a written/visual clue; it does not assert audible hearing.
+        // records a selected LISTEN interaction; it does not assert audible hearing.
         return includes(
           state.heardHotspotIds,
           condition.hotspotId || condition.spotId,
@@ -112,7 +112,7 @@
           requireReference("hotspotId", refs?.hotspotIds, "hotspot");
         }
         break;
-      case "clue-acknowledged":
+      case "listen-selected":
         requireReference("hotspotId", refs?.hotspotIds, "hotspot");
         break;
       case "sound-heard":

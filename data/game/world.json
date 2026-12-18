@@ -403,7 +403,7 @@
       "completionConditions": [
         { "type": "object-collected", "objectId": "obj-carbon-slip" },
         { "type": "hotspot-inspected", "hotspotId": "relay-plate" },
-        { "type": "clue-acknowledged", "hotspotId": "return-pipe" },
+        { "type": "listen-selected", "hotspotId": "return-pipe" },
         { "type": "flag-set", "flag": "carbon-slip-seated" },
         { "type": "flag-set", "flag": "cooling-relay-on" }
       ],

@@ -87,9 +87,9 @@ Keep the existing Cabinet Yard / Return Channel motif. Do not replace it with a 
 ### Mechanic rules
 
 - Define the exact relationship between slip alignment, relay state and pipe pattern before implementation. Do not assume which relay state is correct until the written/visual signal mapping is authored and tested.
-- The existing engine already has object-use, action-performed, flag-set, spot-inspected and sound-heard capabilities. Reuse them unless a concrete missing capability is demonstrated.
+- The existing engine already has object-use, action-performed, flag-set, hotspot-inspected and listen-selected capabilities. The deprecated spot-inspected and sound-heard names remain compatibility aliases only. Reuse the existing capabilities unless a concrete missing capability is demonstrated.
 - Condition arrays are conjunctive. Test the complete progression and every transition, not only a successful final click.
-- The `sound-heard` event means the visitor selected the Listen interaction; it must not be described as proof of audible playback.
+- The `listen-selected` event means the visitor selected the Listen interaction; it must not be described as proof of audible playback.
 - Written and visual feedback are authoritative for solving. No clue may depend on hearing, colour alone, an arbitrary timer, pixel-perfect positioning or forced waiting.
 - Waiting remains an optional pause, never a hidden progress gate or repeated no-op requirement.
 - Preserve old browser saves. If the state schema must change, provide an explicit, tested migration; never silently clear or overwrite a player's progress.

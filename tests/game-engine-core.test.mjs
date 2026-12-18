@@ -142,7 +142,7 @@ function definition() {
             conditions: [
               { type: "object-collected", objectId: "carbon-slip" },
               { type: "hotspot-inspected", hotspotId: "relay-plate" },
-              { type: "clue-acknowledged", hotspotId: "return-pipe" },
+              { type: "listen-selected", hotspotId: "return-pipe" },
             ],
             notebookText: "The three marks settle into one alignment.",
           },
@@ -208,6 +208,25 @@ test("both authored schemas match the production condition vocabulary", async ()
     questSchema.$defs.condition.properties.type.enum,
     plain(runtime.conditions.TYPES),
   );
+  assert.deepEqual(
+    schema.$defs.condition.allOf,
+    questSchema.$defs.condition.allOf,
+  );
+  const conditionRequirements = Object.fromEntries(
+    schema.$defs.condition.allOf.map((rule) => [
+      rule.if.properties.type.const,
+      rule.then,
+    ]),
+  );
+  assert.deepEqual(conditionRequirements["scene-visited"].required, ["sceneId"]);
+  assert.deepEqual(conditionRequirements["hotspot-inspected"].required, ["hotspotId"]);
+  assert.deepEqual(conditionRequirements["object-collected"].required, ["objectId"]);
+  assert.deepEqual(conditionRequirements["object-used"].required, ["objectId", "targetId"]);
+  assert.deepEqual(conditionRequirements["listen-selected"].required, ["hotspotId"]);
+  assert.deepEqual(conditionRequirements["action-performed"].anyOf, [
+    { required: ["actionId"] },
+    { required: ["hotspotId"] },
+  ]);
   assert.deepEqual(plain(runtime.conditions.DEPRECATED_TYPES), [
     "spot-inspected",
     "sound-heard",
@@ -215,7 +234,7 @@ test("both authored schemas match the production condition vocabulary", async ()
   assert.ok(schema.$defs.quest.properties.status.enum.includes("approved"));
 });
 
-test("LISTEN records a clue acknowledgement without asserting audible hearing", async () => {
+test("LISTEN records a selected interaction without asserting audible hearing", async () => {
   const runtime = await loadRuntime();
   const world = JSON.parse(
     await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
@@ -229,11 +248,11 @@ test("LISTEN records a clue acknowledgement without asserting audible hearing", 
   const snapshot = engine.getSnapshot();
   assert.ok(snapshot.heardHotspotIds.includes("return-pipe"));
   assert.ok(
-    snapshot.eventLog.some((event) => event.type === "clue-acknowledged"),
+    snapshot.eventLog.some((event) => event.type === "listen-selected"),
   );
   assert.equal(
     runtime.conditions.evaluateCondition(
-      { type: "clue-acknowledged", hotspotId: "return-pipe" },
+      { type: "listen-selected", hotspotId: "return-pipe" },
       snapshot,
     ),
     true,
@@ -264,7 +283,7 @@ test("LISTEN records a clue acknowledgement without asserting audible hearing", 
   assert.deepEqual(
     plain(
       runtime.conditions.validateCondition(
-        { type: "clue-acknowledged", hotspotId: "return-pipe" },
+        { type: "listen-selected", hotspotId: "return-pipe" },
         { hotspotIds: new Set(["return-pipe"]) },
       ),
     ),

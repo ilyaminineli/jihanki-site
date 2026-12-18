@@ -280,7 +280,7 @@ const requiredThreeMarksConditions = [
   (condition) =>
     condition.type === "hotspot-inspected" && condition.hotspotId === "relay-plate",
   (condition) =>
-    condition.type === "clue-acknowledged" && condition.hotspotId === "return-pipe",
+    condition.type === "listen-selected" && condition.hotspotId === "return-pipe",
   (condition) =>
     condition.type === "flag-set" && condition.flag === "carbon-slip-seated",
   (condition) =>
