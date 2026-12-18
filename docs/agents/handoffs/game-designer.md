@@ -23,7 +23,7 @@
 
 ## Design decision still required
 
-The production action labels differ from the preferred owner-approved grammar in [Gameplay Direction](../../design/JIHANKI_GAMEPLAY_DIRECTION.md#L52-L69): INSPECT, TRACE, LISTEN, OPERATE, COMPARE, STATUS, POCKET, NOTEBOOK. The present fixed registry must not be silently remapped to that table or vice versa. Keep both facts explicit; the owner must resolve the intended long-term grammar after the real-cabinet control study. No new labels, controls, action remapping or redesign are authorised by this handoff refresh.
+The production action labels differ from the preferred owner-approved grammar in [Gameplay Direction](https://github.com/ilyaminineli/jihanki-site/blob/game-design/docs/design/JIHANKI_GAMEPLAY_DIRECTION.md#L52-L69): INSPECT, TRACE, LISTEN, OPERATE, COMPARE, STATUS, POCKET, NOTEBOOK. The present fixed registry must not be silently remapped to that table or vice versa. Keep both facts explicit; the owner must resolve the intended long-term grammar after the real-cabinet control study. No new labels, controls, action remapping or redesign are authorised by this handoff refresh.
 
 ## Current acceptance and execution order
 
