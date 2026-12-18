@@ -165,3 +165,15 @@ The current M44 evidence sequence is recorded in [M44 Deconsolidation Plan](../i
 **Next boundary:** no duplicate standalone ESM runtime remains. Reconsider any further M44 extraction only from fresh measured user impact and a demonstrable ownership seam; do not pursue cosmetic file reduction or speculative Soundscape/audio extraction. The old save namespace remains compatibility data read by the classic save owner and is not part of source retirement.
 
 M44.12–M44.16 do not solve or defer any JH-UI-001 correction, add a player-facing feature ID, or authorize owner-facing acceptance claims. Human/device/assistive/audio/owner acceptance gates remain separate.
+
+## M11.6 — JH-DES-003 Pair-direction validation
+
+**Status:** proposed / NOT RUN  
+**Owner:** Game Designer / Integration Coordinator  
+**Scope:** documentation and research only; no runtime or Feature Registry changes.
+
+M11.6 depends on the existing M11 uncoached cold-start round (initial 3–5 participants), which also closes the overlapping question in M16-A09. It does not create a parallel study. M11.5 physical-control comprehension remains a distinct 6–8 participant study.
+
+The only M11.6 participant activity is an optional, separately coded static concept probe after exploration and debrief, with explicit agreement. No pair stimulus may be treated as implemented gameplay. The current decision remains open; pair discovery is a secondary-action candidate, not an approved primary loop. M16 acceptance and M17 frozen scope prohibit a new mechanism/UI surface at this stage.
+
+**Next action:** complete the existing M11/M16 uncoached round and record its actual evidence. Until then, do not run the concept probe or implement the pair direction.

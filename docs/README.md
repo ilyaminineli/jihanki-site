@@ -88,3 +88,11 @@ This directory is organised by the purpose of each document. **Keep the document
 7. The project owner decides whether to merge and deploy.
 
 Do not create new documents directly in this directory root. Do not create a second feature register or task board. See the [Agent Delegation Guide](agents/AGENT_DELEGATION_GUIDE.md) for the full protocol.
+
+## M11.6 direction review
+
+- [Fundamental Experience and Direction Review](design/research/2026-12-17-JIHANKI-FUNDAMENTAL-DIRECTION-REVIEW.md) — corrected relationship-graph evidence and proposed direction.
+- [M11.6 Concept Probe Session Record](design/research/2026-12-18-JIHANKI-M11.6-CONCEPT-PROBE-SESSION-RECORD-TEMPLATE.md) — optional static-probe record, separate from the existing uncoached session.
+- [JH-DES-003 M11.6 Task](agents/tasks/JH-DES-003_M11.6_FUNDAMENTAL_DIRECTION_REVIEW.md) — dependencies, scope and acceptance.
+- [Relationship Pair Stimulus Template](design/templates/RELATIONSHIP_PAIR_STIMULUS_TEMPLATE.md) — source and graph-structure checks before any probe.
+- [Relationship Kind Review CSV](design/templates/RELATIONSHIP_KIND_REVIEW_TEMPLATE.csv) — blank template only; no taxonomy or owner approval implied.

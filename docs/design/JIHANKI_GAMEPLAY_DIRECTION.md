@@ -215,3 +215,15 @@ The earlier preferred-direction table remains an owner-approved design reference
 Before further renaming or remapping, conduct the [M11 Physical-Control Comprehension Study](research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-COMPREHENSION.md). The study must observe a natural first visit before revealing the moderator's action map, then test control-neutral tasks across all three scenes. Preserve the separation between the round action bank, the eight archive selectors and machine-owned COIN, HOME and MEMORY / PICK UP.
 
 **Current status:** protocol prepared; no participants tested. Automated CI is not human acceptance. JH-UI-001 C1–C4 remain IN_PROGRESS and C5 remains BLOCKED.
+
+## Relationship-led pair discovery — proposal under validation (18 December 2026)
+
+**Status:** Proposed strategic pivot; not owner-approved and not implemented. This section supplements, and does not supersede, existing binding gameplay and cabinet decisions.
+
+The working concept, **The Machine Answers in Pairs**, would let the machine offer two canonical records with their authored relationship label and an editorially authored limitation. A visitor inspects the source material and may preserve the association as personal interest or send it back. That choice does not validate or mutate archive truth.
+
+The evidence was corrected on recheck: 385 directed edges become 310 unordered record pairs, 235 label-connected observations and 234 distinct label strings. The graph has no stable edge IDs, truth layers, limitations or evidence-basis fields. Repeated stars/cliques and reciprocal labels make a naive swipe deck misleading.
+
+**Current assessment:** strong candidate for a secondary archive-led action; not supported as the primary repeatable interaction. No mechanism, UI surface, control remapping, save field, archive edit or Feature Registry entry is authorised. M16 acceptance and M17 frozen experience scope remain binding.
+
+Two owner decisions remain unresolved: which of the two eight-verb action sets is authoritative, and whether COMPARE/RETURN can carry keep/send-back semantics without overloading their current meanings. The pair concept remains conditional on the existing M11 uncoached round, the separately coded optional concept probe, and an explicit owner decision.

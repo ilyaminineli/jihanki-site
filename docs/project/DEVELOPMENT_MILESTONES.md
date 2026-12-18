@@ -461,3 +461,17 @@ The [M16 Integrated Experience Acceptance brief](../implementation/M16_INTEGRATE
 **M16-A05 relationship-led Memory Weave implementation — 10 December 2026:** the existing five-source scene now presents its two authored relationships as independent evidence encounters. The CRT displays each claim, its canonical source titles, limitation and per-connection availability/preservation state. The five source bays remain independent and order-free; LINK VIEWS and FIELD LINK retain their established compact physical labels, while COMPARE remains the visitor's explicit preservation action. The round-control resolver now follows the focused source to its own authored relationship, so the field-to-work encounter can be preserved before the earlier-declared photo relationship. The production engine, version-one save, Notebook provenance contract and both endpoint sets are unchanged. The exact-head QA baseline and archive/browser workflow passed 288/288 regression tests; desktop/mobile Chromium exercises the field-work-first physical source-bay route before the documentary relation. Validators and offline-shell checks pass. This is an automated mechanics checkpoint, not M16 acceptance: uncoached source choice/comprehension, physical-device, real screen-reader, full muted-use and audible-output evidence remain open.
 
 **Sound Lab viewport correction — 9 December 2026:** the dedicated Acoustic Field artifact window is now a flush 100% viewport surface, with no 90/92dvh sizing, 1240px desktop ceiling or outer overlay gutters. Mobile safe-area padding remains inside the workspace. Browser QA checks all four edges on desktop/mobile; `tests/cabinet-host-interaction.test.mjs`, `tests/soundscape-handoff.test.mjs` and `scripts/validate-interface.mjs` now enforce the full-viewport contract while keeping the shared artifact width cap unchanged for ordinary archive dialogs.
+
+## M11.6 — Pair-direction validation (proposed; NOT RUN)
+
+**Purpose:** Decide whether relationship-led pair encounters deserve a bounded concept test and, later, a place in JIHANKI's direction. This is research and documentation only.
+
+**Dependency:** Reuse the existing M11 cold-start uncoached evaluation (initial target 3–5 unfamiliar participants) unchanged; it also serves M16-A09. Do not create a parallel Stage A. M11.5 physical-control comprehension (6–8) remains separate.
+
+**M11.6 owns:** an optional static pair concept probe after uncoached exploration and debrief, explicit participant agreement, a separately coded record, and an explicit Project Owner decision.
+
+**Current status:** PROPOSED / NOT RUN. The 385 directed edges recounted to 310 unordered pairs, 235 label-connected observations and 234 distinct label strings. The graph has no edge IDs, truth layer, limitation or evidence-basis fields. Repeated stars/cliques, conflicting reciprocal labels and diary/overview endpoints must be screened before any stimulus is shown.
+
+**Hold:** no pair dispenser, new mechanism, UI surface, control remapping, save field, archive/relationship edit or Feature Registry entry while M16 acceptance remains open. M17's frozen scope remains binding. The present recommendation is secondary-action candidate, not primary loop.
+
+**Decision outcomes:** primary loop / secondary action / revise and retest / defer or reject. Automated checks and AI review cannot substitute for participant evidence.
