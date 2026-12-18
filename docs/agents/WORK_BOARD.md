@@ -183,3 +183,6 @@ The only M11.6 participant activity is an optional, separately coded static conc
 
 
 **M11.6 visual-preflight update — 18 December 2026:** PAIR-001 (`photo-23` → `photo-22`) has now been visually inspected at the exact `5458a4c` branch content. The shop interior and the separate physical-media photograph form a coherent static research candidate, but the transaction itself is not pictured and the first image's shop identity depends on catalogue metadata. See [PAIR-001 Static Concept Stimulus](../design/research/2026-12-18-JIHANKI-M11.6-PAIR-001-STIMULUS.md). Truth-layer/limitation and owner approval remain pending; do not show it to participants before the existing M11 uncoached round and explicit participant agreement.
+
+
+**M11.6 relationship-kind census — 18 December 2026:** all 128 kinds now have a mechanical inventory row with counts, endpoint type pairs, reciprocal/duplicate patterns and source examples. Editorial fields are blank and marked NOT REVIEWED. Next action is human/editorial classification after the existing M11 uncoached round; do not infer semantics from kind names or counts.

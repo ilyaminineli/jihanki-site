@@ -475,3 +475,6 @@ The [M16 Integrated Experience Acceptance brief](../implementation/M16_INTEGRATE
 **Hold:** no pair dispenser, new mechanism, UI surface, control remapping, save field, archive/relationship edit or Feature Registry entry while M16 acceptance remains open. M17's frozen scope remains binding. The present recommendation is secondary-action candidate, not primary loop.
 
 **Decision outcomes:** primary loop / secondary action / revise and retest / defer or reject. Automated checks and AI review cannot substitute for participant evidence.
+
+
+**M11.6 relationship-kind census — 18 December 2026:** the complete mechanical inventory of all 128 kinds is in [M11.6 Relationship-Kind Census](../design/research/2026-12-18-JIHANKI-M11.6-RELATIONSHIP-KIND-CENSUS.md) and its [editable CSV](../design/research/2026-12-18-JIHANKI-M11.6-RELATIONSHIP-KIND-CENSUS.csv). It records counts, endpoint categories/types and repeated/reciprocal/duplicate signals. Editorial family, truth layer, evidence basis and limitations remain unassigned for human review.

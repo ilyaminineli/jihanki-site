@@ -100,3 +100,5 @@ Do not create new documents directly in this directory root. Do not create a sec
 - [M11.6 Graph Recount and Candidate Preflight](design/research/2026-12-18-JIHANKI-M11.6-GRAPH-RECOUNT-AND-CANDIDATE-001.md) — effective-object recount, duplicate-edge correction and one static pair candidate pending visual/editorial review.
 
 - [PAIR-001 Static Concept Stimulus](design/research/2026-12-18-JIHANKI-M11.6-PAIR-001-STIMULUS.md) — visually reviewed static pair with source boundary, moderator sequence and pending editorial/owner gates.
+
+- [M11.6 Relationship-Kind Census](design/research/2026-12-18-JIHANKI-M11.6-RELATIONSHIP-KIND-CENSUS.md) and [editable kind census CSV](design/research/2026-12-18-JIHANKI-M11.6-RELATIONSHIP-KIND-CENSUS.csv) — source-derived mechanical inventory of all 128 kinds; editorial columns remain unreviewed.
