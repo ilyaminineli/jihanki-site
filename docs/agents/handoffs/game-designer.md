@@ -1,4 +1,45 @@
-## Latest parallel-round follow-up — Memory Weave verification (3 December 2026)
+# JIHANKI — Game Designer Live Handoff
+
+**Updated:** 19 December 2026  
+**Repository:** ilyaminineli/jihanki-site  
+**Locked write branch:** `game-design` only  
+**Role:** Game Designer  
+**Task:** JH-DES-001 — Three Marks / Memory Weave design handoff and comprehension protocol  
+**Latest source-verified runtime candidate:** [`3792594592b057c35817680987725bbbc9f8e4fc`](https://github.com/ilyaminineli/jihanki-site/commit/3792594592b057c35817680987725bbbc9f8e4fc)  
+**QA baseline:** [run #50412853926](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853926) — 336/336 tests passed.  
+**Archive/Browser:** [run #50412853903](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903) — 72/72 production game tests, 10/10 additional validation tests, 336/336 regression tests, archive/reference integrity and desktop/mobile Chromium 14/14 passed; zero browser errors/warnings. Artifact [jihanki-browser-qa-3237](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903/artifacts/17278341821).  
+**Session rule:** Re-check the branch head immediately before each human session and record the exact commit actually opened. The candidate above is the tested runtime source; later documentation-only commits do not change that runtime.
+
+## Current implementation contract
+
+- The only player-facing application is the original `index.html` cabinet. The active production game engine is `js/game-engine.js`; `js/game/cabinet-host.mjs` renders the game inside the existing CRT. The legacy ESM engine is not the mounted production runtime.
+- The active world has three in-CRT scenes: Cabinet Yard, Return Channel (`machine-interior`) and Memory Weave.
+- The cabinet round-action bank uses the fixed labels **INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT, RETURN**. The action resolver changes a target, enabled state or return destination according to scene/panel context; it does not remap the visible action labels across scenes.
+- The global **CONTEXT** action opens the existing machine context panel. PERSONAL TOOLS exposes **POCKET**, **FIELD NOTEBOOK** and **SAVE / STATUS**; applicable Return Channel mechanism tools are listed in the same panel. The Field Notebook is therefore reachable without returning to Yard. Whether a first-time visitor discovers CONTEXT and understands its contents remains untested.
+- Physical **HOME** exits game mode to ordinary JIHANKI home and preserves game progress. **RETURN** is the in-context action; **BACK TO TRACE** restores the active game scene after temporary archive browsing; **BACK TO FIELD NOTEBOOK** restores Notebook context after opening a source from a saved discovery. These paths are distinct.
+- Three Marks' canonical condition vocabulary includes `listen-selected`: this records selection of the LISTEN interaction, not proof of audible playback. Written/visual clues remain authoritative and sound remains optional.
+- Memory Weave retains five canonical endpoints — `photo-251`, `photo-206`, `daily-2026-07-25`, `sound-12` and `tunnel` — and its two authored evidence-qualified connections. The documentary claim and interpretive claim retain their separate truth layers and limitations. Opening records is not proof that a visitor read or understood them.
+- The world-wide source progress count includes the Yard entry `photo-02` plus the five Memory Weave records, so it can show **6 / 6 SOURCES READ**. Memory Weave itself still has five endpoints.
+
+## Design decision still required
+
+The production action labels differ from the preferred owner-approved grammar in [Gameplay Direction](../../design/JIHANKI_GAMEPLAY_DIRECTION.md#L52-L69): INSPECT, TRACE, LISTEN, OPERATE, COMPARE, STATUS, POCKET, NOTEBOOK. The present fixed registry must not be silently remapped to that table or vice versa. Keep both facts explicit; the owner must resolve the intended long-term grammar after the real-cabinet control study. No new labels, controls, action remapping or redesign are authorised by this handoff refresh.
+
+## Current acceptance and execution order
+
+1. **M11-HUM-001 / M16-A09:** the primary uncoached whole-cabinet round starts at ordinary home and uses the existing protocol unchanged. Initial target: 3–5 unfamiliar participants. Record natural route, predictions, actual outcomes, verbatim explanations, help codes and observed friction. Do not expose this handoff, the AI walkthrough or moderator answers before the uncoached window ends.
+2. **M11.5 / JH-UX-001:** the separate physical-control comprehension study targets 6–8 unfamiliar participants. It adds control-neutral tasks after its own uncoached phase; keep these results separately coded.
+3. **M11.6 / JH-DES-003:** optional static pair concept probe remains **PROPOSED / NOT RUN**. It follows the M11 cold-start round and debrief, requires editorial truth-layer/limitation review and explicit participant agreement, and does not authorise runtime implementation.
+4. Physical-device, real keyboard/screen-reader and audible-output acceptance remain separate. Chromium, DOM/axe and AI/source walkthroughs do not close them.
+
+**Current disposition:** protocol and technical preflight are prepared; no participant session, physical-device acceptance, real assistive-technology acceptance, audible-output audition or project-owner sign-off has been recorded. M11 and M16 remain in progress. M17 remains blocked by the frozen M16 acceptance gate.
+
+**Scope of this refresh:** documentation only. No game runtime, world data, canonical archive record, source relationship, CSS, media, save behavior, Feature Registry or owner-correction ledger was changed. The older dated handoff entries below are retained as history, not current implementation guidance.
+
+---
+
+## Historical Game Designer handoff snapshots — retained for traceability
+### Parallel-round follow-up — Memory Weave verification (3 December 2026; historical)
 
 **Role:** Game Designer — unchanged.  
 **Registered task:** JH-DES-001 — Game Designer handoff and implementation checklist (**Work Board: in-review**).  
