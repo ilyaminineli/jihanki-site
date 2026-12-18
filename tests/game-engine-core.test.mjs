@@ -262,9 +262,11 @@ test("LISTEN records a clue acknowledgement without asserting audible hearing", 
     true,
   );
   assert.deepEqual(
-    runtime.conditions.validateCondition(
-      { type: "clue-acknowledged", hotspotId: "return-pipe" },
-      { hotspotIds: new Set(["return-pipe"]) },
+    plain(
+      runtime.conditions.validateCondition(
+        { type: "clue-acknowledged", hotspotId: "return-pipe" },
+        { hotspotIds: new Set(["return-pipe"]) },
+      ),
     ),
     [],
   );
