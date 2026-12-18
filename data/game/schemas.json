@@ -255,23 +255,33 @@
     },
     "condition": {
       "type": "object",
+      "$comment": "spot-inspected and sound-heard are deprecated compatibility aliases. New authored content uses hotspot-inspected and clue-acknowledged.",
       "required": ["type"],
       "properties": {
         "type": {
           "enum": [
             "scene-visited",
+            "hotspot-inspected",
             "object-collected",
-            "spot-inspected",
-            "sound-heard",
+            "object-used",
+            "action-performed",
+            "clue-acknowledged",
             "archive-record-viewed",
-            "flag-set"
+            "flag-set",
+            "spot-inspected",
+            "sound-heard"
           ]
         },
         "sceneId": { "type": "string" },
-        "objectId": { "type": "string" },
+        "hotspotId": { "type": "string" },
         "spotId": { "type": "string" },
+        "objectId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "actionId": { "type": "string" },
         "recordId": { "type": "string" },
+        "archiveRecordId": { "type": "string" },
         "flag": { "type": "string" },
+        "flagId": { "type": "string" },
         "value": { "type": "boolean" }
       }
     },

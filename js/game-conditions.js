@@ -1,111 +1,181 @@
-!(function (e) {
+!(function (root) {
   "use strict";
-  const t = Object.freeze([
-      "scene-visited",
-      "hotspot-inspected",
-      "spot-inspected",
-      "object-collected",
-      "object-used",
-      "action-performed",
-      "sound-heard",
-      "archive-record-viewed",
-      "flag-set",
-    ]),
-    o = (e, t) => Array.isArray(e) && e.includes(t);
-  function s(e, t) {
-    if (!e || "object" != typeof e || !t) return !1;
-    switch (e.type) {
+
+  const canonicalTypes = Object.freeze([
+    "scene-visited",
+    "hotspot-inspected",
+    "object-collected",
+    "object-used",
+    "action-performed",
+    "clue-acknowledged",
+    "archive-record-viewed",
+    "flag-set",
+  ]);
+  const deprecatedTypes = Object.freeze(["spot-inspected", "sound-heard"]);
+  const types = Object.freeze([...canonicalTypes, ...deprecatedTypes]);
+  const includes = (values, value) =>
+    Array.isArray(values) && values.includes(value);
+
+  function evaluateCondition(condition, state) {
+    if (!condition || typeof condition !== "object" || !state) return false;
+
+    switch (condition.type) {
       case "scene-visited":
-        return o(t.visitedSceneIds, e.sceneId);
+        return includes(state.visitedSceneIds, condition.sceneId);
       case "hotspot-inspected":
+        return includes(state.inspectedHotspotIds, condition.hotspotId);
       case "spot-inspected":
-        return o(t.inspectedHotspotIds, e.hotspotId || e.spotId);
+        return includes(
+          state.inspectedHotspotIds,
+          condition.spotId || condition.hotspotId,
+        );
       case "object-collected":
-        return o(t.inventoryObjectIds, e.objectId);
+        return includes(state.inventoryObjectIds, condition.objectId);
       case "object-used":
         return (
-          Array.isArray(t.usedObjectTargets) &&
-          t.usedObjectTargets.some(
-            (t) => t.objectId === e.objectId && t.targetId === e.targetId,
+          Array.isArray(state.usedObjectTargets) &&
+          state.usedObjectTargets.some(
+            (entry) =>
+              entry.objectId === condition.objectId &&
+              entry.targetId === condition.targetId,
           )
         );
       case "action-performed":
-        return o(t.performedActionIds, e.actionId || e.hotspotId);
+        return includes(
+          state.performedActionIds,
+          condition.actionId || condition.hotspotId,
+        );
+      case "clue-acknowledged":
       case "sound-heard":
-        return o(t.heardHotspotIds, e.hotspotId || e.spotId);
+        // heardHotspotIds is retained as the v1 persisted field. The action
+        // acknowledges a written/visual clue; it does not assert audible hearing.
+        return includes(
+          state.heardHotspotIds,
+          condition.hotspotId || condition.spotId,
+        );
       case "archive-record-viewed":
-        return o(t.viewedArchiveRecordIds, e.recordId || e.archiveRecordId);
+        return includes(
+          state.viewedArchiveRecordIds,
+          condition.recordId || condition.archiveRecordId,
+        );
       case "flag-set": {
-        const o = e.flag || e.flagId;
+        const flag = condition.flag || condition.flagId;
         return (
-          !(!o || !t.flags) &&
-          (Object.prototype.hasOwnProperty.call(e, "value")
-            ? t.flags[o] === e.value
-            : !0 === t.flags[o])
+          Boolean(flag) &&
+          Boolean(state.flags) &&
+          (Object.prototype.hasOwnProperty.call(condition, "value")
+            ? state.flags[flag] === condition.value
+            : state.flags[flag] === true)
         );
       }
       default:
-        return !1;
+        return false;
     }
   }
-  e.JIHANKI_GAME_CONDITIONS = Object.freeze({
-    TYPES: t,
-    evaluateCondition: s,
-    evaluateConditions: function (e, t) {
-      return null == e || (!!Array.isArray(e) && e.every((e) => s(e, t)));
-    },
-    validateCondition: function (e, o, s) {
-      const r = [],
-        c = s || "condition";
-      if (!e || "object" != typeof e || Array.isArray(e))
-        return [c + " must be an object"];
-      if (!t.includes(e.type)) return [c + ".type is unsupported"];
-      const d = (t, s, d) => {
-        const a = e[t];
-        "string" == typeof a && a.trim()
-          ? s &&
-            o &&
-            !s.has(a) &&
-            r.push(c + "." + t + " references an unknown " + d)
-          : r.push(c + "." + t + " is required");
-      };
-      switch (e.type) {
-        case "scene-visited":
-          d("sceneId", o?.sceneIds, "scene");
-          break;
-        case "hotspot-inspected":
-        case "spot-inspected":
-        case "sound-heard":
-          e.hotspotId
-            ? d("hotspotId", o?.hotspotIds, "hotspot")
-            : d("spotId", o?.hotspotIds, "hotspot");
-          break;
-        case "object-collected":
-          d("objectId", o?.objectIds, "object");
-          break;
-        case "object-used":
-          (d("objectId", o?.objectIds, "object"),
-            d("targetId", o?.hotspotIds, "target hotspot"));
-          break;
-        case "action-performed":
-          e.actionId
-            ? d("actionId", o?.actionIds, "action")
-            : d("hotspotId", o?.actionIds, "action");
-          break;
-        case "archive-record-viewed":
-          e.recordId
-            ? d("recordId", null, "archive record")
-            : d("archiveRecordId", null, "archive record");
-          break;
-        case "flag-set":
-          (("string" == typeof e.flag && e.flag.trim()) ||
-            ("string" == typeof e.flagId && e.flagId.trim()) ||
-            r.push(c + ".flag or .flagId is required"),
-            Object.prototype.hasOwnProperty.call(e, "value") &&
-              "boolean" != typeof e.value &&
-              r.push(c + ".value must be boolean when supplied"));
+
+  function validateCondition(condition, refs, path) {
+    const errors = [];
+    const label = path || "condition";
+    if (
+      !condition ||
+      typeof condition !== "object" ||
+      Array.isArray(condition)
+    ) {
+      return [label + " must be an object"];
+    }
+    if (!types.includes(condition.type)) {
+      return [label + ".type is unsupported"];
+    }
+
+    const requireReference = (field, knownIds, entity) => {
+      const value = condition[field];
+      if (typeof value !== "string" || !value.trim()) {
+        errors.push(label + "." + field + " is required");
+      } else if (knownIds && refs && !knownIds.has(value)) {
+        errors.push(
+          label + "." + field + " references an unknown " + entity,
+        );
       }
-      return r;
+    };
+
+    switch (condition.type) {
+      case "scene-visited":
+        requireReference("sceneId", refs?.sceneIds, "scene");
+        break;
+      case "hotspot-inspected":
+        requireReference("hotspotId", refs?.hotspotIds, "hotspot");
+        break;
+      case "spot-inspected":
+        if (condition.spotId) {
+          requireReference("spotId", refs?.hotspotIds, "hotspot");
+        } else {
+          requireReference("hotspotId", refs?.hotspotIds, "hotspot");
+        }
+        break;
+      case "clue-acknowledged":
+        requireReference("hotspotId", refs?.hotspotIds, "hotspot");
+        break;
+      case "sound-heard":
+        if (condition.hotspotId) {
+          requireReference("hotspotId", refs?.hotspotIds, "hotspot");
+        } else {
+          requireReference("spotId", refs?.hotspotIds, "hotspot");
+        }
+        break;
+      case "object-collected":
+        requireReference("objectId", refs?.objectIds, "object");
+        break;
+      case "object-used":
+        requireReference("objectId", refs?.objectIds, "object");
+        requireReference("targetId", refs?.hotspotIds, "target hotspot");
+        break;
+      case "action-performed":
+        if (condition.actionId) {
+          requireReference("actionId", refs?.actionIds, "action");
+        } else {
+          requireReference("hotspotId", refs?.actionIds, "action");
+        }
+        break;
+      case "archive-record-viewed":
+        if (condition.recordId) {
+          requireReference("recordId", null, "archive record");
+        } else {
+          requireReference("archiveRecordId", null, "archive record");
+        }
+        break;
+      case "flag-set":
+        if (
+          !(
+            (typeof condition.flag === "string" && condition.flag.trim()) ||
+            (typeof condition.flagId === "string" && condition.flagId.trim())
+          )
+        ) {
+          errors.push(label + ".flag or .flagId is required");
+        }
+        if (
+          Object.prototype.hasOwnProperty.call(condition, "value") &&
+          typeof condition.value !== "boolean"
+        ) {
+          errors.push(label + ".value must be boolean when supplied");
+        }
+        break;
+    }
+
+    return errors;
+  }
+
+  root.JIHANKI_GAME_CONDITIONS = Object.freeze({
+    TYPES: types,
+    CANONICAL_TYPES: canonicalTypes,
+    DEPRECATED_TYPES: deprecatedTypes,
+    evaluateCondition,
+    evaluateConditions(conditions, state) {
+      return (
+        conditions == null ||
+        (Array.isArray(conditions) &&
+          conditions.every((condition) => evaluateCondition(condition, state)))
+      );
     },
+    validateCondition,
   });
-})("undefined" != typeof window ? window : globalThis);
+})(typeof window !== "undefined" ? window : globalThis);

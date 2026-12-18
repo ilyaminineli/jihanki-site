@@ -97,13 +97,14 @@
           "enum": [
             "scene-visited",
             "hotspot-inspected",
-            "spot-inspected",
             "object-collected",
             "object-used",
             "action-performed",
-            "sound-heard",
+            "clue-acknowledged",
             "archive-record-viewed",
-            "flag-set"
+            "flag-set",
+            "spot-inspected",
+            "sound-heard"
           ]
         },
         "sceneId": { "type": "string" },

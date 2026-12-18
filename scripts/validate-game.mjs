@@ -41,10 +41,14 @@ try {
 
 const engineApi = runtime.JIHANKI_GAME_ENGINE;
 const stateApi = runtime.JIHANKI_GAME_STATE;
+const conditionApi = runtime.JIHANKI_GAME_CONDITIONS;
 if (
   engineApi?.API_VERSION !== 1 ||
   typeof engineApi?.validateDefinition !== "function" ||
-  !Array.isArray(stateApi?.TRUTH_LAYERS)
+  !Array.isArray(stateApi?.TRUTH_LAYERS) ||
+  !Array.isArray(conditionApi?.TYPES) ||
+  !Array.isArray(conditionApi?.CANONICAL_TYPES) ||
+  !Array.isArray(conditionApi?.DEPRECATED_TYPES)
 ) {
   console.error("The production cabinet game engine API is unavailable.");
   process.exit(1);
@@ -194,8 +198,18 @@ for (const action of usedActions) {
     errors.push("schema spot action enum is missing used action: " + action);
 }
 const conditionEnum = schema?.$defs?.condition?.properties?.type?.enum;
-if (!Array.isArray(conditionEnum))
+if (!Array.isArray(conditionEnum)) {
   errors.push("schema vocabulary is missing the condition type enum");
+} else {
+  for (const type of conditionApi.TYPES) {
+    if (!conditionEnum.includes(type))
+      errors.push("schema condition enum is missing runtime type: " + type);
+  }
+  for (const type of conditionEnum) {
+    if (!conditionApi.TYPES.includes(type))
+      errors.push("schema condition enum has unsupported runtime type: " + type);
+  }
+}
 
 function collectConditionTypes(value, target = new Set()) {
   if (Array.isArray(value)) {
@@ -219,9 +233,12 @@ for (const scene of world.scenes || []) {
   for (const spot of scene.spots || scene.hotspots || [])
     authoredConditions.push(spot.conditions);
 }
-for (const type of collectConditionTypes(authoredConditions)) {
+const authoredConditionTypes = collectConditionTypes(authoredConditions);
+for (const type of authoredConditionTypes) {
   if (!conditionEnum?.includes(type))
     errors.push("schema condition enum is missing used type: " + type);
+  if (conditionApi.DEPRECATED_TYPES.includes(type))
+    errors.push("authored conditions must not use deprecated alias: " + type);
 }
 
 if (
@@ -261,9 +278,9 @@ const requiredThreeMarksConditions = [
     condition.type === "object-collected" &&
     condition.objectId === "obj-carbon-slip",
   (condition) =>
-    condition.type === "spot-inspected" && condition.spotId === "relay-plate",
+    condition.type === "hotspot-inspected" && condition.hotspotId === "relay-plate",
   (condition) =>
-    condition.type === "sound-heard" && condition.spotId === "return-pipe",
+    condition.type === "clue-acknowledged" && condition.hotspotId === "return-pipe",
   (condition) =>
     condition.type === "flag-set" && condition.flag === "carbon-slip-seated",
   (condition) =>

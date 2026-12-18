@@ -402,8 +402,8 @@
       ],
       "completionConditions": [
         { "type": "object-collected", "objectId": "obj-carbon-slip" },
-        { "type": "spot-inspected", "spotId": "relay-plate" },
-        { "type": "sound-heard", "spotId": "return-pipe" },
+        { "type": "hotspot-inspected", "hotspotId": "relay-plate" },
+        { "type": "clue-acknowledged", "hotspotId": "return-pipe" },
         { "type": "flag-set", "flag": "carbon-slip-seated" },
         { "type": "flag-set", "flag": "cooling-relay-on" }
       ],

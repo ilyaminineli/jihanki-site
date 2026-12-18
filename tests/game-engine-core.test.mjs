@@ -5,7 +5,7 @@ import vm from "node:vm";
 
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
-async function loadApi() {
+async function loadRuntime() {
   const context = vm.createContext({ console });
   context.window = context;
   for (const path of [
@@ -20,7 +20,14 @@ async function loadApi() {
     );
     vm.runInContext(source, context, { filename: path });
   }
-  return context.JIHANKI_GAME_ENGINE;
+  return {
+    engine: context.JIHANKI_GAME_ENGINE,
+    conditions: context.JIHANKI_GAME_CONDITIONS,
+  };
+}
+
+async function loadApi() {
+  return (await loadRuntime()).engine;
 }
 
 function definition() {
@@ -135,7 +142,7 @@ function definition() {
             conditions: [
               { type: "object-collected", objectId: "carbon-slip" },
               { type: "hotspot-inspected", hotspotId: "relay-plate" },
-              { type: "sound-heard", hotspotId: "return-pipe" },
+              { type: "clue-acknowledged", hotspotId: "return-pipe" },
             ],
             notebookText: "The three marks settle into one alignment.",
           },
@@ -165,10 +172,17 @@ test("the active engine rejects the removed WAIT action", async () => {
   );
 });
 
-test("the active modular world schema matches the production engine vocabulary", async () => {
+test("both authored schemas match the production condition vocabulary", async () => {
+  const runtime = await loadRuntime();
   const schema = JSON.parse(
     await readFile(
       new URL("../data/game/schemas.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const questSchema = JSON.parse(
+    await readFile(
+      new URL("../schemas/game-quest.schema.json", import.meta.url),
       "utf8",
     ),
   );
@@ -186,12 +200,74 @@ test("the active modular world schema matches the production engine vocabulary",
     schema.$defs.mechanismInput.properties.operation.const,
     "toggle",
   );
-  assert.ok(
-    schema.$defs.condition.properties.type.enum.includes(
-      "archive-record-viewed",
-    ),
+  assert.deepEqual(
+    schema.$defs.condition.properties.type.enum,
+    runtime.conditions.TYPES,
   );
+  assert.deepEqual(
+    questSchema.$defs.condition.properties.type.enum,
+    runtime.conditions.TYPES,
+  );
+  assert.deepEqual(runtime.conditions.DEPRECATED_TYPES, [
+    "spot-inspected",
+    "sound-heard",
+  ]);
   assert.ok(schema.$defs.quest.properties.status.enum.includes("approved"));
+});
+
+test("LISTEN records a clue acknowledgement without asserting audible hearing", async () => {
+  const runtime = await loadRuntime();
+  const world = JSON.parse(
+    await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+  );
+  const engine = runtime.engine.create({ world });
+
+  assert.equal(engine.enterScene("machine-interior").accepted, true);
+  const listened = engine.performAction("return-pipe");
+  assert.equal(listened.accepted, true);
+
+  const snapshot = engine.getSnapshot();
+  assert.ok(snapshot.heardHotspotIds.includes("return-pipe"));
+  assert.ok(
+    snapshot.eventLog.some((event) => event.type === "clue-acknowledged"),
+  );
+  assert.equal(
+    runtime.conditions.evaluateCondition(
+      { type: "clue-acknowledged", hotspotId: "return-pipe" },
+      snapshot,
+    ),
+    true,
+  );
+  assert.equal(
+    runtime.conditions.evaluateCondition(
+      { type: "hotspot-inspected", hotspotId: "relay-plate" },
+      snapshot,
+    ),
+    false,
+  );
+
+  // Existing v1 authored data and saves remain readable through these aliases.
+  assert.equal(
+    runtime.conditions.evaluateCondition(
+      { type: "sound-heard", hotspotId: "return-pipe" },
+      snapshot,
+    ),
+    true,
+  );
+  assert.equal(
+    runtime.conditions.evaluateCondition(
+      { type: "spot-inspected", spotId: "relay-plate" },
+      { ...snapshot, inspectedHotspotIds: ["relay-plate"] },
+    ),
+    true,
+  );
+  assert.deepEqual(
+    runtime.conditions.validateCondition(
+      { type: "clue-acknowledged", hotspotId: "return-pipe" },
+      { hotspotIds: new Set(["return-pipe"]) },
+    ),
+    [],
+  );
 });
 
 test("the engine accepts the current composite Cabinet Yard data without editing it", async () => {
