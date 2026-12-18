@@ -1,12 +1,37 @@
 # JIHANKI — Cabinet Yard Game Design
 
+## Current source alignment — 19 December 2026
+
+**Source-verified runtime candidate:** [`3792594592b057c35817680987725bbbc9f8e4fc`](https://github.com/ilyaminineli/jihanki-site/commit/3792594592b057c35817680987725bbbc9f8e4fc), branch `game-design`.
+
+Automated verification on that candidate:
+- QA baseline [#50412853926](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853926): **336/336** tests passed.
+- Archive/Browser [#50412853903](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903): **72/72** production game tests, **10/10** additional game validation tests, **336/336** regression tests, archive/reference integrity and desktop/mobile Chromium **14/14** passed; zero browser errors/warnings. Browser artifact [jihanki-browser-qa-3237](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903/artifacts/17278341821).
+- Archive integrity verified **384 runtime archive records** and relationships; media manifest current at **365 assets**.
+
+### Current runtime facts that supersede older implementation snapshots
+
+- The active world contains three scenes: Cabinet Yard, Return Channel and Memory Weave, all rendered inside the original `index.html` cabinet.
+- The eight round action labels are fixed in the production registry: **INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT, RETURN**. The target and enabled state are contextual; the visible action label is not remapped between scenes.
+- **CONTEXT** opens PERSONAL TOOLS with POCKET, FIELD NOTEBOOK and SAVE / STATUS. The Field Notebook does not require first returning to Yard. Visitor discovery of this route remains an open human question.
+- Physical **HOME** exits game mode to ordinary JIHANKI home and preserves game progress. **RETURN**, **BACK TO TRACE** and **BACK TO FIELD NOTEBOOK** remain distinct contextual returns.
+- The canonical Three Marks condition `listen-selected` means the visitor selected LISTEN; it does not establish audible playback. Written and visual evidence remains authoritative.
+- Memory Weave has five endpoints: `photo-251`, `photo-206`, `daily-2026-07-25`, `sound-12` and `tunnel`. The global `6 / 6 SOURCES READ` count additionally includes Yard entry `photo-02`; it does not create a sixth Memory Weave endpoint. Both authored connections retain their separate truth layers, endpoint prerequisites and caveats.
+
+### Design decision still open
+
+The implemented action labels differ from the preferred grammar in [JIHANKI Gameplay Direction](https://github.com/ilyaminineli/jihanki-site/blob/game-design/docs/design/JIHANKI_GAMEPLAY_DIRECTION.md#L52-L69). Do not silently reconcile them by code change. The Project Owner's decision and real-cabinet control study remain required before any remapping or visual redesign.
+
+**Acceptance boundary:** the protocols are prepared, not conducted. CI, source walkthroughs and AI-assisted review do not establish natural discovery, comprehension or physical comfort. M11 and M16 remain in progress; M17 remains blocked. No additional room, archive cluster, quest or machine system is authorised before the existing slice completes its human acceptance gates.
+
+---
 **Role:** Game Designer  
-**Status:** Current Game Designer contract; moderator protocol prepared for Three Marks and Memory Weave; no unfamiliar-player session or owner acceptance has been performed. Current browser and offline-shell blockers remain open.  
+**Status:** Current Game Designer design contract. Automated runtime/archive/browser validation is green on the latest source-verified candidate; unfamiliar-player, physical-device, assistive-technology, audible-output and owner acceptance remain open.  
 **Branch:** `game-design`
 
 **Current integration snapshot — 3 December 2026:** This design contract remains focused on Cabinet Yard and its fictional Three Marks mechanism, but the current world also contains the separate Memory Weave archive investigation. The current playable world therefore has three in-CRT scenes: cabinet-yard, machine-interior / Return Channel, and memory-weave. See the current archive integration appendix at the end of this document and the Archive-Driven Gameplay Execution Plan for the verified source and save contract. The Yard's photo-02 anchor does not imply that it is the only canonical record used by the game as a whole.
 
-## Latest Memory Weave verification — 3 December 2026
+## Historical Memory Weave verification — 3 December 2026 (superseded by current source alignment above)
 
 The Memory Weave browser path has now passed its latest automated desktop/mobile retest. QA commit `bbe03c3191a0dfea9759b4e9560a05260da84d12` adjusted the browser assertion to expect the **game-wide** source register at `6 / 6 SOURCES READ`, which includes the Yard entry record `photo-02` and the five Memory Weave endpoints. The scene-specific investigation still has exactly five endpoints: `photo-251`, `photo-206`, `daily-2026-07-25`, `sound-12` and `tunnel`. No sixth connection endpoint was added.
 
@@ -18,7 +43,7 @@ The exact-head QA baseline result **#482 / Actions `47120640181` (133/133)** bel
 
 ---
 
-## Latest parallel-round status — 3 December 2026 (Game Designer)
+## Historical parallel-round status — 3 December 2026 (superseded by current source alignment above)
 
 **Registered task:** JH-DES-001 — Game Designer handoff and implementation checklist  
 **Feature scope:** JH-FTR-020 (Memory Weave), JH-FTR-021 (evidence-gated archive connections), JH-FTR-022 (source-linked Field Notebook discoveries)  
