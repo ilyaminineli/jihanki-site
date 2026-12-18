@@ -1,22 +1,52 @@
 # JIHANKI — Current QA Report
 
-**Date:** 3 December 2026  
+## Current exact-head verification — 19 December 2026
+
+**Runtime candidate:** [`3792594592b057c35817680987725bbbc9f8e4fc`](https://github.com/ilyaminineli/jihanki-site/commit/3792594592b057c35817680987725bbbc9f8e4fc), branch `game-design`. The later commits in this documentation refresh change only documentation; the runtime candidate remains the tested source baseline.
+
+### Automated regression and archive integrity
+
+- QA baseline [run #50412853926](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853926): **336/336** tests passed.
+- Archive/Browser [run #50412853903](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903): **72/72** production game tests, **10/10** additional game validation tests and **336/336** full regression tests passed.
+- Archive/reference integrity passed for **384 runtime archive records**, relationships, local asset paths, Markdown relative links/anchors and HTML/script references.
+- Generated document indexes, modular reader contract, offline shell, interface hierarchy/shell geometry and the **365-asset** media manifest passed.
+
+### Integrated desktop/mobile Chromium
+
+- Desktop/mobile Chromium passed **14/14** browser checks across two game viewports, with zero reported errors or warnings.
+- Browser artifact: [jihanki-browser-qa-3237](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903/artifacts/17278341821).
+- These are automated browser results, not physical-device, actual screen-reader, audible-output or unfamiliar-player acceptance.
+
+### Current interaction-source findings
+
+- The production action bank has a fixed registry of eight labels: **INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT, RETURN**. Targets and availability resolve against the current scene/panel; labels are not remapped per scene.
+- **CONTEXT** opens PERSONAL TOOLS, including POCKET, FIELD NOTEBOOK and SAVE / STATUS. The Notebook is therefore reachable without first returning to Yard; whether a first-time visitor discovers this route remains untested.
+- The production registry differs from the owner-preferred grammar documented in Gameplay Direction. No remapping is authorised by this QA refresh; owner review and real-cabinet testing remain open.
+- The 4 December AI-assisted walkthrough now carries a current-source appendix correcting its superseded implementation premises for AI-WALK-02 and AI-WALK-06. It remains source analysis, not participant evidence.
+
+### Current QA disposition
+
+The candidate is **READY FOR HUMAN / DEVICE ACCEPTANCE**, not accepted as a finished experience. The M11 primary uncoached round, the separate M11.5 control study, physical-device ergonomics, actual keyboard/screen-reader sessions, audible-output checks and owner decisions remain open. M16-A09 remains a human acceptance gate; M17 remains blocked. No release/merge/deployment approval is implied.
+
+**QA refresh scope:** this report update is documentation-only. No runtime, CSS, HTML, archive data, media, game save, browser script or automated test was changed in this refresh.
+
+---
+
+**Date:** 19 December 2026  
 **Role:** QA Engineer  
-**Status:** **Current automated QA, full archive/reference integrity and desktop/mobile Chromium verification passed.** This is not unfamiliar-player acceptance, physical-device acceptance, assistive-technology acceptance or audible-playback approval.  
+**Status:** **Latest source-verified runtime candidate passes automated regression, archive/reference integrity and desktop/mobile Chromium.** This is not unfamiliar-player, physical-device, assistive-technology, audible-playback or owner acceptance.  
 **Repository:** ilyaminineli/jihanki-site  
 **Locked write branch:** game-design only  
-**Starting live remote HEAD for this QA continuation:** 99e8e63d39f69bacb3163cfcf468314e62b6b332  
-**Latest exact-head candidate inspected and tested:** 1c3afc5ffbe2c8a6b9194025a941763d42f80faf  
-**QA implementation commits:** e366c43da23d3d004361e6af6e4280b073d0e0b7; 807565139881374d71944d840901eeca3ff6ed20; 9a9bf68c64ba2c214c2285b434ee8ac3d865aac5; bbe03c3191a0dfea9759b4e9560a05260da84d12; 1c3afc5ffbe2c8a6b9194025a941763d42f80faf.  
-**Latest exact-head workflow:** [Actions run #47125530253](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253) on 1c3afc5. Archive/reference job 144320751745 **passed all 12 steps**; desktop/mobile Chromium job 144320752198 **passed**.  
-**Exact-head archive regression:** job 144320751745 reports **133/133 full legacy regression tests passed**, plus **14/14 game-core tests passed**.  
-**Browser artifact:** [jihanki-browser-qa-1788](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253/artifacts/15732740454), ID 15732740454. It records two viewports, errors empty and warnings empty.  
-**Most recent standalone QA baseline:** [run #47125315581](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125315581), job 144319985188 — 133/133 passed on parent 53dd28c; the exact-head archive run above reran the full 133-test diagnostic after the subsequent browser-coverage addition.  
+**Latest source-verified runtime candidate:** [`3792594592b057c35817680987725bbbc9f8e4fc`](https://github.com/ilyaminineli/jihanki-site/commit/3792594592b057c35817680987725bbbc9f8e4fc)  
+**Exact-head QA baseline:** [run #50412853926](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853926) — **336/336** tests passed.  
+**Exact-head Archive/Browser workflow:** [run #50412853903](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903) — **72/72** production game tests, **10/10** additional game validation tests, **336/336** full regression tests, archive/reference integrity and desktop/mobile Chromium passed.  
+**Archive/browser evidence:** 384 runtime archive records and relationships; 365 assets; Chromium 14/14 checks, two game viewports, zero reported errors/warnings. Artifact [jihanki-browser-qa-3237](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903/artifacts/17278341821).  
+**Current QA documentation:** report, collaborator playtest guide and QA-owned handoff aligned to the verified runtime candidate. The documentation commits after the candidate do not alter runtime source.  
 **Canonical player-facing application:** index.html; game CRT is #screen-content; existing machine-owned #artifact remains the only expanded dialog surface.  
 **Local checkout:** unavailable. No local git status, local Node execution or clean-working-tree claim is made.  
 **Release state:** no merge, deployment or release approval performed.
 
-## Current exact-head verification — 3 December 2026
+## Historical exact-head verification — 3 December 2026 (superseded)
 
 ### Automated regression and integration
 
@@ -60,7 +90,7 @@ All steps passed in workflow #47125530253, archive job 144320751745:
 
 The previous generated offline-shell blocker was resolved by the Web-owned update that regenerated sw-shell.js and removed the manifest mismatch. QA did not edit the service-worker generator or generated shell. The full archive run now passes.
 
-## Current task and owner-correction status
+## Historical task and owner-correction status — 3 December 2026
 
 - QA task scope: JH-QA-001 (exact-head regression and integrated browser/device QA) and JH-QA-003 (QA evidence/report/handoff refresh). JH-QA-002 remains accepted and was not changed.
 - Feature coverage: JH-FTR-020 Memory Weave; JH-FTR-021 evidence-gated archive connections; JH-FTR-022 source-linked Field Notebook discoveries; broader current game and machine regression.
