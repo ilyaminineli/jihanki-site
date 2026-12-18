@@ -202,13 +202,13 @@ test("both authored schemas match the production condition vocabulary", async ()
   );
   assert.deepEqual(
     schema.$defs.condition.properties.type.enum,
-    runtime.conditions.TYPES,
+    plain(runtime.conditions.TYPES),
   );
   assert.deepEqual(
     questSchema.$defs.condition.properties.type.enum,
-    runtime.conditions.TYPES,
+    plain(runtime.conditions.TYPES),
   );
-  assert.deepEqual(runtime.conditions.DEPRECATED_TYPES, [
+  assert.deepEqual(plain(runtime.conditions.DEPRECATED_TYPES), [
     "spot-inspected",
     "sound-heard",
   ]);
