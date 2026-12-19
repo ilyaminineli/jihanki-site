@@ -2,7 +2,7 @@
 
 **Status:** PARTIAL — current evidence model reviewed; full contract and owner gate remain open.  
 **Branch:** `game-design` only.  
-**Review source HEAD:** `62db720466067b476d78eff1c21024191b0c0529`.  
+**Review source HEAD:** `217fe743d8ffc10729f821c05398a1975420ed15` (current production source and audio correction verified on this head; M12 canonical data unchanged).  
 **Scope:** acceptance audit of the existing archive/event/geography/trail systems. This document does not create a new schema or promote unconfirmed places, dates or routes.
 
 ## 1. Decision
@@ -92,3 +92,76 @@ Before M12 can be accepted:
 7. Re-run exact-head archive, chronology, Memory Map, event-reader and desktop/mobile acceptance.
 
 **Current disposition:** M12 remains **IN PROGRESS / NOT ACCEPTED**. The existing v2 event evidence and trail systems are a foundation, not a reason to skip the M11 owner gate or introduce a premature schema version.
+
+## 7. Non-canonical contract proposal — owner review required
+
+**Status: DRAFT / NOT APPROVED.** This section proposes a shape for the missing M12 contract using the current v2 event, geography and trail boundaries above. It is an architecture discussion only: no canonical IDs, records, source metadata, routes, projections, renderers or validators are changed by this proposal. Do not implement or migrate until the project owner approves the identity, date, spatial and route decisions and the relevant M11 source questions are resolved or explicitly deferred.
+
+### 7.1 Separate identity from labels and observations
+
+Introduce a stable place entity registry as the identity authority. A place entity should have an immutable ID, canonical display name, aliases, entity kind and optional parent-place reference. Display names and aliases are labels/search keys, not primary keys. Existing place-name strings in events, trails and place links remain a compatibility projection until parity and caller migration are proven; do not mint IDs merely by slugifying every current string.
+
+A place assignment should be a separate evidence-bearing statement, not a field on the place entity itself. The proposed assignment record carries:
+
+- a stable `placeId` and a role such as venue, locality, region, origin, destination or remembered stop;
+- spatial precision, independently classified as coordinate, site/building, venue, district, city, region or unknown;
+- an explicit review status such as confirmed, candidate, unresolved or rejected;
+- evidence references, provenance and limitations supporting that particular assignment.
+
+The assignment is the claim that a record/event/trail stop relates to a place at a stated precision. The place entity is only the thing being named. This allows two records to refer to the same place at different supported precisions without pretending that the weaker record has the stronger location evidence.
+
+Raw GPS/EXIF observations must remain distinct from reviewed place assignments. Preserve source values and their extraction provenance as observations; never automatically convert a camera coordinate into a venue identity, nor use a venue-level recollection to fill a missing camera point. A missing or disputed observation remains missing/disputed.
+
+### 7.2 Preserve the many-to-many day, event and source graph
+
+Keep three reference domains distinct:
+
+- day/journey chapter IDs resolve to `travel-diary` documents in `data/events/index.json`;
+- event occurrence IDs resolve to the event entities in the event relationship model;
+- source record IDs resolve to canonical archive/media records.
+
+The current event-side `dailyChapterIds`, `sourceIds` and `documentIds` already point in the right conceptual direction. The contract should prove that one day can reference multiple event occurrences and one event can reference multiple day chapters, while one event can cite multiple source records/documents. Any reverse day-to-event lookup should be a generated projection from the canonical relationship graph, not a separately edited second truth. Contract fixtures must demonstrate both cardinality directions; the current two event records with empty `dailyChapterIds` do not prove this acceptance criterion.
+
+### 7.3 Use a tagged date value, not an overloaded string
+
+Retain the existing date dimensions — precision, semantics, basis and status — but define a tagged value shape that distinguishes:
+
+- a single point date/time (`value`);
+- a bounded interval (`start` and `end`, each retaining its own precision);
+- a month/year period when that is all the source establishes;
+- an unknown or deliberately unresolved date.
+
+The exact property names and endpoint convention still require owner approval. An interval must state whether its endpoints are inclusive and whether the source supports both endpoints. Do not expand a month-only journey into guessed day dates, or turn an event association into a capture timestamp. Event date, camera capture time, inscription/written date, source filename time and import/ingestion time must remain separately typed by semantics and provenance; a conflict should be retained as a conflict, not silently resolved by precedence.
+
+### 7.4 Make route meaning explicit before representing geometry
+
+Keep an ordered visit/transfer sequence as a valid route object even when there is no measured line. Distinguish at least these route meanings:
+
+1. **Sequence:** ordered named stops or places supported by a diary, ticket or recollection. It does not imply a road, footpath or transit geometry.
+2. **Segment set:** individually evidenced transitions between two named endpoints, each with its own mode, ordering, evidence and limitations. A segment may still have no geometry.
+3. **Measured geometry:** an actual GPS track or other source-backed line with coordinate provenance, precision and coverage limits.
+
+Each stop/segment should retain its own evidence and spatial precision. Map-line rendering should require a qualifying geometry object with source provenance; a sequence alone must remain unplotted. Existing trails with `mapLine: false`, including `kansai-road-loop`, remain unchanged. The legacy boolean can be retained as a derived compatibility field during a future migration, not used as evidence that geometry exists.
+
+### 7.5 Contract tests and migration order
+
+Before touching canonical data, add tests for:
+
+- stable place-ID uniqueness, alias resolution and rejection of unresolved IDs;
+- one-day/many-events and one-event/many-days cardinality, with day IDs distinct from source record IDs;
+- date value variants, partial precision, semantic separation and preservation of source conflicts;
+- raw GPS observation versus reviewed place assignment, including unknown/candidate states;
+- sequence/segment/geometry distinctions, stop order, evidence requirements and the rule that unmeasured sequences cannot draw a map line;
+- compatibility projection parity for the existing event/place/trail data and unchanged archive/chronology/event-reader behavior.
+
+Only after owner approval should a bounded pilot be chosen from an already reviewed source cluster. Build the read-only adapter and parity checks first; migrate no canonical data until every existing caller can consume the stable IDs and the old projections match. Re-run archive/reference, chronology, Memory Map, event-reader and desktop/mobile checks at the exact migration head.
+
+### 7.6 Owner decisions required before implementation
+
+1. Approve or revise the stable place-entity and evidence-bearing place-assignment separation, including the ID namespace and alias policy.
+2. Approve the tagged date variants and the endpoint convention for bounded intervals.
+3. Approve the spatial-precision vocabulary and the distinction between raw GPS observations and reviewed assignments.
+4. Choose whether the route contract needs sequences only, typed segments, measured geometry, or all three as separate forms.
+5. Select the first already-reviewed pilot only after the related M11 owner questions are answered or explicitly deferred.
+
+Until these decisions are recorded, this draft is a review aid only. M12 remains **IN PROGRESS / NOT ACCEPTED** and the existing v2 data stays authoritative.
