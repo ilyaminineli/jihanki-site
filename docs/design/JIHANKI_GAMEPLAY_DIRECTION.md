@@ -210,7 +210,7 @@ Future entity-affordance profiles are proposals only. They must reference canoni
 
 ## M11.5 control-comprehension gate — 6 December 2026
 
-The earlier preferred-direction table remains an owner-approved design reference, not a claim that every proposed label was implemented unchanged. The current code candidate in PR #23 uses the fixed verbs **INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT and RETURN**. It is implemented through the shared resolver but has not yet been accepted by first-time visitors or physical-device review.
+The earlier preferred-direction table remains an owner-approved design reference, not a claim that every proposed label was implemented unchanged. The production action registry, source-verified on 19 December 2026, uses the fixed verbs **INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT and RETURN** through one shared resolver. This is an implementation fact, not a decision that resolves the difference between the two grammars; first-time visitor comprehension, physical-device acceptance and the owner's final grammar decision remain open. Do not remap the labels before the M11.5 control study and explicit owner review.
 
 Before further renaming or remapping, conduct the [M11 Physical-Control Comprehension Study](research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-COMPREHENSION.md). The study must observe a natural first visit before revealing the moderator's action map, then test control-neutral tasks across all three scenes. Preserve the separation between the round action bank, the eight archive selectors and machine-owned COIN, HOME and MEMORY / PICK UP.
 
