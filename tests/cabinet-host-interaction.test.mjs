@@ -1369,6 +1369,16 @@ test("Sound Lab uses a full-viewport machine workspace and exits through the art
   );
   assert.match(machine, /D\(!1\);[\s\S]*?JIHANKI_SOUNDSCAPE\.dispose/);
   assert.match(machine, /D\(!0\)[\s\S]*?suppressForPanel/);
+  assert.doesNotMatch(
+    machine,
+    /suppressForPanel\(\s*"artifact-panel",\s*!1\s*\)/,
+    "Sound Lab and archive media panels must keep machine ambience suppressed",
+  );
+  assert.match(
+    machine,
+    /suppressForPanel\("artifact-panel", !0\);\s*\(window\.JIHANKI_ARTIFACT_WINDOW\.isOpen\(\)/,
+    "archive players suppress ambient audio as soon as their panel opens",
+  );
   assert.match(html, /id="artifact-close"[\s\S]*?aria-label="Close"/);
   assert.ok(
     soundCss.includes("#artifact:has(.sound-installation) .artifact-window"),

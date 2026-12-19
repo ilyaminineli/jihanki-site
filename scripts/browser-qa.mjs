@@ -1914,6 +1914,21 @@ async function runViewport(browser, spec) {
     state: "attached",
     timeout: 10000,
   });
+  const musicPanelAmbient = await page.evaluate(() => ({
+    targetVolume: window.JIHANKI_AUDIO?.getState?.().targetVolume ?? null,
+    muted: window.JIHANKI_AUDIO?.isMuted?.() ?? true,
+    foregroundCount: window.JIHANKI_AUDIO?.getState?.().foregroundCount ?? -1,
+  }));
+  if (
+    musicPanelAmbient.targetVolume !== 0 ||
+    musicPanelAmbient.muted ||
+    musicPanelAmbient.foregroundCount !== 0
+  ) {
+    fail(
+      spec.name +
+        ": the MUSIC player panel did not suppress machine ambience before track playback.",
+    );
+  }
   await activate(page.locator("[data-media-play]"));
   await page.waitForFunction(
     () => {
@@ -2001,6 +2016,7 @@ async function runViewport(browser, spec) {
   musicPlaybackAudit = {
     tested: true,
     foregroundAudioAdvanced: musicBeforeMute.currentTime,
+    ambientSuppressedOnPlayerOpen: musicPanelAmbient.targetVolume === 0,
     ambientSuppressedWhilePlaying: musicBeforeMute.ambientTarget === 0,
     activeOwner: musicBeforeMute.activeOwners.join(","),
     globalMutePausedPlayer: musicAfterUnmute.paused,
@@ -2094,10 +2110,25 @@ async function runViewport(browser, spec) {
       });
     },
   );
+  const acousticFieldAmbient = await page.evaluate(() => ({
+    targetVolume: window.JIHANKI_AUDIO?.getState?.().targetVolume ?? null,
+    muted: window.JIHANKI_AUDIO?.isMuted?.() ?? true,
+  }));
+  if (
+    acousticFieldAmbient.targetVolume !== 0 ||
+    acousticFieldAmbient.muted
+  ) {
+    fail(spec.name + ": Acoustic Field did not suppress the JIHANKI ambient loop.");
+  }
   for (let repetition = 2; repetition <= 5; repetition += 1) {
     await activate(page.locator("#artifact-close"));
     await page.waitForFunction(
       () => !document.getElementById("artifact")?.classList.contains("open"),
+      null,
+      { timeout: 5000 },
+    );
+    await page.waitForFunction(
+      () => window.JIHANKI_AUDIO?.getState?.().targetVolume > 0,
       null,
       { timeout: 5000 },
     );

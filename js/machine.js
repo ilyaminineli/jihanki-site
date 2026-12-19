@@ -619,7 +619,6 @@
   function ne() {
     (G("ACOUSTIC FIELD", window.JIHANKI_SOUNDSCAPE.render(), "reading"),
       D(!0),
-      window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", !1),
       (E = "sound"),
       S(),
       window.JIHANKI_BOOT_STATUS?.signal("soundlab"),
@@ -797,28 +796,14 @@
           reason: "replaced-by-record",
         }));
     }
+    window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", !0);
     (window.JIHANKI_ARTIFACT_WINDOW.isOpen()
       ? (a.querySelectorAll("audio,video").forEach((e) => {
           try {
             e.pause();
           } catch (e) {}
         }),
-        window.JIHANKI_AUDIO.clearMedia(a),
-        window.JIHANKI_AUDIO.suppressForPanel(
-          "artifact-panel",
-          !(function (e) {
-            const t = String(e?.type || e?.category || "").toLowerCase(),
-              a = String(e?.file || "")
-                .split(/[?#]/)[0]
-                .split(".")
-                .pop()
-                .toLowerCase();
-            return (
-              ["audio", "music", "sound", "video"].includes(t) ||
-              /^(mp3|wav|ogg|m4a|aac|flac|opus|mp4|webm|mov)$/.test(a)
-            );
-          })(e),
-        ))
+        window.JIHANKI_AUDIO.clearMedia(a))
       : window.JIHANKI_ARTIFACT_WINDOW.captureReturnFocus(
           document.activeElement,
         ),

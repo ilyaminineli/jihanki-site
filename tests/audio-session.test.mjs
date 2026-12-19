@@ -151,6 +151,19 @@ test("foreground audio sessions arbitrate music records and restore ambient supp
   assert.ok(audio.getState().targetVolume > 0);
 });
 
+test("artifact panel suppression keeps ambient silent before a player starts and restores it on close", async () => {
+  const audio = await loadAudio();
+
+  assert.ok(audio.getState().targetVolume > 0);
+  audio.suppressForPanel("artifact-panel", true);
+  assert.equal(audio.getState().targetVolume, 0);
+  assert.equal(audio.isMuted(), false);
+  assert.equal(audio.getState().foregroundCount, 0);
+
+  audio.suppressForPanel("artifact-panel", false);
+  assert.ok(audio.getState().targetVolume > 0);
+});
+
 test("the Acoustic Field may mix its own sources but yields to a foreground archive player", async () => {
   const audio = await loadAudio();
   const layerA = new FakeMedia();
