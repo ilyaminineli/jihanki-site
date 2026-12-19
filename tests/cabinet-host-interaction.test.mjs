@@ -1369,10 +1369,13 @@ test("Sound Lab uses a full-viewport machine workspace and exits through the art
   );
   assert.match(machine, /D\(!1\);[\s\S]*?JIHANKI_SOUNDSCAPE\.dispose/);
   assert.match(machine, /D\(!0\)[\s\S]*?suppressForPanel/);
+  const soundLabEntry =
+    machine.match(/function ne\(\)\s*\{([\s\S]*?)\n  \}/)?.[1] || "";
+  assert.ok(soundLabEntry, "Sound Lab entry function must remain present");
   assert.doesNotMatch(
-    machine,
+    soundLabEntry,
     /suppressForPanel\(\s*"artifact-panel",\s*!1\s*\)/,
-    "Sound Lab and archive media panels must keep machine ambience suppressed",
+    "Sound Lab entry must not release ambient suppression before the workspace closes",
   );
   assert.match(
     machine,
