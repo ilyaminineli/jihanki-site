@@ -7,14 +7,14 @@
 
 ## Latest exact-head automated revalidation — 19 December 2026
 
-**Exact tested branch HEAD:** [`fd250349b2d94fed94aa74d395f632326d412944`](https://github.com/ilyaminineli/jihanki-site/commit/fd250349b2d94fed94aa74d395f632326d412944), branch `game-design`. The runtime implementation under test is source candidate `3792594592b057c35817680987725bbbc9f8e4fc`; the commits after that source candidate in this refresh are documentation-only.
+**Exact tested branch HEAD:** [`3aab51b262073608fbea651a6f1096caa92f5db1`](https://github.com/ilyaminineli/jihanki-site/commit/3aab51b262073608fbea651a6f1096caa92f5db1), branch `game-design`. The runtime audio correction is in [`70ba9f96d4eac872eda861ae4108fa274f52d270`](https://github.com/ilyaminineli/jihanki-site/commit/70ba9f96d4eac872eda861ae4108fa274f52d270); the exact-head successor narrows one source assertion to the Sound Lab entry function and does not change runtime behavior.
 
-- QA baseline [run #50414326924](https://github.com/ilyaminineli/jihanki-site/actions/runs/50414326924): **336/336** full regression tests passed.
-- Archive/Browser workflow [run #50414326937](https://github.com/ilyaminineli/jihanki-site/actions/runs/50414326937): **72/72** production game tests, **10/10** additional validation tests, and **336/336** full regression tests passed.
+- QA baseline [run #1283](https://github.com/ilyaminineli/jihanki-site/actions/runs/50417443766): **337/337** full regression tests passed.
+- Archive/Browser workflow [run #3254](https://github.com/ilyaminineli/jihanki-site/actions/runs/50417443756): **72/72** production game tests, **10/10** focused validation tests, and **337/337** full regression tests passed.
 - Archive/reference integrity passed for **384 runtime archive records**, relationships, local paths, exact media-manifest coverage, Markdown relative links/anchors, HTML IDs and script references. The generated offline shell, document indexes/reader contract, interface hierarchy and **365-asset** media manifest passed.
-- Desktop/mobile Chromium passed **14/14** checks across two configured game viewports, with zero failed checks, zero reported errors/warnings, zero page errors and zero failed local requests. Artifact: [jihanki-browser-qa-3248](https://github.com/ilyaminineli/jihanki-site/actions/runs/50414326937/artifacts/17277584730).
+- Desktop/mobile Chromium passed **14/14** checks across two configured game viewports, with zero failed checks, zero reported errors/warnings, zero page errors and zero failed local requests. The browser journey now verifies that MUSIC player entry suppresses ambient audio before track playback, Acoustic Field entry suppresses the JIHANKI loop, and closing the panel restores the requested ambient profile. Artifact: [jihanki-browser-qa-3254](https://github.com/ilyaminineli/jihanki-site/actions/runs/50417443756/artifacts/17279063817).
 
-This revalidates the automated source-backed portions of the existing slice on the current branch head. It does **not** close M16-A09, establish first-time visitor comprehension, certify physical ergonomics, screen-reader support or audible playback, or constitute owner acceptance. M16 remains **IN PROGRESS**; M17 remains **BLOCKED BY M16**. No new content, mechanic, UI surface, save schema, archive relationship or runtime subsystem was introduced.
+This revalidates the automated source-backed portions of the existing slice on the exact branch head. It does **not** close M16-A09, establish first-time visitor comprehension, certify physical ergonomics, screen-reader support or audible playback, or constitute owner acceptance. M16 remains **IN PROGRESS**; M17 remains **BLOCKED BY M16**. No new content, mechanic, UI surface, save schema, archive relationship or runtime subsystem was introduced.
 
 ---
 ## 1. Scope lock
@@ -192,12 +192,15 @@ The audio regressions cover shared mute ownership, cancellation of foreground me
 
 **Full-slice quiet-mode browser acceptance — 18 December 2026:** the desktop/mobile route now enters mute through the real JIHANKI HOME sound control before following PHOTO → `photo-02` → Return Trace. It keeps quiet mode active while visiting the Memory Weave sources, preserving both relationships and Notebook provenance, and while exercising both the rejected `STEADY` and successful `THREE / REST` Three Marks comparisons. It then exits through HOME, reloads, re-enters through PHOTO and checks the mute preference again. The same route verifies that in-CRT controls still execute while button-SFX requests remain delegated to `JIHANKI_AUDIO` and media playback is suppressed. On both game viewports all seven `quietModeAcceptance` checks passed; `JIHANKI_AUDIO.isMuted()` remained true, the persisted preference remained `1`, foreground session count remained zero, and the ambient loop could remain active only in its muted state. This is a browser mute-path test, not proof of speaker/headphone silence on a physical device.
 
+**Player-workspace ambient suppression regression — 19 December 2026:** the exact-head desktop/mobile route now also opens an archive MUSIC record and checks the panel state **before** pressing Play: ambient target volume is zero, global mute remains off, and no foreground session is required to silence the machine loop. The test then starts the archive track and retains the existing foreground ownership checks. The Acoustic Field entry check confirms the same ambient suppression; closing the panel must restore a positive ambient target when unmuted. These are automated browser assertions against the shared audio owner, not a physical speaker/headphone audition.
+
 | A08 automated subcheck                                                                                 | Result                                    |
 | ------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
 | Reduced-motion preference reaches both Chromium viewports; game action transitions are suppressed      | PASS — desktop/mobile Chromium            |
 | Keyboard focus and Tab order remain visible and predictable; axe scans critical surfaces               | PASS — browser and accessibility tests    |
 | Mobile Notebook disclosure, Memory Weave, game controls and audio-workspace touch targets are measured | PASS — desktop/mobile Chromium            |
 | Global mute and foreground/one-shot cancellation preserve audio ownership                              | PASS — audio session and soundscape tests |
+| Archive MUSIC player and Acoustic Field suppress cabinet ambience on entry; close restores the ambient target | PASS — desktop/mobile Chromium and audio-session tests |
 | Full muted Memory Weave / Three Marks route, HOME/reload persistence and button-SFX suppression         | PASS — desktop/mobile Chromium, both game viewports |
 | Real screen-reader output and physical audible-output quality                                           | OPEN — assistive/device audition required |
 
