@@ -5,6 +5,18 @@
 **Parent milestone:** M15 deterministic machine and environmental systems.  
 **Related:** [Development milestones](../project/DEVELOPMENT_MILESTONES.md), [Machine-State Ownership and Transition Matrix](MACHINE_STATE_OWNERSHIP_TRANSITION_MATRIX.md).
 
+## Latest exact-head automated revalidation — 19 December 2026
+
+**Exact tested branch HEAD:** [`fd250349b2d94fed94aa74d395f632326d412944`](https://github.com/ilyaminineli/jihanki-site/commit/fd250349b2d94fed94aa74d395f632326d412944), branch `game-design`. The runtime implementation under test is source candidate `3792594592b057c35817680987725bbbc9f8e4fc`; the commits after that source candidate in this refresh are documentation-only.
+
+- QA baseline [run #50414326924](https://github.com/ilyaminineli/jihanki-site/actions/runs/50414326924): **336/336** full regression tests passed.
+- Archive/Browser workflow [run #50414326937](https://github.com/ilyaminineli/jihanki-site/actions/runs/50414326937): **72/72** production game tests, **10/10** additional validation tests, and **336/336** full regression tests passed.
+- Archive/reference integrity passed for **384 runtime archive records**, relationships, local paths, exact media-manifest coverage, Markdown relative links/anchors, HTML IDs and script references. The generated offline shell, document indexes/reader contract, interface hierarchy and **365-asset** media manifest passed.
+- Desktop/mobile Chromium passed **14/14** checks across two configured game viewports, with zero failed checks, zero reported errors/warnings, zero page errors and zero failed local requests. Artifact: [jihanki-browser-qa-3248](https://github.com/ilyaminineli/jihanki-site/actions/runs/50414326937/artifacts/17277584730).
+
+This revalidates the automated source-backed portions of the existing slice on the current branch head. It does **not** close M16-A09, establish first-time visitor comprehension, certify physical ergonomics, screen-reader support or audible playback, or constitute owner acceptance. M16 remains **IN PROGRESS**; M17 remains **BLOCKED BY M16**. No new content, mechanic, UI surface, save schema, archive relationship or runtime subsystem was introduced.
+
+---
 ## 1. Scope lock
 
 M16 is an integration and acceptance milestone, not a content-expansion milestone.
