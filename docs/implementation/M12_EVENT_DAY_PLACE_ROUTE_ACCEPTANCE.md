@@ -83,11 +83,11 @@ A response of “I don't remember” is an accepted evidence outcome. Record own
 
 Before M12 can be accepted:
 
-1. Complete the relevant M11 owner-confirmation questions or explicitly record the unknowns as deferred; keep unresolved photos/clusters out of canonical place assignments.
+1. Resolve the M11 owner questions relevant to the chosen pilot, or record an explicit attributed unknown/no-memory outcome. Unresolved photos and clusters stay out of canonical place assignments.
 2. Implement versioned schemas and contract validators for the approved place identity, assignment, observation, date, day/event and route structures; include synthetic positive and negative fixtures.
-3. Complete the M11 owner-confirmation or explicit-unknown decisions relevant to the selected pilot. Do not treat the architectural approval as factual approval.
+3. Select one bounded source-reviewed pilot and record explicit owner approval of its factual claims and precision. Architectural approval is not factual approval.
 4. Build a read-only compatibility adapter and field-for-field parity checks for the existing geography, event, place-link and trail projections before changing a caller.
-5. Pilot only one fully reviewed cluster after the relevant source/owner gate; retain legacy fields until every caller and generated projection has parity evidence.
+5. Migrate only the approved pilot; retain legacy fields until every caller and generated projection has parity evidence.
 6. Re-run exact-head archive, chronology, Memory Map, event-reader and desktop/mobile acceptance at the migration candidate.
 7. Retire legacy name-based stores only in a separate reviewed change after all callers have migrated.
 
