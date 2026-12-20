@@ -21,7 +21,7 @@ The reader loads the document manifest and small search-shard manifest at startu
 
 ## Event and date rules
 
-Event and diary documents are placed by their existing date precision. Daily records use `events/YYYY/MM/DD-<stable-document-id>/document.json`. Month-level accounts use `events/YYYY/MM/<slug>/document.json`. Year-only and undated records retain that precision and are not assigned an invented day. A calendar-day chapter is not necessarily one event: one day can contain several occurrences, and an event may span multiple days. The full event/day/place/route contract is the M12 milestone, so do not assume the current folder structure already expresses every event relationship. `events/index.json` is generated from the canonical manifest; it does not duplicate event prose.
+Event and diary documents are placed by their existing date precision. Daily records use `events/YYYY/MM/DD-<stable-document-id>/document.json`. Month-level accounts use `events/YYYY/MM/<slug>/document.json`. Year-only and undated records retain that precision and are not assigned an invented day. A calendar-day chapter is not necessarily one event: one day can contain several occurrences, and an event may span multiple days. The approved [M12 Event, Day, Place and Route Architecture Contract](../docs/implementation/M12_EVENT_DAY_PLACE_ROUTE_CONTRACT.md) defines the target many-to-many relationships, place identity/assignments, typed dates and route geometry. The current v2 event data and folder structure have not yet been migrated and must not be treated as already satisfying that target. `events/index.json` is generated from the canonical manifest; it does not duplicate event prose.
 
 ## Notes, event memories and photo evidence folders
 
