@@ -155,25 +155,27 @@ M11.4 is **IN PROGRESS / NOT ACCEPTED**. No canonical archive IDs, media bytes/p
 
 **Purpose:** Make the archive's temporal and geographical structure explicit enough to support navigation, event dossiers and later systemic interactions.
 
-**Acceptance review — 10 December 2026:** [M12 Event, Day, Place and Route Acceptance Review](../implementation/M12_EVENT_DAY_PLACE_ROUTE_ACCEPTANCE.md) audits the current v2 event evidence, day/event document split, place graph, trail sequences and reference validator. The foundation is useful but M12 is **IN PROGRESS / NOT ACCEPTED**: stable place IDs, many-to-many day/event acceptance evidence, a multi-day event date contract, per-assignment spatial precision and route-segment semantics still need an approved design and owner-grounded pilot. The remaining M11 owner questions continue to gate factual place/route promotion.
+**Architecture contract approved — 20 December 2026:** the [M12 Event, Day, Place and Route Architecture Contract](../implementation/M12_EVENT_DAY_PLACE_ROUTE_CONTRACT.md) now settles stable place identity, evidence-bearing place assignments, raw location observations, typed date claims, day/journey scope, many-to-many event/day references, and route stops/segments/measured geometry. This is a design approval only. Existing v2/name-based data remains authoritative; no registry, assignments, observations, schema migration or runtime adapter has been created.
+
+**Acceptance review — 20 December 2026:** [M12 Event, Day, Place and Route Acceptance Review](../implementation/M12_EVENT_DAY_PLACE_ROUTE_ACCEPTANCE.md) records the current v2 baseline and open criteria. The target architecture is approved; M12 remains **IN PROGRESS / NOT ACCEPTED** because schemas/validators, many-to-many fixtures, a source-reviewed pilot, compatibility parity and exact-head consumer acceptance do not yet exist. Relevant M11 owner questions continue to gate factual place/route promotion.
 
 **Work**
 
-- Define and document the schema boundaries for day chapters, event occurrences, place entities and route segments before moving data.
-- Establish stable IDs and typed references. Keep day chapters and event occurrences distinct; support multi-day events and multiple events within one day.
-- Give date and location fields explicit precision/provenance. Support approximate ranges, city/region-only assignments and unresolved positions without pretending to have exact coordinates.
-- Separate raw GPS evidence from a human-reviewed place assignment. Record accuracy, attribution and review state where supported by the eventual schema.
+- Implement and validate the approved [M12 architecture contract](../implementation/M12_EVENT_DAY_PLACE_ROUTE_CONTRACT.md) using versioned schemas and synthetic fixtures before moving data.
+- Implement stable place IDs and typed assignment references. Keep day chapters, journey documents and event occurrences distinct; support one event across multiple day chapters and multiple events within one day.
+- Implement tagged point/period/interval/unknown date claims, per-assignment spatial precision and explicit provenance without inventing precision.
+- Preserve raw GPS/EXIF observations separately from human-reviewed place assignments; numerical accuracy, truth layer and review status remain distinct.
 - Build event/day dossiers from existing sources: summary, date precision, locations, participants/credits, media/documents, sequence, relationship references, evidence, open questions and optional experience opportunities.
-- Keep the current event index generated from canonical sources; do not create a duplicate prose store or hand-edit projections.
+- Keep event/day reverse lookups and public geography projections generated from canonical sources; do not create duplicate prose/relationship stores or hand-edit projections.
 - Pilot the model on one well-documented cluster only after the owner confirmation gate is satisfied.
 
 **Acceptance**
 
 - A contributor can follow an event/day/place reference to its canonical source material.
-- One event can span days and one day can contain multiple events without duplicating media.
+- One event can reference multiple day chapters and one day chapter can reference multiple events without duplicating media.
 - Event, capture, inscription and import dates are not conflated.
-- Every location assignment carries an appropriate spatial precision and evidence status.
-- The existing chronology, Memory Map, event reader and archive viewer continue to work.
+- Every place assignment carries an explicit role, spatial precision, truth layer, review status and resolvable evidence.
+- Route sequences do not draw lines without measured segment geometry; existing chronology, Memory Map, event reader and archive viewer continue to work through a parity-preserving adapter.
 
 ## M13 — Modular archive catalogue and authoring foundation
 
