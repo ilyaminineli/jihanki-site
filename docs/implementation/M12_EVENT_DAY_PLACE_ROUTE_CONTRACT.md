@@ -25,6 +25,20 @@ This is an architecture decision, not M12 acceptance. The existing data stays au
 
 Keep the existing archive/document ownership boundaries. The target relationship layer is:
 
+Target module exports and schema versions are fixed as follows:
+
+| File | Target export | Target version |
+| --- | --- | --- |
+| `data/relationships/places.js` | `JIHANKI_RELATIONSHIP_DATA.placeEntities = { schemaVersion: 1, places: [] }` | 1 |
+| `data/relationships/place-assignments.js` | `JIHANKI_RELATIONSHIP_DATA.placeAssignments = { schemaVersion: 1, assignments: [] }` | 1 |
+| `data/relationships/location-observations.js` | `JIHANKI_RELATIONSHIP_DATA.locationObservations = { schemaVersion: 1, observations: [] }` | 1 |
+| `data/relationships/events.js` | `JIHANKI_EVENT_DATA = { schemaVersion: 3, events: [] }` | 3 |
+| `data/relationships/place-links.js` | `JIHANKI_RELATIONSHIP_DATA.placeLinkGraph = { schemaVersion: 2, links: [] }` | 2 |
+| `data/relationships/trails.js` | `JIHANKI_RELATIONSHIP_DATA.routeGraph = { schemaVersion: 2, routes: [] }` | 2 |
+
+During transition, the compatibility adapter may continue publishing the existing `JIHANKI_RELATIONSHIP_DATA.placeLinks` and `JIHANKI_RELATIONSHIP_DATA.trails` arrays and legacy `JIHANKI_EVENT_DATA` projections for unchanged consumers. Canonical target stores and generated compatibility projections must have one-way ownership; never edit both sides.
+
+
 | Concern | Canonical owner after the staged migration | Rule |
 | --- | --- | --- |
 | Archive/media records | `data/archive/collections/*.js` | Stable record IDs and media provenance remain authoritative. |
@@ -112,7 +126,7 @@ Allowed roles are `captured-at`, `depicts`, `event-venue`, `event-area`, `contex
 
 `spatialPrecision` is one of `coordinate`, `site`, `venue`, `district`, `locality`, `city`, `region`, `country` or `unknown`. It is the granularity of the place claim, not GPS accuracy. Numerical GPS accuracy belongs to the observation.
 
-`truthLayer` uses the repository vocabulary: `documentary`, `recollection`, `supported-inference`, `uncertain` or `interpretive`. `status` is independently one of `confirmed`, `candidate`, `unresolved` or `rejected`. Confirmed means reviewed at the stated scope; it does not erase a recollection or inference truth layer. Candidate and unresolved assignments do not enter factual visitor map/search projections. Rejected assignments remain review evidence only and are never projected as current locations.
+`truthLayer` uses the repository vocabulary: `documentary`, `recollection`, `supported-inference`, `uncertain` or `interpretive`. `status` is independently one of `confirmed`, `candidate`, `unresolved` or `rejected`. Confirmed means reviewed at the stated scope; it does not erase a recollection or inference truth layer. Candidate and unresolved assignments do not enter factual visitor map/search projections. Rejected assignments remain review evidence only and are never projected as current locations. Interpretive assignments are never mixed into factual geography projections, even when their review status is confirmed; they may appear only in an explicitly interpretive context.
 
 Each evidence item must point to a canonical record, document or location-observation ID and state what it supports. Evidence limitations are first-class, not optional editorial decoration. Free-text provenance without a resolvable source is insufficient for a confirmed assignment.
 
@@ -229,9 +243,9 @@ Normative rules:
 
 ## 7. Day chapters and many-to-many event relationships
 
-A day chapter is a canonical `travel-diary` document explicitly scoped to one calendar day. The document manifest gains a `temporalScope: "day"` discriminator during migration; it must have a day-precision date and keep its existing stable document ID. A travel-diary document with journey/month/multi-day scope uses `temporalScope: "journey"` and is not a day chapter.
+A day chapter is a canonical `travel-diary` source document explicitly scoped to one calendar day. During migration, each source body gains `temporalScope: "day"` or `temporalScope: "journey"`; a day-scoped body must have a day-precision date and keep its existing stable document ID. The document-index builder projects this field into `data/events/index.json`, whose generated schema advances from version 1 to version 2. Never hand-edit the generated event index. A journey-scoped travel-diary may have month precision or a source-supported interval and is not a day chapter. `event-memory` documents describe event occurrences and are not day chapters.
 
-- Events retain stable event IDs and can reference zero or more day-chapter document IDs through the target `dayChapterIds` field. A transitional adapter maps this to the current `dailyChapterIds` property.
+- Events retain stable event IDs and can reference zero or more day-chapter document IDs through the target `dayChapterIds` field in event schema version 3. A transitional adapter maps this to the current `dailyChapterIds` property.
 - A day chapter may be referenced by many event occurrences. An event may reference multiple day chapters. Neither side is limited to one-to-one.
 - Event `sourceIds` continue to reference canonical archive records. Event `documentIds` continue to reference supporting event, journey and other documents. Neither field is repurposed as day membership.
 - Day-to-event lookup is generated from the canonical event relationships. Do not maintain a second manually edited event list on day documents or create duplicate prose.
@@ -262,7 +276,7 @@ Existing trail IDs are retained. The target trail schema uses an ordered stop li
 - Every stop has a route-local stable `id`, unique integer `order`, role (`origin`, `visit`, `transfer` or `destination`) and a `placeAssignmentId`. Repeated visits to the same physical place use distinct stop IDs.
 - A sequence-only route has ordered stops plus route-level evidence and no segments. This is a valid route and may describe an itinerary, recollection or transfer sequence. It does not imply road, path, timetable, distance or geometry.
 - A segment has its own stable ID, order, `fromStopId`, `toStopId`, mode, evidence and limitations. Segments are optional and independently supported; do not infer a continuous route from adjacent stops.
-- A segment may include a measured GeoJSON `LineString` only when supported by a GPS track or other source that actually establishes that line. Coordinates follow RFC 7946 WGS 84 order `[longitude, latitude]`; the geometry references its source observation IDs and records coverage/accuracy limitations. Use separate ordered segments for discontinuous or partially observed paths; do not bridge gaps.
+- A segment may include a measured geometry only when supported by a GPS track or other source that actually establishes that line. The geometry shape is `{ type: "LineString", coordinates: [[longitude, latitude], ...], sourceObservationIds: [...], coverage: "complete" | "partial", limitations: [...] }`. Coordinates follow RFC 7946 WGS 84 order `[longitude, latitude]`; every referenced observation must resolve. Use separate ordered segments for discontinuous or partially observed paths; do not bridge gaps.
 - Route map lines are derived only from valid segment geometry. Stop pins may be shown without a line. A sequence or pair of place pins is never enough to draw a connecting line. The legacy `mapLine` boolean is a compatibility projection, not source evidence; after migration it is derived from the presence of qualifying geometry and never authored as an independent truth.
 - Evidence on a stop assignment establishes that the route includes that named stop; evidence on a segment establishes the transition between its endpoints. Evidence at route level may establish order, but does not automatically establish every segment's path.
 
