@@ -50,6 +50,83 @@ test("date validation rejects impossible dates and supports actual month/year pr
   assert.deepEqual(validateM12Contract(period), []);
 });
 
+test("inclusive day endpoints cover the entire final calendar day", () => {
+  const fixture = makeValidM12Fixture();
+  fixture.events.events[0].date = {
+    kind: "interval",
+    start: { value: "2026-08-15T22:30", precision: "minute" },
+    end: { value: "2026-08-15", precision: "day" },
+    endpoints: "inclusive",
+    semantics: "event-occurrence",
+    truthLayer: "documentary",
+    status: "confirmed",
+    evidence: [
+      {
+        source: { type: "document", id: "synthetic-event-alpha-document" },
+        supports: ["same-day-span"],
+        provenance: "Synthetic inclusive date-bound fixture.",
+        limitations: ["No historical date is represented."],
+      },
+    ],
+  };
+  assert.deepEqual(validateM12Contract(fixture), []);
+});
+
+test("timezone-bearing interval endpoints are compared as instants, not naive wall-clock values", () => {
+  const fixture = makeValidM12Fixture();
+  fixture.events.events[0].date = {
+    kind: "interval",
+    start: { value: "2026-08-15T23:00+02:00", precision: "minute" },
+    end: { value: "2026-08-15T21:30Z", precision: "minute" },
+    endpoints: "inclusive",
+    semantics: "event-occurrence",
+    truthLayer: "documentary",
+    status: "confirmed",
+    evidence: [
+      {
+        source: { type: "document", id: "synthetic-event-alpha-document" },
+        supports: ["timezone-aware-span"],
+        provenance: "Synthetic timezone comparison fixture.",
+        limitations: ["No historical date is represented."],
+      },
+    ],
+  };
+  assert.deepEqual(validateM12Contract(fixture), []);
+
+  fixture.events.events[0].date.start.value = "2026-08-15T23:45+02:00";
+  assert.ok(
+    validateM12Contract(fixture).some(
+      (issue) => issue.code === "M12_DATE_INTERVAL_REVERSED",
+    ),
+  );
+});
+
+test("intervals do not compare offset-aware and timezone-unspecified times as if equivalent", () => {
+  const fixture = makeValidM12Fixture();
+  fixture.events.events[0].date = {
+    kind: "interval",
+    start: { value: "2026-08-15T23:00+02:00", precision: "minute" },
+    end: { value: "2026-08-15T21:30", precision: "minute" },
+    endpoints: "inclusive",
+    semantics: "event-occurrence",
+    truthLayer: "documentary",
+    status: "confirmed",
+    evidence: [
+      {
+        source: { type: "document", id: "synthetic-event-alpha-document" },
+        supports: ["timezone-unspecified-span"],
+        provenance: "Synthetic timezone-preservation fixture.",
+        limitations: ["No historical date is represented."],
+      },
+    ],
+  };
+  assert.ok(
+    validateM12Contract(fixture).some(
+      (issue) => issue.code === "M12_DATE_INTERVAL_TIMEZONE_MISMATCH",
+    ),
+  );
+});
+
 test("unknown dates cannot quietly carry fabricated values", () => {
   const fixture = makeValidM12Fixture();
   fixture.events.events[0].date = {
