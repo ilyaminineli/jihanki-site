@@ -122,12 +122,48 @@ function parsePointValue(value, precision) {
       offsetHour > 14 || offsetMinute > 59 ||
       (offsetHour === 14 && offsetMinute !== 0)
     ) return null;
-    return { year, month, day, minute: hour * 60 + minute };
+    const offsetMinutes = match[6]
+      ? (match[7] === "-" ? -1 : 1) *
+        (offsetHour * 60 + offsetMinute)
+      : null;
+    return {
+      year,
+      month,
+      day,
+      minute: hour * 60 + minute,
+      offsetMinutes,
+    };
   }
   return null;
 }
 
+function daysFromCivil(year, month, day) {
+  const adjustedYear = year - (month <= 2 ? 1 : 0);
+  const era = Math.floor(adjustedYear / 400);
+  const yearOfEra = adjustedYear - era * 400;
+  const adjustedMonth = month + (month > 2 ? -3 : 9);
+  const dayOfYear = Math.floor((153 * adjustedMonth + 2) / 5) + day - 1;
+  const dayOfEra =
+    yearOfEra * 365 +
+    Math.floor(yearOfEra / 4) -
+    Math.floor(yearOfEra / 100) +
+    dayOfYear;
+  return era * 146097 + dayOfEra;
+}
+
 function compareCivilPoints(left, right) {
+  const hasLeftOffset = left.offsetMinutes !== null && left.offsetMinutes !== undefined;
+  const hasRightOffset = right.offsetMinutes !== null && right.offsetMinutes !== undefined;
+  if (hasLeftOffset !== hasRightOffset) return null;
+  if (hasLeftOffset && hasRightOffset) {
+    const leftUtc =
+      daysFromCivil(left.year, left.month, left.day) * 1440 +
+      left.minute - left.offsetMinutes;
+    const rightUtc =
+      daysFromCivil(right.year, right.month, right.day) * 1440 +
+      right.minute - right.offsetMinutes;
+    return leftUtc - rightUtc;
+  }
   const a = [left.year, left.month, left.day, left.minute];
   const b = [right.year, right.month, right.day, right.minute];
   for (let index = 0; index < a.length; index += 1) {
@@ -180,7 +216,7 @@ function validateDateClaim(claim, path, add, evidenceCheck) {
     if (claim.endpoints !== "inclusive") {
       add("M12_DATE_INTERVAL_ENDPOINTS", path + ".endpoints", "Interval endpoints must be explicitly inclusive.");
     }
-    const validEndpoint = (endpoint, endpointPath) => {
+    const validEndpoint = (endpoint, endpointPath, isEnd) => {
       if (!isObject(endpoint) || !["day", "minute"].includes(endpoint.precision)) {
         add(
           "M12_DATE_INTERVAL_ENDPOINT",
@@ -196,13 +232,25 @@ function validateDateClaim(claim, path, add, evidenceCheck) {
           endpointPath + ".value",
           "Interval endpoint is not a real calendar value matching its precision.",
         );
+      } else if (endpoint.precision === "day") {
+        // Inclusive day bounds cover the full calendar day.
+        parsed.minute = isEnd ? 1439 : 0;
       }
       return parsed;
     };
-    const start = validEndpoint(claim.start, path + ".start");
-    const end = validEndpoint(claim.end, path + ".end");
-    if (start && end && compareCivilPoints(start, end) > 0) {
-      add("M12_DATE_INTERVAL_REVERSED", path, "Interval end precedes its start.");
+    const start = validEndpoint(claim.start, path + ".start", false);
+    const end = validEndpoint(claim.end, path + ".end", true);
+    if (start && end) {
+      const comparison = compareCivilPoints(start, end);
+      if (comparison === null) {
+        add(
+          "M12_DATE_INTERVAL_TIMEZONE_MISMATCH",
+          path,
+          "Interval endpoints must both carry explicit timezone offsets or both remain timezone-unspecified.",
+        );
+      } else if (comparison > 0) {
+        add("M12_DATE_INTERVAL_REVERSED", path, "Interval end precedes its start.");
+      }
     }
   } else {
     if (!nonEmptyString(claim.reason)) {
@@ -455,11 +503,16 @@ export function validateM12Contract(input) {
       }
     }
     if (!isObject(observation?.source) || !nonEmptyString(observation.source.artifactId) ||
+        !nonEmptyString(observation.source.rowKey) ||
         !nonEmptyString(observation.source.path) || !nonEmptyString(observation.source.extractor)) {
-      add("M12_OBSERVATION_SOURCE", path + ".source", "Observations require source artifact, path and extractor provenance.");
+      add("M12_OBSERVATION_SOURCE", path + ".source", "Observations require source artifact, row locator, path and extractor provenance.");
     }
-    if (!isObject(observation?.rawValues)) {
-      add("M12_OBSERVATION_RAW_VALUES", path + ".rawValues", "Original source values must be preserved in rawValues.");
+    if (
+      !isObject(observation?.rawValues) ||
+      observation.rawValues.latitude === undefined ||
+      observation.rawValues.longitude === undefined
+    ) {
+      add("M12_OBSERVATION_RAW_VALUES", path + ".rawValues", "Original latitude and longitude source values must be preserved in rawValues.");
     }
     if (observation?.captureTime !== undefined && observation.captureTime !== null) {
       validateDateClaim(
@@ -676,6 +729,9 @@ export function validateM12Contract(input) {
             });
           }
         }
+        if (!["complete", "partial"].includes(geometry?.coverage)) {
+          add("M12_ROUTE_GEOMETRY_COVERAGE", segmentPath + ".geometry.coverage", "Geometry coverage must be explicitly complete or partial.");
+        }
         if (!stringArray(geometry?.limitations)) {
           add("M12_ROUTE_GEOMETRY_LIMITATIONS", segmentPath + ".geometry.limitations", "Geometry coverage limitations must be an explicit string array.");
         }
@@ -738,8 +794,17 @@ export function getMappableRouteSegments(route) {
       geometry?.type === "LineString" &&
       Array.isArray(geometry.coordinates) &&
       geometry.coordinates.length >= 2 &&
+      geometry.coordinates.every((coordinate) =>
+        Array.isArray(coordinate) &&
+        coordinate.length === 2 &&
+        Number.isFinite(coordinate[0]) &&
+        Number.isFinite(coordinate[1]) &&
+        coordinate[0] >= -180 && coordinate[0] <= 180 &&
+        coordinate[1] >= -90 && coordinate[1] <= 90
+      ) &&
       Array.isArray(geometry.sourceObservationIds) &&
-      geometry.sourceObservationIds.length >= 2,
+      geometry.sourceObservationIds.length >= 2 &&
+      ["complete", "partial"].includes(geometry.coverage)
     );
   });
 }
