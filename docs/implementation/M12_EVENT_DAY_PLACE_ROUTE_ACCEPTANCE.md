@@ -84,7 +84,7 @@ A response of “I don't remember” is an accepted evidence outcome. Record own
 Before M12 can be accepted:
 
 1. Resolve the M11 owner questions relevant to the chosen pilot, or record an explicit attributed unknown/no-memory outcome. Unresolved photos and clusters stay out of canonical place assignments.
-2. Implement versioned schemas and contract validators for the approved place identity, assignment, observation, date, day/event and route structures; include synthetic positive and negative fixtures.
+2. [x] Implement pure validators, synthetic positive/negative fixtures, regression coverage and an archive-workflow validation command for the approved target structures. This validates the target contract only; it does not migrate production data.
 3. Select one bounded source-reviewed pilot and record explicit owner approval of its factual claims and precision. Architectural approval is not factual approval.
 4. Build a read-only compatibility adapter and field-for-field parity checks for the existing geography, event, place-link and trail projections before changing a caller.
 5. Migrate only the approved pilot; retain legacy fields until every caller and generated projection has parity evidence.
@@ -93,12 +93,26 @@ Before M12 can be accepted:
 
 **Current disposition:** M12 remains **IN PROGRESS / NOT ACCEPTED**. The existing v2 event evidence and trail systems are a foundation, not a reason to skip the M11 owner gate or introduce a premature schema version.
 
-## 7. Approved architectural contract
+## 7. Schema-only implementation checkpoint — 21 December 2026
+
+**Implementation commit:** [`5a8f10ec29ed5082265bb6cf3bb4426ca534f5c1`](https://github.com/ilyaminineli/jihanki-site/commit/5a8f10ec29ed5082265bb6cf3bb4426ca534f5c1). Date-edge corrections and their additional regression cases are in [`72f0c8083018130e1899b52e48583075a3e24ec3`](https://github.com/ilyaminineli/jihanki-site/commit/72f0c8083018130e1899b52e48583075a3e24ec3).
+
+- `scripts/m12-schema.mjs` provides pure validators for target place entities, evidence-bearing assignments, raw observations, typed dates, day/event references, place links, route stops/segments and measured geometry.
+- `tests/fixtures/m12-contract-fixtures.mjs` supplies one valid synthetic world and four negative scenarios: invalid place assignments, fabricated/reversed date claims, unsupported route geometry, and invalid day/event links.
+- `tests/m12-schema.test.mjs` covers the target model, alias ambiguity, factual-projection eligibility, many-to-many day/event projection, sequence-only routes, raw fixture immutability, inclusive date endpoints and timezone comparison.
+- `scripts/validate-m12-contract.mjs` runs the valid/negative fixture suite as a dedicated command; `.github/workflows/validate-archive.yml` now runs it as an explicit integrity step.
+- Synthetic positive and negative validation passed. QA baseline on exact test commit `72f0c80` passed **349/349** regression tests, zero failures. The archive/reference workflow on the earlier implementation commit `5a8f10e` passed its full archive-integrity job, including the M12 fixture step; the successor's archive/browser workflow is being re-run separately.
+
+The valid fixture includes two events sharing a day chapter, one event spanning two day chapters, an unknown/candidate location, a sequence-only route with no line, and a measured route whose coordinates are backed by track observations. Negative fixtures prove the validator rejects invalid claims before any production archive data is loaded.
+
+**Scope check:** only validator/test/fixture/workflow files and documentation changed. No canonical event, place, assignment, observation or trail data was created or edited. No place IDs were minted for the historical archive. No runtime or generated index changed.
+
+## 8. Approved architectural contract
 
 The former non-canonical proposal is superseded by the [M12 Event, Day, Place and Route Architecture Contract](M12_EVENT_DAY_PLACE_ROUTE_CONTRACT.md), approved as the target architecture on 20 December 2026.
 
 The contract fixes the place-ID namespace and assignment model, raw GPS observation boundary, typed date union, day/journey discriminator, many-to-many event/day references, route stop/segment/geometry model, compatibility strategy and validation requirements. It is now the normative implementation authority for M12.
 
-**Implementation status:** not started. This approval does not change the current v2 event rows, name-based place links, name-based trail stops, archive `metadata.locations`, `js/geography.js`, EXIF exports or visitor-facing projections. The current structures remain authoritative until the staged schema, adapter, parity and source-review gates in the contract are satisfied.
+**Implementation status:** the pure M12 validators, synthetic fixture set, regression tests and archive-workflow check are implemented. They validate the target contract against synthetic data only. No target schema registry, production data migration, compatibility adapter, generated projection or runtime consumer has been created. Current v2 event rows, name-based place links, name-based trail stops, archive `metadata.locations`, `js/geography.js`, EXIF exports and visitor-facing projections remain authoritative until the staged schema, adapter, parity and source-review gates in the contract are satisfied.
 
 **M12 remains IN PROGRESS / NOT ACCEPTED.** Architecture is settled; source-backed pilot and acceptance evidence remain outstanding.
