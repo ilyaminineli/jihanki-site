@@ -110,6 +110,8 @@ jobs:
         run: node scripts/build-document-index.mjs --root data --check
       - name: Verify modular archive document reader contract
         run: node --test tests/modular-archive-documents.test.mjs
+      - name: Validate M12 target schemas with synthetic fixtures
+        run: node scripts/validate-m12-contract.mjs
       - name: Run complete regression suite
         run: node --test tests/*.test.mjs
 
