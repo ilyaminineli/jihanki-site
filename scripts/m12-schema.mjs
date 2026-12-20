@@ -432,9 +432,10 @@ export function validateM12Contract(input) {
             !isObject(name) ||
             !nonEmptyString(name.value) ||
             !nonEmptyString(name.language) ||
+            !/^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(name.language) ||
             !["alternate", "historical", "transliteration"].includes(name.role)
           ) {
-            add("M12_PLACE_NAME_ENTRY", namePath, "Alternate names require value, language and a supported role.");
+            add("M12_PLACE_NAME_ENTRY", namePath, "Alternate names require value, a BCP 47 language tag and a supported role.");
           }
         });
       }
@@ -604,8 +605,8 @@ export function validateM12Contract(input) {
     if (route?.date !== undefined && route.date !== null) {
       validateDateClaim(route.date, path + ".date", add, evidenceCheck);
     }
-    if (route?.mapLine === true) {
-      add("M12_ROUTE_LEGACY_MAP_LINE_FORBIDDEN", path + ".mapLine", "A route line must be derived from measured segment geometry, never an authored boolean.");
+    if (route?.mapLine !== undefined) {
+      add("M12_ROUTE_LEGACY_MAP_LINE_FORBIDDEN", path + ".mapLine", "The target route schema does not store mapLine; line visibility is derived from validated measured segment geometry.");
     }
     if (!Array.isArray(route?.stops) || route.stops.length < 2) {
       add("M12_ROUTE_STOPS", path + ".stops", "Routes require at least two ordered stops.");

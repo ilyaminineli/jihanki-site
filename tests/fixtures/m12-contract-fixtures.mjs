@@ -75,7 +75,7 @@ export function makeValidM12Fixture() {
         source: {
           artifactId: "synthetic-export-001",
           rowKey: "synthetic-photo-001",
-          path: "tests/fixtures/m12/synthetic-exif-export.csv",
+          path: "tests/fixtures/m12-contract-fixtures.mjs",
           extractor: "fixture-generator/1.0",
         },
         rawValues: { latitude: "35.500000", longitude: "138.750000" },
@@ -91,7 +91,7 @@ export function makeValidM12Fixture() {
         source: {
           artifactId: "synthetic-track-001",
           rowKey: "point-001",
-          path: "tests/fixtures/m12/synthetic-track.csv",
+          path: "tests/fixtures/m12-contract-fixtures.mjs",
           extractor: "fixture-generator/1.0",
         },
         rawValues: { latitude: "35.500000", longitude: "138.750000" },
@@ -107,7 +107,7 @@ export function makeValidM12Fixture() {
         source: {
           artifactId: "synthetic-track-001",
           rowKey: "point-002",
-          path: "tests/fixtures/m12/synthetic-track.csv",
+          path: "tests/fixtures/m12-contract-fixtures.mjs",
           extractor: "fixture-generator/1.0",
         },
         rawValues: { latitude: "35.510000", longitude: "138.760000" },

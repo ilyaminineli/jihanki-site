@@ -168,6 +168,16 @@ test("only confirmed documentary assignments qualify for factual geography proje
   );
 });
 
+test("target route schema rejects authored legacy mapLine values, including false", () => {
+  const fixture = makeValidM12Fixture();
+  fixture.routes.routes[0].mapLine = false;
+  assert.ok(
+    validateM12Contract(fixture).some(
+      (issue) => issue.code === "M12_ROUTE_LEGACY_MAP_LINE_FORBIDDEN",
+    ),
+  );
+});
+
 test("sequence-only routes remain valid but never yield a map line", () => {
   const fixture = makeValidM12Fixture();
   assert.deepEqual(validateM12Contract(fixture), []);
