@@ -83,6 +83,8 @@ Normative rules:
 - `name` is the preferred visitor-facing label. `names` contains alternate, localized or historical labels with BCP 47 language tags where known. A label change does not change identity.
 - `kind` is one of `country`, `region`, `administrative-area`, `city`, `locality`, `district`, `venue`, `site`, `natural-feature`, `transport-node` or `corridor`. Add a new kind only through a reviewed schema change.
 - `disambiguation` distinguishes same-name entities; it is not a substitute for evidence.
+- Entity `status` is `active`, `superseded` or `withdrawn`. A superseded entity retains its ID and declares `replacedByPlaceId`; it is not silently deleted or reused.
+- `spatialAnchor`, when present, has `type: "Point"`, `coordinates: [longitude, latitude]`, `anchorKind: "representative" | "entrance" | "surveyed-point"` and resolvable evidence. It contains no guessed coordinate.
 - Hierarchy and other place relationships belong in typed place links, not a second `parentId` hierarchy field.
 - An alias may resolve to more than one place. Ambiguous alias resolution must return all candidates or ask for disambiguation; it must never select an arbitrary first match.
 - Unidentified or merely suspected places do not receive a canonical place entity. A candidate assignment may reference a place entity only when the identity of that entity itself is established.
@@ -141,7 +143,7 @@ Target shape:
 ```js
 {
   id: "location-observation-photo-example-exif",
-  sourceRecordId: "photo-example",
+  subject: { type: "archive-record", id: "photo-example" },
   kind: "exif-gps",
   latitude: 35.0,
   longitude: 138.0,
@@ -161,7 +163,7 @@ Target shape:
 }
 ```
 
-- Supported observation kinds are `exif-gps`, `track-point` and `surveyed-point`.
+- `subject` is typed as `archive-record`, `route-segment` (with `routeId` and `segmentId`) or `source-artifact`; it identifies what the observation measures without assuming every track point came from a photograph. Supported observation kinds are `exif-gps`, `track-point` and `surveyed-point`.
 - Preserve original values and units, including null/missing values. Numeric values are stored without rounding; `rawValues` preserves the source representation when available.
 - Latitude and longitude are separate named fields in observations. GeoJSON geometry uses the required `[longitude, latitude]` order.
 - `altitudeMeters` and `horizontalAccuracyMeters` are optional observations; do not synthesize them.
