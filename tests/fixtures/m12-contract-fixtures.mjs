@@ -364,6 +364,12 @@ export function makeInvalidM12Fixtures() {
     "synthetic-day-2026-08-15",
   );
 
+  const duplicateGeometryObservation = makeValidM12Fixture();
+  const duplicateGeometry =
+    duplicateGeometryObservation.routes.routes[1].segments[0].geometry;
+  duplicateGeometry.sourceObservationIds[1] = duplicateGeometry.sourceObservationIds[0];
+  duplicateGeometry.coordinates[1] = duplicateGeometry.coordinates[0];
+
   return [
     {
       name: "invalid place assignments",
@@ -400,6 +406,11 @@ export function makeInvalidM12Fixtures() {
         "M12_EVENT_DAY_REFERENCE_NOT_DAY",
         "M12_REFERENCE_DUPLICATE",
       ],
+    },
+    {
+      name: "duplicate observation cannot masquerade as measured geometry",
+      fixture: duplicateGeometryObservation,
+      expectedCodes: ["M12_ROUTE_GEOMETRY_OBSERVATIONS_REQUIRED"],
     },
   ];
 }

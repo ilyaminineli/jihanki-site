@@ -695,7 +695,7 @@ export function validateM12Contract(input) {
         ) {
           add("M12_ROUTE_GEOMETRY_INVALID", segmentPath + ".geometry", "Measured geometry must be a valid WGS 84 GeoJSON LineString with at least two [longitude, latitude] positions.");
         }
-        if (!Array.isArray(geometry?.sourceObservationIds) || geometry.sourceObservationIds.length < 2) {
+        if (!uniqueStrings(geometry?.sourceObservationIds) || geometry.sourceObservationIds.length < 2) {
           add("M12_ROUTE_GEOMETRY_OBSERVATIONS_REQUIRED", segmentPath + ".geometry.sourceObservationIds", "Measured geometry requires at least two source location observations.");
         } else {
           const sourceObservations = [];
@@ -802,7 +802,7 @@ export function getMappableRouteSegments(route) {
         coordinate[0] >= -180 && coordinate[0] <= 180 &&
         coordinate[1] >= -90 && coordinate[1] <= 90
       ) &&
-      Array.isArray(geometry.sourceObservationIds) &&
+      uniqueStrings(geometry.sourceObservationIds) &&
       geometry.sourceObservationIds.length >= 2 &&
       ["complete", "partial"].includes(geometry.coverage)
     );
