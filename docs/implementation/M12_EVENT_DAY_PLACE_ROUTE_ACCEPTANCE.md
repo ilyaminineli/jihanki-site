@@ -95,13 +95,13 @@ Before M12 can be accepted:
 
 ## 7. Schema-only implementation checkpoint — 21 December 2026
 
-**Implementation commit:** [`5a8f10ec29ed5082265bb6cf3bb4426ca534f5c1`](https://github.com/ilyaminineli/jihanki-site/commit/5a8f10ec29ed5082265bb6cf3bb4426ca534f5c1). Date-edge corrections and their additional regression cases are in [`72f0c8083018130e1899b52e48583075a3e24ec3`](https://github.com/ilyaminineli/jihanki-site/commit/72f0c8083018130e1899b52e48583075a3e24ec3).
+**Latest validator/test implementation:** [`3657a35a092d1248f3bd1f7c75bebb45368e7641`](https://github.com/ilyaminineli/jihanki-site/commit/3657a35a092d1248f3bd1f7c75bebb45368e7641), incorporating date-bound, timezone, distinct-observation and legacy-mapLine guards.
 
 - `scripts/m12-schema.mjs` provides pure validators for target place entities, evidence-bearing assignments, raw observations, typed dates, day/event references, place links, route stops/segments and measured geometry.
 - `tests/fixtures/m12-contract-fixtures.mjs` supplies one valid synthetic world and five negative scenarios: invalid place assignments, fabricated/reversed date claims, unsupported route geometry, and invalid day/event links.
 - `tests/m12-schema.test.mjs` covers the target model, alias ambiguity, factual-projection eligibility, many-to-many day/event projection, sequence-only routes, raw fixture immutability, inclusive date endpoints and timezone comparison.
 - `scripts/validate-m12-contract.mjs` runs the valid/negative fixture suite as a dedicated command; `.github/workflows/validate-archive.yml` now runs it as an explicit integrity step.
-- Synthetic positive and negative validation passed. QA baseline on exact test commit `72f0c80` passed **349/349** regression tests, zero failures. The archive/reference workflow on the earlier implementation commit `5a8f10e` passed its full archive-integrity job, including the M12 fixture step; the successor's archive/browser workflow is being re-run separately.
+- Synthetic positive and negative validation passed. Exact-head QA baseline [run #50691223521](https://github.com/ilyaminineli/jihanki-site/actions/runs/50691223521) on `3657a35` passed **350/350** regression tests, zero failures. Archive/reference [run #50691223533](https://github.com/ilyaminineli/jihanki-site/actions/runs/50691223533) passed the full Archive and reference integrity job, including the M12 fixture command and full 350/350 regression suite. Its separate desktop/mobile Chromium job was still running when this checkpoint was written.
 
 The valid fixture includes two events sharing a day chapter, one event spanning two day chapters, an unknown/candidate location, a sequence-only route with no line, and a measured route whose coordinates are backed by track observations. Negative fixtures prove the validator rejects invalid claims before any production archive data is loaded.
 
