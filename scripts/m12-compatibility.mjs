@@ -55,7 +55,7 @@ export function buildLegacyGeographyProjection({
     assignmentsByRecord.get(recordId).push(item);
   }
 
-  const knownRecordIds = new Set(records.map((record) => record?.id));
+  const knownRecordIds = new Set(Array.from(records, (record) => record?.id));
   for (const recordId of assignmentsByRecord.keys()) {
     if (!knownRecordIds.has(recordId)) {
       diagnostics.push({
@@ -65,7 +65,7 @@ export function buildLegacyGeographyProjection({
     }
   }
 
-  const projectedRecords = records.map((record) => {
+  const projectedRecords = Array.from(records, (record) => {
     const baseLocations = baseline.get(record?.id);
     if (!Array.isArray(baseLocations)) {
       throw new TypeError("Missing legacy geography baseline for " + record?.id + ".");

@@ -39,14 +39,14 @@ test("M12 place adapter preserves field-for-field legacy geography parity across
   const window = await loadLegacyGeography();
   const records = window.JIHANKI_ARCHIVE;
   const geography = window.JIHANKI_GEOGRAPHY;
-  const baselineRows = records.map((record) => ({
+  const baselineRows = Array.from(records, (record) => ({
     id: record.id,
     locations: Array.from(geography.locations(record)),
   }));
   const baselineLocationsByRecordId = new Map(
     baselineRows.map((row) => [row.id, row.locations]),
   );
-  const baselinePlaceCounts = geography.places().map(({ name, count }) => ({ name, count }));
+  const baselinePlaceCounts = Array.from(geography.places(), ({ name, count }) => ({ name, count }));
 
   const before = JSON.stringify({
     records: records.map((record) => ({
