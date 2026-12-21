@@ -82,7 +82,9 @@ export function buildM12LegacyNameCoverage({
         : candidatePlaceIds.length === 1
           ? "resolved"
           : "ambiguous";
-    const result = { ...occurrence, status, candidatePlaceIds };
+    occurrence.status = status;
+    occurrence.candidatePlaceIds = candidatePlaceIds;
+    const result = occurrence;
 
     if (status === "resolved") resolvedOccurrences.push(result);
     else if (status === "ambiguous") ambiguousOccurrences.push(result);

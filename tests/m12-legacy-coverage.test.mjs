@@ -41,6 +41,16 @@ test("legacy coverage census resolves only the approved Uno-Misaki place identit
   assert.ok(report.unresolvedNames.some((entry) => entry.label === "Nagahama"));
   assert.equal(report.ambiguousOccurrences, 0);
   assert.equal(report.domains.events.totalOccurrences, 4);
+  assert.equal(report.domains.events.resolvedOccurrences, 0);
+  assert.equal(report.domains.events.unresolvedOccurrences, 4);
+  for (const counts of Object.values(report.domains)) {
+    assert.equal(
+      counts.totalOccurrences,
+      counts.resolvedOccurrences +
+        counts.unresolvedOccurrences +
+        counts.ambiguousOccurrences,
+    );
+  }
   assert.equal(report.mapLineAudit.true, 0);
   assert.ok(report.domains.placeLinks.totalOccurrences > 0);
   assert.ok(report.domains.routes.totalOccurrences > 0);
