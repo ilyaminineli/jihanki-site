@@ -112,6 +112,8 @@ jobs:
         run: node --test tests/modular-archive-documents.test.mjs
       - name: Validate M12 target schemas with synthetic fixtures
         run: node scripts/validate-m12-contract.mjs
+      - name: Validate M12 bounded place pilot against canonical archive IDs
+        run: node --test tests/m12-pilot.test.mjs
       - name: Run complete regression suite
         run: node --test tests/*.test.mjs
 

@@ -1,6 +1,6 @@
 # M12 — Event, Day, Place and Route Acceptance Review
 
-**Status:** ARCHITECTURAL CONTRACT APPROVED — 20 December 2026. Canonical-data pilot, M11 source review and M12 acceptance remain open.  
+**Status:** ARCHITECTURAL CONTRACT APPROVED — 20 December 2026. One source-reviewed target place pilot is staged on 21 December 2026; explicit owner approval, compatibility parity and M12 acceptance remain open.  
 **Branch:** `game-design` only.  
 **Reviewed source HEAD:** `d384ad92400d5698f5a3065c5bbd15a2ef13370a` (current event, place-link, trail, geography and relationship-validator structures inspected; no M12 canonical data changed).  
 **Scope:** acceptance audit of the existing archive/event/geography/trail systems. This document does not create a new schema or promote unconfirmed places, dates or routes.
@@ -105,7 +105,7 @@ Before M12 can be accepted:
 
 The valid fixture includes two events sharing a day chapter, one event spanning two day chapters, an unknown/candidate location, a sequence-only route with no line, and a measured route whose coordinates are backed by track observations. Negative fixtures prove the validator rejects invalid claims before any production archive data is loaded.
 
-**Scope check:** only validator/test/fixture/workflow files and documentation changed. No canonical event, place, assignment, observation or trail data was created or edited. No place IDs were minted for the historical archive. No runtime or generated index changed.
+**Scope check:** the schema-only checkpoint changed validator/test/fixture/workflow files and documentation only. The subsequent bounded pilot adds one target place entity, one candidate assignment and an intentionally empty observation store. It does not edit the archive photo, legacy geography mapping, event rows, place links, trails, generated indexes, runtime or visitor-facing behavior.
 
 ## 8. Approved architectural contract
 
@@ -113,6 +113,20 @@ The former non-canonical proposal is superseded by the [M12 Event, Day, Place an
 
 The contract fixes the place-ID namespace and assignment model, raw GPS observation boundary, typed date union, day/journey discriminator, many-to-many event/day references, route stop/segment/geometry model, compatibility strategy and validation requirements. It is now the normative implementation authority for M12.
 
-**Implementation status:** the pure M12 validators, synthetic fixture set, regression tests and archive-workflow check are implemented. They validate the target contract against synthetic data only. No target schema registry, production data migration, compatibility adapter, generated projection or runtime consumer has been created. Current v2 event rows, name-based place links, name-based trail stops, archive `metadata.locations`, `js/geography.js`, EXIF exports and visitor-facing projections remain authoritative until the staged schema, adapter, parity and source-review gates in the contract are satisfied.
+**Implementation status:** the pure M12 validators, synthetic fixtures, regression tests and archive-workflow check are implemented. A bounded target place pilot now exists for `photo-251`: one `place-uno-misaki-tunnel` entity and one `candidate` `depicts` assignment at `site` precision. The assignment is intentionally excluded from factual projections until the project owner approves the target claim and precision. The observation store is present but empty; no GPS observation or spatial anchor has been invented. A dedicated integration test validates the pilot against the canonical photo collection.
 
-**M12 remains IN PROGRESS / NOT ACCEPTED.** Architecture is settled; source-backed pilot and acceptance evidence remain outstanding.
+The target place stores are not loaded by the production runtime. Current v2 event rows, name-based place links, name-based trail stops, archive `metadata.locations`, `js/geography.js`, EXIF exports and visitor-facing projections remain authoritative. No event v3 migration, day/journey scope migration, place-link/trail migration, compatibility adapter, generated projection or runtime consumer has been created. The 25 July first encounter and `photo-251`'s 3 August capture remain separate claims.
+
+**M12 remains IN PROGRESS / NOT ACCEPTED.** The bounded source pilot is staged, but explicit owner approval, read-only adapter parity and exact-head consumer acceptance remain outstanding.
+
+## 9. Bounded place pilot — 21 December 2026
+
+See [M12 Uno-Misaki Tunnel place pilot](M12_PLACE_PILOT_UNO_MISAKI.md) for the source ledger and exact limits.
+
+- One place entity: `place-uno-misaki-tunnel`, named from the portal inscription `宇の岬トンネル`; the existing `Unamisaki Tunnel` spelling is retained as a transliteration alias.
+- One assignment: `photo-251` → `place-uno-misaki-tunnel`, role `depicts`, precision `site`, documentary truth layer, review status `candidate`.
+- The archive record dates this photograph to **3 August 2026 at 20:15**. The 25 July tunnel encounter is a separate earlier visit documented by `daily-2026-07-25`; the pilot does not re-date or attach this photograph to that day.
+- No spatial anchor, GPS observation, photo-to-coordinate association, route segment, map line, event row or day-chapter assignment is added.
+- The candidate is not eligible for factual geography projection. The existing archive metadata and geography module remain the live runtime authority until the adapter and parity gates pass.
+
+**Next gate:** project-owner review of the single candidate assignment's name, alias set, role and site-level precision. Only after that approval should the read-only compatibility adapter and field-for-field parity work begin.
