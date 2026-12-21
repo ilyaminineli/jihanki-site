@@ -1,4 +1,4 @@
-/* M12 bounded place pilot. Not loaded by production runtime before adapter parity. */
+/* M12 bounded place registry pilots. Not loaded by production runtime before adapter parity. */
 ((window.JIHANKI_RELATIONSHIP_DATA = window.JIHANKI_RELATIONSHIP_DATA || {}),
   (window.JIHANKI_RELATIONSHIP_DATA.placeEntities = {
     schemaVersion: 1,

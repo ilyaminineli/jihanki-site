@@ -17,7 +17,7 @@ This directory is organised by the purpose of each document. **Keep the document
 - [Archive-to-Immersive-Sim Architecture](superpowers/specs/2026-12-07-jihanki-archive-to-immersive-sim-architecture.md) — current data, provenance, event/day/place/route and immersive-sim architecture.
 - [M12 Event, Day, Place and Route Architecture Contract](implementation/M12_EVENT_DAY_PLACE_ROUTE_CONTRACT.md) — approved target schemas and invariants for place identity, evidence, dates, day/event cardinality and route geometry; migration remains gated.
 - [M12 Uno-Misaki Tunnel Place Pilot](implementation/M12_PLACE_PILOT_UNO_MISAKI.md) — owner-approved place assignment and read-only geography projection parity checkpoint.
-- [M12 Legacy-Name Coverage Census](implementation/M12_EVENT_DAY_PLACE_ROUTE_ACCEPTANCE.md#11-legacy-name-coverage-census--21-december-2026) — read-only inventory of unresolved event/place-link/route labels against the stable place registry.
+- [M12 Legacy-Name Coverage Census](implementation/M12_EVENT_DAY_PLACE_ROUTE_ACCEPTANCE.md#12-legacy-name-coverage-census--21-december-2026) — read-only inventory of unresolved event/place-link/route labels against the stable place registry.
 - [Archive-first Event and Catalogue Execution Plan](superpowers/plans/2026-12-07-jihanki-archive-authoring-and-modularisation-plan.md) — active execution sequence for M11–M17.
 - [M10 — Modular Archive Data Architecture](superpowers/specs/2026-12-05-modular-archive-data-architecture-design.md) — completed document/event storage and lazy retrieval architecture.
 - [M10 Implementation Plan](superpowers/plans/2026-12-05-modular-archive-data-architecture.md) — completed migration record.

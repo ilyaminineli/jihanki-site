@@ -161,7 +161,7 @@ M11.4 is **IN PROGRESS / NOT ACCEPTED**. No canonical archive IDs, media bytes/p
 
 **Bounded place pilot — 21 December 2026:** [M12 Uno-Misaki Tunnel place pilot](../implementation/M12_PLACE_PILOT_UNO_MISAKI.md) contains one owner-approved, confirmed site-depiction assignment for `photo-251`. Its source record describes the portal inscription `宇の岬トンネル`; its capture date remains 3 August 2026. The read-only geography adapter passes all-archive location-array and place-count parity. No coordinate, spatial anchor, route geometry, event/day migration or visitor-facing projection is added. The wider M11 owner-confirmation queue remains open.
 
-**Legacy-name coverage census — 21 December 2026:** [M12 legacy-name coverage](../implementation/M12_EVENT_DAY_PLACE_ROUTE_ACCEPTANCE.md#11-legacy-name-coverage-census--21-december-2026) inventories remaining event, place-link and route labels against the target stable-place registry. It does not assign IDs to unresolved names. Next: source-review and decide a bounded event/relationship cluster before target migration.
+**Legacy-name coverage census — 21 December 2026:** [M12 legacy-name coverage](../implementation/M12_EVENT_DAY_PLACE_ROUTE_ACCEPTANCE.md#12-legacy-name-coverage-census--21-december-2026) inventories remaining event, place-link and route labels against the target stable-place registry. It does not assign IDs to unresolved names. Next: source-review and decide a bounded event/relationship cluster before target migration.
 
 **Work**
 

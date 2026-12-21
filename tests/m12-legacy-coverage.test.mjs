@@ -19,7 +19,7 @@ async function loadLegacyInputs() {
   return context.window;
 }
 
-test("legacy coverage census resolves only the approved Uno-Misaki place identity", async () => {
+test("legacy coverage census resolves the approved tunnel and August event place identities", async () => {
   const window = await loadLegacyInputs();
   const relationships = window.JIHANKI_RELATIONSHIP_DATA;
   const report = buildM12LegacyNameCoverage({
@@ -29,20 +29,34 @@ test("legacy coverage census resolves only the approved Uno-Misaki place identit
     placeEntities: relationships.placeEntities,
   });
 
-  assert.equal(report.targetPlaceCount, 1);
+  assert.equal(report.targetPlaceCount, 4);
   assert.ok(
     report.resolvedNames.some(
       (entry) => entry.label === "Uno-Misaki Tunnel" &&
         entry.candidatePlaceIds.includes("place-uno-misaki-tunnel"),
     ),
   );
-  assert.ok(report.unresolvedNames.some((entry) => entry.label === "Lake Kawaguchi"));
-  assert.ok(report.unresolvedNames.some((entry) => entry.label === "Oishi Park"));
-  assert.ok(report.unresolvedNames.some((entry) => entry.label === "Nagahama"));
+  for (const [label, placeId] of [
+    ["Nagahama", "place-nagahama"],
+    ["Lake Kawaguchi", "place-lake-kawaguchi"],
+    ["Oishi Park", "place-oishi-park"],
+  ]) {
+    assert.ok(
+      report.resolvedNames.some(
+        (entry) =>
+          entry.label === label && entry.candidatePlaceIds.includes(placeId),
+      ),
+      label + " must resolve to its reviewed stable place identity",
+    );
+    assert.ok(
+      !report.unresolvedNames.some((entry) => entry.label === label),
+      label + " must not remain in the unresolved-name set",
+    );
+  }
   assert.equal(report.ambiguousOccurrences, 0);
   assert.equal(report.domains.events.totalOccurrences, 4);
-  assert.equal(report.domains.events.resolvedOccurrences, 0);
-  assert.equal(report.domains.events.unresolvedOccurrences, 4);
+  assert.equal(report.domains.events.resolvedOccurrences, 4);
+  assert.equal(report.domains.events.unresolvedOccurrences, 0);
   for (const counts of Object.values(report.domains)) {
     assert.equal(
       counts.totalOccurrences,
