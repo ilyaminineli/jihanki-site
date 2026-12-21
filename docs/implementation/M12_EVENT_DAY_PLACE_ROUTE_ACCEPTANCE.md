@@ -113,11 +113,11 @@ The former non-canonical proposal is superseded by the [M12 Event, Day, Place an
 
 The contract fixes the place-ID namespace and assignment model, raw GPS observation boundary, typed date union, day/journey discriminator, many-to-many event/day references, route stop/segment/geometry model, compatibility strategy and validation requirements. It is now the normative implementation authority for M12.
 
-**Implementation status:** the pure M12 validators, synthetic fixtures, regression tests and archive-workflow check are implemented. A bounded target place pilot now exists for `photo-251`: one `place-uno-misaki-tunnel` entity and one `candidate` `depicts` assignment at `site` precision. The assignment is intentionally excluded from factual projections until the project owner approves the target claim and precision. The observation store is present but empty; no GPS observation or spatial anchor has been invented. A dedicated integration test validates the pilot against the canonical photo collection.
+**Implementation status:** the pure M12 validators, synthetic fixtures, regression tests and archive-workflow check are implemented. The bounded `photo-251` place pilot is owner-approved: `place-uno-misaki-tunnel` has one confirmed documentary `depicts` assignment at `site` precision. Owner approval records the preferred name, Japanese name, transliteration alias and approved scope. Its observation store is intentionally empty; no GPS observation or spatial anchor has been invented. The geography compatibility preview passes field-for-field parity across the current archive.
 
-The target place stores are not loaded by the production runtime. Current v2 event rows, name-based place links, name-based trail stops, archive `metadata.locations`, `js/geography.js`, EXIF exports and visitor-facing projections remain authoritative. No event v3 migration, day/journey scope migration, place-link/trail migration, compatibility adapter, generated projection or runtime consumer has been created. The 25 July first encounter and `photo-251`'s 3 August capture remain separate claims.
+The target place stores are not loaded by the production runtime. Current v2 event rows, name-based place links, name-based trail stops, archive `metadata.locations`, `js/geography.js`, EXIF exports and visitor-facing projections remain authoritative. The read-only geography compatibility adapter exists and passes the current archive location/count parity test. No event v3 or day/journey migration, target place-link/route migration, generated projection or production runtime consumer has been switched. The 25 July first encounter and `photo-251`'s 3 August capture remain separate claims.
 
-**M12 remains IN PROGRESS / NOT ACCEPTED.** The bounded source pilot is staged, but explicit owner approval, read-only adapter parity and exact-head consumer acceptance remain outstanding.
+**M12 remains IN PROGRESS / NOT ACCEPTED.** The bounded place pilot and geography parity are complete. Event, place-link and route coverage, source-backed identity expansion, downstream consumer parity and exact-head runtime acceptance remain outstanding.
 
 ## 9. Bounded place pilot — 21 December 2026
 
@@ -142,3 +142,10 @@ The read-only adapter in `scripts/m12-compatibility.mjs` overlays confirmed docu
 The parity test compares every current archive record's location array and aggregate place-name counts field-for-field. The adapter does not load in `index.html`; no production caller has switched. Place-link/event/route stores and downstream runtime projections remain on their legacy authorities.
 
 **Current result:** owner approval and place-geography preview parity are complete. M12 remains **IN PROGRESS / NOT ACCEPTED** until adapter coverage is expanded to populated target domains, consumer parity and runtime acceptance are demonstrated, and M11 dependencies relevant to further pilots are addressed.
+
+
+## 11. Legacy-name coverage census — 21 December 2026
+
+`scripts/m12-legacy-coverage.mjs` and `tests/m12-legacy-coverage.test.mjs` provide a read-only coverage census across the current v2 event place labels, name-based place-link endpoints, route stops and route-evidence place names. Labels are resolved only against existing stable M12 place entities and their declared names/aliases. The report separates resolved, unresolved and ambiguous labels, preserves all candidate IDs for ambiguous names, and never derives an ID from a display string.
+
+This census is preparatory evidence for the next bounded migration. It does not promote unresolved names, edit current event/link/route rows or infer route geometry from ordered stops or `mapLine`. The next gate is source review and explicit decisions for a small group of unresolved names that are needed by one selected event or relationship cluster; only then should target entities/assignments/edges be added and compatibility parity extended.

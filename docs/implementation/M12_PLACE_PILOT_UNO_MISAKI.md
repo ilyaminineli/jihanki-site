@@ -43,7 +43,7 @@ The target stores are not yet consumed by the production runtime. Existing archi
 
 `scripts/m12-compatibility.mjs` now builds a non-mutating legacy geography preview. It applies only confirmed documentary assignments and preserves legacy location arrays for records and claims not migrated. The dedicated test compares every archive record's projected location array and aggregate place counts field-for-field against the current geography runtime output. It also asserts source immutability, candidate exclusion and ambiguous-alias rejection.
 
-The next gate is adapter coverage for the event/place-link/route target domains as those stores are populated, followed by consumer-level parity. No production runtime caller switches in this checkpoint.
+The next gate is the read-only legacy-name coverage census in `scripts/m12-legacy-coverage.mjs`. It inventories event place labels, place-link endpoints and route stop/evidence names against the target stable-place registry, without minting IDs. Use its unresolved-name report to select a small source-reviewable event/relationship cluster; only after identity and assignment decisions should event/place-link/route target records and their compatibility parity be added. No production runtime caller switches in this checkpoint.
 
 ## Approval and parity checkpoint — 21 December 2026
 
