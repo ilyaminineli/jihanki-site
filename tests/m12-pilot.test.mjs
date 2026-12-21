@@ -60,7 +60,7 @@ test("pilot preserves capture date and legacy photo metadata without migration",
   assert.equal(relationships.locationObservations.observations.length, 0);
 });
 
-test("pilot assignment remains outside factual projections pending owner approval", () => {
+test("owner-approved assignment enters factual projections only within its approved scope", () => {
   assert.equal(assignment.status, "confirmed");
   assert.equal(assignment.role, "depicts");
   assert.equal(assignment.spatialPrecision, "site");

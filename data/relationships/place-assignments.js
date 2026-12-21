@@ -1,4 +1,4 @@
-/* M12 bounded place pilot. Candidate status prevents factual projection pending owner approval. */
+/* M12 bounded place pilot. Owner-approved documentary assignment; no coordinate or route claim. */
 ((window.JIHANKI_RELATIONSHIP_DATA = window.JIHANKI_RELATIONSHIP_DATA || {}),
   (window.JIHANKI_RELATIONSHIP_DATA.placeAssignments = {
     schemaVersion: 1,
