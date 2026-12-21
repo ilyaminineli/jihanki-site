@@ -20,5 +20,35 @@
         status: "active",
         spatialAnchor: null,
       },
+      {
+        id: "place-nagahama",
+        name: "Nagahama",
+        names: [],
+        kind: "district",
+        disambiguation:
+          "Nagahama district on the western shore of Lake Kawaguchi, also referred to as Oku-Kawaguchiko in the festival dossier.",
+        status: "active",
+        spatialAnchor: null,
+      },
+      {
+        id: "place-lake-kawaguchi",
+        name: "Lake Kawaguchi",
+        names: [],
+        kind: "natural-feature",
+        disambiguation:
+          "Lake Kawaguchi, one of the Fuji Five Lakes; distinct from Lake Saiko and Lake Shōji.",
+        status: "active",
+        spatialAnchor: null,
+      },
+      {
+        id: "place-oishi-park",
+        name: "Oishi Park",
+        names: [],
+        kind: "venue",
+        disambiguation:
+          "Park on the shore of Lake Kawaguchi, identified as the venue in the 16 August 2026 Mt. Fuji Lantern Floating event dossier.",
+        status: "active",
+        spatialAnchor: null,
+      },
     ],
   }));

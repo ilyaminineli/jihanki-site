@@ -36,7 +36,12 @@ const model = {
     documents: [],
   },
   places: relationships.placeEntities,
-  assignments: relationships.placeAssignments,
+  assignments: {
+    schemaVersion: 1,
+    assignments: relationships.placeAssignments.assignments.filter(
+      (entry) => entry.subject?.type === "archive-record",
+    ),
+  },
   observations: relationships.locationObservations,
   // This is a place-only pilot. Event v3, place-link v2 and route v2 stores
   // remain deliberately empty and are not migrated by this test.
