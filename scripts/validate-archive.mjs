@@ -372,12 +372,19 @@ const documentSearchIndexManifestText = read(
 );
 const documentEventIndexText = read("data/events/index.json");
 const structuredDocumentIds = new Set();
-if (documentManifestText && documentSearchIndexManifestText && documentEventIndexText) {
+if (
+  documentManifestText &&
+  documentSearchIndexManifestText &&
+  documentEventIndexText
+) {
   try {
     const manifest = JSON.parse(documentManifestText);
     const searchManifest = JSON.parse(documentSearchIndexManifestText);
     const eventIndex = JSON.parse(documentEventIndexText);
-    const documentSearchIndex = { schemaVersion: searchManifest.schemaVersion, documents: [] };
+    const documentSearchIndex = {
+      schemaVersion: searchManifest.schemaVersion,
+      documents: [],
+    };
     const expectedPublicCount = manifest.documents.filter(
       (entry) => entry.visibility !== "internal",
     ).length;
@@ -388,7 +395,8 @@ if (documentManifestText && documentSearchIndexManifestText && documentEventInde
       manifest.schemaVersion !== 2 ||
       !Array.isArray(manifest.documents) ||
       searchManifest.schemaVersion !== 1 ||
-      searchManifest.strategy !== "alphabetical-document-shards-with-ngram-shard-bitmasks" ||
+      searchManifest.strategy !==
+        "alphabetical-document-shards-with-ngram-shard-bitmasks" ||
       !Array.isArray(searchManifest.documentShards) ||
       !Array.isArray(searchManifest.termShards) ||
       searchManifest.documentCount !== expectedPublicCount ||
@@ -396,13 +404,16 @@ if (documentManifestText && documentSearchIndexManifestText && documentEventInde
       eventIndex.schemaVersion !== 1 ||
       !Array.isArray(eventIndex.events)
     ) {
-      report("Modular document, sharded search or event index has an invalid schema.");
+      report(
+        "Modular document, sharded search or event index has an invalid schema.",
+      );
     }
     for (const descriptor of searchManifest.documentShards || []) {
       if (
         !descriptor ||
         !/^(?:[a-z]|0-9|other)$/.test(descriptor.key) ||
-        descriptor.path !== "documents/search-index/documents/" + descriptor.key + ".json" ||
+        descriptor.path !==
+          "documents/search-index/documents/" + descriptor.key + ".json" ||
         !Number.isInteger(descriptor.count) ||
         descriptor.count < 1 ||
         documentShardPaths.has(descriptor.path)
@@ -425,7 +436,12 @@ if (documentManifestText && documentSearchIndexManifestText && documentEventInde
           documentSearchIndex.documents.push(...shard.documents);
         }
       } catch (error) {
-        report("Could not read document search shard " + descriptor.key + ": " + error.message);
+        report(
+          "Could not read document search shard " +
+            descriptor.key +
+            ": " +
+            error.message,
+        );
       }
     }
     if (documentShardKeys.length !== searchManifest.documentShards.length)
@@ -438,7 +454,8 @@ if (documentManifestText && documentSearchIndexManifestText && documentEventInde
       if (
         !descriptor ||
         !/^(?:[a-z]|0-9|other)$/.test(descriptor.key) ||
-        descriptor.path !== "documents/search-index/terms/" + descriptor.key + ".json" ||
+        descriptor.path !==
+          "documents/search-index/terms/" + descriptor.key + ".json" ||
         !Number.isInteger(descriptor.count) ||
         descriptor.count < 1 ||
         termShardKeys.has(descriptor.key)
@@ -459,8 +476,17 @@ if (documentManifestText && documentSearchIndexManifestText && documentEventInde
           continue;
         }
         for (const posting of shard.grams) {
-          const first = [...String(posting?.gram || "").normalize("NFC").toLocaleLowerCase()][0] || "";
-          const expectedKey = /^[a-z]$/.test(first) ? first : /^[0-9]$/.test(first) ? "0-9" : "other";
+          const first =
+            [
+              ...String(posting?.gram || "")
+                .normalize("NFC")
+                .toLocaleLowerCase(),
+            ][0] || "";
+          const expectedKey = /^[a-z]$/.test(first)
+            ? first
+            : /^[0-9]$/.test(first)
+              ? "0-9"
+              : "other";
           if (
             !posting ||
             typeof posting.gram !== "string" ||
@@ -470,11 +496,19 @@ if (documentManifestText && documentSearchIndexManifestText && documentEventInde
             posting.mask > validShardMask ||
             seenSearchGrams.has(posting.gram)
           ) {
-            report("Invalid or duplicate n-gram shard bitmask: " + String(posting?.gram));
+            report(
+              "Invalid or duplicate n-gram shard bitmask: " +
+                String(posting?.gram),
+            );
           } else seenSearchGrams.add(posting.gram);
         }
       } catch (error) {
-        report("Could not read term search shard " + descriptor.key + ": " + error.message);
+        report(
+          "Could not read term search shard " +
+            descriptor.key +
+            ": " +
+            error.message,
+        );
       }
     }
 
@@ -1545,7 +1579,9 @@ if (documentManifestText && documentSearchIndexManifestText && documentEventInde
           ["aokigahara-pentalogy", "strong but absent"],
         ];
         for (const [id, phrase] of searchChecks) {
-          await documentContext.window.JIHANKI_DOCUMENTS?.prepareQuery?.(phrase);
+          await documentContext.window.JIHANKI_DOCUMENTS?.prepareQuery?.(
+            phrase,
+          );
           const indexedText = searchText?.(id) || "";
           const terms = (
             phrase.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []
@@ -2064,8 +2100,14 @@ if (documentManifestText && documentSearchIndexManifestText && documentEventInde
             "Event recordings must remain browsable in the unified Acoustic Field catalogue, not a separate player.",
           );
         }
-        for (const phrase of ["Akatsuki", "SPIDER / ガラス蜘蛛", "recorded in Japan"]) {
-          await documentContext.window.JIHANKI_DOCUMENTS?.prepareQuery?.(phrase);
+        for (const phrase of [
+          "Akatsuki",
+          "SPIDER / ガラス蜘蛛",
+          "recorded in Japan",
+        ]) {
+          await documentContext.window.JIHANKI_DOCUMENTS?.prepareQuery?.(
+            phrase,
+          );
           const tripSearch = searchText?.("japan-trip-2026") || "";
           const terms = phrase
             .toLowerCase()

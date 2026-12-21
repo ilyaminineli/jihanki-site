@@ -8,7 +8,11 @@
         name: "Uno-Misaki Tunnel",
         names: [
           { value: "宇の岬トンネル", language: "ja", role: "alternate" },
-          { value: "Unamisaki Tunnel", language: "en", role: "transliteration" },
+          {
+            value: "Unamisaki Tunnel",
+            language: "en",
+            role: "transliteration",
+          },
         ],
         kind: "site",
         disambiguation:

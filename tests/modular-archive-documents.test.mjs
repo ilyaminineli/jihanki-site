@@ -194,7 +194,6 @@ test("internal review documents are not loadable or searchable through the visit
   assert.equal(runtime.api.isLoaded(id), false);
 });
 
-
 test("alphabetical document shards reproduce the exact former monolithic index", async () => {
   const { buildIndexes } = await import("../scripts/build-document-index.mjs");
   const generated = await buildIndexes(path.join(root, "data"));
@@ -217,8 +216,9 @@ test("alphabetical document shards reproduce the exact former monolithic index",
     generated.searchShards.manifest.documentCount,
     generated.searchIndex.documents.length,
   );
-  const termShardEntries = Object.values(generated.searchShards.termShards)
-    .flatMap((shard) => shard.grams);
+  const termShardEntries = Object.values(
+    generated.searchShards.termShards,
+  ).flatMap((shard) => shard.grams);
   assert.ok(
     termShardEntries.every(
       (posting) =>
@@ -229,16 +229,17 @@ test("alphabetical document shards reproduce the exact former monolithic index",
     ),
     "n-gram postings should reference alphabetic shards, not repeat document IDs",
   );
-  const termPostingBytes = Object.entries(generated.searchShards.termShards)
-    .reduce(
-      (total, [key, shard]) =>
-        total +
-        Buffer.byteLength(
-          JSON.stringify({ schemaVersion: 1, prefix: key, grams: shard.grams }) +
-            "\n",
-        ),
-      0,
-    );
+  const termPostingBytes = Object.entries(
+    generated.searchShards.termShards,
+  ).reduce(
+    (total, [key, shard]) =>
+      total +
+      Buffer.byteLength(
+        JSON.stringify({ schemaVersion: 1, prefix: key, grams: shard.grams }) +
+          "\n",
+      ),
+    0,
+  );
   assert.ok(
     termPostingBytes < 160_000,
     "bitmask n-gram postings must stay below 160 KB; got " + termPostingBytes,
@@ -250,10 +251,10 @@ test("alphabetical document shards reproduce the exact former monolithic index",
   );
 });
 
-
 test("sharded search results exactly match brute-force substring search from the flat projection", async () => {
   const { buildIndexes } = await import("../scripts/build-document-index.mjs");
-  const flat = (await buildIndexes(path.join(root, "data"))).searchIndex.documents;
+  const flat = (await buildIndexes(path.join(root, "data"))).searchIndex
+    .documents;
   const runtime = createRuntime();
   assert.equal(await runtime.ready, true);
 
@@ -268,13 +269,21 @@ test("sharded search results exactly match brute-force substring search from the
     "Ilya",
     "sound machine",
   ]) {
-    const tokens = query.toLocaleLowerCase().trim().split(/\s+/u).filter((term) => term.length > 1);
+    const tokens = query
+      .toLocaleLowerCase()
+      .trim()
+      .split(/\s+/u)
+      .filter((term) => term.length > 1);
     const expected = flat
-      .filter((entry) => tokens.every((term) => entry.terms.some((candidate) => candidate.includes(term))))
+      .filter((entry) =>
+        tokens.every((term) =>
+          entry.terms.some((candidate) => candidate.includes(term)),
+        ),
+      )
       .map((entry) => {
-        const manifestEntry = readJson("data/documents/index.json").documents.find(
-          (item) => item.id === entry.id,
-        );
+        const manifestEntry = readJson(
+          "data/documents/index.json",
+        ).documents.find((item) => item.id === entry.id);
         return {
           id: entry.id,
           title: manifestEntry?.title || entry.id,
@@ -282,9 +291,10 @@ test("sharded search results exactly match brute-force substring search from the
           documentType: manifestEntry?.documentType || null,
         };
       })
-      .sort((left, right) =>
-        String(right.date || "").localeCompare(String(left.date || "")) ||
-        left.id.localeCompare(right.id),
+      .sort(
+        (left, right) =>
+          String(right.date || "").localeCompare(String(left.date || "")) ||
+          left.id.localeCompare(right.id),
       )
       .slice(0, 30);
     const actual = JSON.parse(JSON.stringify(await runtime.api.search(query)));
@@ -303,7 +313,9 @@ test("Japanese and Unicode substring search preserve the previous term matching"
   assert.ok(cjkSubstring.some((entry) => entry.id === "aokigahara-pentalogy"));
 
   const latinCaseInsensitive = await runtime.api.search("FUJI");
-  assert.ok(latinCaseInsensitive.some((entry) => entry.id === "aokigahara-pentalogy"));
+  assert.ok(
+    latinCaseInsensitive.some((entry) => entry.id === "aokigahara-pentalogy"),
+  );
 
   const internal = await runtime.api.search("julia");
   assert.equal(
@@ -319,10 +331,20 @@ test("query shard requests are cached and failed shard fetches can be retried", 
 
   assert.equal(await runtime.api.prepareQuery("fuji"), false);
   assert.equal(await runtime.api.prepareQuery("fuji"), true);
-  const retries = runtime.requested.filter((path) => path === failedPath).length;
-  assert.equal(retries, 3, "two transient failures should be retried on the next query");
+  const retries = runtime.requested.filter(
+    (path) => path === failedPath,
+  ).length;
+  assert.equal(
+    retries,
+    3,
+    "two transient failures should be retried on the next query",
+  );
 
   const before = runtime.requested.length;
   assert.equal(await runtime.api.prepareQuery("fuji"), true);
-  assert.equal(runtime.requested.length, before, "successful shards remain cached");
+  assert.equal(
+    runtime.requested.length,
+    before,
+    "successful shards remain cached",
+  );
 });

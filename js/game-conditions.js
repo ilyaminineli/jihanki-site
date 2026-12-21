@@ -92,9 +92,7 @@
       if (typeof value !== "string" || !value.trim()) {
         errors.push(label + "." + field + " is required");
       } else if (knownIds && refs && !knownIds.has(value)) {
-        errors.push(
-          label + "." + field + " references an unknown " + entity,
-        );
+        errors.push(label + "." + field + " references an unknown " + entity);
       }
     };
 
@@ -144,12 +142,10 @@
         }
         break;
       case "flag-set":
-        if (
-          !(
-            (typeof condition.flag === "string" && condition.flag.trim()) ||
-            (typeof condition.flagId === "string" && condition.flagId.trim())
-          )
-        ) {
+        if (!(
+          (typeof condition.flag === "string" && condition.flag.trim()) ||
+          (typeof condition.flagId === "string" && condition.flagId.trim())
+        )) {
           errors.push(label + ".flag or .flagId is required");
         }
         if (

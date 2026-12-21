@@ -1917,9 +1917,13 @@
         const input = e.target;
         const results = a.querySelector("#archive-search-results");
         const query = input.value;
-        const requestId = String((Number(input.dataset.searchRequest) || 0) + 1);
+        const requestId = String(
+          (Number(input.dataset.searchRequest) || 0) + 1,
+        );
         input.dataset.searchRequest = requestId;
-        if (results) results.innerHTML = '<div class="exploration-empty">SEARCHING THE ARCHIVE…</div>';
+        if (results)
+          results.innerHTML =
+            '<div class="exploration-empty">SEARCHING THE ARCHIVE…</div>';
         window.JIHANKI_BOOT_STATUS?.signal("search", { query });
         void window.JIHANKI_DOCUMENTS?.prepareQuery?.(query).then(() => {
           if (
@@ -1927,8 +1931,10 @@
             !input.isConnected ||
             input.value !== query ||
             input.dataset.searchRequest !== requestId
-          ) return;
-          results.innerHTML = window.JIHANKI_DISCOVERY.renderSearchResults(query);
+          )
+            return;
+          results.innerHTML =
+            window.JIHANKI_DISCOVERY.renderSearchResults(query);
         });
       }
       if ("museum-search" === e.target.id) {

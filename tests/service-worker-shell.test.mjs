@@ -50,9 +50,13 @@ async function createFixture(t) {
       schemaVersion: 1,
       strategy: "alphabetical-document-shards-with-ngram-postings",
       documentCount: 1,
-      documentShards: [{ key: "a", path: "documents/search-index/documents/a.json", count: 1 }],
+      documentShards: [
+        { key: "a", path: "documents/search-index/documents/a.json", count: 1 },
+      ],
       termShardCount: 1,
-      termShards: [{ key: "f", path: "documents/search-index/terms/f.json", count: 1 }],
+      termShards: [
+        { key: "f", path: "documents/search-index/terms/f.json", count: 1 },
+      ],
     }),
   );
   await writeFixture(

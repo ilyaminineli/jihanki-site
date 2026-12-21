@@ -207,7 +207,9 @@ if (!Array.isArray(conditionEnum)) {
   }
   for (const type of conditionEnum) {
     if (!conditionApi.TYPES.includes(type))
-      errors.push("schema condition enum has unsupported runtime type: " + type);
+      errors.push(
+        "schema condition enum has unsupported runtime type: " + type,
+      );
   }
 }
 
@@ -278,9 +280,11 @@ const requiredThreeMarksConditions = [
     condition.type === "object-collected" &&
     condition.objectId === "obj-carbon-slip",
   (condition) =>
-    condition.type === "hotspot-inspected" && condition.hotspotId === "relay-plate",
+    condition.type === "hotspot-inspected" &&
+    condition.hotspotId === "relay-plate",
   (condition) =>
-    condition.type === "listen-selected" && condition.hotspotId === "return-pipe",
+    condition.type === "listen-selected" &&
+    condition.hotspotId === "return-pipe",
   (condition) =>
     condition.type === "flag-set" && condition.flag === "carbon-slip-seated",
   (condition) =>

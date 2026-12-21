@@ -386,7 +386,8 @@
     for (let attempt = 0; attempt < 2; attempt += 1) {
       try {
         const response = await fetch(resource, { cache: "no-cache" });
-        if (!response.ok) throw new Error("HTTP " + response.status + " for " + resource);
+        if (!response.ok)
+          throw new Error("HTTP " + response.status + " for " + resource);
         return await response.json();
       } catch (error) {
         lastError = error;
@@ -396,13 +397,31 @@
   }
 
   function shardKeyForId(id) {
-    const first = [...String(id || "").normalize("NFC").toLocaleLowerCase()][0] || "";
-    return /^[a-z]$/u.test(first) ? first : /^[0-9]$/u.test(first) ? "0-9" : "other";
+    const first =
+      [
+        ...String(id || "")
+          .normalize("NFC")
+          .toLocaleLowerCase(),
+      ][0] || "";
+    return /^[a-z]$/u.test(first)
+      ? first
+      : /^[0-9]$/u.test(first)
+        ? "0-9"
+        : "other";
   }
 
   function shardKeyForGram(gram) {
-    const first = [...String(gram || "").normalize("NFC").toLocaleLowerCase()][0] || "";
-    return /^[a-z]$/u.test(first) ? first : /^[0-9]$/u.test(first) ? "0-9" : "other";
+    const first =
+      [
+        ...String(gram || "")
+          .normalize("NFC")
+          .toLocaleLowerCase(),
+      ][0] || "";
+    return /^[a-z]$/u.test(first)
+      ? first
+      : /^[0-9]$/u.test(first)
+        ? "0-9"
+        : "other";
   }
 
   function queryGrams(token) {
@@ -420,90 +439,103 @@
     p = Promise.all([
       fetchJsonWithRetry("data/documents/index.json"),
       fetchJsonWithRetry("data/documents/search-index/index.json"),
-    ]).then(([manifest, searchManifest]) => {
-      if (
-        2 !== manifest?.schemaVersion ||
-        !Array.isArray(manifest.documents) ||
-        1 !== searchManifest?.schemaVersion ||
-        "alphabetical-document-shards-with-ngram-shard-bitmasks" !== searchManifest.strategy ||
-        !Array.isArray(searchManifest.documentShards) ||
-        !Array.isArray(searchManifest.termShards)
-      )
-        throw new Error("Unsupported modular document/search index");
-
-      manifest.documents.forEach((entry) => {
+    ])
+      .then(([manifest, searchManifest]) => {
         if (
-          !entry ||
-          "string" != typeof entry.id ||
-          !entry.id.trim() ||
-          n.has(entry.id) ||
-          "string" != typeof entry.path ||
-          (!entry.path.startsWith("events/") && !entry.path.startsWith("documents/"))
+          2 !== manifest?.schemaVersion ||
+          !Array.isArray(manifest.documents) ||
+          1 !== searchManifest?.schemaVersion ||
+          "alphabetical-document-shards-with-ngram-shard-bitmasks" !==
+            searchManifest.strategy ||
+          !Array.isArray(searchManifest.documentShards) ||
+          !Array.isArray(searchManifest.termShards)
         )
-          throw new Error("Invalid or duplicate document manifest entry");
-        n.set(entry.id, entry);
-      });
+          throw new Error("Unsupported modular document/search index");
 
-      const publicIds = new Set(
-        [...n.values()]
-          .filter((entry) => "internal" !== entry.visibility)
-          .map((entry) => entry.id),
-      );
-      let documentTotal = 0;
-      searchManifest.documentShards.forEach((entry) => {
+        manifest.documents.forEach((entry) => {
+          if (
+            !entry ||
+            "string" != typeof entry.id ||
+            !entry.id.trim() ||
+            n.has(entry.id) ||
+            "string" != typeof entry.path ||
+            (!entry.path.startsWith("events/") &&
+              !entry.path.startsWith("documents/"))
+          )
+            throw new Error("Invalid or duplicate document manifest entry");
+          n.set(entry.id, entry);
+        });
+
+        const publicIds = new Set(
+          [...n.values()]
+            .filter((entry) => "internal" !== entry.visibility)
+            .map((entry) => entry.id),
+        );
+        let documentTotal = 0;
+        searchManifest.documentShards.forEach((entry) => {
+          if (
+            !entry ||
+            !/^(?:[a-z]|0-9|other)$/u.test(entry.key) ||
+            entry.path !==
+              "documents/search-index/documents/" + entry.key + ".json" ||
+            !Number.isInteger(entry.count) ||
+            entry.count < 1 ||
+            documentShardDescriptors.has(entry.key)
+          )
+            throw new Error("Invalid document search shard descriptor");
+          documentShardDescriptors.set(entry.key, entry);
+          documentTotal += entry.count;
+        });
+        if (documentShardDescriptors.size > 30)
+          throw new Error(
+            "Document search shard bitmask exceeds its supported width",
+          );
+        documentShardKeys = [...documentShardDescriptors.keys()];
+        allDocumentShardMask = 2 ** documentShardKeys.length - 1;
         if (
-          !entry ||
-          !/^(?:[a-z]|0-9|other)$/u.test(entry.key) ||
-          entry.path !== "documents/search-index/documents/" + entry.key + ".json" ||
-          !Number.isInteger(entry.count) ||
-          entry.count < 1 ||
-          documentShardDescriptors.has(entry.key)
+          documentTotal !== publicIds.size ||
+          searchManifest.documentCount !== publicIds.size
         )
-          throw new Error("Invalid document search shard descriptor");
-        documentShardDescriptors.set(entry.key, entry);
-        documentTotal += entry.count;
-      });
-      if (documentShardDescriptors.size > 30)
-        throw new Error("Document search shard bitmask exceeds its supported width");
-      documentShardKeys = [...documentShardDescriptors.keys()];
-      allDocumentShardMask = 2 ** documentShardKeys.length - 1;
-      if (documentTotal !== publicIds.size || searchManifest.documentCount !== publicIds.size)
-        throw new Error("Document search shard count does not match public document manifest");
+          throw new Error(
+            "Document search shard count does not match public document manifest",
+          );
 
-      for (const id of publicIds) {
-        if (!documentShardDescriptors.has(shardKeyForId(id)))
-          throw new Error("Missing document search shard for " + id);
-      }
+        for (const id of publicIds) {
+          if (!documentShardDescriptors.has(shardKeyForId(id)))
+            throw new Error("Missing document search shard for " + id);
+        }
 
-      let termTotal = 0;
-      searchManifest.termShards.forEach((entry) => {
+        let termTotal = 0;
+        searchManifest.termShards.forEach((entry) => {
+          if (
+            !entry ||
+            !/^(?:[a-z]|0-9|other)$/u.test(entry.key) ||
+            entry.path !==
+              "documents/search-index/terms/" + entry.key + ".json" ||
+            !Number.isInteger(entry.count) ||
+            entry.count < 1 ||
+            termShardDescriptors.has(entry.key)
+          )
+            throw new Error("Invalid term search shard descriptor");
+          termShardDescriptors.set(entry.key, entry);
+          termTotal += entry.count;
+        });
         if (
-          !entry ||
-          !/^(?:[a-z]|0-9|other)$/u.test(entry.key) ||
-          entry.path !== "documents/search-index/terms/" + entry.key + ".json" ||
-          !Number.isInteger(entry.count) ||
-          entry.count < 1 ||
-          termShardDescriptors.has(entry.key)
+          searchManifest.termShardCount !== termShardDescriptors.size ||
+          termTotal < termShardDescriptors.size
         )
-          throw new Error("Invalid term search shard descriptor");
-        termShardDescriptors.set(entry.key, entry);
-        termTotal += entry.count;
+          throw new Error("Term search shard count mismatch");
+        return true;
+      })
+      .catch((error) => {
+        p = null;
+        n.clear();
+        documentShardDescriptors.clear();
+        termShardDescriptors.clear();
+        documentShardKeys = [];
+        allDocumentShardMask = 0;
+        throw error;
       });
-      if (
-        searchManifest.termShardCount !== termShardDescriptors.size ||
-        termTotal < termShardDescriptors.size
-      )
-        throw new Error("Term search shard count mismatch");
-      return true;
-    }).catch((error) => {
-      p = null;
-      n.clear();
-      documentShardDescriptors.clear();
-      termShardDescriptors.clear();
-      documentShardKeys = [];
-      allDocumentShardMask = 0;
-      throw error;
-    });
     return p;
   }
 
@@ -512,7 +544,10 @@
       await initialize();
       return true;
     } catch (error) {
-      console.error("JIHANKI modular document indexes could not be loaded:", error);
+      console.error(
+        "JIHANKI modular document indexes could not be loaded:",
+        error,
+      );
       return false;
     }
   }
@@ -541,7 +576,9 @@
             a.has(entry.id) ||
             entry.terms.some((term) => "string" != typeof term)
           )
-            throw new Error("Invalid or duplicate document entry in shard: " + key);
+            throw new Error(
+              "Invalid or duplicate document entry in shard: " + key,
+            );
           ids.add(entry.id);
         }
         for (const entry of shard.documents) a.set(entry.id, entry.terms);
@@ -549,7 +586,11 @@
       })
       .catch((error) => {
         documentShardRequests.delete(key);
-        console.error("JIHANKI document search shard could not be loaded:", key, error);
+        console.error(
+          "JIHANKI document search shard could not be loaded:",
+          key,
+          error,
+        );
         return false;
       });
     documentShardRequests.set(key, request);
@@ -595,7 +636,11 @@
       })
       .catch((error) => {
         termShardRequests.delete(key);
-        console.error("JIHANKI term search shard could not be loaded:", key, error);
+        console.error(
+          "JIHANKI term search shard could not be loaded:",
+          key,
+          error,
+        );
         return false;
       });
     termShardRequests.set(key, request);
@@ -632,9 +677,8 @@
         tokenMask = tokenMask === null ? mask : tokenMask & mask;
         if (!tokenMask) break;
       }
-      candidateMask = candidateMask === null
-        ? tokenMask
-        : candidateMask & tokenMask;
+      candidateMask =
+        candidateMask === null ? tokenMask : candidateMask & tokenMask;
       if (!candidateMask) break;
     }
 
@@ -645,7 +689,9 @@
           documentKeys.push(documentShardKeys[index]);
       }
     }
-    const loadedDocuments = await Promise.all(documentKeys.map(loadDocumentShard));
+    const loadedDocuments = await Promise.all(
+      documentKeys.map(loadDocumentShard),
+    );
     return !loadedDocuments.some((loaded) => !loaded);
   }
 
@@ -690,7 +736,9 @@
         const limit = Math.max(1, Math.min(100, Number(t?.limit) || 30));
         return [...a.entries()]
           .filter(([, terms]) =>
-            queryTerms.every((term) => terms.some((candidate) => candidate.includes(term))),
+            queryTerms.every((term) =>
+              terms.some((candidate) => candidate.includes(term)),
+            ),
           )
           .map(([id]) => {
             const entry = n.get(id);
@@ -701,9 +749,10 @@
               documentType: entry?.documentType || null,
             };
           })
-          .sort((left, right) =>
-            String(right.date || "").localeCompare(String(left.date || "")) ||
-            left.id.localeCompare(right.id),
+          .sort(
+            (left, right) =>
+              String(right.date || "").localeCompare(String(left.date || "")) ||
+              left.id.localeCompare(right.id),
           )
           .slice(0, limit);
       },

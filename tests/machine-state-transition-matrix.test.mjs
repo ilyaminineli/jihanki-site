@@ -49,17 +49,31 @@ test("the M15 machine-state matrix maps all twelve transitions to executable evi
   assert.match(matrix, /Physical and assistive acceptance remains open/);
 });
 
-
 test("the M15 ownership matrix matches the current deconsolidated machine modules", async () => {
   const matrix = await read(
     "docs/implementation/MACHINE_STATE_OWNERSHIP_TRANSITION_MATRIX.md",
   );
   const owners = [
-    ["js/machine/artifact-window.js", /JIHANKI_ARTIFACT_WINDOW\s*=\s*Object\.freeze/],
-    ["js/machine/navigation-coordinator.js", /JIHANKI_MACHINE_NAVIGATION\s*=\s*Object\.freeze/],
-    ["js/machine/navigation-controller.js", /JIHANKI_MACHINE_NAVIGATION_CONTROLLER\s*=\s*Object\.freeze/],
-    ["js/machine/transaction-controller.js", /JIHANKI_MACHINE_TRANSACTION_CONTROLLER\s*=\s*Object\.freeze/],
-    ["js/machine/maintenance-controller.js", /JIHANKI_MACHINE_MAINTENANCE_CONTROLLER\s*=\s*Object\.freeze/],
+    [
+      "js/machine/artifact-window.js",
+      /JIHANKI_ARTIFACT_WINDOW\s*=\s*Object\.freeze/,
+    ],
+    [
+      "js/machine/navigation-coordinator.js",
+      /JIHANKI_MACHINE_NAVIGATION\s*=\s*Object\.freeze/,
+    ],
+    [
+      "js/machine/navigation-controller.js",
+      /JIHANKI_MACHINE_NAVIGATION_CONTROLLER\s*=\s*Object\.freeze/,
+    ],
+    [
+      "js/machine/transaction-controller.js",
+      /JIHANKI_MACHINE_TRANSACTION_CONTROLLER\s*=\s*Object\.freeze/,
+    ],
+    [
+      "js/machine/maintenance-controller.js",
+      /JIHANKI_MACHINE_MAINTENANCE_CONTROLLER\s*=\s*Object\.freeze/,
+    ],
     ["js/machine/public-api.js", /JIHANKI_MACHINE_API\s*=\s*Object\.freeze/],
   ];
 
@@ -69,7 +83,11 @@ test("the M15 ownership matrix matches the current deconsolidated machine module
       "the current ownership matrix must name " + path,
     );
     const source = await read(path);
-    assert.match(source, apiPattern, path + " must expose its bounded module API");
+    assert.match(
+      source,
+      apiPattern,
+      path + " must expose its bounded module API",
+    );
   }
 
   assert.match(matrix, /M44\.1–M44\.16 closed/i);

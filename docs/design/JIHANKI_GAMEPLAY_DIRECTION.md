@@ -53,11 +53,11 @@ Fiction is a thin connective membrane between real materials, not a competing my
 
 Keep the physical positions of the eight round buttons fixed. Prefer one stable verb per position; change the target for the active scene, not the basic meaning of the control.
 
-| Button | Stable verb | Cabinet Yard example            | Return Channel example                    |
+| Button | Stable verb | Cabinet Yard example                 | Return Channel example                    |
 | -----: | ----------- | ------------------------------------ | ----------------------------------------- |
 |      1 | INSPECT     | Inspect cabinet face                 | Inspect relay plate                       |
 |      2 | TRACE       | Open linked photograph               | Follow a pipe signal or linked record     |
-|      3 | LISTEN      | Listen to yard signal           | Listen at return pipe                     |
+|      3 | LISTEN      | Listen to yard signal                | Listen at return pipe                     |
 |      4 | OPERATE     | Operate service seam / enter channel | Operate cooling relay                     |
 |      5 | COMPARE     | Compare scene and source photograph  | Compare slip, marks and pulse pattern     |
 |      6 | STATUS      | Read machine / investigation state   | Read mechanism state and known conditions |

@@ -46,7 +46,7 @@ At candidate `5007a799eb526c3f63ac80ebb070f15aa01d7e63`:
 | ----------------------------------------------- | ----------------------------------------------------------------------- |
 | Modular archive field parity                    | **Passed**                                                              |
 | Full Node regression suite                      | **191 passed; no failing test cases**                                   |
-| Production Cabinet Yard/game validation    | **Passed**                                                              |
+| Production Cabinet Yard/game validation         | **Passed**                                                              |
 | Sitemap generation and check                    | **Passed**                                                              |
 | SEO metadata and public-route validation        | **Passed**                                                              |
 | Modular document-index check                    | **Passed** — 27 public documents indexed; 3 internal documents excluded |

@@ -24,7 +24,10 @@ test("invalid synthetic fixtures are rejected by their expected validation codes
     for (const expectedCode of scenario.expectedCodes) {
       assert.ok(
         codes.has(expectedCode),
-        scenario.name + " did not report " + expectedCode + ": " +
+        scenario.name +
+          " did not report " +
+          expectedCode +
+          ": " +
           JSON.stringify(issues),
       );
     }
@@ -146,19 +149,34 @@ test("unknown dates cannot quietly carry fabricated values", () => {
 
 test("ambiguous place aliases return every match rather than selecting one", () => {
   const { places } = makeValidM12Fixture();
-  assert.deepEqual(
-    resolvePlaceNames(places.places, "Shared label").sort(),
-    ["place-synthetic-city", "place-synthetic-other"],
-  );
+  assert.deepEqual(resolvePlaceNames(places.places, "Shared label").sort(), [
+    "place-synthetic-city",
+    "place-synthetic-other",
+  ]);
   assert.deepEqual(resolvePlaceNames(places.places, "missing alias"), []);
 });
 
 test("only confirmed documentary assignments qualify for factual geography projections", () => {
   const { assignments } = makeValidM12Fixture();
   const rows = assignments.assignments;
-  assert.equal(isFactualPlaceAssignment(rows.find((row) => row.id === "assignment-synthetic-photo-park")), true);
-  assert.equal(isFactualPlaceAssignment(rows.find((row) => row.id === "assignment-candidate-location")), false);
-  assert.equal(isFactualPlaceAssignment(rows.find((row) => row.id === "assignment-interpretive-location")), false);
+  assert.equal(
+    isFactualPlaceAssignment(
+      rows.find((row) => row.id === "assignment-synthetic-photo-park"),
+    ),
+    true,
+  );
+  assert.equal(
+    isFactualPlaceAssignment(
+      rows.find((row) => row.id === "assignment-candidate-location"),
+    ),
+    false,
+  );
+  assert.equal(
+    isFactualPlaceAssignment(
+      rows.find((row) => row.id === "assignment-interpretive-location"),
+    ),
+    false,
+  );
   assert.equal(
     isFactualPlaceAssignment({
       status: "confirmed",
@@ -181,8 +199,12 @@ test("target route schema rejects authored legacy mapLine values, including fals
 test("sequence-only routes remain valid but never yield a map line", () => {
   const fixture = makeValidM12Fixture();
   assert.deepEqual(validateM12Contract(fixture), []);
-  const sequence = fixture.routes.routes.find((route) => route.id === "synthetic-sequence-route");
-  const measured = fixture.routes.routes.find((route) => route.id === "synthetic-measured-route");
+  const sequence = fixture.routes.routes.find(
+    (route) => route.id === "synthetic-sequence-route",
+  );
+  const measured = fixture.routes.routes.find(
+    (route) => route.id === "synthetic-measured-route",
+  );
   assert.deepEqual(getMappableRouteSegments(sequence), []);
   assert.equal(getMappableRouteSegments(measured).length, 1);
 });
@@ -190,7 +212,10 @@ test("sequence-only routes remain valid but never yield a map line", () => {
 test("day-to-event lookup is a generated many-to-many projection", () => {
   const { events } = makeValidM12Fixture();
   assert.deepEqual(buildDayEventIndex(events.events), {
-    "synthetic-day-2026-08-15": ["synthetic-event-alpha", "synthetic-event-beta"],
+    "synthetic-day-2026-08-15": [
+      "synthetic-event-alpha",
+      "synthetic-event-beta",
+    ],
     "synthetic-day-2026-08-16": ["synthetic-event-alpha"],
   });
 });

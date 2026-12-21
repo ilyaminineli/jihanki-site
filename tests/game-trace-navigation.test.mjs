@@ -178,16 +178,13 @@ test("physical B1–B8 labels are compact uppercase names and preserve full worl
     "NEW CLUE",
   );
   assert.equal(
-    scene("cabinet-yard").spots.find((spot) => spot.id === "photo-two")
-      .label,
+    scene("cabinet-yard").spots.find((spot) => spot.id === "photo-two").label,
     "Open the documentary photograph",
     "the authored description remains unchanged for reading and accessible descriptions",
   );
   assert.equal(
     resolveCabinetTraceSymbol(
-      scene("cabinet-yard").spots.find(
-        (spot) => spot.id === "service-seam",
-      ),
+      scene("cabinet-yard").spots.find((spot) => spot.id === "service-seam"),
     ),
     "↪",
   );
@@ -261,10 +258,7 @@ test("Return Seam and Archive Link both enter their declared scenes and return w
   assert.equal(engine.getSnapshot().machineDisplay.sceneId, "machine-interior");
   const seamReturn = engine.performAction("channel-return");
   assert.equal(seamReturn.accepted, true);
-  assert.equal(
-    engine.getSnapshot().machineDisplay.sceneId,
-    "cabinet-yard",
-  );
+  assert.equal(engine.getSnapshot().machineDisplay.sceneId, "cabinet-yard");
 
   const archiveLink = engine.performAction("archive-thread-entry");
   assert.equal(

@@ -20,7 +20,7 @@ Five repetitions were measured on desktop and five on mobile. The timed operatio
 | ---------------------------------- | -----------------------: | -----------------------: | ------: |
 | Panel open                         | 46.50 / 47.40 / 47.40 ms | 52.20 / 63.70 / 63.70 ms |   5 / 5 |
 | Panel close + return to trace      | 62.70 / 64.00 / 64.00 ms | 78.50 / 79.30 / 79.30 ms |   5 / 5 |
-| Scene transition to Yard      | 46.00 / 46.40 / 46.40 ms | 46.90 / 47.30 / 47.30 ms |   5 / 5 |
+| Scene transition to Yard           | 46.00 / 46.40 / 46.40 ms | 46.90 / 47.30 / 47.30 ms |   5 / 5 |
 | Scene transition to Return Channel | 32.80 / 46.90 / 46.90 ms | 48.60 / 51.70 / 51.70 ms |   5 / 5 |
 
 Raw panel-return samples:
@@ -60,10 +60,10 @@ Workflow run [#3099](https://github.com/ilyaminineli/jihanki-site/actions/runs/4
 
 Updated five-sample distributions from the same artifact:
 
-| Operation                     |  Desktop p50 / p95 / max |   Mobile p50 / p95 / max |
-| ----------------------------- | -----------------------: | -----------------------: |
-| Panel open                    | 34.50 / 46.40 / 46.40 ms | 51.90 / 55.80 / 55.80 ms |
-| Panel close + return          | 63.00 / 63.60 / 63.60 ms | 78.50 / 80.90 / 80.90 ms |
+| Operation                |  Desktop p50 / p95 / max |   Mobile p50 / p95 / max |
+| ------------------------ | -----------------------: | -----------------------: |
+| Panel open               | 34.50 / 46.40 / 46.40 ms | 51.90 / 55.80 / 55.80 ms |
+| Panel close + return     | 63.00 / 63.60 / 63.60 ms | 78.50 / 80.90 / 80.90 ms |
 | Scene transition to Yard | 35.60 / 45.50 / 45.50 ms | 47.30 / 47.80 / 47.80 ms |
 
 The separate trace records two primary click interactions per viewport:

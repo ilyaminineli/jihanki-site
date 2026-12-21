@@ -18,24 +18,25 @@ Current recommendation: a strong candidate for a **secondary archive-led action*
 
 The recheck distinguishes edges, unordered record pairs, authored observations and label strings:
 
-| Measure | Rechecked value |
-|---|---:|
-| Directed typed edges | 385 |
-| Unordered record pairs after reciprocal collapse | 310 |
-| Label-connected authored observation groups | 235 |
-| Distinct authored label strings | 234 |
-| Edges sharing a label with at least one other edge | 195 (51%) |
-| Edges in repeated same-source / same-label stars | 133 (35%) |
-| Observation groups spanning more than two records | 41 groups / 188 edges |
-| Edges with diary, trip-overview or event endpoint | 140 |
-| Canonical records used as an endpoint | 216 of 383 |
-| Reciprocal unordered pairs | 75 |
-| Reciprocal pairs whose reverse labels disagree | 47 |
-| Duplicate directed edges / self-loops / dangling endpoints | 0 / 0 / 0 |
+| Measure                                                    |       Rechecked value |
+| ---------------------------------------------------------- | --------------------: |
+| Directed typed edges                                       |                   385 |
+| Unordered record pairs after reciprocal collapse           |                   310 |
+| Label-connected authored observation groups                |                   235 |
+| Distinct authored label strings                            |                   234 |
+| Edges sharing a label with at least one other edge         |             195 (51%) |
+| Edges in repeated same-source / same-label stars           |             133 (35%) |
+| Observation groups spanning more than two records          | 41 groups / 188 edges |
+| Edges with diary, trip-overview or event endpoint          |                   140 |
+| Canonical records used as an endpoint                      |            216 of 383 |
+| Reciprocal unordered pairs                                 |                    75 |
+| Reciprocal pairs whose reverse labels disagree             |                    47 |
+| Duplicate directed edges / self-loops / dangling endpoints |             0 / 0 / 0 |
 
 Therefore, 385 is not a count of distinct encounters. A defensible working range is roughly 230–310 observations, with 234 distinct authored claim strings. Repeated stars and cliques must be collapsed as whole observations, not served as unrelated pair cards.
 
 Examples recorded in the recheck:
+
 - photo-219 / photo-220 / photo-221 / photo-223 form a 12-edge clique sharing the label FIRST SUMMIT NEAR SAIKO.
 - daily-2026-07-25 has ten outgoing edges labelled UNO-MISAKI / SOUND RECORDED ON THE VISIT.
 - daily-2026-07-24 has ten outgoing edges labelled AOKIGAHARA / RECORDER LEFT IN THE FOREST.
@@ -43,6 +44,7 @@ Examples recorded in the recheck:
 ## 3. Missing editorial contract
 
 Every typed edge currently has only three fields: target record ID, kind and label. There are:
+
 - no stable edge IDs;
 - no graph truth layer;
 - no limitation text;
@@ -53,6 +55,7 @@ A derived edge identity must therefore be explicit in any research stimulus, for
 The graph's 128 kind values include 60 used exactly once. A family-wide truth/limitation taxonomy cannot be inferred from those names. The two authored game exemplars are not a sufficient general precedent: uno-misaki-two-views is a two-endpoint documentary connection, while uno-misaki-field-to-work is a three-endpoint interpretive synthesis across three typed edges. Neither archiveConnection relationKind value appears to be a graph kind.
 
 Other findings to retain:
+
 - 140 edges have a diary, trip-overview or event endpoint; these may be navigational rather than two-item observations.
 - 47 reciprocal pairs disagree in their authored labels. A card must declare which direction it shows.
 - photo-02, the current Three Marks entrance record, has no typed relationship edge.
@@ -87,6 +90,7 @@ M11.6 therefore depends on one unchanged cold-start round under the existing M11
 ## 7. Decision criteria
 
 A later bounded slice should be considered only if real visitors:
+
 - explain the relationship in their own words without a prior explanation;
 - inspect source material rather than treating cards as disposable;
 - distinguish documentary support from interpretation and understand the limitation;
@@ -96,7 +100,6 @@ A later bounded slice should be considered only if real visitors:
 Revise or reject the concept if labels read as generic noise, visitors overstate claims, the limitation is ignored, or interest disappears once novelty/compliance is removed.
 
 **No participant, owner, device, screen-reader or audible-output result is recorded by this document.** Automated source analysis and AI review are not human acceptance.
-
 
 ## Independent effective-graph recount — 18 December 2026
 

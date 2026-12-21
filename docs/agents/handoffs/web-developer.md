@@ -437,13 +437,13 @@ The raw `css/layout/jihanki_layout.css` file was not modified or linked. It rema
 
 The layout file measures the eight controls at 62.76 × 60.24 px in the 904 × 1656 machine coordinate system. The live CSS uses the exact measured positions. HTML uses semantic IDs `game-action-1` through `game-action-8` and `data-game-control="button_1"` through `button_8`; the generic layout element names are not reused as HTML IDs.
 
-| Control    | Yard                                  | Return Channel              |
+| Control    | Yard                                       | Return Channel              |
 | ---------- | ------------------------------------------ | --------------------------- |
 | `button_1` | FACE → `cabinet-face`                      | RELAY → `relay-plate`       |
 | `button_2` | PHOTO → `photo-two` / canonical `photo-02` | PIPE → `return-pipe`        |
-| `button_3` | LISTEN → `yard-hum`                   | USE SLIP → `slip-slot`      |
+| `button_3` | LISTEN → `yard-hum`                        | USE SLIP → `slip-slot`      |
 | `button_4` | SEAM → `service-seam`                      | COOLING → `cooling-switch`  |
-| `button_5` | WAIT → `yard-wait`                    | COMPARE → `three-cut-marks` |
+| `button_5` | WAIT → `yard-wait`                         | COMPARE → `three-cut-marks` |
 | `button_6` | STATUS panel                               | WAIT → `channel-wait`       |
 | `button_7` | POCKET panel                               | POCKET panel                |
 | `button_8` | NOTEBOOK panel                             | NOTEBOOK panel              |
@@ -875,7 +875,7 @@ Both cache namespaces now read `jihanki-shell-v69` and `jihanki-runtime-v69`. Th
 | Systems adapter base                      | QA Actions run `46750425546` and archive validation run `46750425484` on the Systems adapter commit `ba867b7e29d0150f94b6ea2fe85b43fab90e2e02` | Systems recorded 90/90 QA tests and all archive/reference stages passing. The Systems handoff also notes that there was no dedicated behavioural test for the adapter at that point.                                                                                                                                                                                                   |
 | Web integration syntax/archive validation | Archive validation #1450 / run `46751346593`, exact HEAD `ff133a80f985eedf3ee3f2c55476d753d2dbf4cd`                                            | **PASS** — validator completed all stages.                                                                                                                                                                                                                                                                                                                                             |
 | Latest Web integration QA baseline        | QA #227 / run `46753827524`, exact tested shared HEAD `417d829a298fdd4d821a8ad62602d1487a751fba`                                               | **PASS: 94 tests, 94 passed, 0 failed, 0 skipped, 0 TODO.** Covers compact CRT and machine-window placement, accepted/rejected adapter paths, close/backdrop/Escape/focus-return harness, action-bank group semantics, shared mute stopping active one-shots and cancelling the pickup sequence, plus post-import/reset Save / Status re-render and equivalent-opener focus assertion. |
-| Latest source/archive validation          | Archive #1470 / run `46753827529`, exact tested shared HEAD `417d829a298fdd4d821a8ad62602d1487a751fba`                                         | **PASS** — JavaScript syntax, Cabinet Yard world/game state, interface hierarchy/shell geometry, archive relationships/local assets and media manifest all passed.                                                                                                                                                                                                                |
+| Latest source/archive validation          | Archive #1470 / run `46753827529`, exact tested shared HEAD `417d829a298fdd4d821a8ad62602d1487a751fba`                                         | **PASS** — JavaScript syntax, Cabinet Yard world/game state, interface hierarchy/shell geometry, archive relationships/local assets and media manifest all passed.                                                                                                                                                                                                                     |
 
 The workflow command is `node --test tests/*.test.mjs` on Node.js 22. This session had no local repository checkout, so no local `git status`, local Node test execution or clean-working-tree claim is made. No real browser, mobile viewport, screenshots, screen-reader test, keyboard/touch session, or audible audition was available. CI and source inspection are not substitutes for those tests.
 

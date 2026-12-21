@@ -46,7 +46,10 @@ const model = {
 };
 
 test("Uno-Misaki target place pilot validates against canonical photo IDs", () => {
-  assert.ok(photo, "photo-251 must still resolve in the canonical photo collection");
+  assert.ok(
+    photo,
+    "photo-251 must still resolve in the canonical photo collection",
+  );
   assert.deepEqual(validateM12Contract(model), []);
 });
 

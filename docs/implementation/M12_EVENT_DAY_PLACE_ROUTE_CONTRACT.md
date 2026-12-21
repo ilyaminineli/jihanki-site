@@ -27,29 +27,28 @@ Keep the existing archive/document ownership boundaries. The target relationship
 
 Target module exports and schema versions are fixed as follows:
 
-| File | Target export | Target version |
-| --- | --- | --- |
-| `data/relationships/places.js` | `JIHANKI_RELATIONSHIP_DATA.placeEntities = { schemaVersion: 1, places: [] }` | 1 |
-| `data/relationships/place-assignments.js` | `JIHANKI_RELATIONSHIP_DATA.placeAssignments = { schemaVersion: 1, assignments: [] }` | 1 |
-| `data/relationships/location-observations.js` | `JIHANKI_RELATIONSHIP_DATA.locationObservations = { schemaVersion: 1, observations: [] }` | 1 |
-| `data/relationships/events.js` | `JIHANKI_EVENT_DATA = { schemaVersion: 3, events: [] }` | 3 |
-| `data/relationships/place-links.js` | `JIHANKI_RELATIONSHIP_DATA.placeLinkGraph = { schemaVersion: 2, links: [] }` | 2 |
-| `data/relationships/trails.js` | `JIHANKI_RELATIONSHIP_DATA.routeGraph = { schemaVersion: 2, routes: [] }` | 2 |
+| File                                          | Target export                                                                             | Target version |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------- | -------------- |
+| `data/relationships/places.js`                | `JIHANKI_RELATIONSHIP_DATA.placeEntities = { schemaVersion: 1, places: [] }`              | 1              |
+| `data/relationships/place-assignments.js`     | `JIHANKI_RELATIONSHIP_DATA.placeAssignments = { schemaVersion: 1, assignments: [] }`      | 1              |
+| `data/relationships/location-observations.js` | `JIHANKI_RELATIONSHIP_DATA.locationObservations = { schemaVersion: 1, observations: [] }` | 1              |
+| `data/relationships/events.js`                | `JIHANKI_EVENT_DATA = { schemaVersion: 3, events: [] }`                                   | 3              |
+| `data/relationships/place-links.js`           | `JIHANKI_RELATIONSHIP_DATA.placeLinkGraph = { schemaVersion: 2, links: [] }`              | 2              |
+| `data/relationships/trails.js`                | `JIHANKI_RELATIONSHIP_DATA.routeGraph = { schemaVersion: 2, routes: [] }`                 | 2              |
 
 During transition, the compatibility adapter may continue publishing the existing `JIHANKI_RELATIONSHIP_DATA.placeLinks` and `JIHANKI_RELATIONSHIP_DATA.trails` arrays and legacy `JIHANKI_EVENT_DATA` projections for unchanged consumers. Canonical target stores and generated compatibility projections must have one-way ownership; never edit both sides.
 
-
-| Concern | Canonical owner after the staged migration | Rule |
-| --- | --- | --- |
-| Archive/media records | `data/archive/collections/*.js` | Stable record IDs and media provenance remain authoritative. |
-| Day, journey and event-memory prose | `data/events/`, `data/documents/`, `data/events/index.json` | Bodies/manifests remain canonical; indexes remain generated projections. |
-| Event occurrences | `data/relationships/events.js` | Event IDs, event dates, source/document references and day-chapter links. Target event contract version 3. |
-| Place entities | `data/relationships/places.js` | Stable identity, canonical names, aliases, entity kind and optional supported map anchor. |
-| Place assignments | `data/relationships/place-assignments.js` | The only target source for reviewed subject-to-place claims. |
-| Raw location observations | `data/relationships/location-observations.js` | Immutable source observations, never silently promoted to place assignments. |
-| Place-to-place edges | `data/relationships/place-links.js` | Target endpoints are stable place IDs; edges remain typed and evidence-bearing where needed. |
-| Routes and route stops | `data/relationships/trails.js` | Target stop/segment model; existing trail IDs are retained. |
-| Public geography / chronology | Existing `js/geography.js`, `js/temporal.js` and their public APIs | Read models/adapters, not new factual stores. |
+| Concern                             | Canonical owner after the staged migration                         | Rule                                                                                                       |
+| ----------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Archive/media records               | `data/archive/collections/*.js`                                    | Stable record IDs and media provenance remain authoritative.                                               |
+| Day, journey and event-memory prose | `data/events/`, `data/documents/`, `data/events/index.json`        | Bodies/manifests remain canonical; indexes remain generated projections.                                   |
+| Event occurrences                   | `data/relationships/events.js`                                     | Event IDs, event dates, source/document references and day-chapter links. Target event contract version 3. |
+| Place entities                      | `data/relationships/places.js`                                     | Stable identity, canonical names, aliases, entity kind and optional supported map anchor.                  |
+| Place assignments                   | `data/relationships/place-assignments.js`                          | The only target source for reviewed subject-to-place claims.                                               |
+| Raw location observations           | `data/relationships/location-observations.js`                      | Immutable source observations, never silently promoted to place assignments.                               |
+| Place-to-place edges                | `data/relationships/place-links.js`                                | Target endpoints are stable place IDs; edges remain typed and evidence-bearing where needed.               |
+| Routes and route stops              | `data/relationships/trails.js`                                     | Target stop/segment model; existing trail IDs are retained.                                                |
+| Public geography / chronology       | Existing `js/geography.js`, `js/temporal.js` and their public APIs | Read models/adapters, not new factual stores.                                                              |
 
 The new relationship files use the repository's existing `window.JIHANKI_RELATIONSHIP_DATA` namespace and explicit `schemaVersion` values. They are not created in this architecture-only step.
 
@@ -327,16 +326,16 @@ M12 may be accepted only when the approved schemas and tests exist, one bounded 
 
 ## 13. Explicit decisions now settled
 
-| Decision | Contract |
-| --- | --- |
-| Place identity | Manual immutable `place-<slug>` IDs; names/aliases are labels. |
-| Place associations | Separate evidence-bearing assignment records with subject, role, precision, truth layer and review status. |
-| GPS and place claims | Immutable observations are distinct from assignments; no automatic promotion. |
-| Date shape | Tagged point, period, interval or unknown; inclusive supported interval bounds. |
-| Date meaning | Required semantic role and evidence; conflicting source values remain separate. |
-| Day/event cardinality | Many-to-many through event-to-day-chapter document references; reverse lookup generated. |
-| Day vs journey | Day-scoped travel diaries and journey-scoped documents are explicitly distinguished. |
-| Route shape | Ordered stops; optional evidenced segments; optional measured geometry per segment. |
-| Map lines | Drawn only from qualifying measured segment geometry; never from stop order alone. |
-| Compatibility | Existing v2/name-based structures remain until adapter parity and staged migration. |
-| Data migration | Separate approval and acceptance after M11 source review; not part of this architecture decision. |
+| Decision              | Contract                                                                                                   |
+| --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Place identity        | Manual immutable `place-<slug>` IDs; names/aliases are labels.                                             |
+| Place associations    | Separate evidence-bearing assignment records with subject, role, precision, truth layer and review status. |
+| GPS and place claims  | Immutable observations are distinct from assignments; no automatic promotion.                              |
+| Date shape            | Tagged point, period, interval or unknown; inclusive supported interval bounds.                            |
+| Date meaning          | Required semantic role and evidence; conflicting source values remain separate.                            |
+| Day/event cardinality | Many-to-many through event-to-day-chapter document references; reverse lookup generated.                   |
+| Day vs journey        | Day-scoped travel diaries and journey-scoped documents are explicitly distinguished.                       |
+| Route shape           | Ordered stops; optional evidenced segments; optional measured geometry per segment.                        |
+| Map lines             | Drawn only from qualifying measured segment geometry; never from stop order alone.                         |
+| Compatibility         | Existing v2/name-based structures remain until adapter parity and staged migration.                        |
+| Data migration        | Separate approval and acceptance after M11 source review; not part of this architecture decision.          |

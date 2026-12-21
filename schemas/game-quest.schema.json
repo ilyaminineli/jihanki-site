@@ -5,13 +5,7 @@
   "type": "array",
   "items": {
     "type": "object",
-    "required": [
-      "id",
-      "title",
-      "truthLayer",
-      "status",
-      "stages"
-    ],
+    "required": ["id", "title", "truthLayer", "status", "stages"],
     "properties": {
       "id": {
         "type": "string",
@@ -25,17 +19,10 @@
         "type": "string"
       },
       "truthLayer": {
-        "enum": [
-          "documentary",
-          "interpretive",
-          "fictional"
-        ]
+        "enum": ["documentary", "interpretive", "fictional"]
       },
       "status": {
-        "enum": [
-          "optional",
-          "required"
-        ]
+        "enum": ["optional", "required"]
       },
       "completionActionId": {
         "type": "string"
@@ -51,10 +38,7 @@
         "minItems": 1,
         "items": {
           "type": "object",
-          "required": [
-            "id",
-            "conditions"
-          ],
+          "required": ["id", "conditions"],
           "properties": {
             "id": {
               "type": "string",
@@ -71,11 +55,7 @@
               }
             },
             "truthLayer": {
-              "enum": [
-                "documentary",
-                "interpretive",
-                "fictional"
-              ]
+              "enum": ["documentary", "interpretive", "fictional"]
             },
             "notebookText": {
               "type": "string"
@@ -110,16 +90,10 @@
           "oneOf": [
             {
               "type": "object",
-              "required": [
-                "type",
-                "objectId"
-              ],
+              "required": ["type", "objectId"],
               "properties": {
                 "type": {
-                  "enum": [
-                    "add-object",
-                    "grant-object"
-                  ]
+                  "enum": ["add-object", "grant-object"]
                 },
                 "objectId": {
                   "type": "string"
@@ -128,10 +102,7 @@
             },
             {
               "type": "object",
-              "required": [
-                "type",
-                "flag"
-              ],
+              "required": ["type", "flag"],
               "properties": {
                 "type": {
                   "const": "set-flag"
@@ -146,10 +117,7 @@
             },
             {
               "type": "object",
-              "required": [
-                "type",
-                "text"
-              ],
+              "required": ["type", "text"],
               "properties": {
                 "type": {
                   "const": "notebook-entry"
@@ -158,11 +126,7 @@
                   "type": "string"
                 },
                 "truthLayer": {
-                  "enum": [
-                    "documentary",
-                    "interpretive",
-                    "fictional"
-                  ]
+                  "enum": ["documentary", "interpretive", "fictional"]
                 },
                 "kind": {
                   "type": "string"
@@ -183,9 +147,7 @@
   "$defs": {
     "condition": {
       "type": "object",
-      "required": [
-        "type"
-      ],
+      "required": ["type"],
       "properties": {
         "type": {
           "enum": [
@@ -243,14 +205,10 @@
                 "const": "scene-visited"
               }
             },
-            "required": [
-              "type"
-            ]
+            "required": ["type"]
           },
           "then": {
-            "required": [
-              "sceneId"
-            ]
+            "required": ["sceneId"]
           }
         },
         {
@@ -260,14 +218,10 @@
                 "const": "hotspot-inspected"
               }
             },
-            "required": [
-              "type"
-            ]
+            "required": ["type"]
           },
           "then": {
-            "required": [
-              "hotspotId"
-            ]
+            "required": ["hotspotId"]
           }
         },
         {
@@ -277,14 +231,10 @@
                 "const": "object-collected"
               }
             },
-            "required": [
-              "type"
-            ]
+            "required": ["type"]
           },
           "then": {
-            "required": [
-              "objectId"
-            ]
+            "required": ["objectId"]
           }
         },
         {
@@ -294,15 +244,10 @@
                 "const": "object-used"
               }
             },
-            "required": [
-              "type"
-            ]
+            "required": ["type"]
           },
           "then": {
-            "required": [
-              "objectId",
-              "targetId"
-            ]
+            "required": ["objectId", "targetId"]
           }
         },
         {
@@ -312,21 +257,15 @@
                 "const": "action-performed"
               }
             },
-            "required": [
-              "type"
-            ]
+            "required": ["type"]
           },
           "then": {
             "anyOf": [
               {
-                "required": [
-                  "actionId"
-                ]
+                "required": ["actionId"]
               },
               {
-                "required": [
-                  "hotspotId"
-                ]
+                "required": ["hotspotId"]
               }
             ]
           }
@@ -338,14 +277,10 @@
                 "const": "listen-selected"
               }
             },
-            "required": [
-              "type"
-            ]
+            "required": ["type"]
           },
           "then": {
-            "required": [
-              "hotspotId"
-            ]
+            "required": ["hotspotId"]
           }
         },
         {
@@ -355,21 +290,15 @@
                 "const": "archive-record-viewed"
               }
             },
-            "required": [
-              "type"
-            ]
+            "required": ["type"]
           },
           "then": {
             "anyOf": [
               {
-                "required": [
-                  "recordId"
-                ]
+                "required": ["recordId"]
               },
               {
-                "required": [
-                  "archiveRecordId"
-                ]
+                "required": ["archiveRecordId"]
               }
             ]
           }
@@ -381,21 +310,15 @@
                 "const": "flag-set"
               }
             },
-            "required": [
-              "type"
-            ]
+            "required": ["type"]
           },
           "then": {
             "anyOf": [
               {
-                "required": [
-                  "flag"
-                ]
+                "required": ["flag"]
               },
               {
-                "required": [
-                  "flagId"
-                ]
+                "required": ["flagId"]
               }
             ]
           }
@@ -407,21 +330,15 @@
                 "const": "spot-inspected"
               }
             },
-            "required": [
-              "type"
-            ]
+            "required": ["type"]
           },
           "then": {
             "anyOf": [
               {
-                "required": [
-                  "spotId"
-                ]
+                "required": ["spotId"]
               },
               {
-                "required": [
-                  "hotspotId"
-                ]
+                "required": ["hotspotId"]
               }
             ]
           }
@@ -433,21 +350,15 @@
                 "const": "sound-heard"
               }
             },
-            "required": [
-              "type"
-            ]
+            "required": ["type"]
           },
           "then": {
             "anyOf": [
               {
-                "required": [
-                  "hotspotId"
-                ]
+                "required": ["hotspotId"]
               },
               {
-                "required": [
-                  "spotId"
-                ]
+                "required": ["spotId"]
               }
             ]
           }

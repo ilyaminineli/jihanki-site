@@ -133,7 +133,6 @@ See [M12 Uno-Misaki Tunnel place pilot](M12_PLACE_PILOT_UNO_MISAKI.md) for the s
 
 **Read-only geography parity:** `scripts/m12-compatibility.mjs` now reproduces every current archive record's legacy geography location array and aggregate place counts after applying the approved target assignment. `tests/m12-compatibility.test.mjs` checks field-for-field equality, immutability, candidate exclusion and ambiguous-alias rejection. This is place-projection parity for the current archive baseline, not runtime migration or consumer acceptance. Event v2/v3, place links, route stops, chronology, Memory Map and event-reader compatibility remain outstanding.
 
-
 ## 10. Owner approval and read-only parity checkpoint — 21 December 2026
 
 The project owner approved the `photo-251` depiction claim at site precision. The approval scope and review state are stored on the assignment row; the row is now `confirmed` and `documentary`. The source date remains 3 August 2026 at 20:15.

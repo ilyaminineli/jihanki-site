@@ -64,16 +64,16 @@ The following table is the production action registry at the last source-alignme
 
 ### Scene resolution in the current code
 
-| Verb     | Cabinet Yard                                             | Return Channel                                                          | Memory Weave                                                                  |
-| -------- | ------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| INSPECT  | Inspect cabinet face                                          | Inspect relay plate                                                     | Open next unread source / inspect focused source                              |
-| FOLLOW   | Continue through the service seam                             | Follow the linked photo-02 record                                       | Continue to the next endpoint in the selected relationship                    |
-| LISTEN   | Inspect the Yard hum                                     | Listen at the return pipe                                               | Open the bicycle-bell source interaction                                      |
-| COMPARE  | Open the archive-thread entry                                 | Compare the Three Marks evidence                                        | Confirm an available archive connection after its required endpoints are read |
-| LOCATE   | Open Memory Map                                               | Open Memory Map                                                         | Open Memory Map                                                               |
-| PRESERVE | Save the Yard source anchor in the visitor Museum        | Save the relevant source context in the visitor Museum                  | Save the focused/related canonical source in the visitor Museum               |
-| CONTEXT  | Open shared utility hub                                       | Open utility hub plus Carbon Slip / relay / cycle tools                 | Open shared utility hub                                                       |
-| RETURN   | Unavailable at the entry scene; HOME remains the machine exit | Return from Return Channel to Yard, or unwind a nested panel first | Return from Memory Weave to Yard, or unwind a nested panel first         |
+| Verb     | Cabinet Yard                                                  | Return Channel                                                     | Memory Weave                                                                  |
+| -------- | ------------------------------------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| INSPECT  | Inspect cabinet face                                          | Inspect relay plate                                                | Open next unread source / inspect focused source                              |
+| FOLLOW   | Continue through the service seam                             | Follow the linked photo-02 record                                  | Continue to the next endpoint in the selected relationship                    |
+| LISTEN   | Inspect the Yard hum                                          | Listen at the return pipe                                          | Open the bicycle-bell source interaction                                      |
+| COMPARE  | Open the archive-thread entry                                 | Compare the Three Marks evidence                                   | Confirm an available archive connection after its required endpoints are read |
+| LOCATE   | Open Memory Map                                               | Open Memory Map                                                    | Open Memory Map                                                               |
+| PRESERVE | Save the Yard source anchor in the visitor Museum             | Save the relevant source context in the visitor Museum             | Save the focused/related canonical source in the visitor Museum               |
+| CONTEXT  | Open shared utility hub                                       | Open utility hub plus Carbon Slip / relay / cycle tools            | Open shared utility hub                                                       |
+| RETURN   | Unavailable at the entry scene; HOME remains the machine exit | Return from Return Channel to Yard, or unwind a nested panel first | Return from Memory Weave to Yard, or unwind a nested panel first              |
 
 The action resolver also uses the Context hub to expose existing Return Channel operations: seat the Carbon Slip, operate the Cooling Relay and select the Pipe Cycle. Their current state is represented in text. These are contextual tools in the existing CRT, not additional permanent round-button verbs.
 

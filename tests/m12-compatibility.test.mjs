@@ -46,7 +46,10 @@ test("M12 place adapter preserves field-for-field legacy geography parity across
   const baselineLocationsByRecordId = new Map(
     baselineRows.map((row) => [row.id, row.locations]),
   );
-  const baselinePlaceCounts = Array.from(geography.places(), ({ name, count }) => ({ name, count }));
+  const baselinePlaceCounts = Array.from(
+    geography.places(),
+    ({ name, count }) => ({ name, count }),
+  );
 
   const before = JSON.stringify({
     records: records.map((record) => ({
@@ -111,7 +114,9 @@ test("unconfirmed assignments are ignored and ambiguous aliases are never select
   const fixture = makeValidM12Fixture();
   const record = { id: "synthetic-photo-001" };
   const baseline = new Map([[record.id, ["Shared label", "Example City"]]]);
-  const assignments = fixture.assignments.assignments.map((item) => ({ ...item }));
+  const assignments = fixture.assignments.assignments.map((item) => ({
+    ...item,
+  }));
   assignments[0] = { ...assignments[0], status: "candidate" };
   const candidateProjection = buildLegacyGeographyProjection({
     records: [record],
@@ -119,17 +124,25 @@ test("unconfirmed assignments are ignored and ambiguous aliases are never select
     placeEntities: fixture.places,
     placeAssignments: { assignments },
   });
-  assert.deepEqual(candidateProjection.records[0].locations, ["Shared label", "Example City"]);
+  assert.deepEqual(candidateProjection.records[0].locations, [
+    "Shared label",
+    "Example City",
+  ]);
   assert.deepEqual(candidateProjection.appliedAssignmentIds, []);
 
   assignments[0] = { ...assignments[0], status: "confirmed" };
   const ambiguousProjection = buildLegacyGeographyProjection({
     records: [record],
-    baselineLocationsByRecordId: new Map([[record.id, ["Example Park", "例公園"]]]),
+    baselineLocationsByRecordId: new Map([
+      [record.id, ["Example Park", "例公園"]],
+    ]),
     placeEntities: fixture.places,
     placeAssignments: { assignments },
   });
-  assert.deepEqual(ambiguousProjection.records[0].locations, ["Example Park", "例公園"]);
+  assert.deepEqual(ambiguousProjection.records[0].locations, [
+    "Example Park",
+    "例公園",
+  ]);
   assert.ok(
     ambiguousProjection.diagnostics.some(
       (issue) => issue.code === "M12_COMPAT_ALIAS_AMBIGUOUS",

@@ -80,8 +80,8 @@ The following commits were made directly to the shared branch, without merging o
 
 | Commit                                       | Message                                                            |
 | -------------------------------------------- | ------------------------------------------------------------------ |
-| \`bea44fa4b1b99accd1da281ca741a86469bbba8b\` | \`web: add the CRT-hosted Cabinet Yard adapter\`              |
-| \`27cf3a03a48df0fc4239b2cf059d2098709f90ec\` | \`web: style Cabinet Yard inside the original CRT\`           |
+| \`bea44fa4b1b99accd1da281ca741a86469bbba8b\` | \`web: add the CRT-hosted Cabinet Yard adapter\`                   |
+| \`27cf3a03a48df0fc4239b2cf059d2098709f90ec\` | \`web: style Cabinet Yard inside the original CRT\`                |
 | \`80f101d1592edbcfee9858a5d0faa560208a6405\` | \`web: make the original cabinet the game host\`                   |
 | \`46a7f3ad104d423bd2f9844e09d2d3ff53c227e4\` | \`web: retire the separate game page in favour of the cabinet\`    |
 | \`47526de54353ce7db822ff46b0104a1217e106d3\` | \`web: cache the in-cabinet game integration\`                     |

@@ -54,7 +54,9 @@ for (const p of core) add(p, "index.html");
 // generated shard tree in the install shell so every query remains available
 // after the first successful offline-shell installation.
 async function addSearchShardTree(directory) {
-  const entries = await readdir(path.join(root, directory), { withFileTypes: true });
+  const entries = await readdir(path.join(root, directory), {
+    withFileTypes: true,
+  });
   for (const entry of entries) {
     const relative = path.posix.join(directory, entry.name);
     if (entry.isDirectory()) await addSearchShardTree(relative);

@@ -57,7 +57,7 @@ The physical selectors retain their archive meanings in both ordinary archive mo
 | Selector 8                | `#other` — PERF / `performance` | Same one `button` cue                                                                                   | Opens the performance archive                                                                                                                                                  |
 | COIN                      | `#coin-button`                  | `coinDrop` only after the original `INSERT_CREDIT` transition is accepted; then `dispensing` for 850 ms | Still inserts archive credit. It is not game currency or a quest shortcut                                                                                                      |
 | HOME                      | `#home-button`                  | One `home` cue after an accepted mode exit, then `idle`                                                 | In game mode, HOME delegates to `JIHANKI_MACHINE.exitGameMode()`; the original machine renders normal JIHANKI home and the game save is preserved. Rejected exits do not sound |
-| MEMORY / PICK UP          | `#memory-button`                | Archive mode: existing button cue and archive dispense path                                             | Yard: button cue, then Carbon Slip pickup sequence on first accepted collection. Return Channel: button cue and opens Pocket. Already-held Carbon Slip: button cue only   |
+| MEMORY / PICK UP          | `#memory-button`                | Archive mode: existing button cue and archive dispense path                                             | Yard: button cue, then Carbon Slip pickup sequence on first accepted collection. Return Channel: button cue and opens Pocket. Already-held Carbon Slip: button cue only        |
 
 All eight selectors are handled by the original `js/machine.js` click handler. Their categories do not change in game mode. BACK TO TRACE restores the active game scene after temporary archive browsing.
 
@@ -91,7 +91,7 @@ The game-mode HOME and Escape handlers use the host's `exitGameModeFromHost(sour
 
 | In-machine display state            | Existing profile           | Source-level behaviour                    |
 | ----------------------------------- | -------------------------- | ----------------------------------------- |
-| Cabinet Yard                   | `idle`                     | Stable cabinet/Yard state            |
+| Cabinet Yard                        | `idle`                     | Stable cabinet/Yard state                 |
 | Return Channel (`machine-interior`) | `service`                  | Existing quieter internal/service profile |
 | Game Pocket                         | `collection`               | Panel state inside the CRT                |
 | Game Field Notebook                 | `collection`               | Panel state inside the CRT                |

@@ -284,7 +284,7 @@ This supersedes the earlier archive failures recorded in runs #1389–#1394. The
 
 | Path                                      | Current QA coverage                                                                                                                                                                                                                                                                                  |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tests/cabinet-host-interaction.test.mjs` | Verifies the eight icon-only controls in Yard and Return Channel: complete native accessible names and title text, decorative non-focusable SVGs, and no microtext.                                                                                                                             |
+| `tests/cabinet-host-interaction.test.mjs` | Verifies the eight icon-only controls in Yard and Return Channel: complete native accessible names and title text, decorative non-focusable SVGs, and no microtext.                                                                                                                                  |
 | `tests/game-action-bank-handoff.test.mjs` | Verifies the labelled action-bank group, scene-specific controls, compact CRT previews and machine-dialog open/reject/matching-close/focus-return contract. It also verifies Save / Status re-render and replacement-opener focus after successful import/reset.                                     |
 | `tests/soundscape-handoff.test.mjs`       | Verifies Systems event vocabulary/map/engine events; executes production `performHotspot()` across accepted/rejected/flagged/unflagged/non-operate cases; and verifies shared-mute interruption of active `sfx`, event-cue and pickup-sequence audio, including no sequence resumption after unmute. |
 | `.github/workflows/qa-baseline.yml`       | Watches `docs/**` and `css/crt-game.css` for both push and pull-request events, as well as existing runtime/test paths.                                                                                                                                                                              |
@@ -434,13 +434,13 @@ The original eight tall `.product` selectors remain archive navigation. The smal
 
 The canonical app now contains eight native buttons, `#game-action-1` through `#game-action-8`, with `data-game-control="button_1"…`button_8`. They are styled in`css/game-action-buttons.css` and wired by the host adapter.
 
-| Button | Yard                        | Return Channel              |
+| Button | Yard                             | Return Channel              |
 | ------ | -------------------------------- | --------------------------- |
 | 1      | FACE — `cabinet-face`            | RELAY — `relay-plate`       |
 | 2      | PHOTO — `photo-two` / `photo-02` | PIPE — `return-pipe`        |
-| 3      | LISTEN — `yard-hum`         | USE SLIP — `slip-slot`      |
+| 3      | LISTEN — `yard-hum`              | USE SLIP — `slip-slot`      |
 | 4      | SEAM — `service-seam`            | COOLING — `cooling-switch`  |
-| 5      | WAIT — `yard-wait`          | COMPARE — `three-cut-marks` |
+| 5      | WAIT — `yard-wait`               | COMPARE — `three-cut-marks` |
 | 6      | STATUS panel                     | WAIT — `channel-wait`       |
 | 7      | POCKET panel                     | POCKET panel                |
 | 8      | NOTEBOOK panel                   | NOTEBOOK panel              |
@@ -459,7 +459,7 @@ QA automated assertions cover the button IDs and data identities, both scene map
 | `tests/game-integration.test.mjs` and helper             | Retain legacy game-state/save regression only; not treated as browser-render proof.                                                                     |
 | `tests/soundscape-handoff.test.mjs`                      | Checks the shared-audio activation/configuration contract.                                                                                              |
 | `.github/workflows/qa-baseline.yml`                      | Runs for action-bank CSS, geometry, tests and relevant design/engine/sound contract changes.                                                            |
-| `docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md`            | Owner launch/reset, action-bank mapping, archive controls and browser/device playtest matrix.                                                           |
+| `docs/qa/CABINET_YARD_PLAYTEST_GUIDE.md`                 | Owner launch/reset, action-bank mapping, archive controls and browser/device playtest matrix.                                                           |
 | `docs/agents/reports/qa-engineer/previous-qa-handoff.md` | Cross-role QA handoff.                                                                                                                                  |
 | `docs/agents/handoffs/qa-engineer.md`                    | Persistent QA role handoff.                                                                                                                             |
 | This file                                                | Final QA evidence report.                                                                                                                               |

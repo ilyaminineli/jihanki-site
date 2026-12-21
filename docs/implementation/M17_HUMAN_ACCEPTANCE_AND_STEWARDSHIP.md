@@ -24,13 +24,13 @@ A green CI run, a scripted browser route, an AI walkthrough, this runbook or a p
 
 Do not create a parallel study or duplicate the technical checklist. Use each existing document for its defined purpose:
 
-| Evidence need | Authoritative protocol | Boundary |
-| --- | --- | --- |
-| Whole-cabinet first encounter and natural discovery | [M11 Uncoached Visitor Evaluation](../design/research/2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md) | Start at ordinary JIHANKI HOME; no named route, scene or puzzle prompt. |
-| Three Marks / Memory Weave comprehension | [Investigation Comprehension Playtest](../design/INVESTIGATION_COMPREHENSION_PLAYTEST.md) | Secondary diagnostic only after the uncoached segment, or when the visitor independently reaches those investigations. |
-| Integrated M16 route and A01–A09 evidence | [M16 Integrated Experience Acceptance](M16_INTEGRATED_EXPERIENCE_ACCEPTANCE.md) | The route protocol and acceptance table control; do not reinterpret browser checks as human evidence. |
-| Real device, keyboard, recovery, screen-reader and audio checks | [M15 Physical Device, Recovery and Assistive Acceptance](M15_HUMAN_DEVICE_ACCEPTANCE.md) | Report its H01–H07 results separately. Repeat or extend a case where M16's integrated route requires it. |
-| Browser setup, safe save handling and technical reproduction | [Cabinet Yard QA Guide](../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) | Technical moderator reference only; never expose its answer key during uncoached observation. |
+| Evidence need                                                   | Authoritative protocol                                                                                        | Boundary                                                                                                               |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Whole-cabinet first encounter and natural discovery             | [M11 Uncoached Visitor Evaluation](../design/research/2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md) | Start at ordinary JIHANKI HOME; no named route, scene or puzzle prompt.                                                |
+| Three Marks / Memory Weave comprehension                        | [Investigation Comprehension Playtest](../design/INVESTIGATION_COMPREHENSION_PLAYTEST.md)                     | Secondary diagnostic only after the uncoached segment, or when the visitor independently reaches those investigations. |
+| Integrated M16 route and A01–A09 evidence                       | [M16 Integrated Experience Acceptance](M16_INTEGRATED_EXPERIENCE_ACCEPTANCE.md)                               | The route protocol and acceptance table control; do not reinterpret browser checks as human evidence.                  |
+| Real device, keyboard, recovery, screen-reader and audio checks | [M15 Physical Device, Recovery and Assistive Acceptance](M15_HUMAN_DEVICE_ACCEPTANCE.md)                      | Report its H01–H07 results separately. Repeat or extend a case where M16's integrated route requires it.               |
+| Browser setup, safe save handling and technical reproduction    | [Cabinet Yard QA Guide](../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md)                                            | Technical moderator reference only; never expose its answer key during uncoached observation.                          |
 
 The whole-cabinet protocol's participant target and consent rules remain authoritative for that study. Do not invent a smaller sample or combine guided observations with spontaneous discovery. Where a focused M16 session uses a different approved sample, record that scope and rationale explicitly.
 
@@ -94,16 +94,16 @@ Use a single well-documented cluster as the first M17 expansion candidate. Rejec
 
 Create one row per session/case. Link consented recordings or redacted notes only where permitted. Do not store participant names, account identifiers, diagnoses or unrelated personal data in the repository.
 
-| Evidence ID | Evidence class | Exact commit | Device / browser / assistive tech | Result | Findings / issue IDs | Evidence reference | Tester / date |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| M16-A09-01 | Uncoached integrated visitor | NOT RUN | — | NOT RUN | — | — | — |
-| M16-DEVICE-01 | iOS Safari handset | NOT RUN | — | NOT RUN | — | — | — |
-| M16-DEVICE-02 | Android Chrome handset | NOT RUN | — | NOT RUN | — | — | — |
-| M16-ACCESS-01 | Desktop keyboard + screen reader | NOT RUN | — | NOT RUN | — | — | — |
-| M16-ACCESS-02 | Mobile screen reader | NOT RUN | — | NOT RUN | — | — | — |
-| M16-AUDIO-01 | Physical mute + audible-output audition | NOT RUN | — | NOT RUN | — | — | — |
-| M16-MOTION-01 | Real OS reduced-motion session | NOT RUN | — | NOT RUN | — | — | — |
-| M16-OWNER-01 | Owner visual / interaction / scope review | NOT RUN | — | NOT RUN | — | — | — |
+| Evidence ID   | Evidence class                            | Exact commit | Device / browser / assistive tech | Result  | Findings / issue IDs | Evidence reference | Tester / date |
+| ------------- | ----------------------------------------- | ------------ | --------------------------------- | ------- | -------------------- | ------------------ | ------------- |
+| M16-A09-01    | Uncoached integrated visitor              | NOT RUN      | —                                 | NOT RUN | —                    | —                  | —             |
+| M16-DEVICE-01 | iOS Safari handset                        | NOT RUN      | —                                 | NOT RUN | —                    | —                  | —             |
+| M16-DEVICE-02 | Android Chrome handset                    | NOT RUN      | —                                 | NOT RUN | —                    | —                  | —             |
+| M16-ACCESS-01 | Desktop keyboard + screen reader          | NOT RUN      | —                                 | NOT RUN | —                    | —                  | —             |
+| M16-ACCESS-02 | Mobile screen reader                      | NOT RUN      | —                                 | NOT RUN | —                    | —                  | —             |
+| M16-AUDIO-01  | Physical mute + audible-output audition   | NOT RUN      | —                                 | NOT RUN | —                    | —                  | —             |
+| M16-MOTION-01 | Real OS reduced-motion session            | NOT RUN      | —                                 | NOT RUN | —                    | —                  | —             |
+| M16-OWNER-01  | Owner visual / interaction / scope review | NOT RUN      | —                                 | NOT RUN | —                    | —                  | —             |
 
 Add rows rather than overwriting earlier sessions. A failed or blocked result remains in the record after a correction; rerun it under a new evidence ID against the new exact commit.
 

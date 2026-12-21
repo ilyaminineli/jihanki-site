@@ -39,6 +39,7 @@ The production action labels differ from the preferred owner-approved grammar in
 ---
 
 ## Historical Game Designer handoff snapshots — retained for traceability
+
 ### Parallel-round follow-up — Memory Weave verification (3 December 2026; historical)
 
 **Role:** Game Designer — unchanged.  
@@ -938,16 +939,16 @@ There is no conventional RPG level/XP grind, combat, leaderboard or compulsory m
 
 **Scene map (all actions reuse existing engine hotspot/panel paths):**
 
-| Button | Yard                | Return Channel              |
-| ------ | ------------------------ | --------------------------- |
-| 1      | FACE → `cabinet-face`    | RELAY → `relay-plate`       |
-| 2      | PHOTO → `photo-two`      | PIPE → `return-pipe`        |
-| 3      | LISTEN → `yard-hum` | USE SLIP → `slip-slot`      |
-| 4      | SEAM → `service-seam`    | COOLING → `cooling-switch`  |
-| 5      | WAIT → `yard-wait`  | COMPARE → `three-cut-marks` |
-| 6      | STATUS panel             | WAIT → `channel-wait`       |
-| 7      | POCKET panel             | POCKET panel                |
-| 8      | FIELD NOTEBOOK panel     | FIELD NOTEBOOK panel        |
+| Button | Yard                  | Return Channel              |
+| ------ | --------------------- | --------------------------- |
+| 1      | FACE → `cabinet-face` | RELAY → `relay-plate`       |
+| 2      | PHOTO → `photo-two`   | PIPE → `return-pipe`        |
+| 3      | LISTEN → `yard-hum`   | USE SLIP → `slip-slot`      |
+| 4      | SEAM → `service-seam` | COOLING → `cooling-switch`  |
+| 5      | WAIT → `yard-wait`    | COMPARE → `three-cut-marks` |
+| 6      | STATUS panel          | WAIT → `channel-wait`       |
+| 7      | POCKET panel          | POCKET panel                |
+| 8      | FIELD NOTEBOOK panel  | FIELD NOTEBOOK panel        |
 
 The host shows/enables the bank only when the engine exists, game mode is active, a supported game CRT view is displayed, the scene mapping exists, maintenance is inactive and the canonical artifact dialog is closed. Outside those conditions the bank is hidden, `aria-hidden`, and its buttons disabled.
 

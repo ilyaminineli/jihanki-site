@@ -7,16 +7,16 @@ This document defines the condition vocabulary used by authored scenes, quests a
 
 ## Canonical condition types
 
-| Type | Required fields | Meaning |
-| --- | --- | --- |
-| `scene-visited` | `sceneId` | The scene appears in the visitor's visited-scene history. |
-| `hotspot-inspected` | `hotspotId` | The visitor invoked the hotspot's Inspect action. |
-| `object-collected` | `objectId` | The object is present in game-local inventory. |
-| `object-used` | `objectId`, `targetId` | That exact object was used on that exact hotspot. |
-| `action-performed` | `actionId` or `hotspotId` | The selected action identifier appears in game-local performed-action history. |
-| `listen-selected` | `hotspotId` | The visitor selected LISTEN at the hotspot. It does not establish that playback succeeded, was audible, or was interpreted. |
-| `archive-record-viewed` | `recordId` or `archiveRecordId` | The canonical archive record was opened in the game context. |
-| `flag-set` | `flag` or `flagId` | The named game-local flag matches the requested boolean; omitted `value` means `true`. |
+| Type                    | Required fields                 | Meaning                                                                                                                     |
+| ----------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `scene-visited`         | `sceneId`                       | The scene appears in the visitor's visited-scene history.                                                                   |
+| `hotspot-inspected`     | `hotspotId`                     | The visitor invoked the hotspot's Inspect action.                                                                           |
+| `object-collected`      | `objectId`                      | The object is present in game-local inventory.                                                                              |
+| `object-used`           | `objectId`, `targetId`          | That exact object was used on that exact hotspot.                                                                           |
+| `action-performed`      | `actionId` or `hotspotId`       | The selected action identifier appears in game-local performed-action history.                                              |
+| `listen-selected`       | `hotspotId`                     | The visitor selected LISTEN at the hotspot. It does not establish that playback succeeded, was audible, or was interpreted. |
+| `archive-record-viewed` | `recordId` or `archiveRecordId` | The canonical archive record was opened in the game context.                                                                |
+| `flag-set`              | `flag` or `flagId`              | The named game-local flag matches the requested boolean; omitted `value` means `true`.                                      |
 
 Condition arrays are conjunctive (AND). The current evaluator does not define OR, NOT or nested condition groups. The JSON Schemas now enforce the required field set for every type; `scripts/validate-game.mjs` also checks schema/runtime vocabulary parity and rejects deprecated aliases in current authored data.
 
@@ -24,10 +24,10 @@ Condition arrays are conjunctive (AND). The current evaluator does not define OR
 
 The following names remain accepted when loading older authored definitions, but must not be used in new world data:
 
-| Deprecated type | Canonical replacement | Compatibility behavior |
-| --- | --- | --- |
-| `spot-inspected` | `hotspot-inspected` | Reads the existing inspected-hotspot state; accepts the former `spotId` field. |
-| `sound-heard` | `listen-selected` | Reads the existing LISTEN-interaction state; accepts the former `spotId` or `hotspotId` field. |
+| Deprecated type  | Canonical replacement | Compatibility behavior                                                                         |
+| ---------------- | --------------------- | ---------------------------------------------------------------------------------------------- |
+| `spot-inspected` | `hotspot-inspected`   | Reads the existing inspected-hotspot state; accepts the former `spotId` field.                 |
+| `sound-heard`    | `listen-selected`     | Reads the existing LISTEN-interaction state; accepts the former `spotId` or `hotspotId` field. |
 
 The persisted `heardHotspotIds` property is retained as part of the version-one save contract. Renaming it would require a save-schema migration and is not needed to correct the meaning of authored conditions. New interaction events are recorded as `listen-selected`; historical `sound-heard` event records remain untouched.
 

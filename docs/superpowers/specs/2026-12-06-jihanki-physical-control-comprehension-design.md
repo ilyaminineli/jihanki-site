@@ -31,15 +31,15 @@ The existing M11 Uncoached Visitor Evaluation measures the whole cabinet and beg
 
 ## Fixed actions and test coverage
 
-| Verb     | Expected resolver coverage                                                                          | Required observation                                                              |
-| -------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Verb     | Expected resolver coverage                                                                     | Required observation                                                              |
+| -------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | INSPECT  | Yard cabinet face; Return Channel relay plate; Memory Weave source endpoint                    | Does the participant know what object/record will be inspected?                   |
 | FOLLOW   | Yard service seam; Return Channel linked record; selected Memory Weave connection endpoint     | Does the participant understand “continue along a trace” and the target context?  |
 | LISTEN   | Yard hum; Return Channel pipe; Memory Weave sound interaction                                  | Can they infer listening and continue when muted?                                 |
 | COMPARE  | Yard archive thread entry; Return Channel Three Marks; Memory Weave evidence-gated connections | Do they understand comparison and why the action may be unavailable?              |
-| LOCATE   | Memory Map                                                                                          | Do they expect geographic context and understand how to return?                   |
-| PRESERVE | Visitor Museum, with source selection dependent on scene/focus                                      | Do they distinguish personal Museum from archive Collection, Pocket and receipts? |
-| CONTEXT  | Pocket, Field Notebook, Status and Return Channel tools                                             | Is the hub discovered without prompting and is its grouping clear?                |
+| LOCATE   | Memory Map                                                                                     | Do they expect geographic context and understand how to return?                   |
+| PRESERVE | Visitor Museum, with source selection dependent on scene/focus                                 | Do they distinguish personal Museum from archive Collection, Pocket and receipts? |
+| CONTEXT  | Pocket, Field Notebook, Status and Return Channel tools                                        | Is the hub discovered without prompting and is its grouping clear?                |
 | RETURN   | Unwind nested panel or return to prior scene; unavailable at Yard entry                        | Do they understand one-level in-context navigation and distinguish it from HOME?  |
 
 Do not interpret this table as proof that a visitor ought to infer the exact underlying engine target. It is the expected product behaviour to compare against participant prediction and experience.

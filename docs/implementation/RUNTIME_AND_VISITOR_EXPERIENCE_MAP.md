@@ -51,19 +51,19 @@ The rest of the application modules loaded by `index.html` include boot status, 
 | COIN and dispensing               | The machine controller arbitrates the physical credit and purchase flow; successful purchases use receipt/collection owners                            | COIN is not game currency; receipts are not Notebook entries or game objects                             |
 | Maintenance                       | The existing pickup control can enter the hidden service gesture only when armed; `js/maintenance.js` owns the service presentation                    | Exiting service returns to ordinary machine home; maintenance does not become a separate application     |
 | Memory traces / field impressions | Curated checks use the local visit trail and typed archive relationships, then add a field pass/trace to Collection                                    | These are optional archive responses, not global quest progression or claims about other visitors        |
-| Game entry                        | From canonical archive record `photo-02`, the contextual FOLLOW RETURN TRACE action enters the Cabinet Yard in the same CRT                       | The source photograph remains a documentary archive record                                               |
-| Game scenes                       | `data/game/world.json` currently defines `cabinet-yard`, `machine-interior` (Return Channel) and `memory-weave`                                   | In-world exits and `engine.returnToStart()` preserve game-local progress                                 |
+| Game entry                        | From canonical archive record `photo-02`, the contextual FOLLOW RETURN TRACE action enters the Cabinet Yard in the same CRT                            | The source photograph remains a documentary archive record                                               |
+| Game scenes                       | `data/game/world.json` currently defines `cabinet-yard`, `machine-interior` (Return Channel) and `memory-weave`                                        | In-world exits and `engine.returnToStart()` preserve game-local progress                                 |
 | Game evidence and Notebook        | Memory Weave opens canonical records in the ordinary archive viewer; the Field Notebook stores game-local discoveries and links back to source records | BACK TO TRACE restores the active scene; BACK TO FIELD NOTEBOOK restores the Notebook context            |
 
 ### B1–B8 trace rail and the fixed round-action bank
 
 During an active game scene, the eight upper rectangular cabinet slots become the scene-specific TRACE ACTIONS rail. The slot order is the same authored priority plus spatial fallback formerly used by the horizontal CRT snap rail. The first through eighth trace entries map directly to B1–B8; unused bays are disabled. Each slot dispatches its existing world hotspot through the same game engine path.
 
-| Scene             | B1–B8 trace-action labels                                                                         |
-| ----------------- | ------------------------------------------------------------------------------------------------- |
-| Cabinet Yard | PHOTO-02 · IDLE SIGNAL · ↪ RETURN SEAM · ⛓ ARCHIVE LINK · CABINET FACE · PICKUP TRAY              |
-| Return Channel    | CARBON SLIP · RELAY PLATE · RETURN PIPE · COOL RELAY · PIPE CYCLE · THREE MARKS · ↩               |
-| Memory Weave      | PORTAL PHOTO · INNER PHOTO · FIELD DIARY · BELL AUDIO · TUNNEL WORK · LINK VIEWS · FIELD LINK · ↩ |
+| Scene          | B1–B8 trace-action labels                                                                         |
+| -------------- | ------------------------------------------------------------------------------------------------- |
+| Cabinet Yard   | PHOTO-02 · IDLE SIGNAL · ↪ RETURN SEAM · ⛓ ARCHIVE LINK · CABINET FACE · PICKUP TRAY              |
+| Return Channel | CARBON SLIP · RELAY PLATE · RETURN PIPE · COOL RELAY · PIPE CYCLE · THREE MARKS · ↩               |
+| Memory Weave   | PORTAL PHOTO · INNER PHOTO · FIELD DIARY · BELL AUDIO · TUNNEL WORK · LINK VIEWS · FIELD LINK · ↩ |
 
 Within Memory Weave, the first five bays are independent shortcuts to the five canonical sources and may be used in any order; they are not a five-step progression. B6 / LINK VIEWS and B7 / FIELD LINK remain explicit preservation actions for the two authored relationships. Their full accessible names now describe the preserve action while the established compact bay labels remain unchanged.
 

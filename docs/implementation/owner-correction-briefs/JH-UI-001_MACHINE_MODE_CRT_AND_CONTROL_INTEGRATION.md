@@ -200,13 +200,13 @@ Use the positions from css/layout/jihanki_layout.css; do not edit that reference
 
 ### Existing mapping to preserve
 
-| Button | Cabinet Yard               | Return Channel                    |
+| Button | Cabinet Yard                    | Return Channel                    |
 | ------ | ------------------------------- | --------------------------------- |
 | 1      | FACE — inspect cabinet face     | RELAY — inspect relay plate       |
 | 2      | PHOTO — open canonical photo-02 | PIPE — listen at return pipe      |
-| 3      | LISTEN — select Yard hum   | USE SLIP — optional slip slot     |
+| 3      | LISTEN — select Yard hum        | USE SLIP — optional slip slot     |
 | 4      | SEAM — enter Return Channel     | COOLING — optional cooling switch |
-| 5      | WAIT — Yard wait           | COMPARE — Three Marks comparison  |
+| 5      | WAIT — Yard wait                | COMPARE — Three Marks comparison  |
 | 6      | STATUS panel                    | WAIT — Channel wait               |
 | 7      | POCKET panel                    | POCKET panel                      |
 | 8      | FIELD NOTEBOOK panel            | FIELD NOTEBOOK panel              |
@@ -452,9 +452,9 @@ Acceptance:
 
 | Test                     | Steps                                                                                                                          | Expected result                                                                           |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| Normal boot              | Reload with an existing game save.                                                                                             | Original JIHANKI home appears, not Cabinet Yard.                                     |
-| Contextual entry         | PHOTO → photo-02 → FOLLOW RETURN TRACE.                                                                                        | Yard appears inside the existing CRT, no navigation.                                 |
-| HOME from Yard      | Press physical HOME.                                                                                                           | Normal JIHANKI main home appears; game save remains.                                      |
+| Normal boot              | Reload with an existing game save.                                                                                             | Original JIHANKI home appears, not Cabinet Yard.                                          |
+| Contextual entry         | PHOTO → photo-02 → FOLLOW RETURN TRACE.                                                                                        | Yard appears inside the existing CRT, no navigation.                                      |
+| HOME from Yard           | Press physical HOME.                                                                                                           | Normal JIHANKI main home appears; game save remains.                                      |
 | HOME from Return Channel | Enter via SEAM, press HOME.                                                                                                    | Normal JIHANKI home appears; game save remains.                                           |
 | Re-entry                 | From home re-open photo-02 and follow trace.                                                                                   | Prior game progress resumes.                                                              |
 | BACK TO TRACE            | In game open an archive selector/record and use BACK TO TRACE.                                                                 | Prior scene/panel is restored; game mode remains active.                                  |

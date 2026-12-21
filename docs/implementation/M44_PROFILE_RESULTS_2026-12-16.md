@@ -24,11 +24,11 @@ All timings are milliseconds. Each cell is **p50 / p95**.
 | Machine      | Archive record open           |     36.6 / 47.2 |     53.8 / 63.1 |           5 / 5 |
 | Machine      | Atlas open                    |     71.8 / 71.8 |     70.9 / 70.9 |           1 / 1 |
 | Machine      | Atlas view switch             |   109.9 / 120.8 |   119.7 / 131.4 |           9 / 9 |
-| Cabinet host | Yard entry               |     49.5 / 49.5 |     68.4 / 68.4 |           1 / 1 |
+| Cabinet host | Yard entry                    |     49.5 / 49.5 |     68.4 / 68.4 |           1 / 1 |
 | Cabinet host | Panel open                    |     34.8 / 46.6 |     51.1 / 59.4 |           5 / 5 |
 | Cabinet host | Panel close / return to trace |     62.5 / 63.2 |     78.9 / 80.2 |           5 / 5 |
 | Cabinet host | Scene → Return Channel        |     31.6 / 33.7 |     48.3 / 51.6 |           5 / 5 |
-| Cabinet host | Scene → Yard             |     45.6 / 46.5 |     46.8 / 47.7 |           5 / 5 |
+| Cabinet host | Scene → Yard                  |     45.6 / 46.5 |     46.8 / 47.7 |           5 / 5 |
 | Soundscape   | Initial Field render          |     49.3 / 49.3 |     75.3 / 75.3 |           1 / 1 |
 | Soundscape   | Location filter               |     34.5 / 34.5 |     65.1 / 65.1 |           1 / 1 |
 | Soundscape   | Location filter reset         |     34.5 / 34.5 |     62.7 / 62.7 |           1 / 1 |

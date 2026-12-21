@@ -45,7 +45,6 @@ The target stores are not yet consumed by the production runtime. Existing archi
 
 The next gate is adapter coverage for the event/place-link/route target domains as those stores are populated, followed by consumer-level parity. No production runtime caller switches in this checkpoint.
 
-
 ## Approval and parity checkpoint — 21 December 2026
 
 **Owner approval recorded — 21 December 2026:** the project owner approved the target assignment for `photo-251`: preferred name “Uno-Misaki Tunnel”, Japanese name `宇の岬トンネル`, transliteration alias “Unamisaki Tunnel”, role `depicts`, and spatial precision `site`. The assignment status is now `confirmed` with documentary truth layer. This approval is scoped to the depicted named site only; it does not establish a camera coordinate, the 25 July GPS/photo association, a route line or a 25 July capture date.

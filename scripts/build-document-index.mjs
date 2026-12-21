@@ -144,13 +144,31 @@ export function createTerms(value) {
 }
 
 export function searchShardKey(id) {
-  const first = [...String(id || "").normalize("NFC").toLocaleLowerCase()][0] || "";
-  return /^[a-z]$/u.test(first) ? first : /^[0-9]$/u.test(first) ? "0-9" : "other";
+  const first =
+    [
+      ...String(id || "")
+        .normalize("NFC")
+        .toLocaleLowerCase(),
+    ][0] || "";
+  return /^[a-z]$/u.test(first)
+    ? first
+    : /^[0-9]$/u.test(first)
+      ? "0-9"
+      : "other";
 }
 
 export function termShardKey(gram) {
-  const first = [...String(gram || "").normalize("NFC").toLocaleLowerCase()][0] || "";
-  return /^[a-z]$/u.test(first) ? first : /^[0-9]$/u.test(first) ? "0-9" : "other";
+  const first =
+    [
+      ...String(gram || "")
+        .normalize("NFC")
+        .toLocaleLowerCase(),
+    ][0] || "";
+  return /^[a-z]$/u.test(first)
+    ? first
+    : /^[0-9]$/u.test(first)
+      ? "0-9"
+      : "other";
 }
 
 export function createNgrams(value) {
@@ -212,19 +230,29 @@ export function buildSearchShards(searchDocuments) {
       strategy: "alphabetical-document-shards-with-ngram-shard-bitmasks",
       documentCount: searchDocuments.length,
       documentShards: documentShards.map(({ key, path, documents }) => ({
-        key, path, count: documents.length,
+        key,
+        path,
+        count: documents.length,
       })),
       termShardCount: termShards.length,
       termShards: termShards.map(({ key, path, grams }) => ({
-        key, path, count: grams.length,
+        key,
+        path,
+        count: grams.length,
       })),
     },
-    documentShards: Object.fromEntries(documentShards.map(({ key, documents }) => [
-      key, { schemaVersion: 1, prefix: key, documents },
-    ])),
-    termShards: Object.fromEntries(termShards.map(({ key, grams }) => [
-      key, { schemaVersion: 1, prefix: key, grams },
-    ])),
+    documentShards: Object.fromEntries(
+      documentShards.map(({ key, documents }) => [
+        key,
+        { schemaVersion: 1, prefix: key, documents },
+      ]),
+    ),
+    termShards: Object.fromEntries(
+      termShards.map(({ key, grams }) => [
+        key,
+        { schemaVersion: 1, prefix: key, grams },
+      ]),
+    ),
   };
 }
 
@@ -291,7 +319,9 @@ async function writeOrCheck(root, mode) {
     "events/index.json",
     JSON.stringify(generated.eventIndex, null, 2) + "\n",
   );
-  for (const [key, value] of Object.entries(generated.searchShards.documentShards))
+  for (const [key, value] of Object.entries(
+    generated.searchShards.documentShards,
+  ))
     expectedFiles.set(
       "documents/search-index/documents/" + key + ".json",
       JSON.stringify(value, null, 2) + "\n",
@@ -302,7 +332,8 @@ async function writeOrCheck(root, mode) {
       JSON.stringify(value) + "\n",
     );
   // Write the descriptor last: it is the commit point for the shard set.
-  const manifestText = JSON.stringify(generated.searchShards.manifest, null, 2) + "\n";
+  const manifestText =
+    JSON.stringify(generated.searchShards.manifest, null, 2) + "\n";
   expectedFiles.set("documents/search-index/index.json", manifestText);
 
   const legacyPath = path.join(dataRoot, "documents/search-index.json");
@@ -335,7 +366,10 @@ async function writeOrCheck(root, mode) {
       await mkdir(path.dirname(target), { recursive: true });
       await writeFile(target, expected);
     }
-    const manifestTarget = path.join(dataRoot, "documents/search-index/index.json");
+    const manifestTarget = path.join(
+      dataRoot,
+      "documents/search-index/index.json",
+    );
     await mkdir(path.dirname(manifestTarget), { recursive: true });
     await writeFile(manifestTarget, manifestText);
 
@@ -359,7 +393,9 @@ async function writeOrCheck(root, mode) {
         throw error;
       }
       if (actual !== expected)
-        throw new Error("Stale generated index: " + relative + " (run with --write)");
+        throw new Error(
+          "Stale generated index: " + relative + " (run with --write)",
+        );
     }
     try {
       await readFile(legacyPath, "utf8");
@@ -376,12 +412,16 @@ async function writeOrCheck(root, mode) {
       const directory = path.join(shardRoot, subdirectory);
       const expected = new Set(
         [...expectedFiles.keys()]
-          .filter((relative) => relative.startsWith("documents/search-index/" + subdirectory + "/"))
+          .filter((relative) =>
+            relative.startsWith("documents/search-index/" + subdirectory + "/"),
+          )
           .map((relative) => path.basename(relative)),
       );
       for (const name of await readdir(directory)) {
         if (/^(?:[a-z]|0-9|other)\.json$/u.test(name) && !expected.has(name))
-          throw new Error("Stale search-index shard: " + subdirectory + "/" + name);
+          throw new Error(
+            "Stale search-index shard: " + subdirectory + "/" + name,
+          );
       }
     }
   }

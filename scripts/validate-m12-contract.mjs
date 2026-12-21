@@ -1,5 +1,8 @@
 #!/usr/bin/env node
-import { makeInvalidM12Fixtures, makeValidM12Fixture } from "../tests/fixtures/m12-contract-fixtures.mjs";
+import {
+  makeInvalidM12Fixtures,
+  makeValidM12Fixture,
+} from "../tests/fixtures/m12-contract-fixtures.mjs";
 import { validateM12Contract } from "./m12-schema.mjs";
 
 const validIssues = validateM12Contract(makeValidM12Fixture());
@@ -22,11 +25,23 @@ for (const scenario of scenarios) {
     console.error("M12 negative fixture failed: " + scenario.name);
     console.error(" Missing expected issue codes: " + missing.join(", "));
     for (const issue of issues) {
-      console.error(" - " + issue.code + " " + issue.path + ": " + issue.message);
+      console.error(
+        " - " + issue.code + " " + issue.path + ": " + issue.message,
+      );
     }
   } else {
-    console.log("PASS " + scenario.name + " (" + scenario.expectedCodes.length + " expected rejection codes)");
+    console.log(
+      "PASS " +
+        scenario.name +
+        " (" +
+        scenario.expectedCodes.length +
+        " expected rejection codes)",
+    );
   }
 }
 if (failed) process.exit(1);
-console.log("M12 schema validation passed: valid fixture accepted; " + scenarios.length + " negative fixtures rejected as expected.");
+console.log(
+  "M12 schema validation passed: valid fixture accepted; " +
+    scenarios.length +
+    " negative fixtures rejected as expected.",
+);

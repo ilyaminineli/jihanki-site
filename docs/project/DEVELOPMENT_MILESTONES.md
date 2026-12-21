@@ -270,7 +270,6 @@ This exact-head automation does not close external acceptance. H01–H07 remain 
 
 **Exact-head automated revalidation — 20 December 2026:** branch head `7ea4e19dfd0baf168f59f34e2d009020fcd8367f` passed QA baseline [#50418342102](https://github.com/ilyaminineli/jihanki-site/actions/runs/50418342102) and Archive/Browser [#50418342015](https://github.com/ilyaminineli/jihanki-site/actions/runs/50418342015). Both Archive/reference integrity and desktop/mobile Chromium jobs succeeded. The archive job's steps confirm generated offline-shell validation, production world/tests, modular document indexes/reader, full regression, interface geometry, archive/relationship/local-asset and media-manifest validation. The browser job completed its desktop/mobile QA and uploaded its report artifact. Workflow summaries inspected here do not expose numeric test totals or viewport check counts, so none are inferred. This is automated revalidation only: A09, physical-device, actual assistive-technology, audible-output and owner acceptance remain open. See [M16 acceptance record](../implementation/M16_INTEGRATED_EXPERIENCE_ACCEPTANCE.md).
 
-
 **Work**
 
 - Select a cluster only after its event, date, place and relationship evidence has passed M11–M12 review.
@@ -486,6 +485,5 @@ The [M16 Integrated Experience Acceptance brief](../implementation/M16_INTEGRATE
 **Hold:** no pair dispenser, new mechanism, UI surface, control remapping, save field, archive/relationship edit or Feature Registry entry while M16 acceptance remains open. M17's frozen scope remains binding. The present recommendation is secondary-action candidate, not primary loop.
 
 **Decision outcomes:** primary loop / secondary action / revise and retest / defer or reject. Automated checks and AI review cannot substitute for participant evidence.
-
 
 **M11.6 relationship-kind census — 18 December 2026:** the complete mechanical inventory of all 128 kinds is in [M11.6 Relationship-Kind Census](../design/research/2026-12-18-JIHANKI-M11.6-RELATIONSHIP-KIND-CENSUS.md) and its [editable CSV](../design/research/2026-12-18-JIHANKI-M11.6-RELATIONSHIP-KIND-CENSUS.csv). It records counts, endpoint categories/types and repeated/reciprocal/duplicate signals. Editorial family, truth layer, evidence basis and limitations remain unassigned for human review.

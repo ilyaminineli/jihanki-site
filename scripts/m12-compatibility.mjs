@@ -2,7 +2,10 @@
 import { isFactualPlaceAssignment } from "./m12-schema.mjs";
 
 const normalizeLabel = (value) =>
-  String(value ?? "").normalize("NFKC").trim().toLocaleLowerCase();
+  String(value ?? "")
+    .normalize("NFKC")
+    .trim()
+    .toLocaleLowerCase();
 
 function asMap(value) {
   if (value instanceof Map) return value;
@@ -15,7 +18,9 @@ function asMap(value) {
 function labelsFor(place) {
   return [
     place.name,
-    ...(Array.isArray(place.names) ? place.names.map((entry) => entry?.value) : []),
+    ...(Array.isArray(place.names)
+      ? place.names.map((entry) => entry?.value)
+      : []),
   ].filter((value) => typeof value === "string" && value.trim());
 }
 
@@ -40,7 +45,9 @@ export function buildLegacyGeographyProjection({
   }
 
   const baseline = asMap(baselineLocationsByRecordId);
-  const placeById = new Map(placeEntities.places.map((place) => [place.id, place]));
+  const placeById = new Map(
+    placeEntities.places.map((place) => [place.id, place]),
+  );
   const assignmentsByRecord = new Map();
   const diagnostics = [];
   const appliedAssignmentIds = [];
@@ -49,9 +56,11 @@ export function buildLegacyGeographyProjection({
     if (
       item?.subject?.type !== "archive-record" ||
       !isFactualPlaceAssignment(item)
-    ) continue;
+    )
+      continue;
     const recordId = item.subject.id;
-    if (!assignmentsByRecord.has(recordId)) assignmentsByRecord.set(recordId, []);
+    if (!assignmentsByRecord.has(recordId))
+      assignmentsByRecord.set(recordId, []);
     assignmentsByRecord.get(recordId).push(item);
   }
 
@@ -68,7 +77,9 @@ export function buildLegacyGeographyProjection({
   const projectedRecords = Array.from(records, (record) => {
     const baseLocations = baseline.get(record?.id);
     if (!Array.isArray(baseLocations)) {
-      throw new TypeError("Missing legacy geography baseline for " + record?.id + ".");
+      throw new TypeError(
+        "Missing legacy geography baseline for " + record?.id + ".",
+      );
     }
     const locations = [...baseLocations];
     const appliedPlaces = new Set();
@@ -121,8 +132,13 @@ export function buildLegacyGeographyProjection({
     }
   }
   const places = [...counts.entries()]
-    .sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)
+    .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))
     .map(([name, count]) => ({ name, count }));
 
-  return { records: projectedRecords, places, appliedAssignmentIds, diagnostics };
+  return {
+    records: projectedRecords,
+    places,
+    appliedAssignmentIds,
+    diagnostics,
+  };
 }

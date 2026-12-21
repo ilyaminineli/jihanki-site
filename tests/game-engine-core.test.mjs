@@ -218,11 +218,22 @@ test("both authored schemas match the production condition vocabulary", async ()
       rule.then,
     ]),
   );
-  assert.deepEqual(conditionRequirements["scene-visited"].required, ["sceneId"]);
-  assert.deepEqual(conditionRequirements["hotspot-inspected"].required, ["hotspotId"]);
-  assert.deepEqual(conditionRequirements["object-collected"].required, ["objectId"]);
-  assert.deepEqual(conditionRequirements["object-used"].required, ["objectId", "targetId"]);
-  assert.deepEqual(conditionRequirements["listen-selected"].required, ["hotspotId"]);
+  assert.deepEqual(conditionRequirements["scene-visited"].required, [
+    "sceneId",
+  ]);
+  assert.deepEqual(conditionRequirements["hotspot-inspected"].required, [
+    "hotspotId",
+  ]);
+  assert.deepEqual(conditionRequirements["object-collected"].required, [
+    "objectId",
+  ]);
+  assert.deepEqual(conditionRequirements["object-used"].required, [
+    "objectId",
+    "targetId",
+  ]);
+  assert.deepEqual(conditionRequirements["listen-selected"].required, [
+    "hotspotId",
+  ]);
   assert.deepEqual(conditionRequirements["action-performed"].anyOf, [
     { required: ["actionId"] },
     { required: ["hotspotId"] },

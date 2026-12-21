@@ -5,6 +5,7 @@
 **Source-verified runtime candidate:** [`3792594592b057c35817680987725bbbc9f8e4fc`](https://github.com/ilyaminineli/jihanki-site/commit/3792594592b057c35817680987725bbbc9f8e4fc), branch `game-design`.
 
 Automated verification on that candidate:
+
 - QA baseline [#50412853926](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853926): **336/336** tests passed.
 - Archive/Browser [#50412853903](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903): **72/72** production game tests, **10/10** additional game validation tests, **336/336** regression tests, archive/reference integrity and desktop/mobile Chromium **14/14** passed; zero browser errors/warnings. Browser artifact [jihanki-browser-qa-3237](https://github.com/ilyaminineli/jihanki-site/actions/runs/50412853903/artifacts/17278341821).
 - Archive integrity verified **384 runtime archive records** and relationships; media manifest current at **365 assets**.
@@ -25,6 +26,7 @@ The implemented action labels differ from the preferred grammar in [JIHANKI Game
 **Acceptance boundary:** the protocols are prepared, not conducted. CI, source walkthroughs and AI-assisted review do not establish natural discovery, comprehension or physical comfort. M11 and M16 remain in progress; M17 remains blocked. No additional room, archive cluster, quest or machine system is authorised before the existing slice completes its human acceptance gates.
 
 ---
+
 **Role:** Game Designer  
 **Status:** Current Game Designer design contract. Automated runtime/archive/browser validation is green on the latest source-verified candidate; unfamiliar-player, physical-device, assistive-technology, audible-output and owner acceptance remain open.  
 **Branch:** `game-design`
@@ -155,7 +157,7 @@ The cabinet is one persistent application. CRT contents change without replacing
 | Machine/display state                             | CRT presentation                                      | Expected behaviour                                                                                                                                                                                                                                                                 |
 | ------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Ordinary machine home                             | Existing JIHANKI home/archive screen                  | Original archive selectors, COIN, HOME, pickup, receipts, collections and service behaviour.                                                                                                                                                                                       |
-| Cabinet Yard                                 | Yard Signal / surface trace                      | Game hotspots and game-local Status, Pocket and Notebook panels appear inside the CRT. Original physical selectors continue to open archive categories.                                                                                                                            |
+| Cabinet Yard                                      | Yard Signal / surface trace                           | Game hotspots and game-local Status, Pocket and Notebook panels appear inside the CRT. Original physical selectors continue to open archive categories.                                                                                                                            |
 | Return Channel                                    | Internal service diagram / operation view             | In-CRT hotspots inspect the relay, listen to the pipe, seat the slip, operate the relay and compare. Seating the slip and activating the relay are required to complete the optional investigation. Physical selectors continue archive navigation. MEMORY / PICK UP opens Pocket. |
 | Archive category opened during game mode          | Existing archive category content inside the same CRT | Original machine selector handler opens the category. The host adds BACK TO TRACE to restore the previous game scene.                                                                                                                                                              |
 | Canonical archive record opened from a game scene | Existing record viewer/media in the same CRT          | The record remains canonical; FOLLOW RETURN TRACE or BACK TO TRACE restores the saved game display.                                                                                                                                                                                |
@@ -215,11 +217,11 @@ The verb and its position never change between scenes. The current scene and foc
 
 #### Scene resolution
 
-| Scene             | INSPECT                     | FOLLOW                                              | LISTEN                       | COMPARE                                         |
-| ----------------- | --------------------------- | --------------------------------------------------- | ---------------------------- | ----------------------------------------------- |
-| Cabinet Yard | Inspect cabinet face        | Enter Return Channel                                | Yard signal             | Open Memory Weave                               |
-| Return Channel    | Inspect relay plate         | Follow its linked archive record                    | Read the return-pipe signal  | Test the Three Marks                            |
-| Memory Weave      | Open the next unread source | Follow the next endpoint of the selected connection | Open the bicycle-bell source | Connect only after all endpoints have been read |
+| Scene          | INSPECT                     | FOLLOW                                              | LISTEN                       | COMPARE                                         |
+| -------------- | --------------------------- | --------------------------------------------------- | ---------------------------- | ----------------------------------------------- |
+| Cabinet Yard   | Inspect cabinet face        | Enter Return Channel                                | Yard signal                  | Open Memory Weave                               |
+| Return Channel | Inspect relay plate         | Follow its linked archive record                    | Read the return-pipe signal  | Test the Three Marks                            |
+| Memory Weave   | Open the next unread source | Follow the next endpoint of the selected connection | Open the bicycle-bell source | Connect only after all endpoints have been read |
 
 LOCATE always uses the existing Memory Map. PRESERVE uses the visitor's personal Museum and never mutates canonical archive records, machine credits, purchase receipts or the game save. CONTEXT opens the same utility hub in every scene.
 
@@ -258,8 +260,8 @@ The same physical `#memory-button` retains the machine's transfer role, with dis
 | Machine context                             | Physical MEMORY / PICK UP behaviour                                                                   |
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | Ordinary archive mode / archive record view | Preserve original archive dispense, credit, stock, receipt and collection behaviour.                  |
-| Yard, Carbon Slip pending              | Dispatch `engine.performAction("pickup-tray")`; add `obj-carbon-slip` to game-local inventory only.   |
-| Yard, Carbon Slip already held         | Show an already-retrieved message and suppress a second dispense; do not invent another archive item. |
+| Yard, Carbon Slip pending                   | Dispatch `engine.performAction("pickup-tray")`; add `obj-carbon-slip` to game-local inventory only.   |
+| Yard, Carbon Slip already held              | Show an already-retrieved message and suppress a second dispense; do not invent another archive item. |
 | Return Channel                              | Open the game-local POCKET panel. Do not invoke archive dispense or consume stock.                    |
 | Maintenance/service gesture                 | Preserve the original machine's maintenance long-hold/sequence; it takes precedence over game pickup. |
 
@@ -299,17 +301,17 @@ The `position.x` and `position.y` values in `data/game/world.json` are percentag
 
 | Scene / hotspot                    | Meaning                                 | State effect                                                                                                            |
 | ---------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Yard / `cabinet-face`         | Inspect cabinet/display status          | Records an inspection in game state.                                                                                    |
-| Yard / `photo-two`            | Open documentary `photo-02`             | Opens the canonical archive record in the same application.                                                             |
-| Yard / `pickup-tray`          | Carbon Slip waiting at physical shutter | Collected only when MEMORY / PICK UP dispatches the action.                                                             |
-| Yard / `yard-hum`        | Optional Listen interaction             | Records the Listen action; written response remains available.                                                          |
-| Yard / `service-seam`         | Enter internal return path              | Changes CRT scene to `machine-interior`.                                                                                |
+| Yard / `cabinet-face`              | Inspect cabinet/display status          | Records an inspection in game state.                                                                                    |
+| Yard / `photo-two`                 | Open documentary `photo-02`             | Opens the canonical archive record in the same application.                                                             |
+| Yard / `pickup-tray`               | Carbon Slip waiting at physical shutter | Collected only when MEMORY / PICK UP dispatches the action.                                                             |
+| Yard / `yard-hum`                  | Optional Listen interaction             | Records the Listen action; written response remains available.                                                          |
+| Yard / `service-seam`              | Enter internal return path              | Changes CRT scene to `machine-interior`.                                                                                |
 | Return Channel / `relay-plate`     | Inspect three marks                     | Satisfies one of the required discovery conditions.                                                                     |
 | Return Channel / `return-pipe`     | Listen to written pulse clue            | Satisfies one required condition when Listen is selected; playback is not required.                                     |
 | Return Channel / `slip-slot`       | Seat Carbon Slip beside marks           | Sets `carbon-slip-seated`; required for comparison.                                                                     |
 | Return Channel / `cooling-switch`  | Operate cooling relay                   | Toggles `cooling-relay-on`; relay must be active at comparison time.                                                    |
 | Return Channel / `three-cut-marks` | Compare the three traces                | Rechecks all five live conditions and completes the optional discovery only when the mechanism is correctly configured. |
-| Return Channel / `channel-return`  | Return to Yard                     | Local CRT transition; progress is preserved.                                                                            |
+| Return Channel / `channel-return`  | Return to Yard                          | Local CRT transition; progress is preserved.                                                                            |
 
 ## 8. Optional discovery — The Three Marks
 
@@ -339,7 +341,7 @@ The slip gives the player a physical reference; the plate gives it a second refe
 | Material                                      | Truth layer  | State domain                                                                                 |
 | --------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------- |
 | `photo-02` — “A single machine under shelter” | Documentary  | Canonical archive record and source media; referenced by stable ID only.                     |
-| Cabinet Yard and Return Channel          | Fictional    | CRT scene definitions and separate game save.                                                |
+| Cabinet Yard and Return Channel               | Fictional    | CRT scene definitions and separate game save.                                                |
 | Carbon Slip                                   | Fictional    | Game inventory; retrieved through physical pickup.                                           |
 | Return-Channel Rubbing                        | Fictional    | Game reward/inventory and discovery note; not a purchase receipt or archive collection item. |
 | The Three Marks                               | Fictional    | Optional quest state in the game engine.                                                     |
@@ -381,7 +383,7 @@ There is one sound owner: the original application's `window.JIHANKI_AUDIO` in `
 
 | CRT / machine state                        | Existing profile |
 | ------------------------------------------ | ---------------- |
-| Stable Cabinet Yard                   | `idle`           |
+| Stable Cabinet Yard                        | `idle`           |
 | Return Channel / internal service view     | `service`        |
 | Close inspection or archive record reading | `reading`        |
 | Ordinary archive categories                | `browsing`       |

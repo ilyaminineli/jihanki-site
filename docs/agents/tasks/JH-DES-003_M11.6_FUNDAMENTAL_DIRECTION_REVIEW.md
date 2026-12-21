@@ -18,6 +18,7 @@ Do not create an M11.6 Stage A study. M16-A09 already asks the overlapping uncoa
 M11.6 depends on one cold-start round using the existing M11 protocol unchanged (initial target 3–5 unfamiliar participants). That round serves M11 and M16-A09. M11.5 physical-control comprehension remains separate (target 6–8).
 
 M11.6 owns only:
+
 1. preparation and source verification of optional static pair stimuli;
 2. a separately coded concept probe, only after exploration and debrief and with explicit participant agreement;
 3. a synthesis and explicit Project Owner decision.
@@ -57,11 +58,9 @@ No runtime JavaScript, CSS, HTML, tests or build configuration; no archive or re
 
 **Current status: NOT RUN.** There are no participant records in this task. The package's automated checks and audit are not participant evidence.
 
-
 ## Source-preflight checkpoint — PAIR-001
 
 A static candidate (`photo-23` → `photo-22`, `same-shop-and-exchange`) is documented in [M11.6 Graph Recount and Candidate Preflight](../../design/research/2026-12-18-JIHANKI-M11.6-GRAPH-RECOUNT-AND-CANDIDATE-001.md). Repository metadata confirms both canonical endpoints, a unique one-way label and no star/clique duplication. Visual media review, editorial truth-layer/limitation approval and participant testing remain NOT RUN. Do not use it in a session before those checks and the existing M11 uncoached round are complete.
-
 
 ## PAIR-001 visual-preflight checkpoint
 

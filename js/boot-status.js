@@ -240,9 +240,7 @@
         query: N,
         panel: n(a.panel, "MACHINE", 18).replace(/-/g, " "),
         scene:
-          "machine-interior" === a.scene
-            ? "MACHINE INTERIOR"
-            : "CABINET YARD",
+          "machine-interior" === a.scene ? "MACHINE INTERIOR" : "CABINET YARD",
         action: n(a.action, "SCENE UPDATED", 24),
         credits: String(o),
         tab: n(a.tab, "OVERVIEW", 18),
