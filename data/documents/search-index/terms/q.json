@@ -1,16 +1,1 @@
-{
-  "schemaVersion": 1,
-  "prefix": "q",
-  "grams": [
-    { "gram": "q.", "mask": 2 },
-    { "gram": "q.j", "mask": 2 },
-    { "gram": "q9", "mask": 2 },
-    { "gram": "qi", "mask": 2 },
-    { "gram": "qim", "mask": 2 },
-    { "gram": "qu", "mask": 211 },
-    { "gram": "qua", "mask": 19 },
-    { "gram": "que", "mask": 147 },
-    { "gram": "qui", "mask": 211 },
-    { "gram": "quo", "mask": 2 }
-  ]
-}
+{"schemaVersion":1,"prefix":"q","grams":[{"gram":"q.","mask":2},{"gram":"q.j","mask":2},{"gram":"q9","mask":2},{"gram":"qi","mask":2},{"gram":"qim","mask":2},{"gram":"qu","mask":211},{"gram":"qua","mask":19},{"gram":"que","mask":147},{"gram":"qui","mask":211},{"gram":"quo","mask":2}]}
