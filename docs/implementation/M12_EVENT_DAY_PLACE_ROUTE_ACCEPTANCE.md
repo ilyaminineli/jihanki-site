@@ -1,6 +1,6 @@
 # M12 — Event, Day, Place and Route Acceptance Review
 
-**Status:** ARCHITECTURAL CONTRACT APPROVED — 20 December 2026. One source-reviewed target place pilot is staged on 21 December 2026; explicit owner approval, compatibility parity and M12 acceptance remain open.  
+**Status:** ARCHITECTURAL CONTRACT APPROVED — 20 December 2026. Owner approval and read-only geography projection parity for the bounded `photo-251` pilot are recorded on 21 December 2026; other target domains and M12 acceptance remain open.  
 **Branch:** `game-design` only.  
 **Reviewed source HEAD:** `d384ad92400d5698f5a3065c5bbd15a2ef13370a` (current event, place-link, trail, geography and relationship-validator structures inspected; no M12 canonical data changed).  
 **Scope:** acceptance audit of the existing archive/event/geography/trail systems. This document does not create a new schema or promote unconfirmed places, dates or routes.
@@ -105,7 +105,7 @@ Before M12 can be accepted:
 
 The valid fixture includes two events sharing a day chapter, one event spanning two day chapters, an unknown/candidate location, a sequence-only route with no line, and a measured route whose coordinates are backed by track observations. Negative fixtures prove the validator rejects invalid claims before any production archive data is loaded.
 
-**Scope check:** the schema-only checkpoint changed validator/test/fixture/workflow files and documentation only. The subsequent bounded pilot adds one target place entity, one candidate assignment and an intentionally empty observation store. It does not edit the archive photo, legacy geography mapping, event rows, place links, trails, generated indexes, runtime or visitor-facing behavior.
+**Scope check:** owner approval is recorded for the single `photo-251` site-depiction assignment. The read-only compatibility adapter and all-archive location/count parity test are isolated under `scripts/` and `tests/`; they do not edit canonical archive metadata, `js/geography.js`, event rows, place links, trails, generated indexes, runtime or visitor-facing behavior.
 
 ## 8. Approved architectural contract
 
@@ -124,9 +124,22 @@ The target place stores are not loaded by the production runtime. Current v2 eve
 See [M12 Uno-Misaki Tunnel place pilot](M12_PLACE_PILOT_UNO_MISAKI.md) for the source ledger and exact limits.
 
 - One place entity: `place-uno-misaki-tunnel`, named from the portal inscription `宇の岬トンネル`; the existing `Unamisaki Tunnel` spelling is retained as a transliteration alias.
-- One assignment: `photo-251` → `place-uno-misaki-tunnel`, role `depicts`, precision `site`, documentary truth layer, review status `candidate`.
+- One owner-approved assignment: `photo-251` → `place-uno-misaki-tunnel`, role `depicts`, precision `site`, documentary truth layer, review status `confirmed`.
 - The archive record dates this photograph to **3 August 2026 at 20:15**. The 25 July tunnel encounter is a separate earlier visit documented by `daily-2026-07-25`; the pilot does not re-date or attach this photograph to that day.
 - No spatial anchor, GPS observation, photo-to-coordinate association, route segment, map line, event row or day-chapter assignment is added.
-- The candidate is not eligible for factual geography projection. The existing archive metadata and geography module remain the live runtime authority until the adapter and parity gates pass.
+- The confirmed assignment is eligible for factual named-site projection. The read-only adapter reproduces the existing location sequence for all archive records and place counts without changing the live runtime authority.
 
-**Next gate:** project-owner review of the single candidate assignment's name, alias set, role and site-level precision. Only after that approval should the read-only compatibility adapter and field-for-field parity work begin.
+**Owner approval recorded:** 21 December 2026. The owner approved the preferred name, Japanese name, transliteration alias, `depicts` role and `site` precision. The assignment status is `confirmed`; the explicit no-coordinate/no-route limitations remain unchanged.
+
+**Read-only geography parity:** `scripts/m12-compatibility.mjs` now reproduces every current archive record's legacy geography location array and aggregate place counts after applying the approved target assignment. `tests/m12-compatibility.test.mjs` checks field-for-field equality, immutability, candidate exclusion and ambiguous-alias rejection. This is place-projection parity for the current archive baseline, not runtime migration or consumer acceptance. Event v2/v3, place links, route stops, chronology, Memory Map and event-reader compatibility remain outstanding.
+
+
+## 10. Owner approval and read-only parity checkpoint — 21 December 2026
+
+The project owner approved the `photo-251` depiction claim at site precision. The approval scope and review state are stored on the assignment row; the row is now `confirmed` and `documentary`. The source date remains 3 August 2026 at 20:15.
+
+The read-only adapter in `scripts/m12-compatibility.mjs` overlays confirmed documentary M12 place assignments on the current legacy geography projection. It retains legacy locations for non-migrated claims and records, rewrites a matching preferred/alternate label to the target preferred name, refuses ambiguous matches, and does not mutate source rows.
+
+The parity test compares every current archive record's location array and aggregate place-name counts field-for-field. The adapter does not load in `index.html`; no production caller has switched. Place-link/event/route stores and downstream runtime projections remain on their legacy authorities.
+
+**Current result:** owner approval and place-geography preview parity are complete. M12 remains **IN PROGRESS / NOT ACCEPTED** until adapter coverage is expanded to populated target domains, consumer parity and runtime acceptance are demonstrated, and M11 dependencies relevant to further pilots are addressed.

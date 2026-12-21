@@ -61,8 +61,20 @@ test("pilot preserves capture date and legacy photo metadata without migration",
 });
 
 test("pilot assignment remains outside factual projections pending owner approval", () => {
-  assert.equal(assignment.status, "candidate");
+  assert.equal(assignment.status, "confirmed");
   assert.equal(assignment.role, "depicts");
   assert.equal(assignment.spatialPrecision, "site");
-  assert.equal(isFactualPlaceAssignment(assignment), false);
+  assert.equal(isFactualPlaceAssignment(assignment), true);
+  assert.deepEqual(assignment.ownerApproval, {
+    reviewer: "project-owner",
+    decision: "approved",
+    date: "2026-12-21",
+    scope: [
+      "preferred-name: Uno-Misaki Tunnel",
+      "Japanese-name: 宇の岬トンネル",
+      "transliteration-alias: Unamisaki Tunnel",
+      "role: depicts",
+      "spatial-precision: site",
+    ],
+  });
 });

@@ -547,6 +547,25 @@ export function validateM12Contract(input) {
         evidenceCheck(entry, path + ".evidence[" + evidenceIndex + "]"),
       );
     }
+    if (assignment?.ownerApproval !== undefined) {
+      const approval = assignment.ownerApproval;
+      if (
+        !isObject(approval) ||
+        approval.reviewer !== "project-owner" ||
+        approval.decision !== "approved" ||
+        !parsePointValue(approval.date, "day") ||
+        !uniqueStrings(approval.scope) ||
+        approval.scope.length === 0 ||
+        assignment.status !== "confirmed" ||
+        assignment.truthLayer !== "documentary"
+      ) {
+        add(
+          "M12_ASSIGNMENT_OWNER_APPROVAL",
+          path + ".ownerApproval",
+          "Owner approval requires a project-owner approval decision, real day date, non-empty unique scope, and a confirmed documentary assignment.",
+        );
+      }
+    }
   });
 
   events.forEach((event, index) => {

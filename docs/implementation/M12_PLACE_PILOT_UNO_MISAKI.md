@@ -1,6 +1,6 @@
 # M12 bounded place pilot — Uno-Misaki Tunnel
 
-**Status:** SOURCE-REVIEWED CANDIDATE — explicit owner approval of the target assignment remains pending.  
+**Status:** OWNER-APPROVED PLACE CLAIM — read-only geography parity implemented; exact-head CI pending.  
 **Date:** 21 December 2026  
 **Branch:** `game-design` only  
 **Scope:** one place entity and one archive-record assignment; no runtime migration.
@@ -13,15 +13,19 @@ The record is titled **“Uno-Misaki Tunnel — named portal”**, dated `2026-0
 
 The `daily-2026-07-25` travel diary separately describes the first encounter with Uno-Misaki Tunnel. The M11.4 owner-confirmation record confirms that day-level encounter. That earlier visit is not the capture date of `photo-251`: the photo record remains dated **3 August 2026 at 20:15**.
 
+## Owner decision
+
+**Owner approval recorded — 21 December 2026:** the project owner approved the target assignment for `photo-251`: preferred name “Uno-Misaki Tunnel”, Japanese name `宇の岬トンネル`, transliteration alias “Unamisaki Tunnel”, role `depicts`, and spatial precision `site`. The assignment status is now `confirmed` with documentary truth layer. This approval is scoped to the depicted named site only; it does not establish a camera coordinate, the 25 July GPS/photo association, a route line or a 25 July capture date.
+
 ## Target records
 
 - Place entity: `place-uno-misaki-tunnel`, kind `site`, preferred name “Uno-Misaki Tunnel”, Japanese name `宇の岬トンネル`, transliteration alias “Unamisaki Tunnel”.
-- Assignment: `photo-251` → `place-uno-misaki-tunnel`, role `depicts`, spatial precision `site`, truth layer `documentary`, review status `candidate`.
+- Assignment: `photo-251` → `place-uno-misaki-tunnel`, role `depicts`, spatial precision `site`, truth layer `documentary`, review status `confirmed`.
 - Evidence: the canonical `photo-251` archive record. The evidence is limited to identification of the depicted named site.
 - Observations: none. `location-observations.js` is present with an empty collection because no raw GPS observation is being attached to this image.
 - Anchor: none. `spatialAnchor` is explicitly `null`.
 
-The assignment is deliberately `candidate`, not `confirmed`, until the project owner approves the target-model name, alias set, `depicts` role and site-level precision. Candidate assignments are not eligible for factual map/search projections.
+The assignment is `confirmed` because the owner approved the exact name/alias/role/precision scope above. It is eligible for factual geography projection at the named-site level; the limitations below remain in force.
 
 ## Explicit non-claims
 
@@ -37,4 +41,13 @@ The target stores are not yet consumed by the production runtime. Existing archi
 
 ## Next gate
 
-Project-owner review of this single candidate assignment. On approval, promote only the approved claim/status and then implement the read-only compatibility adapter with parity checks. If the owner does not approve the site-level depiction claim, retain or revise the candidate without promoting it.
+`scripts/m12-compatibility.mjs` now builds a non-mutating legacy geography preview. It applies only confirmed documentary assignments and preserves legacy location arrays for records and claims not migrated. The dedicated test compares every archive record's projected location array and aggregate place counts field-for-field against the current geography runtime output. It also asserts source immutability, candidate exclusion and ambiguous-alias rejection.
+
+The next gate is adapter coverage for the event/place-link/route target domains as those stores are populated, followed by consumer-level parity. No production runtime caller switches in this checkpoint.
+
+
+## Approval and parity checkpoint — 21 December 2026
+
+**Owner approval recorded — 21 December 2026:** the project owner approved the target assignment for `photo-251`: preferred name “Uno-Misaki Tunnel”, Japanese name `宇の岬トンネル`, transliteration alias “Unamisaki Tunnel”, role `depicts`, and spatial precision `site`. The assignment status is now `confirmed` with documentary truth layer. This approval is scoped to the depicted named site only; it does not establish a camera coordinate, the 25 July GPS/photo association, a route line or a 25 July capture date.
+
+The read-only compatibility module and all-archive geography parity test are implemented. The target stores are not loaded by the production page; legacy fields remain unchanged.

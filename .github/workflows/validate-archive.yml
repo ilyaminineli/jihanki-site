@@ -114,6 +114,8 @@ jobs:
         run: node scripts/validate-m12-contract.mjs
       - name: Validate M12 bounded place pilot against canonical archive IDs
         run: node --test tests/m12-pilot.test.mjs
+      - name: Validate M12 read-only compatibility and geography projection parity
+        run: node --test tests/m12-compatibility.test.mjs
       - name: Run complete regression suite
         run: node --test tests/*.test.mjs
 

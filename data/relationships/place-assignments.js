@@ -10,7 +10,19 @@
         role: "depicts",
         spatialPrecision: "site",
         truthLayer: "documentary",
-        status: "candidate",
+        status: "confirmed",
+        ownerApproval: {
+          reviewer: "project-owner",
+          decision: "approved",
+          date: "2026-12-21",
+          scope: [
+            "preferred-name: Uno-Misaki Tunnel",
+            "Japanese-name: 宇の岬トンネル",
+            "transliteration-alias: Unamisaki Tunnel",
+            "role: depicts",
+            "spatial-precision: site",
+          ],
+        },
         evidence: [
           {
             source: { type: "archive-record", id: "photo-251" },
