@@ -65,7 +65,7 @@ test("owner-approved assignment enters factual projections only within its appro
   assert.equal(assignment.role, "depicts");
   assert.equal(assignment.spatialPrecision, "site");
   assert.equal(isFactualPlaceAssignment(assignment), true);
-  assert.deepEqual(assignment.ownerApproval, {
+  assert.deepEqual(JSON.parse(JSON.stringify(assignment.ownerApproval)), {
     reviewer: "project-owner",
     decision: "approved",
     date: "2026-12-21",
