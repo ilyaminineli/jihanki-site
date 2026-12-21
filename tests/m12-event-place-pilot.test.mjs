@@ -143,7 +143,7 @@ test("four event-place relations remain candidate and outside factual projection
     "only the previously owner-approved photo-251 assignment is factual",
   );
 
-  const relations = eventAssignments.map((assignment) => [
+  const relations = Array.from(eventAssignments, (assignment) => [
     assignment.subject.id,
     assignment.placeId,
     assignment.role,
