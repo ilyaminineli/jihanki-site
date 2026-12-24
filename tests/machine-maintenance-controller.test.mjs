@@ -307,7 +307,7 @@ test("machine host delegates maintenance timing and service view to the maintena
     "maintenance controller must load before machine host",
   );
   assert.match(machine, /JIHANKI_MACHINE_MAINTENANCE_CONTROLLER\.create\(/);
-  assert.match(machine, /isServiceActive: \(\) => "service" === m\.view/);
+  assert.match(machine, /isServiceActive:\s*\(\)\s*=>\s*"service"\s*===\s*\w+\.view/);
   assert.match(machine, /maintenanceController\.recordPhysicalInput\("HOME"\)/);
   assert.match(machine, /maintenanceController\.recordPhysicalInput\("COIN"\)/);
   assert.match(machine, /maintenanceController\.startHold\(\)/);
