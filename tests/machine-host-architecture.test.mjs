@@ -448,7 +448,7 @@ test("HOME releases game-host presentation state before asking the machine to na
   assert.match(host, /gameMode: \w+/);
   assert.match(host, /readOnly/);
   assert.match(host, /available/);
-  assert.doesNotMatch(host, /A\.reset\(|A\.returnToStart\(/);
+  assert.match(host, /exitGameMode\?\.\(\)/);
   assert.match(machine, /exitGameMode: function \(\)[\s\S]*?_\("EXIT_GAME_MODE"\)[\s\S]*?x\(\)/);
 });
 test("the contextual Atlas adapter revalidates requested place membership and index presence", async () => {
