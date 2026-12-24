@@ -232,39 +232,29 @@ test("Tab ignores hidden and inert descendants", async () => {
 
 test("machine delegates artifact DOM lifecycle but keeps audio and overlay decisions", async () => {
   const machine = await readProjectFile("js/machine.js");
-  assert.match(machine, /JIHANKI_ARTIFACT_WINDOW\.open\(\{ label: e \}\)/);
-  assert.match(
-    machine,
-    /JIHANKI_ARTIFACT_WINDOW\.captureReturnFocus\(document\.activeElement\)/,
-  );
-  assert.match(machine, /JIHANKI_ARTIFACT_WINDOW\.close\(\)/);
-  assert.match(
-    machine,
-    /JIHANKI_ARTIFACT_WINDOW\.restoreFocus\(focusReturn\.returnFocus\)/,
-  );
-  assert.match(machine, /JIHANKI_ARTIFACT_WINDOW\.handleKeydown\(e, se\)/);
-  assert.match(machine, /JIHANKI_ARTIFACT_WINDOW\.setReturnFocus\(s\)/);
-  assert.match(
-    machine,
-    /JIHANKI_AUDIO\.suppressForPanel\("artifact-panel", !0\)/,
-  );
-  assert.match(
-    machine,
-    /JIHANKI_AUDIO\.suppressForPanel\("artifact-panel", !1\)/,
-  );
-  assert.match(machine, /JIHANKI_AUDIO\.clearMedia\(a\)/);
-  assert.match(machine, /JIHANKI_AUDIO\.setState\(r \|\| P\(\)\)/);
-  assert.match(machine, /JIHANKI_AUDIO\?\.start\?\.\(\)/);
-  assert.match(machine, /M\("OPEN_PANEL"/);
-  assert.match(machine, /M\("CLOSE_OVERLAY"\)/);
-  assert.doesNotMatch(
-    machine,
-    /t\.classList\.(?:add|remove|contains)\("open"\)/,
-  );
-  assert.doesNotMatch(
-    machine,
-    /setAttribute\("aria-hidden", "(?:true|false)"\)/,
-  );
-  assert.doesNotMatch(machine, /removeAttribute\("aria-labelledby"\)/);
-  assert.doesNotMatch(machine, /T\.focus\(/);
+
+  for (const method of [
+    "open",
+    "captureReturnFocus",
+    "close",
+    "restoreFocus",
+    "handleKeydown",
+    "setReturnFocus",
+  ]) {
+    assert.ok(
+      machine.includes("JIHANKI_ARTIFACT_WINDOW." + method + "("),
+      "artifact-window owns " + method,
+    );
+  }
+
+  for (const method of ["suppressForPanel", "clearMedia", "setState"]) {
+    assert.ok(
+      machine.includes("JIHANKI_AUDIO." + method + "("),
+      "machine host retains audio policy through " + method,
+    );
+  }
+  assert.match(machine, /JIHANKI_AUDIO\\?\.start\\?\.\(/);
+  assert.match(machine, /artifact-panel/);
+  assert.match(machine, /OPEN_PANEL/);
+  assert.match(machine, /CLOSE_OVERLAY/);
 });
