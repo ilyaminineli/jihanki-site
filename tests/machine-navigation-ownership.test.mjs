@@ -194,9 +194,10 @@ test("machine and behavior controller delegate navigation lifecycle to the extra
     "the behavior controller must load after the state coordinator and before machine.js",
   );
   assert.match(machine, /JIHANKI_MACHINE_NAVIGATION_CONTROLLER\.create/);
-  assert.ok(
-    machine.includes("navigationController.handleClick("),
-    "machine delegates navigation events to the navigation controller",
+  assert.match(
+    machine,
+    /\.handleClick\([^)]*\.target\)/,
+    "machine delegates click targets to the navigation controller",
   );
   for (const selector of [
     "data-return-experience-record",
