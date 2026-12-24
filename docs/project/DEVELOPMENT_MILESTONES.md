@@ -489,3 +489,27 @@ The [M16 Integrated Experience Acceptance brief](../implementation/M16_INTEGRATE
 **Decision outcomes:** primary loop / secondary action / revise and retest / defer or reject. Automated checks and AI review cannot substitute for participant evidence.
 
 **M11.6 relationship-kind census — 18 December 2026:** the complete mechanical inventory of all 128 kinds is in [M11.6 Relationship-Kind Census](../design/research/2026-12-18-JIHANKI-M11.6-RELATIONSHIP-KIND-CENSUS.md) and its [editable CSV](../design/research/2026-12-18-JIHANKI-M11.6-RELATIONSHIP-KIND-CENSUS.csv). It records counts, endpoint categories/types and repeated/reciprocal/duplicate signals. Editorial family, truth layer, evidence basis and limitations remain unassigned for human review.
+
+
+## Current branch verification checkpoint — 24 December 2026
+
+**Inspected branch HEAD:** `a5ccb3fe3c40140600b536a3d021ff8755f81dbf` (`UNMINIFICATION`). This commit reformats a broad set of CSS, HTML, JavaScript, JSON and documentation sources. It is not covered by the older 19–20 December exact-head verification snapshots above.
+
+**Exact-head GitHub Actions results:**
+
+- QA baseline [#1326](https://github.com/ilyaminineli/jihanki-site/actions/runs/51643730216): **326/363 passed; 37 failed**.
+- Archive/reference [#3302](https://github.com/ilyaminineli/jihanki-site/actions/runs/51643730193): failed in the M17.1 machine-navigation ownership test group; downstream archive/reference steps were skipped.
+- Desktop/mobile Chromium in the same Archive/Browser run: **passed**.
+- JavaScript syntax, sitemap, SEO/public-route checks and 365-asset media-manifest validation: **passed**.
+
+The failure pattern includes source-shape assertions whose expected strings/identifiers no longer match the reformatted source, plus a JSON parse failure and an `R is not defined` test-evaluation failure in the machine-navigation/game-dialog group. These are not yet classified as test-only failures: each must be checked against the actual source contract and browser behavior before disposition. A passing Chromium job does not replace the skipped archive/reference and full-regression gates.
+
+**Next bounded work — post-unminification regression reconciliation (proposed, not accepted):**
+
+1. Inventory all 37 failing regression cases and the six focused machine-navigation failures by owning test file and assertion.
+2. Separate brittle formatting/identifier matchers from genuine contract violations and broken test extraction/evaluation.
+3. Replace only brittle assertions with stable structural or behavior-level checks; retain explicit state-owner, load-order, adapter-boundary and accessibility assertions.
+4. Fix any real production or test-harness defects with narrow changes; do not re-minify or revert the unminification wholesale to satisfy old matchers.
+5. Re-run the exact-head QA baseline and the complete Archive/Browser workflow. Update role handoffs only against the resulting tested SHA.
+
+**Milestone boundary:** M44.1–M44.16 remain historically accepted at their own exact tested commits; this new source-wide formatting commit does not inherit those test results. No further M44 extraction is authorised by this checkpoint. M11–M16 evidence gates and M17's block remain unchanged. No human, physical-device, assistive-technology, audible-output or owner acceptance is inferred.
