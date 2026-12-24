@@ -319,7 +319,7 @@ test("compact CRT panels route long-form content through the machine-owned game 
   assert.match(host, /Z\(e\)/);
   assert.match(machine, /openGameDialog: function \(e = \{\}\)/);
   assert.match(machine, /closeGameDialog: function \(e\)/);
-  assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.setReturnFocus\(s\)/);
+  assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.setReturnFocus\(\w+\)/);
 
   const actionBank = html.match(/<div\s+id="game-action-buttons"[\s\S]*?<\/div>/)?.[0] || "";
   assert.equal((actionBank.match(/data-game-control="button_[1-8]"/g) || []).length, 8);
