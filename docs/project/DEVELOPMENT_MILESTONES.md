@@ -513,3 +513,14 @@ The failure pattern includes source-shape assertions whose expected strings/iden
 5. Re-run the exact-head QA baseline and the complete Archive/Browser workflow. Update role handoffs only against the resulting tested SHA.
 
 **Milestone boundary:** M44.1–M44.16 remain historically accepted at their own exact tested commits; this new source-wide formatting commit does not inherit those test results. No further M44 extraction is authorised by this checkpoint. M11–M16 evidence gates and M17's block remain unchanged. No human, physical-device, assistive-technology, audible-output or owner acceptance is inferred.
+
+
+## Maintenance and integration direction — 24 December 2026
+
+**Formatting policy:** repository-wide Prettier defaults are now defined in `.prettierrc.json`; generated search shards, event index, media manifest, offline-shell manifest, sitemap and local build output are excluded in `.prettierignore`. The Windows command is `npx.cmd prettier --write . --ignore-unknown`. See [Code Formatting](../qa/CODE_FORMATTING.md). Source manifests and authored archive content remain format-eligible; do not blanket-ignore `data/`.
+
+**Regression-test quality:** the post-unminification failures are a test-hardening task, not permission to delete failing coverage. Replace assertions tied to minified/local identifier names, whitespace or exact statement layout with runtime behavior, stable public API and explicit ownership-boundary checks. Remove a test only when it is demonstrably duplicate and its invariant is covered elsewhere. Keep production behavior regressions separate from test-harness failures.
+
+**Soundscape scope freeze — owner direction, 24 December 2026:** retain the current Soundscape generation and runtime integration as-is. No additional sound generation, cue replacement, asset registration, extraction, redesign or Soundscape refactor is in scope for the current M12–M16 pass. Preserve the single shared audio owner, mute behavior and existing archive-panel suppression. Reopen only for a concrete defect or a separately approved task.
+
+**Execution order:** first restore exact-head CI after the unminification; then continue the approved M12 event/day/place/route work, with the M11 owner-confirmation and evidence queue unchanged. M13 remains gated by M12 acceptance; M14 by M13; M15 by M14; M16 by M11–M15. M17 remains blocked until M16's human, device, assistive-technology, audible-output and owner acceptance is complete. Do not parallelise this into a bypass of the gates or add new content/mechanics to compensate for missing acceptance evidence.
