@@ -687,7 +687,7 @@ test("optional game interaction accents are gated by registered assets and accep
     host,
     /"cooling-switch"\s*===\s*\w+\.id\s*&&\s*\w+\s*&&\s*\w+\("electricalHum"\)/,
   );
-  assert.match(host, /\.result\?\.alreadyConnected\s*!==\s*true/);
+  assert.match(host, /!0\s*!==\s*\w+\.result\?\.alreadyConnected/);
   assert.match(audio, /memoryResonance: 0\.18/);
   assert.match(audio, /electricalHum: 0\.12/);
   assert.match(audio, /metallicBellCluster: 0\.16/);
