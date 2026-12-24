@@ -543,13 +543,14 @@ function createGameDialogHarness(machineSource, options = {}) {
     },
   };
   const context = {
-    maintenanceController: {
+    R: {
       isActive: () => Boolean(options.maintenanceActive),
     },
-    m: interactionState,
-    h: options.currentView || "game",
-    K: null,
-    _: null,
+    I: interactionState,
+    E: options.currentView || "game",
+    h: null,
+    O: null,
+    J: () => "service",
     document,
     window,
     artifact,
@@ -568,12 +569,14 @@ function createGameDialogHarness(machineSource, options = {}) {
       window.JIHANKI_ARTIFACT_WINDOW.open({ label: title });
       window.JIHANKI_ARTIFACT_WINDOW.focusInitial();
     },
+    F: (...args) => context.G(...args),
+    ae: () => context.se(),
     se() {
       const wasOpen = window.JIHANKI_ARTIFACT_WINDOW.isOpen();
-      const id = context.K;
-      if (id) context.K = null;
-      const priorAudio = context._;
-      context._ = null;
+      const id = context.h;
+      if (id) context.h = null;
+      const priorAudio = context.O;
+      context.O = null;
       const closed = window.JIHANKI_ARTIFACT_WINDOW.close();
       window.JIHANKI_AUDIO.clearMedia(artifactContent);
       window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", false);
@@ -588,22 +591,22 @@ function createGameDialogHarness(machineSource, options = {}) {
   Object.defineProperties(context, {
     currentView: {
       get() {
-        return this.h;
+        return this.E;
       },
     },
     interactionState: {
       get() {
-        return this.m;
+        return this.I;
       },
     },
     activeGameDialogId: {
       get() {
-        return this.K;
+        return this.h;
       },
     },
     gameModeOverlayAudioState: {
       get() {
-        return this._;
+        return this.O;
       },
     },
     lastFocusedElement: {
