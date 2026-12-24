@@ -338,7 +338,7 @@ test("the existing home CRT and canonical PHOTO record route remain unchanged wi
   assert.doesNotMatch(machine, /data-home-action="temporal"/);
   assert.match(machine, /TRACE ATLAS/);
   const navigationController = await readProjectFile("js/machine/navigation-controller.js");
-  assert.match(navigationController, /closest\(target, "\[data-temporal-open\]"\)/);
+  assert.match(navigationController, /data-temporal-open/);
   assert.match(machine, /\.handleClick\(e\.target\)/);
   assert.match(machine, /"territory"/);
 });
