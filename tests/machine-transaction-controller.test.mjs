@@ -253,11 +253,14 @@ test("machine host adapts the public purchase API and the controller loads befor
     "transaction controller must load before the machine host",
   );
   assert.match(machine, /JIHANKI_MACHINE_TRANSACTION_CONTROLLER\.create\(/);
-  assert.match(machine, /return transactionController\.purchase\(e\)/);
-  const purchaseStart = machine.indexOf("function ue(e)");
-  const purchaseEnd = machine.indexOf("\n  function me()", purchaseStart);
-  assert.ok(purchaseStart >= 0 && purchaseEnd > purchaseStart);
-  const adapter = machine.slice(purchaseStart, purchaseEnd);
+  const adapterMatch = machine.match(
+    /function\s+\w+\((\w+)\)\s*\{\s*return\s+(\w+)\.purchase\(\1\);\s*\}/,
+  );
+  assert.ok(
+    adapterMatch,
+    "machine host exposes a thin purchase adapter to the transaction controller",
+  );
+  const adapter = adapterMatch[0];
   assert.match(adapter, /transactionController\.purchase/);
   assert.doesNotMatch(
     adapter,
