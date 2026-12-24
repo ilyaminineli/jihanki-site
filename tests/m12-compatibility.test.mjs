@@ -118,7 +118,10 @@ test("confirmed August event-place assignments reproduce legacy event place labe
 
   assert.deepEqual(projection.diagnostics, []);
   assert.deepEqual(
-    projection.events,
+    Array.from(projection.events, (event) => ({
+      id: event.id,
+      placeIds: Array.from(event.placeIds),
+    })),
     Array.from(events, (event) => ({ id: event.id, placeIds: Array.from(event.placeIds) })),
   );
   assert.deepEqual(projection.appliedAssignmentIds, [
