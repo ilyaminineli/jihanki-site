@@ -54,10 +54,7 @@
         {
           "type": "list",
           "ordered": false,
-          "items": [
-            "The journey officially begins.",
-            "First long movement toward Japan."
-          ]
+          "items": ["The journey officially begins.", "First long movement toward Japan."]
         },
         { "type": "divider" },
         {

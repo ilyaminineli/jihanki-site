@@ -293,20 +293,13 @@
         "trigger": "Accepted physical COIN action",
         "function": "js/machine.js acceptCoin(source)",
         "condition": "The canonical INSERT_CREDIT transition is accepted.",
-        "calls": [
-          "JIHANKI_AUDIO.eventCue(coinDrop)",
-          "JIHANKI_AUDIO.setState(dispensing, 850)"
-        ],
+        "calls": ["JIHANKI_AUDIO.eventCue(coinDrop)", "JIHANKI_AUDIO.setState(dispensing, 850)"],
         "note": "Rejected/credit-limit actions do not sound. Credits remain archive credits, not game currency."
       },
       {
         "trigger": "Physical HOME in ordinary archive mode",
         "function": "js/machine.js #home-button click handler",
-        "calls": [
-          "JIHANKI_AUDIO.start",
-          "JIHANKI_AUDIO.sfx(home)",
-          "showHome() / idle"
-        ],
+        "calls": ["JIHANKI_AUDIO.start", "JIHANKI_AUDIO.sfx(home)", "showHome() / idle"],
         "note": "The original archive HOME path remains unchanged outside game mode."
       },
       {
@@ -320,10 +313,7 @@
         "trigger": "Physical MEMORY / PICK UP in Yard with a pending Carbon Slip",
         "function": "js/game/cabinet-host.mjs capture handler",
         "condition": "The pickup-tray hotspot exists, the Carbon Slip is not already held, no archive purchase is pending, and engine.performAction('pickup-tray') is accepted.",
-        "calls": [
-          "JIHANKI_AUDIO.sfx(button)",
-          "JIHANKI_AUDIO.eventSequence(takeOff, pickupClose)"
-        ],
+        "calls": ["JIHANKI_AUDIO.sfx(button)", "JIHANKI_AUDIO.eventSequence(takeOff, pickupClose)"],
         "note": "The physical button supplies tactile feedback; the two-part sequence confirms first game-item retrieval. No ticket cue or archive transaction is created."
       },
       {
@@ -348,9 +338,7 @@
       {
         "trigger": "Archive record open and category browsing",
         "function": "js/machine.js openItem() / showCategory()",
-        "calls": [
-          "JIHANKI_AUDIO.sfx(button) / JIHANKI_AUDIO.setState(reading or browsing)"
-        ],
+        "calls": ["JIHANKI_AUDIO.sfx(button) / JIHANKI_AUDIO.setState(reading or browsing)"],
         "note": "The original archive handlers remain active during game mode. BACK TO TRACE restores the game display/profile."
       },
       {
@@ -522,11 +510,7 @@
     ],
     "loadStatus": {
       "engineSourceAvailable": "js/game-engine.js",
-      "supportingModules": [
-        "js/game-conditions.js",
-        "js/game-state.js",
-        "js/game-save.js"
-      ],
+      "supportingModules": ["js/game-conditions.js", "js/game-state.js", "js/game-save.js"],
       "loadedByCurrentIndex": true,
       "hostRendererMounted": true,
       "note": "The canonical index loads the Systems engine and cabinet host inside #screen-content. The engine subscription is used for state rendering, not sound dispatch."
@@ -593,14 +577,7 @@
       }
     ],
     "existingCuePolicy": {
-      "preserve": [
-        "button",
-        "coinDrop",
-        "ticket",
-        "takeOff",
-        "pickupClose",
-        "home"
-      ],
+      "preserve": ["button", "coinDrop", "ticket", "takeOff", "pickupClose", "home"],
       "preserveCanonicalArchiveAudio": true,
       "doNotReplaceExistingMachineSounds": true,
       "doNotLayerGeneratedBellOverArchiveRecordSound12": true,

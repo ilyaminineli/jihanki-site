@@ -4,10 +4,7 @@
   "title": "JIHANKI game world",
   "type": "object",
   "required": ["id", "scenes"],
-  "oneOf": [
-    { "required": ["startingSceneId"] },
-    { "required": ["startSceneId"] }
-  ],
+  "oneOf": [{ "required": ["startingSceneId"] }, { "required": ["startSceneId"] }],
   "properties": {
     "schemaVersion": { "const": 1 },
     "id": { "type": "string", "minLength": 1 },

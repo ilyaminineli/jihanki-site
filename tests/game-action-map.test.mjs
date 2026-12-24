@@ -71,10 +71,7 @@ const world = {
     {
       id: "memory-weave",
       actionModel: "ordered-archive-connections",
-      archiveConnectionIds: [
-        "uno-misaki-two-views",
-        "uno-misaki-field-to-work",
-      ],
+      archiveConnectionIds: ["uno-misaki-two-views", "uno-misaki-field-to-work"],
       spots: [
         {
           id: "thread-photo-portal",
@@ -196,29 +193,11 @@ function context(overrides = {}) {
 test("the physical bank exposes the same eight ordered verbs in every scene", () => {
   assert.deepEqual(
     CABINET_GAME_ACTIONS.map((action) => action.id),
-    [
-      "inspect",
-      "follow",
-      "listen",
-      "compare",
-      "locate",
-      "preserve",
-      "context",
-      "return",
-    ],
+    ["inspect", "follow", "listen", "compare", "locate", "preserve", "context", "return"],
   );
   assert.deepEqual(
     CABINET_GAME_ACTIONS.map((action) => action.label),
-    [
-      "INSPECT",
-      "FOLLOW",
-      "LISTEN",
-      "COMPARE",
-      "LOCATE",
-      "PRESERVE",
-      "CONTEXT",
-      "RETURN",
-    ],
+    ["INSPECT", "FOLLOW", "LISTEN", "COMPARE", "LOCATE", "PRESERVE", "CONTEXT", "RETURN"],
   );
   for (const action of CABINET_GAME_ACTIONS) {
     assert.ok(action.accessibleName.startsWith(action.label + " — "));
@@ -227,58 +206,25 @@ test("the physical bank exposes the same eight ordered verbs in every scene", ()
 });
 
 test("Yard resolves stable verbs to the authored machine and archive targets", () => {
-  assert.equal(
-    resolveCabinetGameAction("inspect", context()).target,
-    "cabinet-face",
-  );
-  assert.equal(
-    resolveCabinetGameAction("follow", context()).target,
-    "service-seam",
-  );
-  assert.equal(
-    resolveCabinetGameAction("listen", context()).target,
-    "yard-hum",
-  );
-  assert.equal(
-    resolveCabinetGameAction("compare", context()).target,
-    "archive-thread-entry",
-  );
+  assert.equal(resolveCabinetGameAction("inspect", context()).target, "cabinet-face");
+  assert.equal(resolveCabinetGameAction("follow", context()).target, "service-seam");
+  assert.equal(resolveCabinetGameAction("listen", context()).target, "yard-hum");
+  assert.equal(resolveCabinetGameAction("compare", context()).target, "archive-thread-entry");
   assert.equal(resolveCabinetGameAction("locate", context()).kind, "locate");
-  assert.equal(
-    resolveCabinetGameAction("preserve", context()).recordId,
-    "photo-02",
-  );
+  assert.equal(resolveCabinetGameAction("preserve", context()).recordId, "photo-02");
   assert.equal(resolveCabinetGameAction("context", context()).panel, "context");
-  assert.equal(
-    resolveCabinetGameAction("return", context()).kind,
-    "unavailable",
-  );
+  assert.equal(resolveCabinetGameAction("return", context()).kind, "unavailable");
 });
 
 test("Return Channel keeps the same verbs and preserves required puzzle tools as Context actions", () => {
   const state = context({ sceneId: "machine-interior" });
-  assert.equal(
-    resolveCabinetGameAction("inspect", state).target,
-    "relay-plate",
-  );
+  assert.equal(resolveCabinetGameAction("inspect", state).target, "relay-plate");
   assert.equal(resolveCabinetGameAction("listen", state).target, "return-pipe");
-  assert.equal(
-    resolveCabinetGameAction("compare", state).target,
-    "three-cut-marks",
-  );
-  assert.equal(
-    resolveCabinetGameAction("follow", state).kind,
-    "archive-record",
-  );
+  assert.equal(resolveCabinetGameAction("compare", state).target, "three-cut-marks");
+  assert.equal(resolveCabinetGameAction("follow", state).kind, "archive-record");
   assert.equal(resolveCabinetGameAction("follow", state).recordId, "photo-02");
-  assert.equal(
-    resolveCabinetGameAction("preserve", state).recordId,
-    "photo-02",
-  );
-  assert.equal(
-    resolveCabinetGameAction("return", state).target,
-    "channel-return",
-  );
+  assert.equal(resolveCabinetGameAction("preserve", state).recordId, "photo-02");
+  assert.equal(resolveCabinetGameAction("return", state).target, "channel-return");
   assert.deepEqual(
     resolveCabinetGameAction("context", state).tools.map((tool) => tool.target),
     ["slip-slot", "cooling-switch", "pulse-cycle-selector"],
@@ -287,10 +233,7 @@ test("Return Channel keeps the same verbs and preserves required puzzle tools as
 
 test("Memory Weave INSPECT starts at the first unread endpoint and FOLLOW advances the same relationship", () => {
   const initial = context({ sceneId: "memory-weave" });
-  assert.equal(
-    resolveCabinetGameAction("inspect", initial).target,
-    "thread-photo-portal",
-  );
+  assert.equal(resolveCabinetGameAction("inspect", initial).target, "thread-photo-portal");
   assert.equal(resolveCabinetGameAction("follow", initial).kind, "unavailable");
 
   const afterFirst = context({
@@ -301,18 +244,9 @@ test("Memory Weave INSPECT starts at the first unread endpoint and FOLLOW advanc
       confirmedArchiveConnectionIds: [],
     },
   });
-  assert.equal(
-    resolveCabinetGameAction("follow", afterFirst).target,
-    "thread-photo-interior",
-  );
-  assert.equal(
-    resolveCabinetGameAction("inspect", afterFirst).target,
-    "thread-photo-portal",
-  );
-  assert.equal(
-    resolveCabinetGameAction("compare", afterFirst).kind,
-    "unavailable",
-  );
+  assert.equal(resolveCabinetGameAction("follow", afterFirst).target, "thread-photo-interior");
+  assert.equal(resolveCabinetGameAction("inspect", afterFirst).target, "thread-photo-portal");
+  assert.equal(resolveCabinetGameAction("compare", afterFirst).kind, "unavailable");
 
   const ready = context({
     sceneId: "memory-weave",
@@ -322,10 +256,7 @@ test("Memory Weave INSPECT starts at the first unread endpoint and FOLLOW advanc
       confirmedArchiveConnectionIds: [],
     },
   });
-  assert.equal(
-    resolveCabinetGameAction("compare", ready).target,
-    "connect-tunnel-views",
-  );
+  assert.equal(resolveCabinetGameAction("compare", ready).target, "connect-tunnel-views");
 });
 
 test("Memory Weave keeps its other relationship available after one connection is preserved", () => {
@@ -336,30 +267,18 @@ test("Memory Weave keeps its other relationship available after one connection i
       confirmedArchiveConnectionIds: ["uno-misaki-two-views"],
     },
   });
-  assert.equal(
-    resolveCabinetGameAction("inspect", state).target,
-    "thread-diary",
-  );
+  assert.equal(resolveCabinetGameAction("inspect", state).target, "thread-diary");
   assert.equal(resolveCabinetGameAction("compare", state).kind, "unavailable");
 
   const fieldReady = context({
     sceneId: "memory-weave",
     focusedRecordId: "tunnel",
     snapshot: {
-      viewedArchiveRecordIds: [
-        "photo-251",
-        "photo-206",
-        "daily-2026-07-25",
-        "sound-12",
-        "tunnel",
-      ],
+      viewedArchiveRecordIds: ["photo-251", "photo-206", "daily-2026-07-25", "sound-12", "tunnel"],
       confirmedArchiveConnectionIds: ["uno-misaki-two-views"],
     },
   });
-  assert.equal(
-    resolveCabinetGameAction("compare", fieldReady).target,
-    "connect-field-work",
-  );
+  assert.equal(resolveCabinetGameAction("compare", fieldReady).target, "connect-field-work");
 });
 
 test("Memory Weave compares the relationship that contains the focused source regardless of authored connection order", () => {
@@ -371,29 +290,17 @@ test("Memory Weave compares the relationship that contains the focused source re
       confirmedArchiveConnectionIds: [],
     },
   });
-  assert.equal(
-    resolveCabinetGameAction("compare", fieldFirst).target,
-    "connect-field-work",
-  );
+  assert.equal(resolveCabinetGameAction("compare", fieldFirst).target, "connect-field-work");
 
   const visualSecond = context({
     sceneId: "memory-weave",
     focusedRecordId: "photo-206",
     snapshot: {
-      viewedArchiveRecordIds: [
-        "daily-2026-07-25",
-        "sound-12",
-        "tunnel",
-        "photo-251",
-        "photo-206",
-      ],
+      viewedArchiveRecordIds: ["daily-2026-07-25", "sound-12", "tunnel", "photo-251", "photo-206"],
       confirmedArchiveConnectionIds: [],
     },
   });
-  assert.equal(
-    resolveCabinetGameAction("compare", visualSecond).target,
-    "connect-tunnel-views",
-  );
+  assert.equal(resolveCabinetGameAction("compare", visualSecond).target, "connect-tunnel-views");
 });
 
 test("RETURN takes a user one level back from panels before leaving the active scene", () => {
@@ -410,10 +317,7 @@ test("RETURN takes a user one level back from panels before leaving the active s
   const hub = context({ sceneId: "machine-interior", currentPanel: "context" });
   assert.equal(resolveCabinetGameAction("return", hub).kind, "return-scene");
   const weave = context({ sceneId: "memory-weave" });
-  assert.equal(
-    resolveCabinetGameAction("return", weave).target,
-    "return-from-memory-weave",
-  );
+  assert.equal(resolveCabinetGameAction("return", weave).target, "return-from-memory-weave");
 });
 
 test("CONTEXT returns utility panels to the shared hub without changing the scene", () => {
@@ -436,13 +340,9 @@ test("PRESERVE targets the focused record in Memory Weave and writes only to vis
 });
 
 test("unknown or contextually unavailable actions fail closed", () => {
+  assert.equal(resolveCabinetGameAction("unknown", context()).kind, "unavailable");
   assert.equal(
-    resolveCabinetGameAction("unknown", context()).kind,
-    "unavailable",
-  );
-  assert.equal(
-    resolveCabinetGameAction("follow", context({ sceneId: "machine-interior" }))
-      .kind,
+    resolveCabinetGameAction("follow", context({ sceneId: "machine-interior" })).kind,
     "archive-record",
   );
   assert.equal(
@@ -458,10 +358,7 @@ test("unknown or contextually unavailable actions fail closed", () => {
             "sound-12",
             "tunnel",
           ],
-          confirmedArchiveConnectionIds: [
-            "uno-misaki-two-views",
-            "uno-misaki-field-to-work",
-          ],
+          confirmedArchiveConnectionIds: ["uno-misaki-two-views", "uno-misaki-field-to-work"],
         },
       }),
     ).kind,
@@ -519,48 +416,30 @@ test("archive connection routing is driven by scene-scoped authored endpoints an
     world: expanded,
     snapshot: {
       viewedArchiveRecordIds: [],
-      confirmedArchiveConnectionIds: [
-        "uno-misaki-two-views",
-        "uno-misaki-field-to-work",
-      ],
+      confirmedArchiveConnectionIds: ["uno-misaki-two-views", "uno-misaki-field-to-work"],
     },
   });
-  assert.equal(
-    resolveCabinetGameAction("inspect", initial).target,
-    "authored-record-a",
-  );
+  assert.equal(resolveCabinetGameAction("inspect", initial).target, "authored-record-a");
   const afterFirst = context({
     sceneId: "memory-weave",
     world: expanded,
     focusedRecordId: "new-record-a",
     snapshot: {
       viewedArchiveRecordIds: ["new-record-a"],
-      confirmedArchiveConnectionIds: [
-        "uno-misaki-two-views",
-        "uno-misaki-field-to-work",
-      ],
+      confirmedArchiveConnectionIds: ["uno-misaki-two-views", "uno-misaki-field-to-work"],
     },
   });
-  assert.equal(
-    resolveCabinetGameAction("follow", afterFirst).target,
-    "authored-record-b",
-  );
+  assert.equal(resolveCabinetGameAction("follow", afterFirst).target, "authored-record-b");
   const ready = context({
     sceneId: "memory-weave",
     world: expanded,
     focusedRecordId: "new-record-b",
     snapshot: {
       viewedArchiveRecordIds: ["new-record-a", "new-record-b"],
-      confirmedArchiveConnectionIds: [
-        "uno-misaki-two-views",
-        "uno-misaki-field-to-work",
-      ],
+      confirmedArchiveConnectionIds: ["uno-misaki-two-views", "uno-misaki-field-to-work"],
     },
   });
-  assert.equal(
-    resolveCabinetGameAction("compare", ready).target,
-    "authored-connection-confirm",
-  );
+  assert.equal(resolveCabinetGameAction("compare", ready).target, "authored-connection-confirm");
 });
 
 test("Context derives object and mechanism tools from the current scene", () => {
@@ -576,10 +455,7 @@ test("Context derives object and mechanism tools from the current scene", () => 
     tools.map((tool) => tool.target),
     ["slip-slot", "cooling-switch", "pulse-cycle-selector"],
   );
-  assert.match(
-    tools.find((tool) => tool.target === "cooling-switch").reason,
-    /VIBRATING|RELAY ON/,
-  );
+  assert.match(tools.find((tool) => tool.target === "cooling-switch").reason, /VIBRATING|RELAY ON/);
   assert.match(
     tools.find((tool) => tool.target === "pulse-cycle-selector").reason,
     /THREE \/ REST/,

@@ -11,9 +11,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const siteConfig = JSON.parse(
-  await readFile(join(root, "site.config.json"), "utf8"),
-);
+const siteConfig = JSON.parse(await readFile(join(root, "site.config.json"), "utf8"));
 const productionBase = siteConfig.baseUrl;
 const outputPath = join(root, "sitemap.xml");
 const ignoredDirectories = new Set([
@@ -58,11 +56,10 @@ async function loadPublicWorks() {
     context,
     { filename: "data/archive/collections/photos.js", timeout: 5000 },
   );
-  vm.runInContext(
-    await readFile(join(root, "data/archive/collections/utau.js"), "utf8"),
-    context,
-    { filename: "data/archive/collections/utau.js", timeout: 5000 },
-  );
+  vm.runInContext(await readFile(join(root, "data/archive/collections/utau.js"), "utf8"), context, {
+    filename: "data/archive/collections/utau.js",
+    timeout: 5000,
+  });
   vm.runInContext(
     await readFile(join(root, "data/archive/collections/music.js"), "utf8"),
     context,
@@ -74,10 +71,7 @@ async function loadPublicWorks() {
     { filename: "data/archive/collections/sound.js", timeout: 5000 },
   );
   vm.runInContext(
-    await readFile(
-      join(root, "data/archive/collections/field-recordings.js"),
-      "utf8",
-    ),
+    await readFile(join(root, "data/archive/collections/field-recordings.js"), "utf8"),
     context,
     { filename: "data/archive/collections/field-recordings.js", timeout: 5000 },
   );
@@ -92,10 +86,7 @@ async function loadPublicWorks() {
     { filename: "data/archive/collections/texts.js", timeout: 5000 },
   );
   vm.runInContext(
-    await readFile(
-      join(root, "data/archive/collections/performances.js"),
-      "utf8",
-    ),
+    await readFile(join(root, "data/archive/collections/performances.js"), "utf8"),
     context,
     { filename: "data/archive/collections/performances.js", timeout: 5000 },
   );
@@ -126,12 +117,9 @@ const projectPaths = [
 ];
 const manifestPaths = new Set(["index.html", ...projectPaths]);
 
-if (!publicWorks.length)
-  errors.push("data/archive.js did not expose public works.");
+if (!publicWorks.length) errors.push("data/archive.js did not expose public works.");
 if (!projectPaths.length)
-  errors.push(
-    "The public works manifest contains no standalone projectPath routes.",
-  );
+  errors.push("The public works manifest contains no standalone projectPath routes.");
 
 for (const manifestPath of manifestPaths) {
   const resolved = resolve(root, manifestPath);
@@ -145,9 +133,7 @@ for (const manifestPath of manifestPaths) {
     continue;
   }
   if (!manifestPath.endsWith(".html")) {
-    errors.push(
-      "Public projectPath must point to an HTML document: " + manifestPath,
-    );
+    errors.push("Public projectPath must point to an HTML document: " + manifestPath);
   }
 }
 
@@ -157,8 +143,7 @@ const discoveredSet = new Set(discoveredHtml.map((file) => resolve(file)));
 for (const file of selectedFiles) {
   if (!discoveredSet.has(file)) {
     errors.push(
-      "Manifest public route does not exist: " +
-        relative(root, file).split(sep).join("/"),
+      "Manifest public route does not exist: " + relative(root, file).split(sep).join("/"),
     );
   }
 }
@@ -169,10 +154,7 @@ for (const file of selectedFiles) {
   const html = await readFile(file, "utf8");
   const relativePath = relative(root, file).split(sep).join("/");
   if (/http-equiv=["']refresh["']/i.test(html)) {
-    errors.push(
-      "Manifest public route is a redirect and cannot be indexed: " +
-        relativePath,
-    );
+    errors.push("Manifest public route is a redirect and cannot be indexed: " + relativePath);
     continue;
   }
   const robotsTag = [...html.matchAll(/<meta\b[^>]*>/gi)]
@@ -185,17 +167,12 @@ for (const file of selectedFiles) {
   const canonicalTag = [...html.matchAll(/<link\b[^>]*>/gi)]
     .map((match) => match[0])
     .find((tag) => /\brel=["']canonical["']/i.test(tag));
-  const canonical =
-    canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1]?.trim() || "";
+  const canonical = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1]?.trim() || "";
   if (!canonical) {
     errors.push("Manifest public page has no canonical: " + relativePath);
     continue;
   }
-  if (
-    !canonical.startsWith(productionBase) ||
-    canonical.includes("?") ||
-    canonical.includes("#")
-  ) {
+  if (!canonical.startsWith(productionBase) || canonical.includes("?") || canonical.includes("#")) {
     errors.push("Canonical is not a clean production URL: " + canonical);
     continue;
   }
@@ -210,14 +187,10 @@ for (const file of discoveredHtml) {
   const robotsTag = [...html.matchAll(/<meta\b[^>]*>/gi)]
     .map((match) => match[0])
     .find((tag) => /\bname=["']robots["']/i.test(tag));
-  if (/noindex/i.test(robotsTag?.match(/\bcontent=["']([^"']+)/i)?.[1] || ""))
-    continue;
+  if (/noindex/i.test(robotsTag?.match(/\bcontent=["']([^"']+)/i)?.[1] || "")) continue;
   const relativePath = relative(root, file).split(sep).join("/");
   if (!manifestPaths.has(relativePath)) {
-    errors.push(
-      "Indexable HTML route is missing from the public works manifest: " +
-        relativePath,
-    );
+    errors.push("Indexable HTML route is missing from the public works manifest: " + relativePath);
   }
 }
 if (new Set(routes).size !== routes.length)
@@ -231,17 +204,11 @@ if (errors.length) {
   process.exit(1);
 }
 
-routes.sort((a, b) =>
-  a === productionBase ? -1 : b === productionBase ? 1 : a.localeCompare(b),
-);
+routes.sort((a, b) => (a === productionBase ? -1 : b === productionBase ? 1 : a.localeCompare(b)));
 const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...routes.flatMap((url) => [
-    "  <url>",
-    "    <loc>" + escapeXml(url) + "</loc>",
-    "  </url>",
-  ]),
+  ...routes.flatMap((url) => ["  <url>", "    <loc>" + escapeXml(url) + "</loc>", "  </url>"]),
   "</urlset>",
   "",
 ].join("\n");
@@ -255,15 +222,11 @@ if (process.argv.includes("--check")) {
     process.exit(1);
   }
   console.log(
-    "Sitemap validation passed: " +
-      routes.length +
-      " manifest-backed public canonical routes.",
+    "Sitemap validation passed: " + routes.length + " manifest-backed public canonical routes.",
   );
 } else {
   await writeFile(outputPath, xml);
   console.log(
-    "Generated sitemap.xml with " +
-      routes.length +
-      " manifest-backed public canonical routes.",
+    "Generated sitemap.xml with " + routes.length + " manifest-backed public canonical routes.",
   );
 }

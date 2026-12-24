@@ -90,9 +90,7 @@ test("other physical bays remain normal archive selectors without invented game 
 });
 
 test("missing archive records are ignored and source records are not mutated", () => {
-  const inputRecords = [
-    { id: "photo-02", title: "Yard photograph", machineCategory: "photo" },
-  ];
+  const inputRecords = [{ id: "photo-02", title: "Yard photograph", machineCategory: "photo" }];
   const model = resolveCabinetSlotEvidence("photo", {
     world: { archiveRecordIds: ["photo-02", "missing"] },
     archiveRecords: inputRecords,

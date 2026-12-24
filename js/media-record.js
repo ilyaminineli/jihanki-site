@@ -14,8 +14,7 @@
         .toLowerCase();
     return "video" === t || /^(mp4|webm|mov)$/.test(a)
       ? "video"
-      : ["audio", "music", "sound"].includes(t) ||
-          /^(mp3|wav|ogg|m4a|aac|flac|opus)$/.test(a)
+      : ["audio", "music", "sound"].includes(t) || /^(mp3|wav|ogg|m4a|aac|flac|opus)$/.test(a)
         ? "audio"
         : "";
   }
@@ -42,11 +41,7 @@
       a = String(t % 60).padStart(2, "0"),
       r = Math.floor(t / 60);
     return r >= 60
-      ? String(Math.floor(r / 60)) +
-          ":" +
-          String(r % 60).padStart(2, "0") +
-          ":" +
-          a
+      ? String(Math.floor(r / 60)) + ":" + String(r % 60).padStart(2, "0") + ":" + a
       : String(r) + ":" + a;
   }
   function n() {
@@ -66,14 +61,10 @@
         if (!a || !t?.file) return "";
         const d = String(t.title || "UNTITLED"),
           n = (function (e, t) {
-            const a =
-              ("video" === t && window.JIHANKI_VIDEO?.description(e)) ||
-              e?.description;
+            const a = ("video" === t && window.JIHANKI_VIDEO?.description(e)) || e?.description;
             return String(a || "").trim();
           })(t, a),
-          o =
-            "media-record-description-" +
-            String(t.id || "item").replace(/[^a-z0-9_-]/gi, "-"),
+          o = "media-record-description-" + String(t.id || "item").replace(/[^a-z0-9_-]/gi, "-"),
           s =
             "video" === a && Array.isArray(t.voices)
               ? t.voices.map((e) => String(e || "").trim()).filter(Boolean)
@@ -87,12 +78,8 @@
                   }))
                   .filter((e) => e.role && e.name)
               : [],
-          c =
-            String(t.file).split(/[?#]/)[0].split(".").pop().toUpperCase() ||
-            "FILE",
-          u =
-            "archive-record-" +
-            String(t.id || "media").replace(/[^a-z0-9_-]/gi, "-"),
+          c = String(t.file).split(/[?#]/)[0].split(".").pop().toUpperCase() || "FILE",
+          u = "archive-record-" + String(t.id || "media").replace(/[^a-z0-9_-]/gi, "-"),
           m = n
             ? '<div class="media-record-description" id="' +
               e(o) +
@@ -142,9 +129,7 @@
           a +
           '"><div class="media-record-intro"><div class="media-record-kicker"><span>' +
           (function (e, t) {
-            const a = String(
-              e?.machineCategory || e?.category || e?.type || "",
-            ).toLowerCase();
+            const a = String(e?.machineCategory || e?.category || e?.type || "").toLowerCase();
             return "video" === t
               ? "VIDEO / ARCHIVE"
               : "music" === a
@@ -202,9 +187,7 @@
             t = Number.isFinite(r.currentTime) ? r.currentTime : 0,
             a = Number.isFinite(e) ? d(e) : e === 1 / 0 ? "LIVE" : "--:--",
             i = d(t);
-          (v && (v.textContent = i),
-            p && (p.textContent = a),
-            A && (A.textContent = a));
+          (v && (v.textContent = i), p && (p.textContent = a), A && (A.textContent = a));
           const n = Number.isFinite(e) && e > 0;
           if (u) {
             u.disabled = !n;
@@ -220,10 +203,7 @@
             (m &&
               ((m.value = String(e)),
               m.style.setProperty("--media-progress", 100 * e + "%"),
-              m.setAttribute(
-                "aria-valuetext",
-                Math.round(100 * e) + " percent",
-              )),
+              m.setAttribute("aria-valuetext", Math.round(100 * e) + " percent")),
             l)
           ) {
             const e = r.muted || 0 === r.volume;
@@ -238,10 +218,7 @@
         r.removeAttribute("controls");
         const M = r.dataset.audioSessionOwner || "archive-media";
         function O(e) {
-          I
-            ? (I.innerHTML =
-                e + ' <button type="button" data-media-retry>RETRY</button>')
-            : E(e);
+          I ? (I.innerHTML = e + ' <button type="button" data-media-retry>RETRY</button>') : E(e);
         }
         function L() {
           const e = window.JIHANKI_AUDIO;
@@ -249,10 +226,7 @@
         }
         function N() {
           if (window.JIHANKI_AUDIO?.isMuted?.())
-            return (
-              E("SOUND IS OFF. ENABLE JIHANKI SOUND BEFORE PLAYBACK."),
-              null
-            );
+            return (E("SOUND IS OFF. ENABLE JIHANKI SOUND BEFORE PLAYBACK."), null);
           try {
             window.JIHANKI_AUDIO?.acquire?.({
               owner: M,
@@ -263,21 +237,12 @@
             return (
               e?.catch &&
                 e.catch(() => {
-                  (L(),
-                    O(
-                      "PLAYBACK COULD NOT START. CHECK THE MEDIA FILE AND TRY AGAIN.",
-                    ));
+                  (L(), O("PLAYBACK COULD NOT START. CHECK THE MEDIA FILE AND TRY AGAIN."));
                 }),
               e
             );
           } catch (e) {
-            return (
-              L(),
-              O(
-                "PLAYBACK COULD NOT START. CHECK THE MEDIA FILE AND TRY AGAIN.",
-              ),
-              null
-            );
+            return (L(), O("PLAYBACK COULD NOT START. CHECK THE MEDIA FILE AND TRY AGAIN."), null);
           }
         }
         function S() {
@@ -299,27 +264,18 @@
           (s?.addEventListener("click", S),
           l?.addEventListener("click", () => {
             const e = !(r.muted || 0 === r.volume);
-            if ((e && (f = r.volume), e))
-              window.JIHANKI_AUDIO?.setMediaMuted?.(r, !0);
+            if ((e && (f = r.volume), e)) window.JIHANKI_AUDIO?.setMediaMuted?.(r, !0);
             else {
               if (window.JIHANKI_AUDIO?.isMuted?.())
-                return void E(
-                  "GLOBAL SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.",
-                );
-              ((r.volume = f || 0.7),
-                window.JIHANKI_AUDIO?.setMediaMuted?.(r, !1));
+                return void E("GLOBAL SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.");
+              ((r.volume = f || 0.7), window.JIHANKI_AUDIO?.setMediaMuted?.(r, !1));
             }
             (window.JIHANKI_AUDIO?.setMediaMuted || (r.muted = e), y());
           }),
           m?.addEventListener("input", () => {
             const e = Math.max(0, Math.min(1, Number(m.value)));
             if (window.JIHANKI_AUDIO?.isMuted?.())
-              return (
-                E(
-                  "GLOBAL SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.",
-                ),
-                void y()
-              );
+              return (E("GLOBAL SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL."), void y());
             (window.JIHANKI_AUDIO?.setMediaVolume
               ? window.JIHANKI_AUDIO.setMediaVolume(r, e)
               : ((r.volume = e), (r.muted = 0 === e)),
@@ -358,9 +314,7 @@
             (g(), b());
           });
         }),
-          ["volumechange", "loadedmetadata"].forEach((e) =>
-            r.addEventListener(e, y),
-          ),
+          ["volumechange", "loadedmetadata"].forEach((e) => r.addEventListener(e, y)),
           r.addEventListener("loadeddata", () => E("")),
           r.addEventListener("canplay", () => E("")),
           r.addEventListener("playing", () => E("")),

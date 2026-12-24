@@ -50,20 +50,11 @@
         r("<code>" + n(e) + "</code>"),
       )),
       (s = s
-        .replace(
-          window.JIHANKI_REGEX.markdown.strongAsterisk,
-          "<strong>$1</strong>",
-        )
-        .replace(
-          window.JIHANKI_REGEX.markdown.strongUnderscore,
-          "<strong>$1</strong>",
-        )),
+        .replace(window.JIHANKI_REGEX.markdown.strongAsterisk, "<strong>$1</strong>")
+        .replace(window.JIHANKI_REGEX.markdown.strongUnderscore, "<strong>$1</strong>")),
       (s = s
         .replace(window.JIHANKI_REGEX.markdown.emphasisAsterisk, "<em>$1</em>")
-        .replace(
-          window.JIHANKI_REGEX.markdown.emphasisUnderscore,
-          "<em>$1</em>",
-        )),
+        .replace(window.JIHANKI_REGEX.markdown.emphasisUnderscore, "<em>$1</em>")),
       s.replace(/@@JH(\d+)@@/g, (n, t) => a[Number(t)])
     );
   }
@@ -125,10 +116,7 @@
         },
         h = () => {
           null !== d &&
-            ((a +=
-              '<pre class="markdown-code"><code>' +
-              n(d.join("\n")) +
-              "</code></pre>"),
+            ((a += '<pre class="markdown-code"><code>' + n(d.join("\n")) + "</code></pre>"),
             (d = null));
         },
         g = () => {

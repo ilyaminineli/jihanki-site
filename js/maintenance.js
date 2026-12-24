@@ -135,9 +135,7 @@
                 "</small></button>",
             )
             .join("") +
-          (s.length
-            ? ""
-            : '<div class="service-note">NO ITEMS COLLECTED YET</div>') +
+          (s.length ? "" : '<div class="service-note">NO ITEMS COLLECTED YET</div>') +
           '<div class="collection-actions"><button type="button" data-maint-collection-action="export">EXPORT</button><button type="button" data-maint-collection-action="clear">CLEAR</button></div>';
       } else if ("ambient" === s) {
         const s = window.JIHANKI_AUDIO?.getState() || {
@@ -179,8 +177,7 @@
                     e(s.file) +
                     "</small></button>",
                 )
-                .join("") ||
-              '<div class="service-note">NO DOCUMENT RECORDS</div>')
+                .join("") || '<div class="service-note">NO DOCUMENT RECORDS</div>')
           : "receipts" === s
             ? (c =
                 n
@@ -196,8 +193,7 @@
                       e(s.purchasedLabel) +
                       "</small></div>",
                   )
-                  .join("") ||
-                '<div class="service-note">NO TRANSACTIONS RECORDED</div>')
+                  .join("") || '<div class="service-note">NO TRANSACTIONS RECORDED</div>')
             : "log" === s
               ? (c =
                   a
@@ -214,8 +210,7 @@
                         e(s.detail?.itemId || s.detail?.message || "") +
                         "</small></div>",
                     )
-                    .join("") ||
-                  '<div class="service-note">NO SYSTEM EVENTS RECORDED</div>')
+                    .join("") || '<div class="service-note">NO SYSTEM EVENTS RECORDED</div>')
               : "geography" === s &&
                 (c =
                   (window.JIHANKI_GEOGRAPHY?.places() || [])
@@ -229,8 +224,7 @@
                         e(s.count + " RECORDS · " + s.description) +
                         "</small></button>",
                     )
-                    .join("") ||
-                  '<div class="service-note">NO LOCATION RECORDS</div>');
+                    .join("") || '<div class="service-note">NO LOCATION RECORDS</div>');
       t.innerHTML =
         '<div class="service-terminal"><div class="service-head"><span>JHK / INTERNAL SERVICE</span><span class="service-indicator">● ACTIVE</span></div><div class="service-nav">' +
         [

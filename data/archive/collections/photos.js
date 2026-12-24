@@ -21,8 +21,7 @@
     {
       id: "photo-02",
       title: "A single machine under shelter",
-      description:
-        "One bright machine sits alone beneath an empty roadside canopy.",
+      description: "One bright machine sits alone beneath an empty roadside canopy.",
       date: "2026-08-09T20:29",
       type: "image",
       category: "photo",
@@ -111,8 +110,7 @@
     {
       id: "photo-08",
       title: "The old forest building",
-      description:
-        "A small weathered building sits against a mossy forest wall.",
+      description: "A small weathered building sits against a mossy forest wall.",
       date: "2026-08-10T12:02",
       type: "image",
       category: "photo",
@@ -162,11 +160,7 @@
       author: "taki",
       file: "media/photo/photos_from_japan/August/5/5.8.26.20.02.png",
       metadata: {
-        locations: [
-          "Yamanaka Deguchi Inari Jinja",
-          "Lake Yamanaka",
-          "Yamanashi",
-        ],
+        locations: ["Yamanaka Deguchi Inari Jinja", "Lake Yamanaka", "Yamanashi"],
         locationAttribution:
           "GPS 35.4327861, 138.8428806 (±8.3 m); user recalls this as the jinja visited on the way to Lake Motosuko.",
       },
@@ -200,13 +194,7 @@
       file: "media/photo/photos_from_japan/July/26/26.7.26.19.35-2.jpg",
       metadata: {
         locations: ["Arakurayama Sengen Park"],
-        related: [
-          "photo-85",
-          "photo-101",
-          "photo-114",
-          "photo-116",
-          "daily-2026-07-26",
-        ],
+        related: ["photo-85", "photo-101", "photo-114", "photo-116", "daily-2026-07-26"],
       },
     },
     {
@@ -230,8 +218,7 @@
     {
       id: "photo-15",
       title: "Ash and cloud",
-      description:
-        "The exposed volcanic slope disappears into the cloud above the summit.",
+      description: "The exposed volcanic slope disappears into the cloud above the summit.",
       date: "2026-08-01T09:04",
       type: "image",
       category: "photo",
@@ -301,8 +288,7 @@
     {
       id: "photo-19",
       title: "Returning through the backstreet",
-      description:
-        "A lone silhouette moves through a narrow Japanese street at night.",
+      description: "A lone silhouette moves through a narrow Japanese street at night.",
       date: "2026-08-11T20:03",
       type: "image",
       category: "photo",
@@ -455,15 +441,9 @@
       category: "photo",
       group: "Kadoya Shoten / shop interior",
       file: "media/photo/photos_from_japan/August/18/18.8.26.09.18.jpg",
-      description:
-        "The old-fashioned counter inside Kadoya Shoten (かどや商店), a Nagahama shop.",
+      description: "The old-fashioned counter inside Kadoya Shoten (かどや商店), a Nagahama shop.",
       metadata: {
-        locations: [
-          "Kadoya Shoten",
-          "Nagahama",
-          "Fujikawaguchiko",
-          "Yamanashi",
-        ],
+        locations: ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
         related: ["person-miura-masashige", "photo-183", "dance-2"],
       },
     },
@@ -498,8 +478,7 @@
       category: "photo",
       group: "Katori Jingu / Shrine",
       file: "media/photo/photos_from_japan/August/19/19.8.26.13.03.jpg",
-      description:
-        "A frontal view of the large vermilion tower gate at Katori Jingu.",
+      description: "A frontal view of the large vermilion tower gate at Katori Jingu.",
       metadata: { locations: ["Katori Jingu", "Katori"] },
     },
     {
@@ -510,8 +489,7 @@
       category: "photo",
       group: "Katori Jingu / Shrine",
       file: "media/photo/photos_from_japan/August/19/19.8.26.12.55-3.jpg",
-      description:
-        "A closer view of the shrine’s vermilion gate and timber structure.",
+      description: "A closer view of the shrine’s vermilion gate and timber structure.",
       metadata: { locations: ["Katori Jingu", "Katori"] },
     },
     {
@@ -546,8 +524,7 @@
       category: "photo",
       group: "Katori / Railway and streets",
       file: "media/photo/photos_from_japan/August/19/19.8.26.12.14.jpg",
-      description:
-        "A railway-side pole is marked かとり / Katori, identifying Katori Station.",
+      description: "A railway-side pole is marked かとり / Katori, identifying Katori Station.",
       metadata: { locations: ["Katori Station", "Katori"] },
     },
     {
@@ -570,8 +547,7 @@
       category: "photo",
       group: "Haneda / Airport",
       file: "media/photo/photos_from_japan/August/19/19.8.26.18.26-3.jpg",
-      description:
-        "An ANA aircraft and airport terminal seen from the airside window.",
+      description: "An ANA aircraft and airport terminal seen from the airside window.",
       metadata: { locations: ["Haneda"] },
     },
     {
@@ -715,8 +691,7 @@
       category: "photo",
       group: "Yamanashi / Roadside machines",
       file: "media/photo/photos_from_japan/July/22/22.7.26.11.35.jpg",
-      description:
-        "A roadside vending machine carries a prominent WELCOME to YAMANASHI sign.",
+      description: "A roadside vending machine carries a prominent WELCOME to YAMANASHI sign.",
       metadata: { locations: ["Yamanashi"] },
     },
     {
@@ -739,8 +714,7 @@
       category: "photo",
       group: "Yamanashi / Roadside machines",
       file: "media/photo/photos_from_japan/July/21/21.7.26.23.01-2.jpg",
-      description:
-        "A closer night view of the machine and its Yamanashi welcome placard.",
+      description: "A closer night view of the machine and its Yamanashi welcome placard.",
       metadata: { locations: ["Yamanashi"] },
     },
     {
@@ -787,8 +761,7 @@
       group: "Unidentified roadside fragments",
       file: "media/photo/photos_from_japan/August/3/3.8.26.20.02-3.jpg",
       metadata: { locations: ["Lake Saiko", "Yamanashi"] },
-      description:
-        "A vending machine is partly concealed by foliage in a dark roadside setting.",
+      description: "A vending machine is partly concealed by foliage in a dark roadside setting.",
     },
     {
       id: "photo-60",
@@ -1010,12 +983,7 @@
       description:
         "A figure in a yellow raincoat walks along a wet path beside the shore at night. Julia identifies this photograph as part of the Fuji City outing to Fujisan Dragon Tower. The frame documents the raincoat and waterside walk, not the tower itself.",
       metadata: {
-        locations: [
-          "Fujisan Dragon Tower",
-          "Tagonoura Minato Park",
-          "Fuji City",
-          "Shizuoka",
-        ],
+        locations: ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
       },
     },
     {
@@ -1307,8 +1275,7 @@
       group: "Odawara Castle / illuminated moat",
       author: "taki",
       file: "media/photo/photos_from_japan/August/14/odawara_castle_night/14.8.26.19.31.png",
-      description:
-        "The illuminated keep of Odawara Castle rises above the moat after dark.",
+      description: "The illuminated keep of Odawara Castle rises above the moat after dark.",
       metadata: {
         related: ["photo-78", "photo-93"],
         locations: ["Odawara Castle", "Odawara"],
@@ -1484,8 +1451,7 @@
       group: "Roadside markers / memorials",
       author: "taki",
       file: "media/photo/photos_from_japan/August/2/2.8.26.16.20.png",
-      description:
-        "A small stone marker stands beneath a tree. The inscription cannot be read.",
+      description: "A small stone marker stands beneath a tree. The inscription cannot be read.",
     },
     {
       id: "photo-107",
@@ -1535,8 +1501,7 @@
       author: "taki",
       file: "media/photo/photos_from_japan/July/25/25.7.26.20.01.png",
       metadata: { locations: ["Lake Saiko", "Yamanashi"] },
-      description:
-        "Red lights and traffic signals mark a bend in the road at night.",
+      description: "Red lights and traffic signals mark a bend in the road at night.",
     },
     {
       id: "photo-111",
@@ -1795,19 +1760,8 @@
       description:
         "Earlier ridge/lookout photograph of Satyam 1 in former Kamikuishiki. Paired with the related archive photograph of the cleared present-day site. Both belong to the 3 August Koba-san visit. The sarin-production plant was Satyam No. 7, a separate building in the wider complex.",
       metadata: {
-        related: [
-          "daily-2026-07-27",
-          "photo-173",
-          "daily-2026-08-03",
-          "daily-2026-07-23",
-        ],
-        locations: [
-          "Satyam 1",
-          "Kamikuishiki",
-          "Fujikawaguchiko",
-          "Yamanashi",
-          "Mount Fuji",
-        ],
+        related: ["daily-2026-07-27", "photo-173", "daily-2026-08-03", "daily-2026-07-23"],
+        locations: ["Satyam 1", "Kamikuishiki", "Fujikawaguchiko", "Yamanashi", "Mount Fuji"],
       },
     },
     {
@@ -1823,12 +1777,7 @@
         "The timber tower is Fujisan Dragon Tower, also known as Fujinokuni Tagonoura Minato Park Dragon Tower, in Tagonoura Minato Park, Fuji City, Shizuoka.",
       metadata: {
         related: ["photo-130"],
-        locations: [
-          "Fujisan Dragon Tower",
-          "Tagonoura Minato Park",
-          "Fuji City",
-          "Shizuoka",
-        ],
+        locations: ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
       },
     },
     {
@@ -1856,16 +1805,10 @@
       group: "Fujisan Dragon Tower / Tagonoura Minato Park",
       author: "taki",
       file: "media/photo/photos_from_japan/August/9/9.8.26.20.26.png",
-      description:
-        "Stairs at Fujisan Dragon Tower, Tagonoura Minato Park, Fuji City, Shizuoka.",
+      description: "Stairs at Fujisan Dragon Tower, Tagonoura Minato Park, Fuji City, Shizuoka.",
       metadata: {
         related: ["photo-128"],
-        locations: [
-          "Fujisan Dragon Tower",
-          "Tagonoura Minato Park",
-          "Fuji City",
-          "Shizuoka",
-        ],
+        locations: ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
       },
     },
     {
@@ -1877,8 +1820,7 @@
       group: "Machines after dark",
       author: "taki",
       file: "media/photo/photos_from_japan/August/9/9.8.26.20.28-3.png",
-      description:
-        "A single illuminated machine stands beneath an otherwise empty parking canopy.",
+      description: "A single illuminated machine stands beneath an otherwise empty parking canopy.",
       metadata: {
         locations: ["Tagonoura Port", "Fuji City", "Shizuoka"],
         related: ["photo-01", "photo-02", "photo-03", "photo-113"],
@@ -2113,12 +2055,7 @@
       description:
         "A close view of Fujisan Dragon Tower at Tagonoura Minato Park, Fuji City. Julia remembers the seaside outing as a drive of a little over an hour from where they were staying and was surprised that the observation deck was open around the clock. She also remembers it as lily season; the opening-hours detail is preserved as her recollection.",
       metadata: {
-        locations: [
-          "Fujisan Dragon Tower",
-          "Tagonoura Minato Park",
-          "Fuji City",
-          "Shizuoka",
-        ],
+        locations: ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
         related: ["photo-148"],
       },
     },
@@ -2133,12 +2070,7 @@
       description:
         "A more distant view of Fujisan Dragon Tower at Tagonoura Minato Park, Fuji City. Julia places it in the same seaside outing, a little over an hour by car from their stay, and remembers the tower as accessible around the clock. The lilies she mentions belong to the wider outing, not necessarily to this exact frame.",
       metadata: {
-        locations: [
-          "Fujisan Dragon Tower",
-          "Tagonoura Minato Park",
-          "Fuji City",
-          "Shizuoka",
-        ],
+        locations: ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
         related: ["photo-147"],
       },
     },
@@ -2174,8 +2106,7 @@
       category: "photo",
       group: "Kyoto / Genko-an",
       file: "media/photo/photos_from_japan/unidentified_date/addition_3 (11).jpg",
-      description:
-        "A view across Genko-an’s traditional veranda and planted courtyard.",
+      description: "A view across Genko-an’s traditional veranda and planted courtyard.",
       metadata: {
         locations: ["Genko-an", "Kyoto"],
         related: ["photo-152", "photo-153"],
@@ -2399,12 +2330,7 @@
       description:
         "The exhibition sign reads 2025年「今年の漢字」 and the large calligraphy is 熊 (kuma, “bear”), identifying the Japan Kanji Museum & Library in Gion, Kyoto.",
       metadata: {
-        locations: [
-          "Japan Kanji Museum & Library",
-          "Kanji Museum",
-          "Kyoto",
-          "Gion",
-        ],
+        locations: ["Japan Kanji Museum & Library", "Kanji Museum", "Kyoto", "Gion"],
         related: ["photo-165"],
       },
     },
@@ -2509,13 +2435,7 @@
       description:
         "Present-day grassy clearing and tree at the Satyam 1 site in former Kamikuishiki. The image does not show the former Satyam No. 7 sarin-production plant.",
       metadata: {
-        locations: [
-          "Satyam 1",
-          "Kamikuishiki",
-          "Fujikawaguchiko",
-          "Yamanashi",
-          "Mount Fuji",
-        ],
+        locations: ["Satyam 1", "Kamikuishiki", "Fujikawaguchiko", "Yamanashi", "Mount Fuji"],
         related: ["photo-127", "daily-2026-08-03"],
       },
     },
@@ -2608,8 +2528,7 @@
         locations: ["Lake Saiko", "Yamanashi"],
         related: ["daily-2026-08-02"],
         editorialSource: "docs/notes/photo_comments_record_129_en.md",
-        locationAttribution:
-          "Lake Saiko; no more precise camera position assigned",
+        locationAttribution: "Lake Saiko; no more precise camera position assigned",
       },
     },
     {
@@ -2627,8 +2546,7 @@
         locations: ["Nagahama"],
         related: ["event-2026-08-15-nagahama-furusato-festival"],
         editorialSource: "docs/notes/photo_comments_record_129_en.md",
-        locationAttribution:
-          "Nagahama; no more precise camera position assigned",
+        locationAttribution: "Nagahama; no more precise camera position assigned",
       },
     },
     {
@@ -2672,12 +2590,7 @@
       description:
         "The shop sign reads かどや商店 and 河口湖の地酒. This is the shop of the man contacted in Saiko, who introduced himself in Japanese as: 「山梨県河口湖のかどや商店の三浦正重でさ」. The original wording is retained without assuming a romanized reading for his name. A regional tourism listing gives the address as Nagahama 1338-7, Fujikawaguchiko.",
       metadata: {
-        locations: [
-          "Kadoya Shoten",
-          "Nagahama",
-          "Fujikawaguchiko",
-          "Yamanashi",
-        ],
+        locations: ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
         related: ["person-miura-masashige", "photo-29", "dance-2"],
       },
     },
@@ -2692,12 +2605,7 @@
       description:
         "Night waterfront panorama from Fujisan Dragon Tower at Tagonoura Minato Park, Fuji City, Shizuoka.",
       metadata: {
-        locations: [
-          "Fujisan Dragon Tower",
-          "Tagonoura Minato Park",
-          "Fuji City",
-          "Shizuoka",
-        ],
+        locations: ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
         related: ["photo-128", "photo-130"],
       },
     },
@@ -2724,8 +2632,7 @@
       category: "photo",
       group: "Tagonoura Port / Fuji City",
       file: "media/photo/photos_from_japan/August/9/9.8.26.20.49.jpg",
-      description:
-        "Marker reads 田子の浦港管理事務所 (Tagonoura Port Management Office).",
+      description: "Marker reads 田子の浦港管理事務所 (Tagonoura Port Management Office).",
       metadata: {
         locations: ["Tagonoura Port", "Fuji City", "Shizuoka"],
         related: ["photo-185", "photo-147", "photo-148"],
@@ -2760,8 +2667,7 @@
       category: "photo",
       group: "Tenjoyama / Mt. Fuji Panoramic Ropeway",
       file: "media/photo/photos_from_japan/August/10/10.8.26.13.39.jpg",
-      description:
-        "Ropeway cable and station structure with Lake Kawaguchi beyond.",
+      description: "Ropeway cable and station structure with Lake Kawaguchi beyond.",
       metadata: {
         locations: [
           "Mt. Fuji Panoramic Ropeway",
@@ -2834,13 +2740,7 @@
         "Genko-an guestbook page bearing the written date 8 August 2026, photographed on 11 August 2026 during the Genko-an visit. The lower entry is signed エリ＆タキスマナ (Eli & Takismana) and thanks the hosts for the visit and the building’s history.",
       metadata: {
         locations: ["Genko-an", "Kyoto"],
-        related: [
-          "daily-2026-08-road-trip",
-          "photo-137",
-          "photo-151",
-          "photo-152",
-          "photo-153",
-        ],
+        related: ["daily-2026-08-road-trip", "photo-137", "photo-151", "photo-152", "photo-153"],
       },
     },
     {
@@ -2982,12 +2882,7 @@
         "Sign reads CRYSTA 長堀 / 南5エレベーター (South 5 Elevator), identifying CRYSTA Nagahori.",
       metadata: {
         locations: ["CRYSTA Nagahori", "Shinsaibashi", "Osaka"],
-        related: [
-          "daily-2026-08-road-trip",
-          "photo-198",
-          "photo-199",
-          "photo-200",
-        ],
+        related: ["daily-2026-08-road-trip", "photo-198", "photo-199", "photo-200"],
       },
     },
     {
@@ -3070,13 +2965,7 @@
         "Shiki, the deer encountered near Saiko. The photo sequence connects to the first appearance on 22 July and the first close encounter on 24 July; this frame is not individually dated.",
       metadata: {
         locations: ["Lake Saiko", "Yamanashi"],
-        related: [
-          "daily-2026-07-22",
-          "daily-2026-07-24",
-          "shiki",
-          "sound-08",
-          "sound-09",
-        ],
+        related: ["daily-2026-07-22", "daily-2026-07-24", "shiki", "sound-08", "sound-09"],
       },
     },
     {
@@ -3103,14 +2992,9 @@
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
       file: "media/photo/photos_from_japan/July/26/26.7.26.09.10.jpg",
-      description:
-        "Blue character/statue at the entrance to Kawaguchiko Retro Toys Museum.",
+      description: "Blue character/statue at the entrance to Kawaguchiko Retro Toys Museum.",
       metadata: {
-        locations: [
-          "Kawaguchiko Nostalgic Toys Museum",
-          "Kawaguchiko",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Nostalgic Toys Museum", "Kawaguchiko", "Yamanashi"],
         related: ["daily-2026-07-26"],
       },
     },
@@ -3122,14 +3006,9 @@
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
       file: "media/photo/photos_from_japan/July/26/26.7.26.09.19.jpg",
-      description:
-        "Tinplate-car making/assembly display inside Kawaguchiko Retro Toys Museum.",
+      description: "Tinplate-car making/assembly display inside Kawaguchiko Retro Toys Museum.",
       metadata: {
-        locations: [
-          "Kawaguchiko Nostalgic Toys Museum",
-          "Kawaguchiko",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Nostalgic Toys Museum", "Kawaguchiko", "Yamanashi"],
         related: ["daily-2026-07-26"],
       },
     },
@@ -3141,14 +3020,9 @@
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
       file: "media/photo/photos_from_japan/July/26/26.7.26.09.20.jpg",
-      description:
-        "Toy figures and dolls displayed inside Kawaguchiko Retro Toys Museum.",
+      description: "Toy figures and dolls displayed inside Kawaguchiko Retro Toys Museum.",
       metadata: {
-        locations: [
-          "Kawaguchiko Nostalgic Toys Museum",
-          "Kawaguchiko",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Nostalgic Toys Museum", "Kawaguchiko", "Yamanashi"],
         related: ["daily-2026-07-26"],
       },
     },
@@ -3160,14 +3034,9 @@
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
       file: "media/photo/photos_from_japan/July/26/26.7.26.09.19-2.jpg",
-      description:
-        "A framed illustrated game / toy display inside Kawaguchiko Retro Toys Museum.",
+      description: "A framed illustrated game / toy display inside Kawaguchiko Retro Toys Museum.",
       metadata: {
-        locations: [
-          "Kawaguchiko Nostalgic Toys Museum",
-          "Kawaguchiko",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Nostalgic Toys Museum", "Kawaguchiko", "Yamanashi"],
         related: ["daily-2026-07-26"],
       },
     },
@@ -3182,11 +3051,7 @@
       description:
         "The photograph shows Kirakira Star Night DX running on a console inside Kawaguchiko Retro Toys Museum. Julia remembers that she could not play at first; Eli showed her how, and she played for about five to seven minutes.",
       metadata: {
-        locations: [
-          "Kawaguchiko Nostalgic Toys Museum",
-          "Kawaguchiko",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Nostalgic Toys Museum", "Kawaguchiko", "Yamanashi"],
         related: ["daily-2026-07-26"],
       },
     },
@@ -3198,14 +3063,9 @@
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
       file: "media/photo/photos_from_japan/July/26/26.7.26.09.44-7.jpg",
-      description:
-        "Vintage dolls displayed inside Kawaguchiko Retro Toys Museum.",
+      description: "Vintage dolls displayed inside Kawaguchiko Retro Toys Museum.",
       metadata: {
-        locations: [
-          "Kawaguchiko Nostalgic Toys Museum",
-          "Kawaguchiko",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Nostalgic Toys Museum", "Kawaguchiko", "Yamanashi"],
         related: ["daily-2026-07-26"],
       },
     },
@@ -3220,11 +3080,7 @@
       description:
         "A character-costume and figure display, including Star Wars figures, inside Kawaguchiko Retro Toys Museum.",
       metadata: {
-        locations: [
-          "Kawaguchiko Nostalgic Toys Museum",
-          "Kawaguchiko",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Nostalgic Toys Museum", "Kawaguchiko", "Yamanashi"],
         related: ["daily-2026-07-26"],
       },
     },
@@ -3236,14 +3092,9 @@
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
       file: "media/photo/photos_from_japan/July/26/26.7.26.09.45.jpg",
-      description:
-        "Plush and character toys displayed inside Kawaguchiko Retro Toys Museum.",
+      description: "Plush and character toys displayed inside Kawaguchiko Retro Toys Museum.",
       metadata: {
-        locations: [
-          "Kawaguchiko Nostalgic Toys Museum",
-          "Kawaguchiko",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Nostalgic Toys Museum", "Kawaguchiko", "Yamanashi"],
         related: ["daily-2026-07-26"],
       },
     },
@@ -3287,8 +3138,7 @@
     },
     {
       id: "photo-220",
-      title:
-        "First summit near Saiko — Yamanakako and Myojin-yama direction sign",
+      title: "First summit near Saiko — Yamanakako and Myojin-yama direction sign",
       date: "2026-07-27T12:06",
       type: "image",
       category: "photo",
@@ -3334,8 +3184,7 @@
     },
     {
       id: "photo-223",
-      title:
-        "First summit near Saiko — Mount Ashiwada / Koyodai direction sign",
+      title: "First summit near Saiko — Mount Ashiwada / Koyodai direction sign",
       date: "2026-07-27T13:13",
       type: "image",
       category: "photo",
@@ -3458,11 +3307,7 @@
       description:
         "The hall and instruments at Kawaguchiko Music Forest Museum. Julia remembers arriving for the final ten minutes of an organ concert. She recalls the museum explanation as saying that the organ had been made in Japan for the Titanic but remained behind when five musicians were taken aboard instead; she remembers being told that the musicians died and the organ survived. This anecdote is attributed to her recollection of the explanation, not presented here as independently verified history.",
       metadata: {
-        locations: [
-          "Kawaguchiko Music Forest Museum",
-          "Kawaguchiko",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Music Forest Museum", "Kawaguchiko", "Yamanashi"],
         related: ["photo-260"],
       },
     },
@@ -3724,8 +3569,7 @@
       category: "photo",
       group: "Odawara / Miyukihama",
       file: "media/photo/photos_from_japan/August/14/14.8.26.19.11.jpg",
-      description:
-        "A wooden MIYUKI BEACH sign from the Miyukihama outing in Odawara.",
+      description: "A wooden MIYUKI BEACH sign from the Miyukihama outing in Odawara.",
       metadata: {
         locations: ["Miyukihama", "Odawara"],
         related: ["photo-202", "photo-247"],
@@ -3757,11 +3601,7 @@
       description:
         "Several aircraft are displayed together in the aviation hall. The pale-blue aircraft in the foreground carries the marking J-BAAI; more aircraft and smaller models are visible behind it.",
       metadata: {
-        locations: [
-          "Kawaguchiko Motor and Aviation Museum",
-          "Narusawa",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Motor and Aviation Museum", "Narusawa", "Yamanashi"],
         related: ["daily-2026-08-03", "photo-126"],
       },
     },
@@ -3776,11 +3616,7 @@
       description:
         "A framed historical photograph bears the caption “Battleship ‘YAMATO’ on trials, 1941”.",
       metadata: {
-        locations: [
-          "Kawaguchiko Motor and Aviation Museum",
-          "Narusawa",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Motor and Aviation Museum", "Narusawa", "Yamanashi"],
         related: ["daily-2026-08-03", "photo-126"],
       },
     },
@@ -3795,11 +3631,7 @@
       description:
         "Close view of a dark-green aircraft in the aviation hall, showing its large red roundel and glazed cockpit windows. The aircraft model is not identified here.",
       metadata: {
-        locations: [
-          "Kawaguchiko Motor and Aviation Museum",
-          "Narusawa",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Motor and Aviation Museum", "Narusawa", "Yamanashi"],
         related: ["daily-2026-08-03", "photo-126"],
       },
     },
@@ -3814,11 +3646,7 @@
       description:
         "View from below of a light-coloured aircraft with red roundels and the marking カ-753 on its fuselage.",
       metadata: {
-        locations: [
-          "Kawaguchiko Motor and Aviation Museum",
-          "Narusawa",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Motor and Aviation Museum", "Narusawa", "Yamanashi"],
         related: ["daily-2026-08-03", "photo-126"],
       },
     },
@@ -3833,11 +3661,7 @@
       description:
         "A display case contains an issue of Smithsonian Air & Space titled “Pearl Harbor 75”, a pair of goggles and other objects.",
       metadata: {
-        locations: [
-          "Kawaguchiko Motor and Aviation Museum",
-          "Narusawa",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Motor and Aviation Museum", "Narusawa", "Yamanashi"],
         related: ["daily-2026-08-03", "photo-126"],
       },
     },
@@ -3852,11 +3676,7 @@
       description:
         "A close view of a green aircraft with its propeller and exposed engine. A yellow stripe runs along the wing.",
       metadata: {
-        locations: [
-          "Kawaguchiko Motor and Aviation Museum",
-          "Narusawa",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Motor and Aviation Museum", "Narusawa", "Yamanashi"],
         related: ["daily-2026-08-03", "photo-126"],
       },
     },
@@ -3871,11 +3691,7 @@
       description:
         "A framed image in the museum is captioned 東京大空襲 1945年3月10日 (Tokyo air raid, 10 March 1945). An illustrated Japanese magazine cover hangs above it.",
       metadata: {
-        locations: [
-          "Kawaguchiko Motor and Aviation Museum",
-          "Narusawa",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Motor and Aviation Museum", "Narusawa", "Yamanashi"],
         related: ["daily-2026-08-03", "photo-126"],
       },
     },
@@ -3890,18 +3706,13 @@
       description:
         "A large propeller and corroded engine assembly are displayed in front of Japanese flags and printed material. The photograph does not identify the assembly's exact origin.",
       metadata: {
-        locations: [
-          "Kawaguchiko Motor and Aviation Museum",
-          "Narusawa",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Motor and Aviation Museum", "Narusawa", "Yamanashi"],
         related: ["daily-2026-08-03", "photo-126"],
       },
     },
     {
       id: "photo-260",
-      title:
-        "Microphone and mechanical music boxes at Kawaguchiko Music Forest Museum",
+      title: "Microphone and mechanical music boxes at Kawaguchiko Music Forest Museum",
       date: "2026-07-30T18:24",
       type: "image",
       category: "photo",
@@ -3910,11 +3721,7 @@
       description:
         "A portable microphone / recorder and several mechanical music boxes photographed inside Kawaguchiko Music Forest Museum.",
       metadata: {
-        locations: [
-          "Kawaguchiko Music Forest Museum",
-          "Kawaguchiko",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Music Forest Museum", "Kawaguchiko", "Yamanashi"],
         related: ["photo-230"],
       },
     },
@@ -3932,8 +3739,7 @@
     },
     {
       id: "photo-262",
-      title:
-        "Four-engine transport aircraft at Kawaguchiko Motor and Aviation Museum",
+      title: "Four-engine transport aircraft at Kawaguchiko Motor and Aviation Museum",
       date: "2026-08-03T11:03",
       type: "image",
       category: "photo",
@@ -3942,11 +3748,7 @@
       description:
         "A large four-engine transport aircraft on outdoor display at Kawaguchiko Motor and Aviation Museum. The orange nose and number 27 are visible; the museum location is confirmed by Eli.",
       metadata: {
-        locations: [
-          "Kawaguchiko Motor and Aviation Museum",
-          "Narusawa",
-          "Yamanashi",
-        ],
+        locations: ["Kawaguchiko Motor and Aviation Museum", "Narusawa", "Yamanashi"],
         related: ["photo-252", "daily-2026-08-03"],
       },
     },
@@ -3970,8 +3772,7 @@
       category: "photo",
       group: "Mt. Fuji Panoramic Ropeway / upper-terminal panorama",
       file: "media/photo/photos_from_japan/August/10/mt_fuji_panoramic_ropeway/10.8.26.13.37.jpg",
-      description:
-        "A view from the end of the Mt. Fuji Panoramic Ropeway, confirmed by Eli.",
+      description: "A view from the end of the Mt. Fuji Panoramic Ropeway, confirmed by Eli.",
       metadata: {
         locations: [
           "Mt. Fuji Panoramic Ropeway",
@@ -4338,8 +4139,7 @@
       category: "photo",
       group: "Niikura Tunnel / emergency telephone detail",
       file: "media/photo/photos_from_japan/August/8/8.8.26.15.47.jpg",
-      description:
-        "A close view of the R-7 emergency telephone inside Niikura Tunnel.",
+      description: "A close view of the R-7 emergency telephone inside Niikura Tunnel.",
       metadata: {
         locations: ["Niikura Tunnel", "Yamanashi"],
         related: ["photo-181", "photo-182", "photo-18"],

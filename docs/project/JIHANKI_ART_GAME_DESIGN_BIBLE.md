@@ -1120,9 +1120,7 @@ Example quest:
     },
     {
       "id": "visit",
-      "conditions": [
-        { "type": "record-viewed", "recordId": "daily-2026-08-03" }
-      ],
+      "conditions": [{ "type": "record-viewed", "recordId": "daily-2026-08-03" }],
       "journalText": "The visit is now part of the trace."
     },
     {

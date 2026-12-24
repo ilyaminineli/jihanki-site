@@ -15,18 +15,14 @@ async function collectModuleGraph(relativePath, visited = new Set()) {
 
   const source = await readFile(fileUrl, "utf8");
   const imports = [
-    ...source.matchAll(
-      /(?:import|export)\s+(?:[^'"]*?\s+from\s*)?["']([^"']+)["']/g,
-    ),
+    ...source.matchAll(/(?:import|export)\s+(?:[^'"]*?\s+from\s*)?["']([^"']+)["']/g),
   ];
   const dependencies = [];
   for (const match of imports) {
     const specifier = match[1];
     if (!specifier.startsWith(".")) continue;
     const dependencyUrl = new URL(specifier, fileUrl);
-    const relative = decodeURIComponent(
-      dependencyUrl.pathname.slice(root.pathname.length),
-    );
+    const relative = decodeURIComponent(dependencyUrl.pathname.slice(root.pathname.length));
     dependencies.push(await collectModuleGraph(relative, visited));
   }
   return ["MODULE: " + relativePath, source, ...dependencies].join("\n");
@@ -44,18 +40,14 @@ async function readLegacyGamePage() {
 async function integratedGameModules() {
   const html = await readProjectFile("index.html");
   const moduleTags = [
-    ...html.matchAll(
-      /<script\b(?=[^>]*type=["']module["'])(?=[^>]*src=["']([^"']+)["'])[^>]*>/gi,
-    ),
+    ...html.matchAll(/<script\b(?=[^>]*type=["']module["'])(?=[^>]*src=["']([^"']+)["'])[^>]*>/gi),
   ];
   assert.ok(
     moduleTags.length,
     "index.html must load the integrated game module from the machine application",
   );
   const graphs = await Promise.all(
-    moduleTags.map((match) =>
-      collectModuleGraph(match[1].replace(/^\.\//, "")),
-    ),
+    moduleTags.map((match) => collectModuleGraph(match[1].replace(/^\.\//, ""))),
   );
   return graphs.join("\n");
 }
@@ -67,37 +59,13 @@ test("the canonical index entry preserves the original physical JIHANKI cabinet"
     /id="jihanki"/,
     "the original cabinet shell must remain in the entry document",
   );
-  assert.match(
-    html,
-    /id="machine-image"/,
-    "the original cabinet artwork must remain present",
-  );
+  assert.match(html, /id="machine-image"/, "the original cabinet artwork must remain present");
   assert.match(html, /id="screen"/, "the original CRT must remain present");
-  assert.match(
-    html,
-    /id="screen-content"/,
-    "the original CRT content surface must remain present",
-  );
-  assert.match(
-    html,
-    /id="products"/,
-    "the physical selector bank must remain present",
-  );
-  assert.match(
-    html,
-    /id="coin-button"/,
-    "the physical coin control must remain present",
-  );
-  assert.match(
-    html,
-    /id="home-button"/,
-    "the physical HOME control must remain present",
-  );
-  assert.match(
-    html,
-    /id="memory-button"/,
-    "the physical pickup control must remain present",
-  );
+  assert.match(html, /id="screen-content"/, "the original CRT content surface must remain present");
+  assert.match(html, /id="products"/, "the physical selector bank must remain present");
+  assert.match(html, /id="coin-button"/, "the physical coin control must remain present");
+  assert.match(html, /id="home-button"/, "the physical HOME control must remain present");
+  assert.match(html, /id="memory-button"/, "the physical pickup control must remain present");
 
   assert.match(
     html,
@@ -105,11 +73,7 @@ test("the canonical index entry preserves the original physical JIHANKI cabinet"
     "the archive slot bank must have a stable container",
   );
   const selectorCount = [...html.matchAll(/class="product"/g)].length;
-  assert.equal(
-    selectorCount,
-    8,
-    "all eight existing physical selectors must remain available",
-  );
+  assert.equal(selectorCount, 8, "all eight existing physical selectors must remain available");
 });
 
 test("index.html does not launch a separate game application (P0)", async () => {
@@ -190,16 +154,7 @@ test("the cabinet renderer uses the original CRT and leaves physical control own
     /getElementById\(["']coin-button["']\)\.addEventListener/,
     "the original machine handler must continue to own COIN",
   );
-  for (const id of [
-    "video",
-    "photo",
-    "note",
-    "yokai",
-    "music",
-    "sound",
-    "text",
-    "other",
-  ]) {
+  for (const id of ["video", "photo", "note", "yokai", "music", "sound", "text", "other"]) {
     assert.ok(
       html.includes('id="' + id + '"'),
       "the original selector #" + id + " must remain present",
@@ -227,10 +182,7 @@ test("index.html loads the public game engine before the cabinet host adapter", 
   );
 
   const hostAdapterPosition = html.indexOf("js/game/cabinet-host.mjs");
-  assert.ok(
-    hostAdapterPosition >= 0,
-    "the integrated cabinet adapter must be loaded",
-  );
+  assert.ok(hostAdapterPosition >= 0, "the integrated cabinet adapter must be loaded");
   assert.ok(
     hostAdapterPosition > positions[positions.length - 1],
     "the host adapter must load only after the public engine factory is ready",
@@ -241,13 +193,8 @@ test("the legacy standalone ESM engine is absent from the production graph and o
   const html = await readProjectFile("index.html");
   const moduleGraph = await integratedGameModules();
   const shellSource = await readProjectFile("sw-shell.js");
-  const shellMatch = shellSource.match(
-    /self\.JIHANKI_SHELL\s*=\s*Object\.freeze\(([\s\S]*?)\);/,
-  );
-  assert.ok(
-    shellMatch,
-    "the generated offline shell must expose its dependency list",
-  );
+  const shellMatch = shellSource.match(/self\.JIHANKI_SHELL\s*=\s*Object\.freeze\(([\s\S]*?)\);/);
+  assert.ok(shellMatch, "the generated offline shell must expose its dependency list");
   const shellUrls = JSON.parse(shellMatch[1].replace(/,\s*\]/g, "]"));
   const legacyModules = [
     "js/game/app.mjs",
@@ -361,9 +308,7 @@ test("physical HOME exits game mode through the machine owner while preserving g
 });
 test("the eight physical selectors preserve archive navigation and map to game traces only in active gameplay", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
-  const design = await readProjectFile(
-    "docs/design/CABINET_FORECOURT_GAME_DESIGN.md",
-  );
+  const design = await readProjectFile("docs/design/CABINET_FORECOURT_GAME_DESIGN.md");
   const html = await readProjectFile("index.html");
   const machine = await readProjectFile("js/machine.js");
 
@@ -422,10 +367,7 @@ test("physical MEMORY pickup arbitrates game delivery without consuming archive 
     "the Cabinet Host listens to the existing physical MEMORY control",
   );
   assert.match(host, /if \(!N \|\| !h \|\| J\(\)\) return/);
-  assert.match(
-    host,
-    /t\?\.purchasePending \|\| "pending" === t\?\.transaction\?\.status/,
-  );
+  assert.match(host, /t\?\.purchasePending \|\| "pending" === t\?\.transaction\?\.status/);
   assert.match(host, /"machine-interior" === n[\s\S]*?ge\("pocket", E\)/);
   assert.match(host, /"cabinet-yard" !== n\) return/);
   assert.match(host, /A\.performAction\("pickup-tray"\)/);
@@ -452,10 +394,7 @@ test("MEMORY / PICK UP opens the game Pocket in Return Channel without entering 
 });
 test("a second Yard pickup reports the already-held Carbon Slip and suppresses archive dispense", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
-  assert.match(
-    host,
-    /if \(o\)\s*return\s*\([\s\S]*?THE CARBON SLIP IS ALREADY IN YOUR POCKET\./,
-  );
+  assert.match(host, /if \(o\)\s*return\s*\([\s\S]*?THE CARBON SLIP IS ALREADY IN YOUR POCKET\./);
   const heldStart = host.indexOf("if (o)");
   const heldEnd = host.indexOf("const i =", heldStart);
   assert.ok(heldStart >= 0 && heldEnd > heldStart);
@@ -499,10 +438,7 @@ test("the existing artifact window uses a responsive desktop reading surface by 
   const gameDialogStyles = await readProjectFile("css/game-dialog.css");
 
   assert.doesNotMatch(html, /artifact-width-toggle/);
-  assert.ok(
-    html.includes('role="group"') &&
-      html.includes('aria-label="Machine window controls"'),
-  );
+  assert.ok(html.includes('role="group"') && html.includes('aria-label="Machine window controls"'));
   assert.match(html, /id="artifact-close"/);
   assert.doesNotMatch(
     machine,
@@ -510,10 +446,7 @@ test("the existing artifact window uses a responsive desktop reading surface by 
   );
   assert.ok(artifactStyles.includes("width: min(1240px, 100vw - 48px)"));
   assert.ok(wideStyles.includes(".artifact-window"));
-  assert.doesNotMatch(
-    wideStyles,
-    /artifact-window--wide|artifact-width-toggle/,
-  );
+  assert.doesNotMatch(wideStyles, /artifact-window--wide|artifact-width-toggle/);
   assert.match(mediaRecordStyles, /media-record-controls/);
   assert.match(chronologyStyles, /temporal-timeline/);
   assert.match(relationStyles, /map-place-index/);
@@ -536,10 +469,7 @@ test("HOME releases game-host presentation state before asking the machine to na
   assert.match(exit, /n\.readOnly/);
   assert.match(exit, /n\.available/);
   assert.doesNotMatch(exit, /A\.reset\(|A\.returnToStart\(/);
-  assert.match(
-    machine,
-    /exitGameMode: function \(\)[\s\S]*?M\("EXIT_GAME_MODE"\)[\s\S]*?q\(\)/,
-  );
+  assert.match(machine, /exitGameMode: function \(\)[\s\S]*?M\("EXIT_GAME_MODE"\)[\s\S]*?q\(\)/);
 });
 test("the contextual Atlas adapter revalidates requested place membership and index presence", async () => {
   const machine = await readProjectFile("js/machine.js");
@@ -559,19 +489,14 @@ test("Atlas Chronicle routes timeline activation through the extracted navigatio
   const machine = await readProjectFile("js/machine.js");
   const atlas = await readProjectFile("js/atlas.js");
   const temporal = await readProjectFile("js/temporal.js");
-  const controller = await readProjectFile(
-    "js/machine/navigation-controller.js",
-  );
+  const controller = await readProjectFile("js/machine/navigation-controller.js");
   assert.match(atlas, /JIHANKI_TEMPORAL/);
   assert.match(atlas, /a\.render\(\)/);
   assert.match(temporal, /data-temporal-open=/);
   assert.match(controller, /closest\(target, "\[data-temporal-open\]"\)/);
   assert.match(controller, /captureAtlasReturn\(\)/);
   assert.match(machine, /navigationController\.handleClick\(e\.target\)/);
-  assert.doesNotMatch(
-    machine,
-    /rememberTemporalReturn|returnToTemporal|data-return-temporal/,
-  );
+  assert.doesNotMatch(machine, /rememberTemporalReturn|returnToTemporal|data-return-temporal/);
 });
 test("the machine opens the geographic Places map by default", async () => {
   const machine = await readProjectFile("js/machine.js");

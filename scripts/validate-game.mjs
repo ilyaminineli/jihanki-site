@@ -4,8 +4,7 @@ import { dirname, resolve } from "node:path";
 import vm from "node:vm";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const json = async (path) =>
-  JSON.parse(await readFile(resolve(root, path), "utf8"));
+const json = async (path) => JSON.parse(await readFile(resolve(root, path), "utf8"));
 const errors = [];
 let world, schema;
 
@@ -54,11 +53,7 @@ if (
   process.exit(1);
 }
 
-const definition = engineApi.validateDefinition(
-  world,
-  world.objects,
-  world.quests,
-);
+const definition = engineApi.validateDefinition(world, world.objects, world.quests);
 if (Array.isArray(definition)) errors.push(...definition);
 
 // The engine validates stable game references against the definition. This
@@ -90,10 +85,7 @@ vm.runInContext(
   { filename: "data/archive/collections/sound.js" },
 );
 vm.runInContext(
-  await readFile(
-    resolve(root, "data/archive/collections/field-recordings.js"),
-    "utf8",
-  ),
+  await readFile(resolve(root, "data/archive/collections/field-recordings.js"), "utf8"),
   archiveContext,
   { filename: "data/archive/collections/field-recordings.js" },
 );
@@ -108,36 +100,24 @@ vm.runInContext(
   { filename: "data/archive/collections/texts.js" },
 );
 vm.runInContext(
-  await readFile(
-    resolve(root, "data/archive/collections/performances.js"),
-    "utf8",
-  ),
+  await readFile(resolve(root, "data/archive/collections/performances.js"), "utf8"),
   archiveContext,
   { filename: "data/archive/collections/performances.js" },
 );
-vm.runInContext(
-  await readFile(resolve(root, "data/archive.js"), "utf8"),
-  archiveContext,
-  { filename: "data/archive.js" },
-);
-const knownIds = new Set(
-  (archiveContext.window.JIHANKI_ARCHIVE || []).map((record) => record.id),
-);
+vm.runInContext(await readFile(resolve(root, "data/archive.js"), "utf8"), archiveContext, {
+  filename: "data/archive.js",
+});
+const knownIds = new Set((archiveContext.window.JIHANKI_ARCHIVE || []).map((record) => record.id));
 for (const id of world.archiveRecordIds || []) {
   if (!knownIds.has(id)) {
-    errors.push(
-      "world.archiveRecordIds references missing archive record: " + id,
-    );
+    errors.push("world.archiveRecordIds references missing archive record: " + id);
   }
 }
 for (const connection of world.archiveConnections || []) {
   for (const id of connection.endpointRecordIds || []) {
     if (!knownIds.has(id)) {
       errors.push(
-        "archive connection " +
-          connection.id +
-          " references missing archive record: " +
-          id,
+        "archive connection " + connection.id + " references missing archive record: " + id,
       );
     }
   }
@@ -145,25 +125,19 @@ for (const connection of world.archiveConnections || []) {
 for (const scene of world.scenes || []) {
   for (const id of scene.archiveRecordIds || []) {
     if (!knownIds.has(id))
-      errors.push(
-        "scene " + scene.id + " references missing archive record: " + id,
-      );
+      errors.push("scene " + scene.id + " references missing archive record: " + id);
   }
   for (const spot of scene.spots || scene.hotspots || []) {
     const id = spot.archiveRecordId || spot.recordId;
     if (id && !knownIds.has(id)) {
-      errors.push(
-        "hotspot " + spot.id + " references missing archive record: " + id,
-      );
+      errors.push("hotspot " + spot.id + " references missing archive record: " + id);
     }
   }
 }
 for (const group of [...(world.objects || []), ...(world.quests || [])]) {
   for (const id of group.sourceRecordIds || []) {
     if (!knownIds.has(id)) {
-      errors.push(
-        group.id + " references missing source archive record: " + id,
-      );
+      errors.push(group.id + " references missing source archive record: " + id);
     }
   }
 }
@@ -171,23 +145,16 @@ for (const group of [...(world.objects || []), ...(world.quests || [])]) {
 // Schema enums describe the data vocabulary that can be authored. The active
 // engine is authoritative for whether used actions/conditions can execute;
 // schema validation ensures those authored values are representable.
-if (
-  schema?.$schema !== "https://json-schema.org/draft/2020-12/schema" ||
-  !schema?.$defs
-) {
+if (schema?.$schema !== "https://json-schema.org/draft/2020-12/schema" || !schema?.$defs) {
   errors.push("data/game/schemas.json must use JSON Schema draft 2020-12");
 }
 if (schema?.properties?.schemaVersion?.const !== 1)
   errors.push("the world schema must require schemaVersion 1");
-if (
-  JSON.stringify(schema?.$defs?.truthLayer?.enum) !==
-  JSON.stringify(stateApi.TRUTH_LAYERS)
-) {
+if (JSON.stringify(schema?.$defs?.truthLayer?.enum) !== JSON.stringify(stateApi.TRUTH_LAYERS)) {
   errors.push("schema vocabulary mismatch: truthLayer");
 }
 const actionEnum = schema?.$defs?.spot?.properties?.action?.enum;
-if (!Array.isArray(actionEnum))
-  errors.push("schema vocabulary is missing the spot action enum");
+if (!Array.isArray(actionEnum)) errors.push("schema vocabulary is missing the spot action enum");
 const usedActions = new Set(
   (world.scenes || []).flatMap((scene) =>
     (scene.spots || scene.hotspots || []).map((spot) => spot.action),
@@ -207,9 +174,7 @@ if (!Array.isArray(conditionEnum)) {
   }
   for (const type of conditionEnum) {
     if (!conditionApi.TYPES.includes(type))
-      errors.push(
-        "schema condition enum has unsupported runtime type: " + type,
-      );
+      errors.push("schema condition enum has unsupported runtime type: " + type);
   }
 }
 
@@ -230,10 +195,8 @@ for (const quest of world.quests || []) {
   );
 }
 for (const scene of world.scenes || []) {
-  for (const exit of scene.exits || [])
-    authoredConditions.push(exit?.conditions);
-  for (const spot of scene.spots || scene.hotspots || [])
-    authoredConditions.push(spot.conditions);
+  for (const exit of scene.exits || []) authoredConditions.push(exit?.conditions);
+  for (const spot of scene.spots || scene.hotspots || []) authoredConditions.push(spot.conditions);
 }
 const authoredConditionTypes = collectConditionTypes(authoredConditions);
 for (const type of authoredConditionTypes) {
@@ -245,9 +208,7 @@ for (const type of authoredConditionTypes) {
 
 if (
   (world.scenes || []).some((scene) =>
-    (scene.spots || scene.hotspots || []).some(
-      (spot) => spot.action === "wait",
-    ),
+    (scene.spots || scene.hotspots || []).some((spot) => spot.action === "wait"),
   )
 ) {
   errors.push("game scenes must not expose the inert WAIT action");
@@ -266,37 +227,21 @@ for (const path of [
 }
 if (world.startingSceneId !== "cabinet-yard")
   errors.push("the vertical slice must begin at cabinet-yard");
-if (
-  world.scenes.find((scene) => scene.id === "machine-interior")?.truthLayer !==
-  "fictional"
-)
+if (world.scenes.find((scene) => scene.id === "machine-interior")?.truthLayer !== "fictional")
   errors.push("machine-interior must be explicitly fictional");
 
-const threeMarks = world.quests?.find(
-  (quest) => quest.id === "quest-three-marks",
-);
+const threeMarks = world.quests?.find((quest) => quest.id === "quest-three-marks");
 const requiredThreeMarksConditions = [
-  (condition) =>
-    condition.type === "object-collected" &&
-    condition.objectId === "obj-carbon-slip",
-  (condition) =>
-    condition.type === "hotspot-inspected" &&
-    condition.hotspotId === "relay-plate",
-  (condition) =>
-    condition.type === "listen-selected" &&
-    condition.hotspotId === "return-pipe",
-  (condition) =>
-    condition.type === "flag-set" && condition.flag === "carbon-slip-seated",
-  (condition) =>
-    condition.type === "flag-set" && condition.flag === "cooling-relay-on",
+  (condition) => condition.type === "object-collected" && condition.objectId === "obj-carbon-slip",
+  (condition) => condition.type === "hotspot-inspected" && condition.hotspotId === "relay-plate",
+  (condition) => condition.type === "listen-selected" && condition.hotspotId === "return-pipe",
+  (condition) => condition.type === "flag-set" && condition.flag === "carbon-slip-seated",
+  (condition) => condition.type === "flag-set" && condition.flag === "cooling-relay-on",
 ];
 if (
   !threeMarks ||
-  threeMarks.completionConditions?.length !==
-    requiredThreeMarksConditions.length ||
-  !requiredThreeMarksConditions.every((matches) =>
-    threeMarks.completionConditions.some(matches),
-  )
+  threeMarks.completionConditions?.length !== requiredThreeMarksConditions.length ||
+  !requiredThreeMarksConditions.every((matches) => threeMarks.completionConditions.some(matches))
 ) {
   errors.push(
     "The Three Marks investigation must require pickup, relay inspection, the written pipe clue, seated slip and an active cooling relay.",
@@ -328,9 +273,7 @@ if (
   cycleHotspot?.mechanismId !== "return-channel-three-marks" ||
   cycleHotspot?.mechanismInputId !== "pulse-cycle-toggle"
 ) {
-  errors.push(
-    "Three Marks physical controls must reference their declared mechanism inputs.",
-  );
+  errors.push("Three Marks physical controls must reference their declared mechanism inputs.");
 }
 
 if (errors.length) {
@@ -351,6 +294,4 @@ console.log(
     "; quests: " +
     world.quests.length,
 );
-console.log(
-  "Canonical archive references: " + (world.archiveRecordIds || []).join(", "),
-);
+console.log("Canonical archive references: " + (world.archiveRecordIds || []).join(", "));

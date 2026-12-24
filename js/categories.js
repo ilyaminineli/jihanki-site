@@ -24,8 +24,7 @@
         const a = window.JIHANKI_ARCHIVE || [];
         return e ? a.filter((a) => t(a) === e) : a.slice();
       },
-      unknown: () =>
-        (window.JIHANKI_ARCHIVE || []).filter((e) => "unclassified" === t(e)),
+      unknown: () => (window.JIHANKI_ARCHIVE || []).filter((e) => "unclassified" === t(e)),
     }),
     (function () {
       Array.isArray(window.JIHANKI_ARCHIVE) || (window.JIHANKI_ARCHIVE = []);
@@ -65,9 +64,7 @@
               status: e.isNew ? "new" : "available",
               quantity: null,
             }),
-            (e.stock.status = String(
-              e.stock.status || "available",
-            ).toLowerCase()),
+            (e.stock.status = String(e.stock.status || "available").toLowerCase()),
             (e.metadata = e.metadata || {}),
             Array.isArray(e.metadata.locations) || (e.metadata.locations = []),
             Array.isArray(e.metadata.related) || (e.metadata.related = []));
@@ -112,8 +109,6 @@
             String(e.id).localeCompare(String(a.id)),
         ),
         window.ARCHIVE?.notes &&
-          (window.ARCHIVE.notes = e.filter(
-            (e) => "notes" === e.machineCategory,
-          )));
+          (window.ARCHIVE.notes = e.filter((e) => "notes" === e.machineCategory)));
     })());
 })();

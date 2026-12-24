@@ -54,18 +54,9 @@ test("Acoustic Field navigation is built from canonical archive places and recor
 });
 
 test("Sound Lab runtime no longer mounts the old Listening Room module", async () => {
-  const index = await readFile(
-    new URL("../index.html", import.meta.url),
-    "utf8",
-  );
-  const machine = await readFile(
-    new URL("../js/machine.js", import.meta.url),
-    "utf8",
-  );
-  const styles = await readFile(
-    new URL("../css/sound-lab.css", import.meta.url),
-    "utf8",
-  );
+  const index = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const machine = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");
+  const styles = await readFile(new URL("../css/sound-lab.css", import.meta.url), "utf8");
 
   assert.ok(
     !index.includes('src="js/listening-room.js"'),
@@ -88,19 +79,13 @@ test("Sound Lab runtime no longer mounts the old Listening Room module", async (
 });
 
 test("shared audio controller exposes one Sound Lab layer processing path", async () => {
-  const source = await readFile(
-    new URL("../js/audio.js", import.meta.url),
-    "utf8",
-  );
+  const source = await readFile(new URL("../js/audio.js", import.meta.url), "utf8");
   assert.match(source, /createSoundLabLayer/);
   assert.match(source, /bindMedia/);
 });
 
 test("the Instrument exposes reverse as a per-layer operation and preserves it in traces", async () => {
-  const source = await readFile(
-    new URL("../js/soundscape.js", import.meta.url),
-    "utf8",
-  );
+  const source = await readFile(new URL("../js/soundscape.js", import.meta.url), "utf8");
   assert.match(source, /data-sound-layer-reverse/);
   assert.match(source, /reversed:\s*e\.reversed/);
 });
@@ -217,28 +202,18 @@ test("the shared audio layer builds and caches a reversed source without changin
 
   const reversed = await layer.getReversedSource();
   assert.equal(reversed, "blob:reversed-source");
-  assert.equal(
-    media.src,
-    original,
-    "preparing reverse must not mutate the live media element",
-  );
+  assert.equal(media.src, original, "preparing reverse must not mutate the live media element");
   assert.equal(fetchCount, 1);
   const wav = new DataView(await capturedBlob.arrayBuffer());
   assert.equal(
-    String.fromCharCode(
-      ...new Uint8Array(await capturedBlob.arrayBuffer()).slice(0, 4),
-    ),
+    String.fromCharCode(...new Uint8Array(await capturedBlob.arrayBuffer()).slice(0, 4)),
     "RIFF",
   );
   assert.equal(wav.getInt16(44, true), Math.round(0.75 * 32767));
   assert.equal(wav.getInt16(46, true), Math.round(-0.5 * 32768));
   assert.equal(wav.getInt16(48, true), Math.round(0.25 * 32767));
 
-  assert.equal(
-    await layer.getReversedSource(),
-    reversed,
-    "reversed sources are cached",
-  );
+  assert.equal(await layer.getReversedSource(), reversed, "reversed sources are cached");
   assert.equal(fetchCount, 1);
   layer.destroy();
 });
@@ -252,25 +227,14 @@ test("Acoustic Field controls expose accessible selected states and named relati
   const markup = harness.window.JIHANKI_SOUNDSCAPE.render();
 
   assert.match(markup, /aria-label="Open recording:/);
-  assert.match(
-    markup,
-    /data-sound-record="[^"]+" aria-pressed="(?:true|false)"/,
-  );
-  assert.match(
-    markup,
-    /data-sound-place="[^"]+" aria-pressed="(?:true|false)"/,
-  );
+  assert.match(markup, /data-sound-record="[^"]+" aria-pressed="(?:true|false)"/);
+  assert.match(markup, /data-sound-place="[^"]+" aria-pressed="(?:true|false)"/);
 });
 
 test("Sound Lab mobile stylesheet provides 44px targets and removes nested record scrolling", async () => {
-  const css = await readFile(
-    new URL("../css/sound-lab.css", import.meta.url),
-    "utf8",
-  );
+  const css = await readFile(new URL("../css/sound-lab.css", import.meta.url), "utf8");
   const compact = css.split(/\s+/).join("");
-  const mobileStart = css.lastIndexOf(
-    "@container sound-lab (max-width: 759px)",
-  );
+  const mobileStart = css.lastIndexOf("@container sound-lab (max-width: 759px)");
   const mobile = css
     .slice(mobileStart < 0 ? 0 : mobileStart)
     .split(/\s+/)
@@ -296,9 +260,7 @@ test("Sound Lab mobile stylesheet provides 44px targets and removes nested recor
     );
   }
   assert.ok(
-    mobile.includes(
-      ".sound-field-layout{grid-template-columns:minmax(0,1fr);}",
-    ),
+    mobile.includes(".sound-field-layout{grid-template-columns:minmax(0,1fr);}"),
     "narrow containers collapse the field layout to one column",
   );
   assert.ok(
@@ -306,14 +268,10 @@ test("Sound Lab mobile stylesheet provides 44px targets and removes nested recor
     "narrow containers remove nested record scrolling",
   );
   assert.ok(
-    mobile.includes(
-      ".sound-layer-controls{grid-template-columns:repeat(2,minmax(0,1fr));}",
-    ),
+    mobile.includes(".sound-layer-controls{grid-template-columns:repeat(2,minmax(0,1fr));}"),
     "narrow containers reflow the instrument controls",
   );
-  const layerButtonRule = css.match(
-    /\.sound-layer-controls\s*>\s*button\s*\{([^}]+)\}/,
-  )?.[1];
+  const layerButtonRule = css.match(/\.sound-layer-controls\s*>\s*button\s*\{([^}]+)\}/)?.[1];
   assert.ok(layerButtonRule, "instrument button rule exists");
   assert.match(layerButtonRule, /min-width:\s*0/);
   assert.match(

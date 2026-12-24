@@ -2,13 +2,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
-const IGNORED_DIRS = new Set([
-  ".git",
-  "node_modules",
-  ".next",
-  "test-results",
-  "coverage",
-]);
+const IGNORED_DIRS = new Set([".git", "node_modules", ".next", "test-results", "coverage"]);
 const SCHEME = /^[a-z][a-z0-9+.-]*:/i;
 
 function withoutCode(markdown) {
@@ -18,8 +12,7 @@ function withoutCode(markdown) {
     )
     .replace(
       /(^|[^\\])`+[^\n]*?`+/g,
-      (match, prefix) =>
-        prefix + " ".repeat(Math.max(0, match.length - prefix.length)),
+      (match, prefix) => prefix + " ".repeat(Math.max(0, match.length - prefix.length)),
     );
 }
 
@@ -34,8 +27,7 @@ export function extractMarkdownDestinations(markdown) {
   for (let index = 0; index < source.length; index += 1) {
     if (source[index] !== "]" || source[index + 1] !== "(") continue;
     let cursor = index + 2;
-    while (/\s/.test(source[cursor] || "") && cursor < source.length)
-      cursor += 1;
+    while (/\s/.test(source[cursor] || "") && cursor < source.length) cursor += 1;
     let destination = "";
 
     if (source[cursor] === "<") {
@@ -73,20 +65,14 @@ export function extractMarkdownDestinations(markdown) {
   const definitions = /^ {0,3}\[[^\]\n]+\]:\s*(?:<([^>]+)>|(\S+))/gm;
   let definition;
   while ((definition = definitions.exec(source))) {
-    const destination = (definition[1] || definition[2] || "").replace(
-      /\\([\\()<>])/g,
-      "$1",
-    );
-    if (destination)
-      links.push({ destination, line: lineAt(source, definition.index) });
+    const destination = (definition[1] || definition[2] || "").replace(/\\([\\()<>])/g, "$1");
+    if (destination) links.push({ destination, line: lineAt(source, definition.index) });
   }
 
-  const htmlAttributes =
-    /\b(?:href|src)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi;
+  const htmlAttributes = /\b(?:href|src)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi;
   while ((definition = htmlAttributes.exec(source))) {
     const destination = definition[1] || definition[2] || definition[3] || "";
-    if (destination)
-      links.push({ destination, line: lineAt(source, definition.index) });
+    if (destination) links.push({ destination, line: lineAt(source, definition.index) });
   }
 
   return links;
@@ -113,9 +99,7 @@ function slugifyHeading(text) {
 export function markdownAnchors(source) {
   const anchors = new Set();
   const content = String(source || "");
-  for (const match of content.matchAll(
-    /^\s*<[^>]+\s(?:id|name)=["']([^"']+)["'][^>]*>/gim,
-  ))
+  for (const match of content.matchAll(/^\s*<[^>]+\s(?:id|name)=["']([^"']+)["'][^>]*>/gim))
     anchors.add(match[1]);
 
   const used = new Map();
@@ -132,8 +116,7 @@ export function markdownAnchors(source) {
 
 function resolveDestination(root, sourcePath, destination) {
   const result = { path: null, fragment: "", error: null };
-  if (/^(?:https?:|mailto:|tel:|data:|blob:|\/\/)/i.test(destination))
-    return result;
+  if (/^(?:https?:|mailto:|tel:|data:|blob:|\/\/)/i.test(destination)) return result;
   if (/^[a-z][a-z0-9+.-]*:/i.test(destination)) {
     result.error = "unsupported link scheme";
     return result;
@@ -161,11 +144,7 @@ function resolveDestination(root, sourcePath, destination) {
       ? path.resolve(root, path.dirname(sourcePath), value)
       : path.resolve(root, sourcePath);
   const relative = path.relative(root, candidate);
-  if (
-    relative === ".." ||
-    relative.startsWith(".." + path.sep) ||
-    path.isAbsolute(relative)
-  ) {
+  if (relative === ".." || relative.startsWith(".." + path.sep) || path.isAbsolute(relative)) {
     result.error = "link escapes the repository";
     return result;
   }
@@ -176,8 +155,7 @@ function resolveDestination(root, sourcePath, destination) {
 export function validateMarkdownFile(root, sourcePath) {
   const issues = [];
   const absoluteSource = path.resolve(root, sourcePath);
-  if (!existsSync(absoluteSource))
-    return ["Markdown source does not exist: " + sourcePath];
+  if (!existsSync(absoluteSource)) return ["Markdown source does not exist: " + sourcePath];
   const source = readFileSync(absoluteSource, "utf8");
   const links = extractMarkdownDestinations(source);
 
@@ -197,10 +175,7 @@ export function validateMarkdownFile(root, sourcePath) {
         (entry) => entry.name === path.basename(target) && entry.isDirectory(),
       )
     ) {
-      const candidates = [
-        path.join(target, "index.html"),
-        path.join(target, "README.md"),
-      ];
+      const candidates = [path.join(target, "index.html"), path.join(target, "README.md")];
       target = candidates.find((candidate) => existsSync(candidate));
     }
     if (!target || !existsSync(target)) {
@@ -219,14 +194,12 @@ export function validateMarkdownFile(root, sourcePath) {
         const anchors = [".md", ".markdown"].includes(extension)
           ? markdownAnchors(targetSource)
           : new Set(
-              [
-                ...targetSource.matchAll(/\b(?:id|name)=["']([^"']+)["']/gi),
-              ].map((match) => match[1]),
+              [...targetSource.matchAll(/\b(?:id|name)=["']([^"']+)["']/gi)].map(
+                (match) => match[1],
+              ),
             );
         if (!anchors.has(resolved.fragment))
-          issues.push(
-            label + " (fragment #" + resolved.fragment + " does not exist)",
-          );
+          issues.push(label + " (fragment #" + resolved.fragment + " does not exist)");
       }
     }
   }
@@ -241,12 +214,7 @@ function collectMarkdown(root, directory, files) {
       if (!IGNORED_DIRS.has(entry.name))
         collectMarkdown(root, path.join(directory, entry.name), files);
     } else if (entry.isFile() && /\.(md|markdown)$/i.test(entry.name)) {
-      files.push(
-        path
-          .relative(root, path.join(directory, entry.name))
-          .split(path.sep)
-          .join("/"),
-      );
+      files.push(path.relative(root, path.join(directory, entry.name)).split(path.sep).join("/"));
     }
   }
 }

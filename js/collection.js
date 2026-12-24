@@ -69,17 +69,13 @@
     return s()
       .slice()
       .sort((e, t) =>
-        String(t.lastCollectedAt || "").localeCompare(
-          String(e.lastCollectedAt || ""),
-        ),
+        String(t.lastCollectedAt || "").localeCompare(String(e.lastCollectedAt || "")),
       );
   }
   function I() {
     return l()
       .slice()
-      .sort((e, t) =>
-        String(t.createdAt || "").localeCompare(String(e.createdAt || "")),
-      );
+      .sort((e, t) => String(t.createdAt || "").localeCompare(String(e.createdAt || "")));
   }
   function A(e, t) {
     const r = e.machineCategory || e.category || e.type || "archive",
@@ -100,11 +96,7 @@
   }
   function g(e, t) {
     const r = I();
-    return (
-      (t && r.find((e) => e.receiptCode === t)) ||
-      r.find((t) => t.archiveId === e) ||
-      null
-    );
+    return (t && r.find((e) => e.receiptCode === t)) || r.find((t) => t.archiveId === e) || null;
   }
   function m(e) {
     if (
@@ -113,16 +105,10 @@
       ![1, 2].includes(Number(e.version)) ||
       !Array.isArray(e.records) ||
       e.records.length > 2e3 ||
-      (void 0 !== e.objects &&
-        (!Array.isArray(e.objects) || e.objects.length > 2e3))
+      (void 0 !== e.objects && (!Array.isArray(e.objects) || e.objects.length > 2e3))
     )
       throw new Error("Unsupported or malformed JIHANKI collection file.");
-    if (
-      e.records.some(
-        (e) =>
-          !e || "string" != typeof e.id || !e.id || "string" != typeof e.title,
-      )
-    )
+    if (e.records.some((e) => !e || "string" != typeof e.id || !e.id || "string" != typeof e.title))
       throw new Error("Collection records must have a stable ID and title.");
     const t = e.objects || [];
     if (
@@ -139,15 +125,10 @@
     e.records.forEach((e) => {
       const t = r.find((t) => t.id === e.id);
       t
-        ? ((t.purchaseCount = Math.max(
-            Number(t.purchaseCount || 0),
-            Number(e.purchaseCount || 0),
-          )),
+        ? ((t.purchaseCount = Math.max(Number(t.purchaseCount || 0), Number(e.purchaseCount || 0))),
           (t.lastCollectedAt =
-            [t.lastCollectedAt, e.lastCollectedAt]
-              .filter(Boolean)
-              .sort()
-              .at(-1) || t.lastCollectedAt),
+            [t.lastCollectedAt, e.lastCollectedAt].filter(Boolean).sort().at(-1) ||
+            t.lastCollectedAt),
           (t.receiptCodes = [
             ...new Set([...(t.receiptCodes || []), ...(e.receiptCodes || [])]),
           ].slice(-100)))
@@ -167,12 +148,7 @@
               : [],
             credits: Array.isArray(e.credits)
               ? e.credits
-                  .filter(
-                    (e) =>
-                      e &&
-                      "string" == typeof e.role &&
-                      "string" == typeof e.name,
-                  )
+                  .filter((e) => e && "string" == typeof e.role && "string" == typeof e.name)
                   .map((e) => ({
                     role: e.role.slice(0, 160),
                     name: e.name.slice(0, 240),
@@ -180,12 +156,8 @@
                   .slice(0, 30)
               : [],
             metadata: { locations: [], related: [] },
-            firstCollectedAt: String(
-              e.firstCollectedAt || new Date().toISOString(),
-            ),
-            lastCollectedAt: String(
-              e.lastCollectedAt || new Date().toISOString(),
-            ),
+            firstCollectedAt: String(e.firstCollectedAt || new Date().toISOString()),
+            lastCollectedAt: String(e.lastCollectedAt || new Date().toISOString()),
             purchaseCount: Math.max(0, Number(e.purchaseCount || 0)),
             receiptCodes: Array.isArray(e.receiptCodes)
               ? e.receiptCodes.filter((e) => "string" == typeof e).slice(-100)
@@ -212,9 +184,7 @@
               ? {
                   kind: "field-impression",
                   sourceIds: Array.isArray(e.sourceIds)
-                    ? e.sourceIds
-                        .filter((e) => "string" == typeof e)
-                        .slice(0, 20)
+                    ? e.sourceIds.filter((e) => "string" == typeof e).slice(0, 20)
                     : [],
                 }
               : {}),
@@ -261,9 +231,7 @@
                 name: String(e.name || ""),
               }))
             : [],
-          stock: e.stock
-            ? { ...e.stock }
-            : { status: "available", quantity: null },
+          stock: e.stock ? { ...e.stock } : { status: "available", quantity: null },
           metadata: e.metadata
             ? {
                 ...e.metadata,
@@ -289,16 +257,12 @@
         (i.lastCollectedAt = c),
         (i.purchaseCount = Number(i.purchaseCount || 0) + 1),
         Array.isArray(i.receiptCodes) || (i.receiptCodes = []),
-        t?.code &&
-          !i.receiptCodes.includes(t.code) &&
-          i.receiptCodes.push(t.code),
+        t?.code && !i.receiptCodes.includes(t.code) && i.receiptCodes.push(t.code),
         (i.receiptCodes = i.receiptCodes.slice(-100)),
         d(r));
       const n = l();
       return (
-        t?.code &&
-          !n.some((e) => e.receiptCode === t.code) &&
-          p([...n, A(e, t)].slice(-1e3)),
+        t?.code && !n.some((e) => e.receiptCode === t.code) && p([...n, A(e, t)].slice(-1e3)),
         window.JIHANKI_EVENTS?.record("collection-added", {
           itemId: e.id,
           purchaseCount: i.purchaseCount,
@@ -317,22 +281,15 @@
           ? [
               ...new Set(
                 e.sourceIds.filter(
-                  (e) =>
-                    "string" == typeof e &&
-                    /^[a-z0-9][a-z0-9-]{1,79}$/i.test(e),
+                  (e) => "string" == typeof e && /^[a-z0-9][a-z0-9-]{1,79}$/i.test(e),
                 ),
               ),
             ].slice(0, 20)
           : [];
       if (!/^[a-z0-9][a-z0-9-]{2,79}$/.test(t) || !r || !i.length)
-        throw new Error(
-          "A field impression needs a stable ID, title and source fragments.",
-        );
+        throw new Error("A field impression needs a stable ID, title and source fragments.");
       const o = "memory-trace" === e.kind ? "memory-trace" : "field-impression",
-        c =
-          "OBJ-" +
-          ("memory-trace" === o ? "TRACE-" : "FIELD-") +
-          t.toUpperCase(),
+        c = "OBJ-" + ("memory-trace" === o ? "TRACE-" : "FIELD-") + t.toUpperCase(),
         n = o + ":" + t,
         a = I().find((e) => e.id === c);
       if (a) return { object: a, created: !1 };
@@ -343,9 +300,7 @@
         title: r,
         category: "field-impression",
         stamp: String(e.stamp || "FIELD IMPRESSION").slice(0, 100),
-        inscription: String(
-          e.inscription || "A record from the JIHANKI archive.",
-        ).slice(0, 240),
+        inscription: String(e.inscription || "A record from the JIHANKI archive.").slice(0, 240),
         serial: String(e.serial || "LOCAL FIELD").slice(0, 40),
         createdAt: new Date().toISOString(),
         archiveDate: String(e.archiveDate || "UNDATED").slice(0, 40),
@@ -355,18 +310,14 @@
       return (
         p([...l(), s].slice(-1e3)),
         window.JIHANKI_EVENTS?.record(
-          "memory-trace" === o
-            ? "memory-trace-completed"
-            : "field-impression-awarded",
+          "memory-trace" === o ? "memory-trace-completed" : "field-impression-awarded",
           { impressionId: t, sourceIds: i },
         ),
         { object: s, created: !0 }
       );
     },
     resolve: function (e) {
-      return e
-        ? (window.JIHANKI_ARCHIVE || []).find((t) => t.id === e.id) || e
-        : null;
+      return e ? (window.JIHANKI_ARCHIVE || []).find((t) => t.id === e.id) || e : null;
     },
     objectFor: g,
     objectMarkup: function (e, t) {
@@ -459,10 +410,7 @@
         c = document.createElement("a");
       return (
         (c.href = o),
-        (c.download =
-          "jihanki-collection-" +
-          new Date().toISOString().slice(0, 10) +
-          ".json"),
+        (c.download = "jihanki-collection-" + new Date().toISOString().slice(0, 10) + ".json"),
         document.body.appendChild(c),
         c.click(),
         c.remove(),

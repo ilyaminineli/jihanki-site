@@ -252,10 +252,7 @@ test("a rejected service entry does not leave a stale click-suppression flag", a
 
 test("machine service-state truth remains owned by the interaction model", async () => {
   const [controllerSource, modelSource] = await Promise.all([
-    readFile(
-      new URL("../js/machine/maintenance-controller.js", import.meta.url),
-      "utf8",
-    ),
+    readFile(new URL("../js/machine/maintenance-controller.js", import.meta.url), "utf8"),
     readFile(new URL("../js/interaction-model.js", import.meta.url), "utf8"),
   ]);
   const window = {};
@@ -271,18 +268,12 @@ test("machine service-state truth remains owned by the interaction model", async
     clearTimer: () => {},
     isServiceActive: () => state.view === "service",
     enterService() {
-      const result = window.JIHANKI_INTERACTION.transition(
-        state,
-        "ENTER_SERVICE",
-      );
+      const result = window.JIHANKI_INTERACTION.transition(state, "ENTER_SERVICE");
       state = result.state;
       return result.accepted;
     },
     exitService() {
-      const result = window.JIHANKI_INTERACTION.transition(
-        state,
-        "EXIT_SERVICE",
-      );
+      const result = window.JIHANKI_INTERACTION.transition(state, "EXIT_SERVICE");
       state = result.state;
       return result.accepted;
     },
@@ -290,18 +281,13 @@ test("machine service-state truth remains owned by the interaction model", async
   });
 
   assert.equal(controller.isActive(), false);
-  for (const key of ["HOME", "HOME", "HOME", "COIN", "COIN"])
-    controller.recordPhysicalInput(key);
+  for (const key of ["HOME", "HOME", "HOME", "COIN", "COIN"]) controller.recordPhysicalInput(key);
   controller.startHold();
   calls[0][1]();
   assert.equal(state.view, "service");
   assert.equal(controller.isActive(), true);
   assert.equal(controller.handleMemoryClick(), true);
-  assert.equal(
-    state.view,
-    "service",
-    "the entry click is suppressed, not treated as an exit",
-  );
+  assert.equal(state.view, "service", "the entry click is suppressed, not treated as an exit");
   assert.equal(controller.isActive(), true);
   assert.equal(controller.handleMemoryClick(), true);
   assert.equal(state.view, "idle");
@@ -313,9 +299,7 @@ test("machine host delegates maintenance timing and service view to the maintena
     readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
     readFile(new URL("../index.html", import.meta.url), "utf8"),
   ]);
-  const controllerScript = html.indexOf(
-      'src="js/machine/maintenance-controller.js"',
-    ),
+  const controllerScript = html.indexOf('src="js/machine/maintenance-controller.js"'),
     machineScript = html.indexOf('src="js/machine.js"');
 
   assert.ok(

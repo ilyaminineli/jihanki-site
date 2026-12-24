@@ -84,9 +84,7 @@ function fixture() {
       description:
         "The ticket confirms the first leg; the onward arrival is recorded in the daily note.",
       stops: ["Haneda", "Shinjuku", "Kawaguchiko"],
-      stages: [
-        { title: "ARRIVAL", detail: "The ticket names the airport leg." },
-      ],
+      stages: [{ title: "ARRIVAL", detail: "The ticket names the airport leg." }],
       photoIds: ["photo-portal"],
     },
     {
@@ -133,9 +131,7 @@ function fixture() {
         return records.filter((record) => record.places.includes(place));
       },
       description(place) {
-        return (
-          this.places().find((item) => item.name === place)?.description || ""
-        );
+        return this.places().find((item) => item.name === place)?.description || "";
       },
     },
     JIHANKI_MAP: {
@@ -262,22 +258,10 @@ test("Chronicle delegates to the existing precision-aware renderer without redun
   const html = atlas.render("chronicle");
 
   assert.match(html, /EXISTING CHRONOLOGY/);
-  assert.doesNotMatch(
-    html,
-    /class="atlas-chronicle-stats"|class="atlas-focus-date"/,
-  );
-  assert.doesNotMatch(
-    html,
-    /timestamped|day-level|month-level|RECORDED PRECISION/,
-  );
-  assert.doesNotMatch(
-    html,
-    /data-temporal-map|data-temporal-scroll|Jump to dates/,
-  );
-  const machine = await readFile(
-    new URL("../js/machine.js", import.meta.url),
-    "utf8",
-  );
+  assert.doesNotMatch(html, /class="atlas-chronicle-stats"|class="atlas-focus-date"/);
+  assert.doesNotMatch(html, /timestamped|day-level|month-level|RECORDED PRECISION/);
+  assert.doesNotMatch(html, /data-temporal-map|data-temporal-scroll|Jump to dates/);
+  const machine = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");
   assert.doesNotMatch(machine, /data-temporal-scroll|#temporal-timeline/);
 });
 
@@ -329,17 +313,11 @@ test("empty relationship and trail sources remain empty instead of generating in
 
   assert.match(constellations, /NO CONNECTED RECORDS MATCH THIS SEARCH/);
   assert.match(trajectories, /NO AUTHORED TRAJECTORIES ARE AVAILABLE/);
-  assert.doesNotMatch(
-    constellations + trajectories,
-    /auto-generated|inferred connection/i,
-  );
+  assert.doesNotMatch(constellations + trajectories, /auto-generated|inferred connection/i);
 });
 
 test("machine registers Atlas as a first-class view and opens it from Home", async () => {
-  const machine = await readFile(
-    new URL("../js/machine.js", import.meta.url),
-    "utf8",
-  );
+  const machine = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");
   const interactions = await readFile(
     new URL("../js/interaction-model.js", import.meta.url),
     "utf8",
@@ -353,10 +331,7 @@ test("machine registers Atlas as a first-class view and opens it from Home", asy
 test("Atlas delegated navigation supports lenses, records, places, trails and search", async () => {
   const [machine, controller] = await Promise.all([
     readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
-    readFile(
-      new URL("../js/machine/navigation-controller.js", import.meta.url),
-      "utf8",
-    ),
+    readFile(new URL("../js/machine/navigation-controller.js", import.meta.url), "utf8"),
   ]);
   for (const selector of [
     "data-atlas-view",
@@ -365,10 +340,7 @@ test("Atlas delegated navigation supports lenses, records, places, trails and se
     "data-atlas-trail",
     "data-atlas-open-record",
   ]) {
-    assert.ok(
-      controller.includes(selector),
-      "navigation controller owns " + selector,
-    );
+    assert.ok(controller.includes(selector), "navigation controller owns " + selector);
   }
   assert.match(machine, /data-atlas-search-form/);
   assert.match(machine, /window\.JIHANKI_ATLAS\.render/);
@@ -377,10 +349,7 @@ test("Atlas delegated navigation supports lenses, records, places, trails and se
 test("Atlas source records have a contextual Back action while X remains a close action", async () => {
   const [machine, controller] = await Promise.all([
     readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
-    readFile(
-      new URL("../js/machine/navigation-controller.js", import.meta.url),
-      "utf8",
-    ),
+    readFile(new URL("../js/machine/navigation-controller.js", import.meta.url), "utf8"),
   ]);
   assert.match(machine, /experience-source-return/);
   assert.match(machine, /data-return-atlas/);
@@ -396,10 +365,7 @@ test("Atlas source records have a contextual Back action while X remains a close
   assert.match(closeSource, /window\.JIHANKI_AUDIO\?\.start\?\.\(\)/);
 });
 test("Atlas scripts and styles are registered before the machine controller", async () => {
-  const html = await readFile(
-    new URL("../index.html", import.meta.url),
-    "utf8",
-  );
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /css\/atlas\.css/);
   const atlasScript = html.indexOf('src="js/atlas.js"');
   const machineScript = html.indexOf('src="js/machine.js"');
@@ -409,10 +375,7 @@ test("Atlas scripts and styles are registered before the machine controller", as
 test("Home exposes Atlas as the archive entry and removes the duplicate timeline button", async () => {
   const [machine, controller] = await Promise.all([
     readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
-    readFile(
-      new URL("../js/machine/navigation-controller.js", import.meta.url),
-      "utf8",
-    ),
+    readFile(new URL("../js/machine/navigation-controller.js", import.meta.url), "utf8"),
   ]);
   assert.match(machine, /data-home-action="map"/);
   assert.doesNotMatch(machine, /data-home-action="temporal"/);
@@ -421,10 +384,7 @@ test("Home exposes Atlas as the archive entry and removes the duplicate timeline
   assert.match(machine, /data-home-action="map"/);
 });
 test("Atlas controls use the cabinet press cue and closing a trace restarts ambient audio", async () => {
-  const machine = await readFile(
-    new URL("../js/machine.js", import.meta.url),
-    "utf8",
-  );
+  const machine = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");
   assert.match(machine, /sfx\?\.\("button"/);
   assert.match(
     machine,

@@ -12,9 +12,7 @@
   function e(t) {
     const n = String(t?.stock?.status || "available").toLowerCase(),
       e = t?.stock?.quantity;
-    return Number.isFinite(e) &&
-      e <= 0 &&
-      !["restocking", "archived", "withdrawn"].includes(n)
+    return Number.isFinite(e) && e <= 0 && !["restocking", "archived", "withdrawn"].includes(n)
       ? "sold-out"
       : n;
   }

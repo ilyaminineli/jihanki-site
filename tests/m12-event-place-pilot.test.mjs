@@ -3,10 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
 
-import {
-  isFactualPlaceAssignment,
-  validateM12Contract,
-} from "../scripts/m12-schema.mjs";
+import { isFactualPlaceAssignment, validateM12Contract } from "../scripts/m12-schema.mjs";
 
 const collectionFiles = [
   "../data/archive/collections/videos.js",
@@ -35,16 +32,13 @@ async function loadSource() {
     vm.runInContext(source, context, { filename: path });
   }
 
-  const [nagahamaDocument, lanternDocument, journeyDocument] =
-    await Promise.all(
-      [
-        "../data/events/2026/08/15-event-2026-08-15-nagahama-furusato-festival/document.json",
-        "../data/events/2026/08/16-event-2026-08-16-mt-fuji-lantern-floating/document.json",
-        "../data/documents/journeys/japan-trip-2026/document.json",
-      ].map((path) =>
-        readFile(new URL(path, import.meta.url), "utf8").then(JSON.parse),
-      ),
-    );
+  const [nagahamaDocument, lanternDocument, journeyDocument] = await Promise.all(
+    [
+      "../data/events/2026/08/15-event-2026-08-15-nagahama-furusato-festival/document.json",
+      "../data/events/2026/08/16-event-2026-08-16-mt-fuji-lantern-floating/document.json",
+      "../data/documents/journeys/japan-trip-2026/document.json",
+    ].map((path) => readFile(new URL(path, import.meta.url), "utf8").then(JSON.parse)),
+  );
 
   return {
     window: context.window,
@@ -89,9 +83,7 @@ test("August event-place candidates validate against target event/date reference
   const { window, documents } = await loadSource();
   const relationships = window.JIHANKI_RELATIONSHIP_DATA;
   const legacyEvents = window.JIHANKI_EVENT_DATA.events;
-  const sourceDocuments = new Map(
-    documents.map((document) => [document.id, document]),
-  );
+  const sourceDocuments = new Map(documents.map((document) => [document.id, document]));
 
   const targetEvents = legacyEvents.map((event) =>
     projectLegacyEventToM12(event, sourceDocuments.get(event.id)),
@@ -116,38 +108,21 @@ test("August event-place candidates validate against target event/date reference
 
   assert.deepEqual(validateM12Contract(model), []);
   assert.equal(window.JIHANKI_EVENT_DATA.schemaVersion, 2);
-  assert.equal(
-    legacyEvents[0].sourceDateConflict.sourceFilenameTimestamp,
-    "2026-08-02T16:44",
-  );
-  assert.deepEqual(Array.from(legacyEvents[0].placeIds), [
-    "Nagahama",
-    "Lake Kawaguchi",
-  ]);
-  assert.deepEqual(Array.from(legacyEvents[1].placeIds), [
-    "Oishi Park",
-    "Lake Kawaguchi",
-  ]);
+  assert.equal(legacyEvents[0].sourceDateConflict.sourceFilenameTimestamp, "2026-08-02T16:44");
+  assert.deepEqual(Array.from(legacyEvents[0].placeIds), ["Nagahama", "Lake Kawaguchi"]);
+  assert.deepEqual(Array.from(legacyEvents[1].placeIds), ["Oishi Park", "Lake Kawaguchi"]);
 });
 
 test("four event-place relations remain candidate and outside factual projections", async () => {
   const { window } = await loadSource();
   const relationships = window.JIHANKI_RELATIONSHIP_DATA;
   const assignments = relationships.placeAssignments.assignments;
-  const eventAssignments = assignments.filter(
-    (assignment) => assignment.subject?.type === "event",
-  );
+  const eventAssignments = assignments.filter((assignment) => assignment.subject?.type === "event");
 
   assert.equal(relationships.placeEntities.places.length, 4);
   assert.equal(eventAssignments.length, 4);
-  assert.ok(
-    eventAssignments.every((assignment) => assignment.status === "candidate"),
-  );
-  assert.ok(
-    eventAssignments.every(
-      (assignment) => !isFactualPlaceAssignment(assignment),
-    ),
-  );
+  assert.ok(eventAssignments.every((assignment) => assignment.status === "candidate"));
+  assert.ok(eventAssignments.every((assignment) => !isFactualPlaceAssignment(assignment)));
   assert.equal(
     assignments.filter(isFactualPlaceAssignment).length,
     1,
@@ -161,36 +136,14 @@ test("four event-place relations remain candidate and outside factual projection
     assignment.spatialPrecision,
   ]);
   assert.deepEqual(relations, [
-    [
-      "event-2026-08-15-nagahama-furusato-festival",
-      "place-nagahama",
-      "event-area",
-      "district",
-    ],
-    [
-      "event-2026-08-15-nagahama-furusato-festival",
-      "place-lake-kawaguchi",
-      "event-area",
-      "site",
-    ],
-    [
-      "event-2026-08-16-mt-fuji-lantern-floating",
-      "place-oishi-park",
-      "event-venue",
-      "venue",
-    ],
-    [
-      "event-2026-08-16-mt-fuji-lantern-floating",
-      "place-lake-kawaguchi",
-      "event-area",
-      "site",
-    ],
+    ["event-2026-08-15-nagahama-furusato-festival", "place-nagahama", "event-area", "district"],
+    ["event-2026-08-15-nagahama-furusato-festival", "place-lake-kawaguchi", "event-area", "site"],
+    ["event-2026-08-16-mt-fuji-lantern-floating", "place-oishi-park", "event-venue", "venue"],
+    ["event-2026-08-16-mt-fuji-lantern-floating", "place-lake-kawaguchi", "event-area", "site"],
   ]);
 
   assert.ok(
-    relationships.placeEntities.places.every(
-      (place) => place.spatialAnchor === null,
-    ),
+    relationships.placeEntities.places.every((place) => place.spatialAnchor === null),
     "the bounded cluster must not invent coordinates",
   );
   assert.equal(relationships.locationObservations.observations.length, 0);

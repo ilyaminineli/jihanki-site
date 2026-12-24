@@ -50,15 +50,11 @@ async function loadArchiveRoutes() {
 
 test("M16 archive sources remain reachable through category, search, relationship, geography and chronology routes", async () => {
   const window = await loadArchiveRoutes();
-  const canonical = window.JIHANKI_ARCHIVE.find(
-    (record) => record.id === "photo-251",
-  );
+  const canonical = window.JIHANKI_ARCHIVE.find((record) => record.id === "photo-251");
   assert.ok(canonical, "the named portal remains in the canonical archive");
 
   // The ordinary PHOTO catalogue path remains independent from the optional game.
-  const photoCategory = window.JIHANKI_ARCHIVE.filter(
-    (record) => record.category === "photo",
-  );
+  const photoCategory = window.JIHANKI_ARCHIVE.filter((record) => record.category === "photo");
   assert.ok(
     photoCategory.some((record) => record.id === "photo-251"),
     "the canonical portal remains reachable from the PHOTO category",
@@ -68,8 +64,7 @@ test("M16 archive sources remain reachable through category, search, relationshi
   const searchResults = window.JIHANKI_DISCOVERY.search("Uno-Misaki Tunnel");
   assert.ok(searchResults.some((record) => record.id === "photo-251"));
   assert.ok(searchResults.some((record) => record.id === "photo-206"));
-  const searchMarkup =
-    window.JIHANKI_DISCOVERY.renderSearchResults("Uno-Misaki Tunnel");
+  const searchMarkup = window.JIHANKI_DISCOVERY.renderSearchResults("Uno-Misaki Tunnel");
   assert.match(searchMarkup, /data-search-open="photo-251"/);
 
   // Constellations uses the existing typed record graph and retains the dated relation.

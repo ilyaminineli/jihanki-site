@@ -20,15 +20,11 @@
       ];
       for (const r of t)
         if ("function" != typeof e[r])
-          throw new TypeError(
-            "Machine transaction controller requires " + r + "().",
-          );
+          throw new TypeError("Machine transaction controller requires " + r + "().");
       return Object.freeze({
         purchase: function (t) {
           if (!t) return !1;
-          const r = (e.getLiveRecords() || []).some(
-              (e) => String(e.id) === String(t.id),
-            ),
+          const r = (e.getLiveRecords() || []).some((e) => String(e.id) === String(t.id)),
             i = e.getInventory(),
             n = i.status(t),
             s = r && i.isAvailable(t),
@@ -65,9 +61,7 @@
               receiptCode: r.code,
             });
             if (!i.accepted)
-              throw new Error(
-                "Transaction state could not be completed: " + i.reason,
-              );
+              throw new Error("Transaction state could not be completed: " + i.reason);
             return (
               e.playDispenseSequence(),
               e.recordEvent("memory-dispensed", {

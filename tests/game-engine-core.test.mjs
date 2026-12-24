@@ -14,10 +14,7 @@ async function loadRuntime() {
     "js/game-save.js",
     "js/game-engine.js",
   ]) {
-    const source = await readFile(
-      new URL("../" + path, import.meta.url),
-      "utf8",
-    );
+    const source = await readFile(new URL("../" + path, import.meta.url), "utf8");
     vm.runInContext(source, context, { filename: path });
   }
   return {
@@ -133,9 +130,7 @@ function definition() {
         truthLayer: "fictional",
         status: "optional",
         completionActionId: "compare-marks",
-        startConditions: [
-          { type: "scene-visited", sceneId: "machine-interior" },
-        ],
+        startConditions: [{ type: "scene-visited", sceneId: "machine-interior" }],
         stages: [
           {
             id: "alignment",
@@ -175,73 +170,37 @@ test("the active engine rejects the removed WAIT action", async () => {
 test("both authored schemas match the production condition vocabulary", async () => {
   const runtime = await loadRuntime();
   const schema = JSON.parse(
-    await readFile(
-      new URL("../data/game/schemas.json", import.meta.url),
-      "utf8",
-    ),
+    await readFile(new URL("../data/game/schemas.json", import.meta.url), "utf8"),
   );
   const questSchema = JSON.parse(
-    await readFile(
-      new URL("../schemas/game-quest.schema.json", import.meta.url),
-      "utf8",
-    ),
+    await readFile(new URL("../schemas/game-quest.schema.json", import.meta.url), "utf8"),
   );
   assert.equal(schema.$schema, "https://json-schema.org/draft/2020-12/schema");
   assert.equal(schema.properties.schemaVersion.const, 1);
-  assert.deepEqual(schema.$defs.truthLayer.enum, [
-    "documentary",
-    "interpretive",
-    "fictional",
-  ]);
+  assert.deepEqual(schema.$defs.truthLayer.enum, ["documentary", "interpretive", "fictional"]);
   assert.ok(schema.$defs.spot.properties.action.enum.includes("connect"));
   assert.ok(schema.$defs.spot.properties.action.enum.includes("operate"));
   assert.equal(schema.properties.mechanisms.type, "array");
-  assert.equal(
-    schema.$defs.mechanismInput.properties.operation.const,
-    "toggle",
-  );
-  assert.deepEqual(
-    schema.$defs.condition.properties.type.enum,
-    plain(runtime.conditions.TYPES),
-  );
+  assert.equal(schema.$defs.mechanismInput.properties.operation.const, "toggle");
+  assert.deepEqual(schema.$defs.condition.properties.type.enum, plain(runtime.conditions.TYPES));
   assert.deepEqual(
     questSchema.$defs.condition.properties.type.enum,
     plain(runtime.conditions.TYPES),
   );
-  assert.deepEqual(
-    schema.$defs.condition.allOf,
-    questSchema.$defs.condition.allOf,
-  );
+  assert.deepEqual(schema.$defs.condition.allOf, questSchema.$defs.condition.allOf);
   const conditionRequirements = Object.fromEntries(
-    schema.$defs.condition.allOf.map((rule) => [
-      rule.if.properties.type.const,
-      rule.then,
-    ]),
+    schema.$defs.condition.allOf.map((rule) => [rule.if.properties.type.const, rule.then]),
   );
-  assert.deepEqual(conditionRequirements["scene-visited"].required, [
-    "sceneId",
-  ]);
-  assert.deepEqual(conditionRequirements["hotspot-inspected"].required, [
-    "hotspotId",
-  ]);
-  assert.deepEqual(conditionRequirements["object-collected"].required, [
-    "objectId",
-  ]);
-  assert.deepEqual(conditionRequirements["object-used"].required, [
-    "objectId",
-    "targetId",
-  ]);
-  assert.deepEqual(conditionRequirements["listen-selected"].required, [
-    "hotspotId",
-  ]);
+  assert.deepEqual(conditionRequirements["scene-visited"].required, ["sceneId"]);
+  assert.deepEqual(conditionRequirements["hotspot-inspected"].required, ["hotspotId"]);
+  assert.deepEqual(conditionRequirements["object-collected"].required, ["objectId"]);
+  assert.deepEqual(conditionRequirements["object-used"].required, ["objectId", "targetId"]);
+  assert.deepEqual(conditionRequirements["listen-selected"].required, ["hotspotId"]);
   assert.deepEqual(conditionRequirements["action-performed"].anyOf, [
     { required: ["actionId"] },
     { required: ["hotspotId"] },
   ]);
-  assert.deepEqual(plain(runtime.conditions.DEPRECATED_TYPES), [
-    "spot-inspected",
-    "sound-heard",
-  ]);
+  assert.deepEqual(plain(runtime.conditions.DEPRECATED_TYPES), ["spot-inspected", "sound-heard"]);
   assert.ok(schema.$defs.quest.properties.status.enum.includes("approved"));
 });
 
@@ -258,9 +217,7 @@ test("LISTEN records a selected interaction without asserting audible hearing", 
 
   const snapshot = engine.getSnapshot();
   assert.ok(snapshot.heardHotspotIds.includes("return-pipe"));
-  assert.ok(
-    snapshot.eventLog.some((event) => event.type === "listen-selected"),
-  );
+  assert.ok(snapshot.eventLog.some((event) => event.type === "listen-selected"));
   assert.equal(
     runtime.conditions.evaluateCondition(
       { type: "listen-selected", hotspotId: "return-pipe" },
@@ -316,31 +273,20 @@ test("the engine accepts the current composite Cabinet Yard data without editing
   engine.performAction("return-pipe");
   assert.equal(engine.useObject("obj-carbon-slip", "slip-slot").accepted, true);
   assert.equal(engine.performAction("cooling-switch").accepted, true);
-  assert.equal(
-    engine.getSnapshot().questProgress["quest-three-marks"].status,
-    "ready",
-  );
+  assert.equal(engine.getSnapshot().questProgress["quest-three-marks"].status, "ready");
   const wrong = engine.performAction("three-cut-marks");
   assert.equal(wrong.accepted, true);
   assert.equal(wrong.result.comparison, "misaligned");
   assert.match(wrong.result.response, /blurred band/i);
-  assert.equal(
-    wrong.snapshot.questProgress["quest-three-marks"].status,
-    "ready",
-  );
+  assert.equal(wrong.snapshot.questProgress["quest-three-marks"].status, "ready");
   assert.ok(!wrong.snapshot.inventoryObjectIds.includes("obj-return-rubbing"));
   assert.equal(engine.performAction("pulse-cycle-selector").accepted, true);
   assert.equal(engine.getSnapshot().flags["three-pulse-cycle-selected"], true);
   const correct = engine.performAction("three-cut-marks");
   assert.equal(correct.accepted, true);
   assert.equal(correct.result.questId, "quest-three-marks");
-  assert.equal(
-    correct.snapshot.questProgress["quest-three-marks"].status,
-    "complete",
-  );
-  assert.ok(
-    engine.getSnapshot().inventoryObjectIds.includes("obj-return-rubbing"),
-  );
+  assert.equal(correct.snapshot.questProgress["quest-three-marks"].status, "complete");
+  assert.ok(engine.getSnapshot().inventoryObjectIds.includes("obj-return-rubbing"));
   assert.deepEqual(world.scenes[0].spots[0].id, "cabinet-face");
 });
 
@@ -365,22 +311,14 @@ test("Three Marks distinguishes incomplete, misaligned and correct states and pr
   const readyWrong = engine.performAction("three-cut-marks");
   assert.equal(readyWrong.accepted, true);
   assert.equal(readyWrong.result.comparison, "misaligned");
-  assert.equal(
-    readyWrong.snapshot.questProgress["quest-three-marks"].status,
-    "ready",
-  );
-  assert.ok(
-    !readyWrong.snapshot.inventoryObjectIds.includes("obj-return-rubbing"),
-  );
+  assert.equal(readyWrong.snapshot.questProgress["quest-three-marks"].status, "ready");
+  assert.ok(!readyWrong.snapshot.inventoryObjectIds.includes("obj-return-rubbing"));
 
   // Prove the cycle choice is reversible before a successful comparison.
   assert.equal(engine.performAction("pulse-cycle-selector").accepted, true);
   assert.equal(engine.getSnapshot().flags["three-pulse-cycle-selected"], true);
   assert.equal(engine.performAction("pulse-cycle-selector").accepted, true);
-  assert.notEqual(
-    engine.getSnapshot().flags["three-pulse-cycle-selected"],
-    true,
-  );
+  assert.notEqual(engine.getSnapshot().flags["three-pulse-cycle-selected"], true);
   const reversibleWrong = engine.performAction("three-cut-marks");
   assert.equal(reversibleWrong.accepted, true);
   assert.equal(reversibleWrong.result.comparison, "misaligned");
@@ -390,41 +328,21 @@ test("Three Marks distinguishes incomplete, misaligned and correct states and pr
   const importedSteady = restoredSteady.importSave(steadySave);
   assert.equal(importedSteady.accepted, true);
   assert.equal(importedSteady.snapshot.flags["cooling-relay-on"], true);
-  assert.notEqual(
-    importedSteady.snapshot.flags["three-pulse-cycle-selected"],
-    true,
-  );
-  assert.equal(
-    restoredSteady.performAction("three-cut-marks").result.comparison,
-    "misaligned",
-  );
+  assert.notEqual(importedSteady.snapshot.flags["three-pulse-cycle-selected"], true);
+  assert.equal(restoredSteady.performAction("three-cut-marks").result.comparison, "misaligned");
 
-  assert.equal(
-    restoredSteady.performAction("pulse-cycle-selector").accepted,
-    true,
-  );
+  assert.equal(restoredSteady.performAction("pulse-cycle-selector").accepted, true);
   const cycleSave = restoredSteady.exportSave();
   const restoredCycle = api.create({ world });
   const importedCycle = restoredCycle.importSave(cycleSave);
   assert.equal(importedCycle.accepted, true);
-  assert.equal(
-    importedCycle.snapshot.flags["three-pulse-cycle-selected"],
-    true,
-  );
+  assert.equal(importedCycle.snapshot.flags["three-pulse-cycle-selected"], true);
 
   const complete = restoredCycle.performAction("three-cut-marks");
   assert.equal(complete.accepted, true);
-  assert.equal(
-    complete.snapshot.questProgress["quest-three-marks"].status,
-    "complete",
-  );
-  assert.ok(
-    complete.snapshot.inventoryObjectIds.includes("obj-return-rubbing"),
-  );
-  assert.equal(
-    restoredCycle.performAction("three-cut-marks").result.alreadyCompleted,
-    true,
-  );
+  assert.equal(complete.snapshot.questProgress["quest-three-marks"].status, "complete");
+  assert.ok(complete.snapshot.inventoryObjectIds.includes("obj-return-rubbing"));
+  assert.equal(restoredCycle.performAction("three-cut-marks").result.alreadyCompleted, true);
 });
 
 test("Three Marks resolves a complete four-state mechanism and records every deterministic transition", async () => {
@@ -436,9 +354,7 @@ test("Three Marks resolves a complete four-state mechanism and records every det
   const current = () =>
     engine
       .getSnapshot()
-      .mechanisms.find(
-        (mechanism) => mechanism.id === "return-channel-three-marks",
-      );
+      .mechanisms.find((mechanism) => mechanism.id === "return-channel-three-marks");
   assert.equal(current().stateId, "relay-off-steady");
   assert.deepEqual(plain(current().values), {
     relayPowered: false,
@@ -463,12 +379,7 @@ test("Three Marks resolves a complete four-state mechanism and records every det
     .getSnapshot()
     .eventLog.filter((event) => event.type === "machine-mechanism-transition");
   assert.deepEqual(
-    plain(
-      recorded.map((event) => [
-        event.detail.fromStateId,
-        event.detail.toStateId,
-      ]),
-    ),
+    plain(recorded.map((event) => [event.detail.fromStateId, event.detail.toStateId])),
     [
       ["relay-off-steady", "relay-on-steady"],
       ["relay-on-steady", "relay-on-three-rest"],
@@ -544,9 +455,8 @@ test("version-one saves derive mechanism states from the existing persisted flag
   const imported = restored.importSave(exported);
   assert.equal(imported.accepted, true);
   assert.equal(
-    imported.snapshot.mechanisms.find(
-      (mechanism) => mechanism.id === "return-channel-three-marks",
-    ).stateId,
+    imported.snapshot.mechanisms.find((mechanism) => mechanism.id === "return-channel-three-marks")
+      .stateId,
     "relay-on-three-rest",
   );
 });
@@ -597,10 +507,7 @@ test("scene transitions follow declared exits and return to the starting cabinet
   const returned = engine.enterScene("cabinet-yard");
   assert.equal(returned.accepted, true);
   assert.equal(returned.snapshot.currentSceneId, "cabinet-yard");
-  assert.deepEqual(plain(returned.snapshot.visitedSceneIds), [
-    "cabinet-yard",
-    "machine-interior",
-  ]);
+  assert.deepEqual(plain(returned.snapshot.visitedSceneIds), ["cabinet-yard", "machine-interior"]);
 });
 
 test("engine returnToStart returns to the configured starting scene without requiring a declared exit or clearing progress", async () => {
@@ -612,10 +519,7 @@ test("engine returnToStart returns to the configured starting scene without requ
   engine.enterScene("machine-interior");
   engine.inspect("relay-plate");
   assert.equal(engine.getSnapshot().machineDisplay.sceneId, "machine-interior");
-  assert.equal(
-    engine.getSnapshot().machineDisplay.returnToStartAvailable,
-    true,
-  );
+  assert.equal(engine.getSnapshot().machineDisplay.returnToStartAvailable, true);
   const result = engine.returnToStart();
   assert.equal(result.accepted, true);
   assert.equal(result.result.sceneId, "cabinet-yard");
@@ -631,10 +535,7 @@ test("engine returnToStart returns to the configured starting scene without requ
 test("inspection is limited to the current scene and retains canonical archive IDs", async () => {
   const api = await loadApi();
   const engine = api.create(definition());
-  assert.equal(
-    engine.inspect("relay-plate").reason,
-    "hotspot-not-in-current-scene",
-  );
+  assert.equal(engine.inspect("relay-plate").reason, "hotspot-not-in-current-scene");
   const opened = engine.performAction("photo-record");
   assert.equal(opened.accepted, true);
   assert.deepEqual(plain(opened.snapshot.viewedArchiveRecordIds), ["photo-02"]);
@@ -703,30 +604,17 @@ test("ordered quest progression requires all three deterministic conditions", as
   assert.equal(completed.questProgress["three-marks"].status, "complete");
   assert.ok(completed.inventoryObjectIds.includes("rubbing"));
   assert.equal(completed.flags["pattern-read"], true);
-  assert.ok(
-    completed.notebookEntries.some((note) => note.text.includes("three marks")),
-  );
-  assert.ok(
-    completed.notebookEntries.some((note) => note.text.includes("rubbing")),
-  );
-  assert.equal(
-    engine.performAction("compare-marks").result.alreadyCompleted,
-    true,
-  );
+  assert.ok(completed.notebookEntries.some((note) => note.text.includes("three marks")));
+  assert.ok(completed.notebookEntries.some((note) => note.text.includes("rubbing")));
+  assert.equal(engine.performAction("compare-marks").result.alreadyCompleted, true);
 });
 
 test("a quest does not activate before its start conditions are met", async () => {
   const api = await loadApi();
   const engine = api.create(definition());
-  assert.equal(
-    engine.getSnapshot().questProgress["three-marks"].status,
-    "locked",
-  );
+  assert.equal(engine.getSnapshot().questProgress["three-marks"].status, "locked");
   engine.enterScene("machine-interior");
-  assert.equal(
-    engine.getSnapshot().questProgress["three-marks"].status,
-    "active",
-  );
+  assert.equal(engine.getSnapshot().questProgress["three-marks"].status, "active");
 });
 
 test("subscriptions receive scene, inspection, object and quest changes", async () => {
@@ -779,13 +667,8 @@ test("invalid content and unknown condition references are rejected before engin
   invalidCondition.quests[0].stages[0].conditions[0].objectId = "missing";
   assert.throws(() => api.create(invalidCondition), /unknown object/);
   const invalidSolution = definition();
-  invalidSolution.quests[0].solutionConditions = [
-    { type: "unsupported-solution" },
-  ];
-  assert.throws(
-    () => api.create(invalidSolution),
-    /solutionConditions.*unsupported/,
-  );
+  invalidSolution.quests[0].solutionConditions = [{ type: "unsupported-solution" }];
+  assert.throws(() => api.create(invalidSolution), /solutionConditions.*unsupported/);
 });
 
 test("a malformed save state is never accepted by the runtime validator", async () => {
@@ -806,20 +689,11 @@ test("action conditions and flag conditions are evaluated from state only", asyn
   engine.collect("carbon-slip");
   engine.enterScene("machine-interior");
   engine.useObject("carbon-slip", "paper-slot");
-  assert.equal(
-    engine.getSnapshot().questProgress["three-marks"].status,
-    "active",
-  );
+  assert.equal(engine.getSnapshot().questProgress["three-marks"].status, "active");
   engine.performAction("return-pipe");
-  assert.equal(
-    engine.getSnapshot().questProgress["three-marks"].status,
-    "ready",
-  );
+  assert.equal(engine.getSnapshot().questProgress["three-marks"].status, "ready");
   engine.performAction("compare-marks");
-  assert.equal(
-    engine.getSnapshot().questProgress["three-marks"].status,
-    "complete",
-  );
+  assert.equal(engine.getSnapshot().questProgress["three-marks"].status, "complete");
 });
 
 test("visitor Field Impressions are bounded interpretive notes in the isolated game save", async () => {
@@ -845,31 +719,19 @@ test("visitor Field Impressions are bounded interpretive notes in the isolated g
   engine.subscribe((_snapshot, event) => events.push(event));
 
   assert.equal(engine.recordImpression("   ").reason, "empty-impression");
-  assert.equal(
-    engine.recordImpression("x".repeat(501)).reason,
-    "impression-too-long",
-  );
+  assert.equal(engine.recordImpression("x".repeat(501)).reason, "impression-too-long");
   assert.equal(engine.getSnapshot().notebookEntries.length, 0);
 
-  const recorded = engine.recordImpression(
-    "  A quiet pause beside the return pipe.  ",
-  );
+  const recorded = engine.recordImpression("  A quiet pause beside the return pipe.  ");
   assert.equal(recorded.accepted, true);
-  assert.equal(
-    recorded.result.message,
-    "Field impression recorded in this browser.",
-  );
+  assert.equal(recorded.result.message, "Field impression recorded in this browser.");
   const entry = engine.getSnapshot().notebookEntries[0];
   assert.equal(entry.kind, "visitor-impression");
   assert.equal(entry.truthLayer, "interpretive");
   assert.equal(entry.text, "A quiet pause beside the return pipe.");
   assert.deepEqual(plain(entry.sourceRecordIds), []);
   assert.ok(events.some((event) => event.type === "impression-recorded"));
-  assert.ok(
-    events.some((event) =>
-      event.events.some((item) => item.type === "notebook-entry"),
-    ),
-  );
+  assert.ok(events.some((event) => event.events.some((item) => item.type === "notebook-entry")));
   assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), []);
 
   const exactLimit = engine.recordImpression("z".repeat(500));
@@ -882,10 +744,7 @@ test("visitor Field Impressions are bounded interpretive notes in the isolated g
     reloaded.getSnapshot().notebookEntries[0].text,
     "A quiet pause beside the return pipe.",
   );
-  assert.equal(
-    values.get("jihanki.collection.v1"),
-    "archive-collection-untouched",
-  );
+  assert.equal(values.get("jihanki.collection.v1"), "archive-collection-untouched");
   assert.equal(values.get("jihanki.receipts.v1"), "archive-receipts-untouched");
   assert.equal(values.get("jihanki.machine.v1"), "machine-state-untouched");
   assert.ok(values.has("jihanki.game-engine.save.v1"));
@@ -895,10 +754,7 @@ test("bounded notebook history uses unique IDs after its oldest entry rolls off"
   const api = await loadApi();
   const engine = api.create(definition());
   for (let index = 0; index < 102; index += 1) {
-    assert.equal(
-      engine.recordImpression("Observation " + index).accepted,
-      true,
-    );
+    assert.equal(engine.recordImpression("Observation " + index).accepted, true);
   }
   const entries = plain(engine.getSnapshot().notebookEntries);
   assert.equal(entries.length, 100);
@@ -918,16 +774,11 @@ test("canonical archive save validation rejects unknown evidence and Notebook pr
     assert.equal(result.accepted, false);
     assert.equal(result.reason, "invalid-save");
     assert.deepEqual(plain(engine.getSnapshot().viewedArchiveRecordIds), []);
-    assert.deepEqual(
-      plain(engine.getSnapshot().confirmedArchiveConnectionIds),
-      [],
-    );
+    assert.deepEqual(plain(engine.getSnapshot().confirmedArchiveConnectionIds), []);
   };
 
   const unknownViewedRecord = makeSave();
-  unknownViewedRecord.state.viewedArchiveRecordIds.push(
-    "archive-record-not-in-world",
-  );
+  unknownViewedRecord.state.viewedArchiveRecordIds.push("archive-record-not-in-world");
   assertRejected(unknownViewedRecord);
 
   const unknownNotebookSource = makeSave();
@@ -964,9 +815,7 @@ test("canonical archive save validation rejects unknown evidence and Notebook pr
   assertRejected(invalidNotebookTruthLayer);
 
   const unreviewedConfirmedConnection = makeSave();
-  unreviewedConfirmedConnection.state.confirmedArchiveConnectionIds.push(
-    "uno-misaki-two-views",
-  );
+  unreviewedConfirmedConnection.state.confirmedArchiveConnectionIds.push("uno-misaki-two-views");
   assertRejected(unreviewedConfirmedConnection);
 });
 
@@ -982,10 +831,7 @@ test("repository game validation uses the same classic engine loaded by the cabi
     "js/game-engine.js",
   ];
   for (const path of productionScripts) {
-    assert.ok(
-      validator.includes(path),
-      "repository validator must load " + path,
-    );
+    assert.ok(validator.includes(path), "repository validator must load " + path);
   }
   assert.doesNotMatch(
     validator,

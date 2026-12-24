@@ -3,10 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
 
-import {
-  isFactualPlaceAssignment,
-  validateM12Contract,
-} from "../scripts/m12-schema.mjs";
+import { isFactualPlaceAssignment, validateM12Contract } from "../scripts/m12-schema.mjs";
 
 const context = vm.createContext({ window: {} });
 
@@ -51,19 +48,13 @@ const model = {
 };
 
 test("Uno-Misaki target place pilot validates against canonical photo IDs", () => {
-  assert.ok(
-    photo,
-    "photo-251 must still resolve in the canonical photo collection",
-  );
+  assert.ok(photo, "photo-251 must still resolve in the canonical photo collection");
   assert.deepEqual(validateM12Contract(model), []);
 });
 
 test("pilot preserves capture date and legacy photo metadata without migration", () => {
   assert.equal(photo.date, "2026-08-03T20:15");
-  assert.deepEqual(Array.from(photo.metadata.locations), [
-    "Uno-Misaki Tunnel",
-    "Yamanashi",
-  ]);
+  assert.deepEqual(Array.from(photo.metadata.locations), ["Uno-Misaki Tunnel", "Yamanashi"]);
   assert.equal(place.spatialAnchor, null);
   assert.equal(relationships.locationObservations.observations.length, 0);
 });

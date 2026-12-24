@@ -33,11 +33,7 @@
       file: "media/video/山は覚えている｜The Mountain Remembers｜MV.mp4",
       description:
         "A music video assembled from footage around Mount Fuji, the Fuji Five Lakes, Aokigahara and Lake Saiko. Cedar paths, roads, lakes, caves, shrines, tunnels and vending machines appear alongside field recordings and three UTAU voices. The lyrics return to lost names, old prayers and voices the mountain seems to keep.",
-      voices: [
-        "茜音イーライ (Akane Iirai)",
-        "友人 (Eugene)",
-        "タキスマナ (Takismana)",
-      ],
+      voices: ["茜音イーライ (Akane Iirai)", "友人 (Eugene)", "タキスマナ (Takismana)"],
       metadata: { related: [] },
     },
     {

@@ -96,17 +96,11 @@ test("responsive artboard layout is an isolated runtime owner loaded before mach
   assert.ok(Number.parseFloat(properties["--scale"]) > 0);
   assert.equal(viewport.style.position, "absolute");
   assert.ok(body.style.minHeight.endsWith("px"));
-  assert.doesNotMatch(
-    machine,
-    /JIHANKI_MACHINE_LAYOUT\.resize\s*=|function resizeJihanki/,
-  );
+  assert.doesNotMatch(machine, /JIHANKI_MACHINE_LAYOUT\.resize\s*=|function resizeJihanki/);
 });
 
 test("the layout owner has no archive, transaction, game, audio or maintenance responsibilities", async () => {
   const layout = await read("js/machine-layout.js");
-  assert.doesNotMatch(
-    layout,
-    /JIHANKI_(?:GAME|ARCHIVE|COLLECTION|EVENTS|AUDIO|MAINTENANCE)/,
-  );
+  assert.doesNotMatch(layout, /JIHANKI_(?:GAME|ARCHIVE|COLLECTION|EVENTS|AUDIO|MAINTENANCE)/);
   assert.doesNotMatch(layout, /credit|purchase|dispense|maintenance/i);
 });

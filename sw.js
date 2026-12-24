@@ -20,11 +20,7 @@ async function trimRuntimeCache(e) {
   for (const a of t) {
     const t = await e.match(a);
     if (!t) continue;
-    const i = Number(
-        t.headers.get(CACHE_SIZE_HEADER) ||
-          t.headers.get("content-length") ||
-          0,
-      ),
+    const i = Number(t.headers.get(CACHE_SIZE_HEADER) || t.headers.get("content-length") || 0),
       r = Number.isFinite(i) && i > 0 ? i : 0;
     (s.push({ request: a, bytes: r }), (n += r));
   }
@@ -72,8 +68,7 @@ async function touch(e, t, s) {
             e
               .filter(
                 (e) =>
-                  (e.startsWith("jihanki-shell-") ||
-                    e.startsWith("jihanki-runtime-")) &&
+                  (e.startsWith("jihanki-shell-") || e.startsWith("jihanki-runtime-")) &&
                   ![SHELL_CACHE, RUNTIME_CACHE].includes(e),
               )
               .map((e) => caches.delete(e)),
@@ -114,9 +109,8 @@ async function touch(e, t, s) {
                 if (e.ok) return e;
               } catch (e) {}
               return (
-                (await caches.match(
-                  new URL("./index.html", self.registration.scope).href,
-                )) || Response.error()
+                (await caches.match(new URL("./index.html", self.registration.scope).href)) ||
+                Response.error()
               );
             })(),
           ));

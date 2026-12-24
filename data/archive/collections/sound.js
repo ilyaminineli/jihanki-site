@@ -44,12 +44,7 @@
       description:
         "Rain recording made with the recorder beneath an umbrella as raindrops struck the canopy above it. Recorded during the Fujisan Dragon Tower outing.",
       metadata: {
-        locations: [
-          "Fujisan Dragon Tower",
-          "Tagonoura Minato Park",
-          "Fuji City",
-          "Shizuoka",
-        ],
+        locations: ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
       },
     },
     {
@@ -64,12 +59,7 @@
       description:
         "Second rain recording made beneath an umbrella as raindrops struck the canopy above the recorder during the Fujisan Dragon Tower outing.",
       metadata: {
-        locations: [
-          "Fujisan Dragon Tower",
-          "Tagonoura Minato Park",
-          "Fuji City",
-          "Shizuoka",
-        ],
+        locations: ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
         listeningNotes:
           "The recording is slightly quiet. A modest master gain increase could be considered after checking peak level and headroom.",
       },
@@ -115,8 +105,7 @@
         "Reconstructed dialogue fragment, take 2. Its original source and recording location are unknown. Some sounds in the fragment are unusual.",
       metadata: {
         sourceConfidence: "source and location unknown",
-        listeningNotes:
-          "Retained as an archive item; no preferred version is designated.",
+        listeningNotes: "Retained as an archive item; no preferred version is designated.",
       },
     },
     {
@@ -210,8 +199,7 @@
         locations: ["Uno-Misaki Tunnel", "Yamanashi"],
         objectIdentification: "Bicycle bell, not a motorbike bell.",
         editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
-        sourceIdentity:
-          "Bicycle bell; legacy motobell filename is not a motorbike identification",
+        sourceIdentity: "Bicycle bell; legacy motobell filename is not a motorbike identification",
       },
     },
     {
@@ -226,13 +214,8 @@
       description:
         "A single note from one of the two music boxes selected at Kawaguchiko Music Forest Museum.",
       metadata: {
-        locations: [
-          "Kawaguchiko Music Forest Museum",
-          "Kawaguchiko",
-          "Yamanashi",
-        ],
-        sourceContext:
-          "One of two music boxes selected at the museum gift shop.",
+        locations: ["Kawaguchiko Music Forest Museum", "Kawaguchiko", "Yamanashi"],
+        sourceContext: "One of two music boxes selected at the museum gift shop.",
       },
     },
     {
@@ -249,11 +232,9 @@
       metadata: {
         related: ["sound-15"],
         locations: ["Kawaguchiko"],
-        sourceContext:
-          "Clock-tower melody; a similar chime was also heard in Nagahama.",
+        sourceContext: "Clock-tower melody; a similar chime was also heard in Nagahama.",
         editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
-        sourceConfidence:
-          "Kawaguchiko clock tower likely; Nagahama remains an alternative",
+        sourceConfidence: "Kawaguchiko clock tower likely; Nagahama remains an alternative",
       },
     },
     {
@@ -269,8 +250,7 @@
         "Cleaned, isolated version of the melody in sound-14. Its source location follows the same tentative attribution: probably a Kawaguchiko clock tower, with a similar chime also remembered in Nagahama.",
       metadata: {
         related: ["sound-14"],
-        sourceContext:
-          "Cleaned version of sound-14; same Kawaguchiko clock-tower chime source.",
+        sourceContext: "Cleaned version of sound-14; same Kawaguchiko clock-tower chime source.",
         editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
         sourceConfidence: "same source as sound-14; location remains tentative",
       },
@@ -287,13 +267,8 @@
       description:
         "Music-box loop from one of the two boxes selected at Kawaguchiko Music Forest Museum.",
       metadata: {
-        locations: [
-          "Kawaguchiko Music Forest Museum",
-          "Kawaguchiko",
-          "Yamanashi",
-        ],
-        sourceContext:
-          "One of two music boxes selected at the museum gift shop.",
+        locations: ["Kawaguchiko Music Forest Museum", "Kawaguchiko", "Yamanashi"],
+        sourceContext: "One of two music boxes selected at the museum gift shop.",
       },
     },
     {
@@ -308,13 +283,8 @@
       description:
         "Music-box chord from one of the two boxes selected at Kawaguchiko Music Forest Museum.",
       metadata: {
-        locations: [
-          "Kawaguchiko Music Forest Museum",
-          "Kawaguchiko",
-          "Yamanashi",
-        ],
-        sourceContext:
-          "One of two music boxes selected at the museum gift shop.",
+        locations: ["Kawaguchiko Music Forest Museum", "Kawaguchiko", "Yamanashi"],
+        sourceContext: "One of two music boxes selected at the museum gift shop.",
       },
     },
   ]));

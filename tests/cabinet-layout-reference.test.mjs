@@ -34,10 +34,7 @@ test("the production CRT retains the original cabinet geometry, not Figma coordi
     read("css/modular-style.css"),
   ]);
   assert.doesNotMatch(html, /machine-ui-mapping\.css/);
-  assert.doesNotMatch(
-    html,
-    /css\/layout\/(?:interaction_zone_map|game_ui_direction)/,
-  );
+  assert.doesNotMatch(html, /css\/layout\/(?:interaction_zone_map|game_ui_direction)/);
   const screen = cssRule(screenCss, "#screen");
   assert.equal(px(screen, "left"), 176.91);
   assert.equal(px(screen, "top"), 134.87);
@@ -45,10 +42,7 @@ test("the production CRT retains the original cabinet geometry, not Figma coordi
   assert.equal(px(screen, "height"), 431.25);
   assert.match(tokens, /--jhk-crt-content-width:\s*238px/);
   assert.match(tokens, /--jhk-crt-content-height:\s*177px/);
-  assert.match(
-    screenCss,
-    /transform: scale\(var\(--jhk-crt-scale-x\), var\(--jhk-crt-scale-y\)\)/,
-  );
+  assert.match(screenCss, /transform: scale\(var\(--jhk-crt-scale-x\), var\(--jhk-crt-scale-y\)\)/);
 });
 
 test("the eight original rectangular archive bays remain plain category-navigation buttons", async () => {
@@ -81,15 +75,10 @@ test("the eight original rectangular archive bays remain plain category-navigati
     const idIndex = slots.indexOf('id="' + id + '"');
     const buttonStart = slots.lastIndexOf("<button", idIndex);
     const buttonEnd = slots.indexOf("</button>", idIndex);
-    assert.ok(
-      buttonStart >= 0 && buttonEnd > idIndex,
-      "slot #" + id + " is a complete button",
-    );
+    assert.ok(buttonStart >= 0 && buttonEnd > idIndex, "slot #" + id + " is a complete button");
     const button = slots.slice(buttonStart, buttonEnd);
     assert.match(button, new RegExp('data-category="' + category + '"'));
-    assert.ok(
-      button.includes('<span class="product-label">' + label + "</span>"),
-    );
+    assert.ok(button.includes('<span class="product-label">' + label + "</span>"));
     assert.match(button, /aria-label=/);
     assert.match(button, /aria-pressed="false"/);
     const geometry = cssRule(shell, "#" + id);
@@ -100,10 +89,7 @@ test("the eight original rectangular archive bays remain plain category-navigati
   assert.equal(px(common, "width"), 143.13);
   assert.equal(px(common, "height"), 246.5);
   assert.match(common, /pointer-events: auto/);
-  assert.match(
-    machine,
-    /setAttribute\(\s*"aria-pressed"\s*,\s*String\(E === t\)\s*,?\s*\)/,
-  );
+  assert.match(machine, /setAttribute\(\s*"aria-pressed"\s*,\s*String\(E === t\)\s*,?\s*\)/);
   assert.doesNotMatch(machine, /memory-ticket-status|is-empty/);
 });
 
@@ -136,9 +122,7 @@ test("round physical buttons remain a separate game-only action bank", async () 
   ];
   assert.equal(physicalButtons.length, 8);
   assert.ok(
-    physicalButtons.every((match) =>
-      /\bdisabled(?:="disabled")?/.test(match[0]),
-    ),
+    physicalButtons.every((match) => /\bdisabled(?:="disabled")?/.test(match[0])),
     "all eight physical game controls begin disabled until the game host admits them",
   );
 });
@@ -193,10 +177,7 @@ test("game scene is a readable CRT reader while trace actions live in the physic
     "a physical slot dispatches the mapped scene hotspot through the Cabinet Host",
   );
   assert.ok(host.includes("RETURN TO YOUR TRACE"));
-  assert.doesNotMatch(
-    host,
-    /crt-game-actions-zone|crt-game-trace-rail|crt-game-next-action/,
-  );
+  assert.doesNotMatch(host, /crt-game-actions-zone|crt-game-trace-rail|crt-game-next-action/);
   assert.doesNotMatch(host, /A3 \/ Choose, confirm, or back/);
   assert.match(host, /A2 and A3 \/ Expanded scene reader/);
   assert.match(host, /aria-label="Machine notice ticker"/);

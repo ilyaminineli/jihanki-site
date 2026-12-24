@@ -7,10 +7,7 @@ import {
   resolvePlaceNames,
   validateM12Contract,
 } from "../scripts/m12-schema.mjs";
-import {
-  makeInvalidM12Fixtures,
-  makeValidM12Fixture,
-} from "./fixtures/m12-contract-fixtures.mjs";
+import { makeInvalidM12Fixtures, makeValidM12Fixture } from "./fixtures/m12-contract-fixtures.mjs";
 
 test("valid synthetic M12 world satisfies every target schema", () => {
   const fixture = makeValidM12Fixture();
@@ -24,11 +21,7 @@ test("invalid synthetic fixtures are rejected by their expected validation codes
     for (const expectedCode of scenario.expectedCodes) {
       assert.ok(
         codes.has(expectedCode),
-        scenario.name +
-          " did not report " +
-          expectedCode +
-          ": " +
-          JSON.stringify(issues),
+        scenario.name + " did not report " + expectedCode + ": " + JSON.stringify(issues),
       );
     }
   }
@@ -38,9 +31,7 @@ test("date validation rejects impossible dates and supports actual month/year pr
   const fixture = makeValidM12Fixture();
   fixture.events.events[1].date.value = "2026-02-30";
   assert.ok(
-    validateM12Contract(fixture).some(
-      (issue) => issue.code === "M12_DATE_POINT_VALUE_INVALID",
-    ),
+    validateM12Contract(fixture).some((issue) => issue.code === "M12_DATE_POINT_VALUE_INVALID"),
   );
 
   const leapYear = makeValidM12Fixture();
@@ -98,9 +89,7 @@ test("timezone-bearing interval endpoints are compared as instants, not naive wa
 
   fixture.events.events[0].date.start.value = "2026-08-15T23:45+02:00";
   assert.ok(
-    validateM12Contract(fixture).some(
-      (issue) => issue.code === "M12_DATE_INTERVAL_REVERSED",
-    ),
+    validateM12Contract(fixture).some((issue) => issue.code === "M12_DATE_INTERVAL_REVERSED"),
   );
 });
 
@@ -141,9 +130,7 @@ test("unknown dates cannot quietly carry fabricated values", () => {
     status: "unresolved",
   };
   assert.ok(
-    validateM12Contract(fixture).some(
-      (issue) => issue.code === "M12_DATE_UNKNOWN_HAS_VALUE",
-    ),
+    validateM12Contract(fixture).some((issue) => issue.code === "M12_DATE_UNKNOWN_HAS_VALUE"),
   );
 });
 
@@ -160,21 +147,15 @@ test("only confirmed documentary assignments qualify for factual geography proje
   const { assignments } = makeValidM12Fixture();
   const rows = assignments.assignments;
   assert.equal(
-    isFactualPlaceAssignment(
-      rows.find((row) => row.id === "assignment-synthetic-photo-park"),
-    ),
+    isFactualPlaceAssignment(rows.find((row) => row.id === "assignment-synthetic-photo-park")),
     true,
   );
   assert.equal(
-    isFactualPlaceAssignment(
-      rows.find((row) => row.id === "assignment-candidate-location"),
-    ),
+    isFactualPlaceAssignment(rows.find((row) => row.id === "assignment-candidate-location")),
     false,
   );
   assert.equal(
-    isFactualPlaceAssignment(
-      rows.find((row) => row.id === "assignment-interpretive-location"),
-    ),
+    isFactualPlaceAssignment(rows.find((row) => row.id === "assignment-interpretive-location")),
     false,
   );
   assert.equal(
@@ -199,12 +180,8 @@ test("target route schema rejects authored legacy mapLine values, including fals
 test("sequence-only routes remain valid but never yield a map line", () => {
   const fixture = makeValidM12Fixture();
   assert.deepEqual(validateM12Contract(fixture), []);
-  const sequence = fixture.routes.routes.find(
-    (route) => route.id === "synthetic-sequence-route",
-  );
-  const measured = fixture.routes.routes.find(
-    (route) => route.id === "synthetic-measured-route",
-  );
+  const sequence = fixture.routes.routes.find((route) => route.id === "synthetic-sequence-route");
+  const measured = fixture.routes.routes.find((route) => route.id === "synthetic-measured-route");
   assert.deepEqual(getMappableRouteSegments(sequence), []);
   assert.equal(getMappableRouteSegments(measured).length, 1);
 });
@@ -212,10 +189,7 @@ test("sequence-only routes remain valid but never yield a map line", () => {
 test("day-to-event lookup is a generated many-to-many projection", () => {
   const { events } = makeValidM12Fixture();
   assert.deepEqual(buildDayEventIndex(events.events), {
-    "synthetic-day-2026-08-15": [
-      "synthetic-event-alpha",
-      "synthetic-event-beta",
-    ],
+    "synthetic-day-2026-08-15": ["synthetic-event-alpha", "synthetic-event-beta"],
     "synthetic-day-2026-08-16": ["synthetic-event-alpha"],
   });
 });

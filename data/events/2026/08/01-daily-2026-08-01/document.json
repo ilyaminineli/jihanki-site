@@ -53,10 +53,7 @@
         {
           "type": "list",
           "ordered": false,
-          "items": [
-            "Pilgrimage.",
-            "Entering the territory of the mountain itself."
-          ]
+          "items": ["Pilgrimage.", "Entering the territory of the mountain itself."]
         },
         { "type": "divider" },
         {

@@ -2,10 +2,7 @@
   "use strict";
   const t = e.JIHANKI_GAME_STATE,
     r = e.JIHANKI_GAME_CONDITIONS;
-  if (!t || !r)
-    throw new Error(
-      "Load game-conditions.js and game-state.js before game-save.js.",
-    );
+  if (!t || !r) throw new Error("Load game-conditions.js and game-state.js before game-save.js.");
   const s = "jihanki-game-engine-save",
     n = "jihanki.game-engine.save.v1",
     o = "jihanki.game-engine.backup.v1",
@@ -51,14 +48,10 @@
   }
   function f(e, r) {
     const s = t.clone(e),
-      n = new Set(
-        r.objects.filter((e) => !1 !== e.persistent).map((e) => e.id),
-      );
+      n = new Set(r.objects.filter((e) => !1 !== e.persistent).map((e) => e.id));
     return (
       (s.inventoryObjectIds = s.inventoryObjectIds.filter((e) => n.has(e))),
-      (s.usedObjectTargets = s.usedObjectTargets.filter((e) =>
-        n.has(e.objectId),
-      )),
+      (s.usedObjectTargets = s.usedObjectTargets.filter((e) => n.has(e.objectId))),
       s
     );
   }
@@ -66,20 +59,14 @@
     if (!e || "object" != typeof e || Array.isArray(e))
       return { ok: !1, reason: "invalid-save-shape" };
     const n = Number(e.schemaVersion);
-    if (!Number.isInteger(n) || n < 0)
-      return { ok: !1, reason: "missing-save-version" };
+    if (!Number.isInteger(n) || n < 0) return { ok: !1, reason: "missing-save-version" };
     if (n > 1) return { ok: !1, reason: "future-version" };
-    if (e.format && e.format !== s)
-      return { ok: !1, reason: "unknown-save-format" };
+    if (e.format && e.format !== s) return { ok: !1, reason: "unknown-save-format" };
     let o = t.clone(e.state && "object" == typeof e.state ? e.state : e);
     const a = String(r.world.id || "jihanki-game");
-    if (String(e.worldId || o.worldId || a) !== a)
-      return { ok: !1, reason: "world-mismatch" };
+    if (String(e.worldId || o.worldId || a) !== a) return { ok: !1, reason: "world-mismatch" };
     if (0 === n) {
-      const e = t.createInitialState(
-        r,
-        o.createdAt || new Date().toISOString(),
-      );
+      const e = t.createInitialState(r, o.createdAt || new Date().toISOString());
       o = {
         ...e,
         ...o,
@@ -88,43 +75,27 @@
         visitedSceneIds: Array.isArray(o.visitedSceneIds)
           ? o.visitedSceneIds
           : [o.currentSceneId || e.currentSceneId],
-        inventoryObjectIds: Array.isArray(o.inventoryObjectIds)
-          ? o.inventoryObjectIds
-          : [],
+        inventoryObjectIds: Array.isArray(o.inventoryObjectIds) ? o.inventoryObjectIds : [],
         inspectedHotspotIds: Array.isArray(o.inspectedHotspotIds)
           ? o.inspectedHotspotIds
           : o.inspectedSpotIds || [],
-        heardHotspotIds: Array.isArray(o.heardHotspotIds)
-          ? o.heardHotspotIds
-          : [],
-        usedObjectTargets: Array.isArray(o.usedObjectTargets)
-          ? o.usedObjectTargets
-          : [],
-        performedActionIds: Array.isArray(o.performedActionIds)
-          ? o.performedActionIds
-          : [],
+        heardHotspotIds: Array.isArray(o.heardHotspotIds) ? o.heardHotspotIds : [],
+        usedObjectTargets: Array.isArray(o.usedObjectTargets) ? o.usedObjectTargets : [],
+        performedActionIds: Array.isArray(o.performedActionIds) ? o.performedActionIds : [],
         viewedArchiveRecordIds: Array.isArray(o.viewedArchiveRecordIds)
           ? o.viewedArchiveRecordIds
           : [],
-        flags:
-          o.flags && "object" == typeof o.flags && !Array.isArray(o.flags)
-            ? o.flags
-            : {},
+        flags: o.flags && "object" == typeof o.flags && !Array.isArray(o.flags) ? o.flags : {},
         questProgress:
-          o.questProgress &&
-          "object" == typeof o.questProgress &&
-          !Array.isArray(o.questProgress)
+          o.questProgress && "object" == typeof o.questProgress && !Array.isArray(o.questProgress)
             ? o.questProgress
             : e.questProgress,
-        notebookEntries: Array.isArray(o.notebookEntries)
-          ? o.notebookEntries
-          : [],
+        notebookEntries: Array.isArray(o.notebookEntries) ? o.notebookEntries : [],
         eventLog: Array.isArray(o.eventLog) ? o.eventLog : [],
         settings: { reducedMotion: Boolean(o.settings?.reducedMotion) },
       };
     }
-    if (1 !== o.schemaVersion)
-      return { ok: !1, reason: "unsupported-state-version" };
+    if (1 !== o.schemaVersion) return { ok: !1, reason: "unsupported-state-version" };
     o.worldId = a;
     const i = t.validateGameState(o, r);
     return i.length
@@ -144,16 +115,11 @@
     if (!e || "object" != typeof e || Array.isArray(e))
       return { ok: !1, reason: "invalid-save-shape" };
     const o = e,
-      a =
-        o.state && "object" == typeof o.state && !Array.isArray(o.state)
-          ? o.state
-          : o,
+      a = o.state && "object" == typeof o.state && !Array.isArray(o.state) ? o.state : o,
       i = Number(o.schemaVersion ?? a.schemaVersion);
-    if (!Number.isInteger(i) || i < 0)
-      return { ok: !1, reason: "missing-save-version" };
+    if (!Number.isInteger(i) || i < 0) return { ok: !1, reason: "missing-save-version" };
     if (i > 1) return { ok: !1, reason: "future-version" };
-    if (0 !== i && 1 !== i)
-      return { ok: !1, reason: "unsupported-state-version" };
+    if (0 !== i && 1 !== i) return { ok: !1, reason: "unsupported-state-version" };
     const d = String(s.world.id || "jihanki-game"),
       c = o.worldId || a.worldId;
     if (c && String(c) !== d) return { ok: !1, reason: "world-mismatch" };
@@ -170,12 +136,8 @@
       "eventLog",
     ];
     for (const e of u)
-      if (null != a[e] && !Array.isArray(a[e]))
-        return { ok: !1, reason: "invalid-legacy-" + e };
-    if (
-      null != a.flags &&
-      (!a.flags || "object" != typeof a.flags || Array.isArray(a.flags))
-    )
+      if (null != a[e] && !Array.isArray(a[e])) return { ok: !1, reason: "invalid-legacy-" + e };
+    if (null != a.flags && (!a.flags || "object" != typeof a.flags || Array.isArray(a.flags)))
       return { ok: !1, reason: "invalid-legacy-flags" };
     const l = t.createInitialState(s, a.createdAt || n),
       p = {
@@ -186,9 +148,7 @@
         visitedSceneIds: Array.isArray(a.visitedSceneIds)
           ? [...a.visitedSceneIds]
           : [a.currentSceneId || l.currentSceneId],
-        inventoryObjectIds: Array.isArray(a.inventoryObjectIds)
-          ? [...a.inventoryObjectIds]
-          : [],
+        inventoryObjectIds: Array.isArray(a.inventoryObjectIds) ? [...a.inventoryObjectIds] : [],
         inspectedHotspotIds: Array.isArray(a.inspectedSpotIds)
           ? [...a.inspectedSpotIds]
           : Array.isArray(a.inspectedHotspotIds)
@@ -199,18 +159,12 @@
           : Array.isArray(a.heardHotspotIds)
             ? [...a.heardHotspotIds]
             : [],
-        usedObjectTargets: Array.isArray(a.usedObjectTargets)
-          ? t.clone(a.usedObjectTargets)
-          : [],
-        performedActionIds: Array.isArray(a.performedActionIds)
-          ? [...a.performedActionIds]
-          : [],
+        usedObjectTargets: Array.isArray(a.usedObjectTargets) ? t.clone(a.usedObjectTargets) : [],
+        performedActionIds: Array.isArray(a.performedActionIds) ? [...a.performedActionIds] : [],
         viewedArchiveRecordIds: Array.isArray(a.viewedArchiveRecordIds)
           ? [...a.viewedArchiveRecordIds]
           : [],
-        confirmedArchiveConnectionIds: Array.isArray(
-          a.confirmedArchiveConnectionIds,
-        )
+        confirmedArchiveConnectionIds: Array.isArray(a.confirmedArchiveConnectionIds)
           ? [...a.confirmedArchiveConnectionIds]
           : [],
         flags: a.flags ? t.clone(a.flags) : {},
@@ -227,12 +181,7 @@
             .flatMap((e) => e.hotspots || e.spots || [])
             .find((t) => t.id === e),
           r = t?.requiredObjectId || t?.objectId;
-        if (
-          !t ||
-          "use" !== (t.action || t.type) ||
-          !r ||
-          !p.inventoryObjectIds.includes(r)
-        )
+        if (!t || "use" !== (t.action || t.type) || !r || !p.inventoryObjectIds.includes(r))
           return { ok: !1, reason: "unresolvable-legacy-used-spot" };
         p.usedObjectTargets.push({ objectId: r, targetId: e });
       }
@@ -242,13 +191,9 @@
       p.notebookEntries.push({
         id: String(e.id || "legacy-note-" + (p.notebookEntries.length + 1)),
         kind: String(e.kind || e.type || "observation"),
-        truthLayer: t.TRUTH_LAYERS.includes(e.truthLayer)
-          ? e.truthLayer
-          : "interpretive",
+        truthLayer: t.TRUTH_LAYERS.includes(e.truthLayer) ? e.truthLayer : "interpretive",
         text: e.text,
-        sourceRecordIds: Array.isArray(e.sourceRecordIds)
-          ? [...e.sourceRecordIds]
-          : [],
+        sourceRecordIds: Array.isArray(e.sourceRecordIds) ? [...e.sourceRecordIds] : [],
         createdAt: String(e.createdAt || e.at || n),
       });
     }
@@ -265,14 +210,11 @@
       });
     }
     const y =
-        a.questStates &&
-        "object" == typeof a.questStates &&
-        !Array.isArray(a.questStates)
+        a.questStates && "object" == typeof a.questStates && !Array.isArray(a.questStates)
           ? a.questStates
           : {},
       g = new Set(s.quests.map((e) => e.id));
-    if (Object.keys(y).some((e) => !g.has(e)))
-      return { ok: !1, reason: "unknown-legacy-quest" };
+    if (Object.keys(y).some((e) => !g.has(e))) return { ok: !1, reason: "unknown-legacy-quest" };
     for (const e of s.quests) {
       const t = y[e.id] || {},
         o = p.questProgress[e.id],
@@ -284,13 +226,7 @@
       o.status = "active";
       const i = m(e);
       for (const e of i) {
-        if (
-          !r.evaluateConditions(
-            Array.isArray(e.conditions) ? e.conditions : [],
-            p,
-          )
-        )
-          break;
+        if (!r.evaluateConditions(Array.isArray(e.conditions) ? e.conditions : [], p)) break;
         o.completedStageIds.push(e.id);
       }
       const d = i.length > 0 && o.completedStageIds.length === i.length,
@@ -305,16 +241,11 @@
       d && g && l
         ? ((o.status = "complete"),
           (o.rewardGranted = Boolean(t.rewardGranted)),
-          (o.completedAt =
-            "string" == typeof t.completedAt ? t.completedAt : n))
+          (o.completedAt = "string" == typeof t.completedAt ? t.completedAt : n))
         : d && c
-          ? ((o.status = "ready"),
-            (o.rewardGranted = !1),
-            (o.completedAt = null))
+          ? ((o.status = "ready"), (o.rewardGranted = !1), (o.completedAt = null))
           : g && !d
-            ? ((o.status = "active"),
-              (o.rewardGranted = !1),
-              (o.completedAt = null))
+            ? ((o.status = "active"), (o.rewardGranted = !1), (o.completedAt = null))
             : ((o.status = d && !c ? "complete" : "active"),
               (o.rewardGranted = Boolean(t.rewardGranted && d)),
               (o.completedAt =
@@ -332,9 +263,7 @@
             inspectedObjectIds: Array.isArray(a.inspectedObjectIds)
               ? a.inspectedObjectIds.length
               : 0,
-            waitedSpotIds: Array.isArray(a.waitedSpotIds)
-              ? a.waitedSpotIds.length
-              : 0,
+            waitedSpotIds: Array.isArray(a.waitedSpotIds) ? a.waitedSpotIds.length : 0,
           },
         };
   }
@@ -402,9 +331,7 @@
       const t = e.getItem(n);
       if (t) {
         const r = y(t);
-        (r.ok ? A(r.value, s) : r).ok
-          ? e.setItem(o, t)
-          : k(e, t, "replaced-invalid-primary", a);
+        (r.ok ? A(r.value, s) : r).ok ? e.setItem(o, t) : k(e, t, "replaced-invalid-primary", a);
       }
       return (e.setItem(n, c), { ok: !0, envelope: d });
     } catch (e) {

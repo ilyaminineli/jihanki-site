@@ -370,10 +370,7 @@
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-connected-to {
   stroke: var(--jhk-color-gray-235-a-6800) !important;
 }
-.memory-map-panel
-  .map-memory-mode
-  .map-connections
-  line.map-edge-transit-corridor {
+.memory-map-panel .map-memory-mode .map-connections line.map-edge-transit-corridor {
   stroke: var(--jhk-color-gray-245-a-7200) !important;
 }
 .memory-map-panel .map-connections line.map-edge-chronology {
@@ -492,9 +489,8 @@
 }
 #artifact {
   box-sizing: border-box;
-  padding: max(10px, env(safe-area-inset-top))
-    max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom))
-    max(10px, env(safe-area-inset-left));
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
   overscroll-behavior: contain;
   background: var(--jhk-color-gray-0-a-9700);
   overflow: hidden;
@@ -572,8 +568,8 @@
 }
 @media (width<=480px) {
   #artifact {
-    padding: 8px max(8px, env(safe-area-inset-right))
-      max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    padding: 8px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
   }
   #artifact .artifact-window {
     width: 100%;

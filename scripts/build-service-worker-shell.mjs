@@ -29,8 +29,7 @@ function localUrl(value, base) {
   const u = new URL(v, new URL(base, origin));
   if (u.origin !== "https://jihanki.invalid") return null;
   const p = decodeURIComponent(u.pathname).replace(/^\/+/, "");
-  if (!p || p === ".." || p.startsWith("../"))
-    throw new Error("Unsafe shell URL: " + value);
+  if (!p || p === ".." || p.startsWith("../")) throw new Error("Unsafe shell URL: " + value);
   return "./" + p;
 }
 function add(value, base) {
@@ -45,8 +44,7 @@ for (const m of html.matchAll(/<(?:script|img|source|link)\b[^>]*>/gi)) {
   const src = tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i)?.[1];
   const href = tag.match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1];
   if (src) add(src, "index.html");
-  if (href && /\brel\s*=\s*["'][^"']*stylesheet/i.test(tag))
-    add(href, "index.html");
+  if (href && /\brel\s*=\s*["'][^"']*stylesheet/i.test(tag)) add(href, "index.html");
 }
 for (const p of core) add(p, "index.html");
 
@@ -60,18 +58,14 @@ async function addSearchShardTree(directory) {
   for (const entry of entries) {
     const relative = path.posix.join(directory, entry.name);
     if (entry.isDirectory()) await addSearchShardTree(relative);
-    else if (entry.isFile() && entry.name.endsWith(".json"))
-      add(relative, "index.html");
+    else if (entry.isFile() && entry.name.endsWith(".json")) add(relative, "index.html");
   }
 }
 await addSearchShardTree("data/documents/search-index");
 
 const audio = await readFile(path.join(root, "js/audio.js"), "utf8");
-for (const m of audio.matchAll(/["']((?:\.\/)?media\/[^"']+)["']/g))
-  add(m[1], "index.html");
-const world = JSON.parse(
-  await readFile(path.join(root, "data/game/world.json"), "utf8"),
-);
+for (const m of audio.matchAll(/["']((?:\.\/)?media\/[^"']+)["']/g)) add(m[1], "index.html");
+const world = JSON.parse(await readFile(path.join(root, "data/game/world.json"), "utf8"));
 if (world.audio?.ambient) add(world.audio.ambient, "index.html");
 const scanned = new Set();
 while (cssQueue.length) {
@@ -81,16 +75,11 @@ while (cssQueue.length) {
   const source = await readFile(path.join(root, css), "utf8");
   for (const m of source.matchAll(/url\(\s*(?:(["'])(.*?)\1|([^)]*))\s*\)/gi))
     add(m[2] ?? m[3], css);
-  for (const m of source.matchAll(/@import\s+(?:url\()?\s*["']([^"']+)["']/gi))
-    add(m[1], css);
+  for (const m of source.matchAll(/@import\s+(?:url\()?\s*["']([^"']+)["']/gi)) add(m[1], css);
 }
 const current = await readFile(output, "utf8").catch(() => "");
-const match = current.match(
-  /self\.JIHANKI_SHELL\s*=\s*Object\.freeze\((\[[\s\S]*?\])\);/,
-);
-const versionMatch = current.match(
-  /self\.JIHANKI_SHELL_VERSION\s*=\s*["']([^"']+)["']/,
-);
+const match = current.match(/self\.JIHANKI_SHELL\s*=\s*Object\.freeze\((\[[\s\S]*?\])\);/);
+const versionMatch = current.match(/self\.JIHANKI_SHELL_VERSION\s*=\s*["']([^"']+)["']/);
 let urls = [];
 let manifestError = null;
 if (!match) {
@@ -100,10 +89,7 @@ if (!match) {
     // A JavaScript array may legally include a trailing comma. Accept that
     // syntax while keeping the manifest data non-executable and JSON-parsed.
     const parsed = JSON.parse(match[1].replace(/,\s*\]/g, "]"));
-    if (
-      !Array.isArray(parsed) ||
-      parsed.some((value) => typeof value !== "string")
-    ) {
+    if (!Array.isArray(parsed) || parsed.some((value) => typeof value !== "string")) {
       throw new TypeError("JIHANKI_SHELL must be an array of strings.");
     }
     urls = parsed;
@@ -111,9 +97,7 @@ if (!match) {
     manifestError = error;
   }
 }
-const missing = manifestError
-  ? []
-  : [...required].filter((p) => !urls.includes(p));
+const missing = manifestError ? [] : [...required].filter((p) => !urls.includes(p));
 const fnv = (list) => {
   let h = 2166136261;
   const input = JSON.stringify(list);
@@ -132,15 +116,11 @@ async function versionFor(urls) {
     if (url === "./") continue;
     const relative = url.slice(2);
     const bytes = await readFile(path.join(root, relative));
-    const normalized =
-      /\.(?:html|mjs|js|css|md|json|txt|svg|xml|webmanifest)$/i.test(relative)
-        ? Buffer.from(bytes.toString("utf8").replace(/\r\n/g, "\n"), "utf8")
-        : bytes;
+    const normalized = /\.(?:html|mjs|js|css|md|json|txt|svg|xml|webmanifest)$/i.test(relative)
+      ? Buffer.from(bytes.toString("utf8").replace(/\r\n/g, "\n"), "utf8")
+      : bytes;
     const header = Buffer.from("blob " + normalized.length + "\0", "utf8");
-    const blobSha = createHash("sha1")
-      .update(header)
-      .update(normalized)
-      .digest("hex");
+    const blobSha = createHash("sha1").update(header).update(normalized).digest("hex");
     digests.push(url + ":" + blobSha);
   }
   return fnv(digests);
@@ -149,8 +129,7 @@ async function versionFor(urls) {
 const expectedUrls = ["./", ...[...required].filter((p) => p !== "./").sort()];
 const expectedVersion = await versionFor(expectedUrls);
 const stale =
-  JSON.stringify(urls) !== JSON.stringify(expectedUrls) ||
-  versionMatch?.[1] !== expectedVersion;
+  JSON.stringify(urls) !== JSON.stringify(expectedUrls) || versionMatch?.[1] !== expectedVersion;
 if (!manifestError) {
   for (const p of urls) {
     if (p === "./") continue;
@@ -170,28 +149,16 @@ if (process.argv.includes("--write")) {
     ");\n";
   await writeFile(output, outputText);
   console.log("Wrote sw-shell.js (" + sorted.length + " dependencies).");
-} else if (
-  manifestError ||
-  missing.length ||
-  stale ||
-  !versionMatch ||
-  !match
-) {
+} else if (manifestError || missing.length || stale || !versionMatch || !match) {
   console.error(
     "Offline shell manifest is incomplete or stale. Run node scripts/build-service-worker-shell.mjs --write",
   );
   if (manifestError) {
-    console.error(
-      " - Invalid JIHANKI_SHELL manifest: " + manifestError.message,
-    );
+    console.error(" - Invalid JIHANKI_SHELL manifest: " + manifestError.message);
   } else {
     for (const p of missing) console.error(" - missing: " + p);
   }
   process.exit(1);
 } else {
-  console.log(
-    "Offline shell manifest covers all " +
-      required.size +
-      " discovered dependencies.",
-  );
+  console.log("Offline shell manifest covers all " + required.size + " discovered dependencies.");
 }

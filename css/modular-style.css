@@ -330,16 +330,14 @@
   --jhk-focus: var(--jhk-color-gray-235-a-7200);
   --jhk-transparent: transparent;
   --jhk-font-terminal:
-    "VT323", "Zen Antique", "DotGothic16", "Yu Mincho", "Hiragino Mincho ProN",
-    "Courier New", monospace;
-  --jhk-font-japanese:
-    "Zen Antique", "DotGothic16", "Yu Mincho", "Hiragino Mincho ProN", serif;
+    "VT323", "Zen Antique", "DotGothic16", "Yu Mincho", "Hiragino Mincho ProN", "Courier New",
+    monospace;
+  --jhk-font-japanese: "Zen Antique", "DotGothic16", "Yu Mincho", "Hiragino Mincho ProN", serif;
   --jhk-font-japanese-dot:
-    "DotGothic16", "Zen Antique", "Yu Gothic", "Hiragino Kaku Gothic ProN",
-    sans-serif;
+    "DotGothic16", "Zen Antique", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
   --jhk-font-reading:
-    "VT323", "Zen Antique", "DotGothic16", "Yu Mincho", "Hiragino Mincho ProN",
-    "Courier New", monospace;
+    "VT323", "Zen Antique", "DotGothic16", "Yu Mincho", "Hiragino Mincho ProN", "Courier New",
+    monospace;
   --jhk-font-mono: var(--jhk-font-reading);
   --jhk-font-display: var(--jhk-font-reading);
   --jhk-font-body: var(--jhk-font-reading);

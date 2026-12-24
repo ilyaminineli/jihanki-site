@@ -64,12 +64,10 @@ function makeHarness(overrides = {}) {
       if (overrides.createReceiptError) throw overrides.createReceiptError;
       return { code: "JHK-TEST-004", itemId: record.id };
     },
-    addToCollection: (record, receipt) =>
-      calls.push(["collection-add", record.id, receipt.code]),
+    addToCollection: (record, receipt) => calls.push(["collection-add", record.id, receipt.code]),
     playDispenseSequence: () => calls.push(["audio-sequence"]),
     recordEvent: (name, detail) => calls.push(["event", name, detail]),
-    openItem: (record, receipt) =>
-      calls.push(["open-item", record.id, receipt.code]),
+    openItem: (record, receipt) => calls.push(["open-item", record.id, receipt.code]),
     feedbackBlocked: (detail) => calls.push(["feedback-blocked", detail]),
     feedbackFailure: () => calls.push(["feedback-failure"]),
     ...overrides.options,
@@ -89,9 +87,7 @@ test("purchase keeps orchestration order and leaves transaction state with the i
 
   assert.equal(controller.purchase(h.item), true);
   assert.deepEqual(
-    h.calls.map((entry) =>
-      entry[0] === "transition" ? entry.slice(0, 2) : entry.slice(0, 1),
-    ),
+    h.calls.map((entry) => (entry[0] === "transition" ? entry.slice(0, 2) : entry.slice(0, 1))),
     [
       ["transition", "PURCHASE_ATTEMPT"],
       ["refresh-credits"],
@@ -111,9 +107,7 @@ test("purchase keeps orchestration order and leaves transaction state with the i
   assert.equal(h.calls[1][1], 0);
   assert.equal(h.calls[2][1], "photo-127");
   assert.equal(
-    h.calls.find(
-      (entry) => entry[0] === "event" && entry[1] === "memory-dispensed",
-    )[2].receipt,
+    h.calls.find((entry) => entry[0] === "event" && entry[1] === "memory-dispensed")[2].receipt,
     "JHK-TEST-004",
   );
   assert.equal(h.calls.at(-1)[1], "photo-127");
@@ -179,20 +173,13 @@ test("a failed purchase commit aborts the pending transaction, refreshes credits
 
   assert.equal(controller.purchase(h.item), false);
   assert.deepEqual(
-    h.calls
-      .filter((entry) => entry[0] === "transition")
-      .map((entry) => entry[1]),
+    h.calls.filter((entry) => entry[0] === "transition").map((entry) => entry[1]),
     ["PURCHASE_ATTEMPT", "PURCHASE_ABORT"],
   );
   assert.equal(h.state.credits, 1);
   assert.equal(h.state.pending, false);
-  assert.equal(
-    h.calls.filter((entry) => entry[0] === "refresh-credits").length,
-    2,
-  );
-  const failure = h.calls.find(
-    (entry) => entry[0] === "event" && entry[1] === "purchase-failed",
-  );
+  assert.equal(h.calls.filter((entry) => entry[0] === "refresh-credits").length, 2);
+  const failure = h.calls.find((entry) => entry[0] === "event" && entry[1] === "purchase-failed");
   assert.equal(failure[2].reason, "receipt storage unavailable");
   assert.equal(failure[2].refunded, true);
   assert.equal(h.calls.at(-1)[0], "feedback-failure");
@@ -208,9 +195,7 @@ test("a rejected completion is treated as a failed commit and aborts the reserve
   assert.equal(controller.purchase(h.item), false);
   assert.equal(h.state.credits, 1);
   assert.equal(h.state.pending, false);
-  const failure = h.calls.find(
-    (entry) => entry[0] === "event" && entry[1] === "purchase-failed",
-  );
+  const failure = h.calls.find((entry) => entry[0] === "event" && entry[1] === "purchase-failed");
   assert.match(failure[2].reason, /state-conflict/);
   assert.equal(failure[2].refunded, true);
 });
@@ -233,17 +218,10 @@ test("machine host adapts the public purchase API and the controller loads befor
   const [machine, html, controllerSource] = await Promise.all([
     readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
     readFile(new URL("../index.html", import.meta.url), "utf8"),
-    readFile(
-      new URL("../js/machine/transaction-controller.js", import.meta.url),
-      "utf8",
-    ),
+    readFile(new URL("../js/machine/transaction-controller.js", import.meta.url), "utf8"),
   ]);
-  const coordinatorScript = html.indexOf(
-      'src="js/machine/navigation-controller.js"',
-    ),
-    transactionScript = html.indexOf(
-      'src="js/machine/transaction-controller.js"',
-    ),
+  const coordinatorScript = html.indexOf('src="js/machine/navigation-controller.js"'),
+    transactionScript = html.indexOf('src="js/machine/transaction-controller.js"'),
     machineScript = html.indexOf('src="js/machine.js"');
 
   assert.ok(

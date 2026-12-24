@@ -27,9 +27,7 @@
       case "object-used":
         return (
           Array.isArray(t.usedObjectTargets) &&
-          t.usedObjectTargets.some(
-            (t) => t.objectId === e.objectId && t.targetId === e.targetId,
-          )
+          t.usedObjectTargets.some((t) => t.objectId === e.objectId && t.targetId === e.targetId)
         );
       case "action-performed":
         return r(t.performedActionIds, e.actionId || e.hotspotId);
@@ -57,21 +55,16 @@
     CANONICAL_TYPES: t,
     DEPRECATED_TYPES: o,
     evaluateCondition: c,
-    evaluateConditions: (e, t) =>
-      null == e || (Array.isArray(e) && e.every((e) => c(e, t))),
+    evaluateConditions: (e, t) => null == e || (Array.isArray(e) && e.every((e) => c(e, t))),
     validateCondition: function (e, t, o) {
       const r = [],
         c = o || "condition";
-      if (!e || "object" != typeof e || Array.isArray(e))
-        return [c + " must be an object"];
+      if (!e || "object" != typeof e || Array.isArray(e)) return [c + " must be an object"];
       if (!s.includes(e.type)) return [c + ".type is unsupported"];
       const d = (o, s, d) => {
         const a = e[o];
         "string" == typeof a && a.trim()
-          ? s &&
-            t &&
-            !s.has(a) &&
-            r.push(c + "." + o + " references an unknown " + d)
+          ? s && t && !s.has(a) && r.push(c + "." + o + " references an unknown " + d)
           : r.push(c + "." + o + " is required");
       };
       switch (e.type) {
@@ -96,8 +89,7 @@
           d("objectId", t?.objectIds, "object");
           break;
         case "object-used":
-          (d("objectId", t?.objectIds, "object"),
-            d("targetId", t?.hotspotIds, "target hotspot"));
+          (d("objectId", t?.objectIds, "object"), d("targetId", t?.hotspotIds, "target hotspot"));
           break;
         case "action-performed":
           e.actionId

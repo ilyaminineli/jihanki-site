@@ -11,14 +11,8 @@
       });
     })();
   function n() {
-    const n = Math.max(
-        1,
-        document.documentElement.clientWidth || window.innerWidth || e.width,
-      ),
-      i = Math.max(
-        1,
-        window.visualViewport?.height || window.innerHeight || e.height,
-      ),
+    const n = Math.max(1, document.documentElement.clientWidth || window.innerWidth || e.width),
+      i = Math.max(1, window.visualViewport?.height || window.innerHeight || e.height),
       o = n <= 560,
       s = n > i && i < 620,
       r = Math.min(n / e.width, 1),

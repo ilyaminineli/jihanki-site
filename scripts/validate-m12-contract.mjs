@@ -25,17 +25,11 @@ for (const scenario of scenarios) {
     console.error("M12 negative fixture failed: " + scenario.name);
     console.error(" Missing expected issue codes: " + missing.join(", "));
     for (const issue of issues) {
-      console.error(
-        " - " + issue.code + " " + issue.path + ": " + issue.message,
-      );
+      console.error(" - " + issue.code + " " + issue.path + ": " + issue.message);
     }
   } else {
     console.log(
-      "PASS " +
-        scenario.name +
-        " (" +
-        scenario.expectedCodes.length +
-        " expected rejection codes)",
+      "PASS " + scenario.name + " (" + scenario.expectedCodes.length + " expected rejection codes)",
     );
   }
 }

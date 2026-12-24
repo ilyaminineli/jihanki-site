@@ -31,9 +31,7 @@ function safeRelative(relative) {
 }
 
 function blockText(blocks, document, seen = new Set()) {
-  const sectionMap = new Map(
-    (document.sections || []).map((section) => [section.id, section]),
-  );
+  const sectionMap = new Map((document.sections || []).map((section) => [section.id, section]));
   return (blocks || [])
     .map((block) => {
       if (!block || typeof block !== "object") return "";
@@ -42,22 +40,14 @@ function blockText(blocks, document, seen = new Set()) {
         if (seen.has(key)) return "";
         const next = new Set(seen);
         next.add(key);
-        return blockText(
-          document.sharedFragments?.[block.fragmentId] || [],
-          document,
-          next,
-        );
+        return blockText(document.sharedFragments?.[block.fragmentId] || [], document, next);
       }
       if (block.type === "include-section") {
         const key = "section:" + block.sectionId;
         if (seen.has(key)) return "";
         const next = new Set(seen);
         next.add(key);
-        return blockText(
-          sectionMap.get(block.sectionId)?.blocks || [],
-          document,
-          next,
-        );
+        return blockText(sectionMap.get(block.sectionId)?.blocks || [], document, next);
       }
       const values = [block.text, block.label, block.alt, block.caption];
       if (Array.isArray(block.items)) {
@@ -67,9 +57,7 @@ function blockText(blocks, document, seen = new Set()) {
             values.push(item.label, item.value, item.alt, item.caption);
         }
       }
-      return values
-        .filter((value) => typeof value === "string" && value.trim())
-        .join(" ");
+      return values.filter((value) => typeof value === "string" && value.trim()).join(" ");
     })
     .filter(Boolean)
     .join(" ");
@@ -77,17 +65,12 @@ function blockText(blocks, document, seen = new Set()) {
 
 function publicText(document) {
   const sections = (document.sections || []).map((section) =>
-    [section.title, blockText(section.blocks, document)]
-      .filter(Boolean)
-      .join(" "),
+    [section.title, blockText(section.blocks, document)].filter(Boolean).join(" "),
   );
-  const fragments = Object.values(document.sharedFragments || {}).map(
-    (blocks) => blockText(blocks, document),
+  const fragments = Object.values(document.sharedFragments || {}).map((blocks) =>
+    blockText(blocks, document),
   );
-  const credits = (document.credits || []).flatMap((item) => [
-    item.role,
-    item.name,
-  ]);
+  const credits = (document.credits || []).flatMap((item) => [item.role, item.name]);
   const testimony = (document.testimony || []).flatMap((item) => [
     item.speaker,
     item.text,
@@ -127,20 +110,15 @@ export function createTerms(value) {
   const words = text.match(/[\p{L}\p{N}]+(?:[’'._-][\p{L}\p{N}]+)*/gu) || [];
   for (const word of words) {
     terms.add(word);
-    for (const part of word.split(/[’'._-]+/u))
-      if (part.length > 1) terms.add(part);
+    for (const part of word.split(/[’'._-]+/u)) if (part.length > 1) terms.add(part);
   }
-  const cjkRuns =
-    text.match(/[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaffー]+/gu) || [];
+  const cjkRuns = text.match(/[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaffー]+/gu) || [];
   for (const run of cjkRuns) {
     terms.add(run);
     const chars = [...run];
-    for (let i = 0; i < chars.length - 1; i += 1)
-      terms.add(chars.slice(i, i + 2).join(""));
+    for (let i = 0; i < chars.length - 1; i += 1) terms.add(chars.slice(i, i + 2).join(""));
   }
-  return [...terms]
-    .filter((term) => term.length > 1)
-    .sort((a, b) => a.localeCompare(b));
+  return [...terms].filter((term) => term.length > 1).sort((a, b) => a.localeCompare(b));
 }
 
 export function searchShardKey(id) {
@@ -150,11 +128,7 @@ export function searchShardKey(id) {
         .normalize("NFC")
         .toLocaleLowerCase(),
     ][0] || "";
-  return /^[a-z]$/u.test(first)
-    ? first
-    : /^[0-9]$/u.test(first)
-      ? "0-9"
-      : "other";
+  return /^[a-z]$/u.test(first) ? first : /^[0-9]$/u.test(first) ? "0-9" : "other";
 }
 
 export function termShardKey(gram) {
@@ -164,19 +138,14 @@ export function termShardKey(gram) {
         .normalize("NFC")
         .toLocaleLowerCase(),
     ][0] || "";
-  return /^[a-z]$/u.test(first)
-    ? first
-    : /^[0-9]$/u.test(first)
-      ? "0-9"
-      : "other";
+  return /^[a-z]$/u.test(first) ? first : /^[0-9]$/u.test(first) ? "0-9" : "other";
 }
 
 export function createNgrams(value) {
   const chars = [...String(value || "")];
   const grams = new Set();
   for (const size of [2, 3]) {
-    for (let i = 0; i <= chars.length - size; i += 1)
-      grams.add(chars.slice(i, i + size).join(""));
+    for (let i = 0; i <= chars.length - size; i += 1) grams.add(chars.slice(i, i + size).join(""));
   }
   return [...grams];
 }
@@ -203,9 +172,7 @@ export function buildSearchShards(searchDocuments) {
       path: "documents/search-index/documents/" + key + ".json",
       documents: documents.sort((a, b) => a.id.localeCompare(b.id)),
     }));
-  const documentShardBits = new Map(
-    documentShards.map(({ key }, index) => [key, 2 ** index]),
-  );
+  const documentShardBits = new Map(documentShards.map(({ key }, index) => [key, 2 ** index]));
   const termBuckets = new Map();
   for (const [gram, documentKeys] of gramGroups) {
     const key = termShardKey(gram);
@@ -248,10 +215,7 @@ export function buildSearchShards(searchDocuments) {
       ]),
     ),
     termShards: Object.fromEntries(
-      termShards.map(({ key, grams }) => [
-        key,
-        { schemaVersion: 1, prefix: key, grams },
-      ]),
+      termShards.map(({ key, grams }) => [key, { schemaVersion: 1, prefix: key, grams }]),
     ),
   };
 }
@@ -268,10 +232,8 @@ export async function buildIndexes(root) {
   for (const entry of manifest.documents) {
     if (!entry || typeof entry.id !== "string" || ids.has(entry.id))
       throw new Error("Invalid or duplicate manifest ID: " + String(entry?.id));
-    if (!safeRelative(entry.path))
-      throw new Error("Unsafe document path for " + entry.id);
-    if (paths.has(entry.path))
-      throw new Error("Duplicate document body path: " + entry.path);
+    if (!safeRelative(entry.path)) throw new Error("Unsafe document path for " + entry.id);
+    if (paths.has(entry.path)) throw new Error("Duplicate document body path: " + entry.path);
     ids.add(entry.id);
     paths.add(entry.path);
     const target = path.resolve(dataRoot, entry.path);
@@ -296,9 +258,7 @@ export async function buildIndexes(root) {
       });
   }
   events.sort(
-    (a, b) =>
-      String(a.date || "").localeCompare(String(b.date || "")) ||
-      a.id.localeCompare(b.id),
+    (a, b) => String(a.date || "").localeCompare(String(b.date || "")) || a.id.localeCompare(b.id),
   );
   searchDocuments.sort((a, b) => a.id.localeCompare(b.id));
   const searchIndex = { schemaVersion: 1, documents: searchDocuments };
@@ -315,13 +275,8 @@ async function writeOrCheck(root, mode) {
   const shardRoot = path.join(dataRoot, "documents/search-index");
   const expectedFiles = new Map();
 
-  expectedFiles.set(
-    "events/index.json",
-    JSON.stringify(generated.eventIndex, null, 2) + "\n",
-  );
-  for (const [key, value] of Object.entries(
-    generated.searchShards.documentShards,
-  ))
+  expectedFiles.set("events/index.json", JSON.stringify(generated.eventIndex, null, 2) + "\n");
+  for (const [key, value] of Object.entries(generated.searchShards.documentShards))
     expectedFiles.set(
       "documents/search-index/documents/" + key + ".json",
       JSON.stringify(value, null, 2) + "\n",
@@ -332,8 +287,7 @@ async function writeOrCheck(root, mode) {
       JSON.stringify(value) + "\n",
     );
   // Write the descriptor last: it is the commit point for the shard set.
-  const manifestText =
-    JSON.stringify(generated.searchShards.manifest, null, 2) + "\n";
+  const manifestText = JSON.stringify(generated.searchShards.manifest, null, 2) + "\n";
   expectedFiles.set("documents/search-index/index.json", manifestText);
 
   const legacyPath = path.join(dataRoot, "documents/search-index.json");
@@ -366,10 +320,7 @@ async function writeOrCheck(root, mode) {
       await mkdir(path.dirname(target), { recursive: true });
       await writeFile(target, expected);
     }
-    const manifestTarget = path.join(
-      dataRoot,
-      "documents/search-index/index.json",
-    );
+    const manifestTarget = path.join(dataRoot, "documents/search-index/index.json");
     await mkdir(path.dirname(manifestTarget), { recursive: true });
     await writeFile(manifestTarget, manifestText);
 
@@ -388,14 +339,11 @@ async function writeOrCheck(root, mode) {
       try {
         actual = await readFile(target, "utf8");
       } catch (error) {
-        if (error.code === "ENOENT")
-          throw new Error("Missing generated index: " + relative);
+        if (error.code === "ENOENT") throw new Error("Missing generated index: " + relative);
         throw error;
       }
       if (actual !== expected)
-        throw new Error(
-          "Stale generated index: " + relative + " (run with --write)",
-        );
+        throw new Error("Stale generated index: " + relative + " (run with --write)");
     }
     try {
       await readFile(legacyPath, "utf8");
@@ -412,16 +360,12 @@ async function writeOrCheck(root, mode) {
       const directory = path.join(shardRoot, subdirectory);
       const expected = new Set(
         [...expectedFiles.keys()]
-          .filter((relative) =>
-            relative.startsWith("documents/search-index/" + subdirectory + "/"),
-          )
+          .filter((relative) => relative.startsWith("documents/search-index/" + subdirectory + "/"))
           .map((relative) => path.basename(relative)),
       );
       for (const name of await readdir(directory)) {
         if (/^(?:[a-z]|0-9|other)\.json$/u.test(name) && !expected.has(name))
-          throw new Error(
-            "Stale search-index shard: " + subdirectory + "/" + name,
-          );
+          throw new Error("Stale search-index shard: " + subdirectory + "/" + name);
       }
     }
   }
@@ -433,10 +377,7 @@ async function writeOrCheck(root, mode) {
   };
 }
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
-) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   try {
     const args = parseArgs(process.argv.slice(2));
     if (args.help)
@@ -445,9 +386,7 @@ if (
       );
     else {
       if (!args.root || !args.mode)
-        throw new Error(
-          "Provide --root and exactly one of --write or --check.",
-        );
+        throw new Error("Provide --root and exactly one of --write or --check.");
       const result = await writeOrCheck(args.root, args.mode);
       process.stdout.write(
         "Document indexes " +
@@ -464,9 +403,7 @@ if (
       );
     }
   } catch (error) {
-    process.stderr.write(
-      "Document index build failed: " + error.message + "\n",
-    );
+    process.stderr.write("Document index build failed: " + error.message + "\n");
     process.exitCode = 1;
   }
 }

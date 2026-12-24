@@ -5,15 +5,13 @@
         id: "territory",
         label: "Territory",
         question: "WHERE",
-        description:
-          "Places, geographic anchors and the records indexed to them.",
+        description: "Places, geographic anchors and the records indexed to them.",
       },
       {
         id: "constellations",
         label: "Constellations",
         question: "WHAT BELONGS TOGETHER",
-        description:
-          "Follow source-defined relationships between archive records.",
+        description: "Follow source-defined relationships between archive records.",
       },
       {
         id: "chronicle",
@@ -30,16 +28,10 @@
     ]),
     a = window.JIHANKI_SHARED.escapeHTML;
   function s() {
-    return (
-      window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() || window.JIHANKI_ARCHIVE || []
-    );
+    return window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() || window.JIHANKI_ARCHIVE || [];
   }
   function e(t) {
-    return (
-      window.JIHANKI_ARCHIVE_CATALOGUE?.get?.(t) ||
-      s().find((a) => a.id === t) ||
-      null
-    );
+    return window.JIHANKI_ARCHIVE_CATALOGUE?.get?.(t) || s().find((a) => a.id === t) || null;
   }
   function n(a) {
     return t.some((t) => t.id === a) ? a : "territory";
@@ -61,12 +53,7 @@
       (n.length
         ? n
             .map(
-              (t) =>
-                '<button type="button" data-atlas-place="' +
-                a(t) +
-                '">' +
-                a(t) +
-                "</button>",
+              (t) => '<button type="button" data-atlas-place="' + a(t) + '">' + a(t) + "</button>",
             )
             .join("")
         : "<small>NO PLACE MEMBERSHIP RECORDED</small>") +
@@ -96,17 +83,14 @@
           n = window.JIHANKI_RELATIONSHIPS,
           o = (e?.places?.() || []).find((a) => a.name === t),
           i = e?.entries?.(t) || [],
-          c = (n?.placeEdges?.() || []).filter(
-            (a) => a.from === t || a.to === t,
-          ),
+          c = (n?.placeEdges?.() || []).filter((a) => a.from === t || a.to === t),
           r = o?.description || e?.description?.(t) || "",
           d = i
             .map((t, s) =>
               (function (t, s) {
                 return t
                   ? '<article class="atlas-record-row">' +
-                      (("photo" !== t.category && "image" !== t.type) ||
-                      (!t.image && !t.file)
+                      (("photo" !== t.category && "image" !== t.type) || (!t.image && !t.file)
                         ? '<span class="atlas-record-media atlas-record-media--text" aria-hidden="true">RECORD</span>'
                         : '<span class="atlas-record-media"><img src="' +
                           a(t.image || t.file) +
@@ -118,9 +102,7 @@
                       "</strong><small>" +
                       a(t.date || "DATE NOT RECORDED") +
                       " / " +
-                      a(
-                        t.machineCategory || t.category || t.type || "ARCHIVE",
-                      ) +
+                      a(t.machineCategory || t.category || t.type || "ARCHIVE") +
                       '</small></div><div class="atlas-record-actions"><button type="button" data-atlas-record="' +
                       a(t.id) +
                       '">FOLLOW CONNECTION</button><button type="button" data-atlas-open-record="' +
@@ -158,8 +140,7 @@
           '<section class="atlas-place-records"><div class="atlas-section-heading"><span>RECORDS INDEXED TO THIS PLACE</span><small>' +
           i.length +
           "</small></div>" +
-          (d ||
-            '<p class="atlas-empty">NO RECORDS ARE CURRENTLY INDEXED TO THIS PLACE.</p>') +
+          (d || '<p class="atlas-empty">NO RECORDS ARE CURRENTLY INDEXED TO THIS PLACE.</p>') +
           '</section><section class="atlas-place-relationships"><div class="atlas-section-heading"><span>AUTHORED PLACE RELATIONSHIPS</span><small>' +
           c.length +
           "</small></div><p>These are place-to-place relationships from the geographic relationship source. They are not record links or measured routes.</p>" +
@@ -236,9 +217,7 @@
                       : '<div class="atlas-connection-arrow" aria-hidden="true">→</div>';
                   return (
                     '<article class="atlas-connection-card ' +
-                    (i
-                      ? "atlas-connection-card--unspecified"
-                      : "atlas-connection-card--directed") +
+                    (i ? "atlas-connection-card--unspecified" : "atlas-connection-card--directed") +
                     '"><div class="atlas-connection-flow">' +
                     o(
                       i || c ? t : l,
@@ -264,9 +243,7 @@
                     "</strong><small>" +
                     a(s.kind || "related-record") +
                     '</small><small class="atlas-connection-origin">' +
-                    (i
-                      ? "ARCHIVE METADATA / RELATED FIELD"
-                      : "CURATED RECORD-LINK SOURCE") +
+                    (i ? "ARCHIVE METADATA / RELATED FIELD" : "CURATED RECORD-LINK SOURCE") +
                     "</small>" +
                     (i
                       ? '<p class="atlas-connection-qualification">RELATIONSHIP TYPE NOT SPECIFIED BY SOURCE. DIRECTION NOT SPECIFIED. This association is not shown as a directed or typed connection.</p>'
@@ -305,11 +282,7 @@
               ? l
                   .map(
                     (t) =>
-                      '<button type="button" data-atlas-place="' +
-                      a(t) +
-                      '">' +
-                      a(t) +
-                      "</button>",
+                      '<button type="button" data-atlas-place="' + a(t) + '">' + a(t) + "</button>",
                   )
                   .join("")
               : '<p class="atlas-empty">NO PLACE MEMBERSHIP IS RECORDED FOR THIS ITEM.</p>') +
@@ -327,18 +300,14 @@
                 .sort(
                   (t, a) =>
                     a.count - t.count ||
-                    String(t.item.title || "").localeCompare(
-                      String(a.item.title || ""),
-                    ),
+                    String(t.item.title || "").localeCompare(String(a.item.title || "")),
                 )
                 .slice(0, 16);
             return (
               '<form class="atlas-search" data-atlas-search-form><label for="atlas-record-search">FIND A RECORD TO FOLLOW</label><div><input id="atlas-record-search" type="search" name="query" value="' +
               a(s) +
               '" placeholder="Title, date, sound, place…" autocomplete="off"><button type="submit">SEARCH</button></div></form><div class="atlas-section-heading"><span>' +
-              (s
-                ? "MATCHING RECORDS WITH CONNECTIONS"
-                : "RECORDS WITH CONNECTIONS") +
+              (s ? "MATCHING RECORDS WITH CONNECTIONS" : "RECORDS WITH CONNECTIONS") +
               "</span><small>" +
               l.length +
               "</small></div>" +
@@ -355,9 +324,7 @@
                         a(t.item.title || t.item.id) +
                         "</strong><small>" +
                         t.count +
-                        (1 === t.count
-                          ? " direct connection"
-                          : " direct connections") +
+                        (1 === t.count ? " direct connection" : " direct connections") +
                         " / " +
                         a(t.item.date || "DATE NOT RECORDED") +
                         "</small></button>",
@@ -476,32 +443,18 @@
                         a(t) +
                         "</button>",
                     ),
-                    n = (t.documentIds || [])
-                      .map((t) => "<code>" + a(t) + "</code>")
-                      .join(""),
+                    n = (t.documentIds || []).map((t) => "<code>" + a(t) + "</code>").join(""),
                     l = [
-                      s.length
-                        ? "<div><small>ARCHIVE RECORDS</small>" +
-                          s.join("") +
-                          "</div>"
-                        : "",
-                      n
-                        ? "<div><small>SOURCE DOCUMENTS</small>" + n + "</div>"
-                        : "",
+                      s.length ? "<div><small>ARCHIVE RECORDS</small>" + s.join("") + "</div>" : "",
+                      n ? "<div><small>SOURCE DOCUMENTS</small>" + n + "</div>" : "",
                       e.length
-                        ? "<div><small>PLACE REFERENCES</small>" +
-                          e.join("") +
-                          "</div>"
+                        ? "<div><small>PLACE REFERENCES</small>" + e.join("") + "</div>"
                         : "",
                     ].join(""),
                     o = (t.supports || [])
-                      .map(
-                        (t) => "<span>" + a(t.replace(/-/g, " ")) + "</span>",
-                      )
+                      .map((t) => "<span>" + a(t.replace(/-/g, " ")) + "</span>")
                       .join(""),
-                    i = (t.limitations || [])
-                      .map((t) => "<li>" + a(t) + "</li>")
-                      .join("");
+                    i = (t.limitations || []).map((t) => "<li>" + a(t) + "</li>").join("");
                   return (
                     '<li class="atlas-trajectory-evidence-item"><div class="atlas-trajectory-evidence-heading"><strong>' +
                     a(t.title || t.id || "SOURCE") +
@@ -509,18 +462,10 @@
                     a(String(t.strength || "unspecified").toUpperCase()) +
                     "</small></div>" +
                     (t.provenance
-                      ? '<p class="atlas-trajectory-provenance">' +
-                        a(t.provenance) +
-                        "</p>"
+                      ? '<p class="atlas-trajectory-provenance">' + a(t.provenance) + "</p>"
                       : "") +
-                    (o
-                      ? '<div class="atlas-trajectory-supports">' + o + "</div>"
-                      : "") +
-                    (l
-                      ? '<div class="atlas-trajectory-references">' +
-                        l +
-                        "</div>"
-                      : "") +
+                    (o ? '<div class="atlas-trajectory-supports">' + o + "</div>" : "") +
+                    (l ? '<div class="atlas-trajectory-references">' + l + "</div>" : "") +
                     (i
                       ? '<div class="atlas-trajectory-limitations"><small>SOURCE LIMITS</small><ul>' +
                         i +
@@ -558,9 +503,7 @@
                   ? '<section class="atlas-trajectory-uncertainty"><h4>UNCERTAINTY / UNRESOLVED DETAILS</h4><div class="atlas-trajectory-uncertainty-grid">' +
                     E +
                     "</div>" +
-                    (u
-                      ? '<ul class="atlas-trajectory-gaps">' + u + "</ul>"
-                      : "") +
+                    (u ? '<ul class="atlas-trajectory-gaps">' + u + "</ul>" : "") +
                     "</section>"
                   : "";
             return (

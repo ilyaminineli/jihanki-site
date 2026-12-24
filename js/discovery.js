@@ -12,10 +12,7 @@
         .toLowerCase()
         .split(/\s+/)
         .filter(Boolean),
-      a =
-        window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() ||
-        window.JIHANKI_ARCHIVE ||
-        [];
+      a = window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() || window.JIHANKI_ARCHIVE || [];
     return e.length
       ? a
           .map((t) => {
@@ -52,9 +49,7 @@
           })
           .filter((t) => t.score > 0)
           .sort(
-            (t, e) =>
-              e.score - t.score ||
-              String(t.item.title).localeCompare(String(e.item.title)),
+            (t, e) => e.score - t.score || String(t.item.title).localeCompare(String(e.item.title)),
           )
           .slice(0, 40)
           .map((t) => t.item)
@@ -62,9 +57,7 @@
   }
   function a(t) {
     return t
-      ? (window.JIHANKI_RELATIONSHIPS?.links(t) || [])
-          .filter((t) => t.item)
-          .slice(0, 12)
+      ? (window.JIHANKI_RELATIONSHIPS?.links(t) || []).filter((t) => t.item).slice(0, 12)
       : [];
   }
   function n(t) {
@@ -84,10 +77,7 @@
       const o = a.links
           .map((e, a) => {
             const n = e.item,
-              o =
-                (("photo" === n.category || "image" === n.type) &&
-                  (n.image || n.file)) ||
-                "",
+              o = (("photo" === n.category || "image" === n.type) && (n.image || n.file)) || "",
               l = o
                 ? '<span class="relation-media"><img src="' +
                   t(o) +
@@ -136,8 +126,7 @@
         '</small></div><div class="archaeology-branch-label">CURATED RECORD CONNECTIONS / ' +
         a.links.length +
         "</div>" +
-        (o ||
-          '<div class="exploration-empty">NO CURATED RECORD CONNECTIONS FOUND.</div>') +
+        (o || '<div class="exploration-empty">NO CURATED RECORD CONNECTIONS FOUND.</div>') +
         (s.length
           ? '<div class="archaeology-places"><span>GEOGRAPHIC RELATIONSHIPS / SEPARATE FROM SHARED RECORDS</span>' +
             i +
@@ -147,12 +136,7 @@
           ? '<div class="archaeology-places"><span>LOCATIONAL INDEX</span>' +
             l
               .map(
-                (e) =>
-                  '<button type="button" data-map-place="' +
-                  t(e) +
-                  '">' +
-                  t(e) +
-                  "</button>",
+                (e) => '<button type="button" data-map-place="' + t(e) + '">' + t(e) + "</button>",
               )
               .join("") +
             "</div>"

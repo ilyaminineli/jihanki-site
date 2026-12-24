@@ -13,11 +13,7 @@ const [runtimeSource, sharedRegexSource, sharedTextSource] = await Promise.all([
   readFile(new URL("../js/shared/text.js", import.meta.url), "utf8"),
 ]);
 
-function fixture({
-  hasRelationships = true,
-  currentView = "idle",
-  sourceRecordOpen = true,
-} = {}) {
+function fixture({ hasRelationships = true, currentView = "idle", sourceRecordOpen = true } = {}) {
   const records = [
     {
       id: "photo-251",
@@ -87,10 +83,7 @@ function fixture({
         };
       },
       canOpenAtlasFromRecord(view, recordId) {
-        if (
-          !sourceIsOpen ||
-          !records.some((record) => record.id === recordId)
-        ) {
+        if (!sourceIsOpen || !records.some((record) => record.id === recordId)) {
           return { available: false, reason: "source-record-not-open" };
         }
         if (!["constellations", "territory", "chronicle"].includes(view)) {
@@ -147,25 +140,14 @@ test("the pilot attaches one reusable contextual handler to the five existing Me
   ]);
   assert.ok(
     profiles.every(
-      (profile) =>
-        profile.affordances[0].handlerId === "machine.open-record-connections",
+      (profile) => profile.affordances[0].handlerId === "machine.open-record-connections",
     ),
   );
-  assert.equal(
-    profiles.find((profile) => profile.entity.id === "photo-251").affordances
-      .length,
-    3,
-  );
-  assert.equal(
-    profiles.find((profile) => profile.entity.id === "photo-206").affordances
-      .length,
-    3,
-  );
+  assert.equal(profiles.find((profile) => profile.entity.id === "photo-251").affordances.length, 3);
+  assert.equal(profiles.find((profile) => profile.entity.id === "photo-206").affordances.length, 3);
   assert.ok(
     profiles
-      .filter(
-        (profile) => !["photo-251", "photo-206"].includes(profile.entity.id),
-      )
+      .filter((profile) => !["photo-251", "photo-206"].includes(profile.entity.id))
       .every((profile) => profile.affordances.length === 1),
   );
   assert.equal(
@@ -182,22 +164,15 @@ test("verified place and catalogue-date affordances use only the finite Atlas vi
   const portal = window.JIHANKI_EXPERIENCE_PROFILES.profiles.find(
     (profile) => profile.entity.id === "photo-251",
   );
-  const place = portal.affordances.find(
-    (affordance) => affordance.id === "open-place-in-atlas",
-  );
+  const place = portal.affordances.find((affordance) => affordance.id === "open-place-in-atlas");
   const chronicle = portal.affordances.find(
     (affordance) => affordance.id === "open-date-in-chronicle",
   );
   assert.equal(place.view, "territory");
   assert.equal(chronicle.view, "chronicle");
-  assert.ok(
-    api.resolveAffordances("photo-251").every((entry) => entry.available),
-  );
+  assert.ok(api.resolveAffordances("photo-251").every((entry) => entry.available));
   assert.equal(api.execute(portal.id, place.id, "photo-251").accepted, true);
-  assert.equal(
-    api.execute(portal.id, chronicle.id, "photo-251").accepted,
-    true,
-  );
+  assert.equal(api.execute(portal.id, chronicle.id, "photo-251").accepted, true);
   assert.deepEqual(JSON.parse(JSON.stringify(calls.slice(-2))), [
     [
       "territory",
@@ -208,22 +183,14 @@ test("verified place and catalogue-date affordances use only the finite Atlas vi
       },
       "photo-251",
     ],
-    [
-      "chronicle",
-      { recordId: "photo-251", focusRecordId: "photo-251" },
-      "photo-251",
-    ],
+    ["chronicle", { recordId: "photo-251", focusRecordId: "photo-251" }, "photo-251"],
   ]);
 
   const invalid = structuredClone(portal);
-  invalid.affordances.find((entry) => entry.id === "open-place-in-atlas").view =
-    "map";
+  invalid.affordances.find((entry) => entry.id === "open-place-in-atlas").view = "map";
   assert.ok(
     api
-      .validateProfiles(
-        { schemaVersion: 1, profiles: [invalid] },
-        new Set(["photo-251"]),
-      )
+      .validateProfiles({ schemaVersion: 1, profiles: [invalid] }, new Set(["photo-251"]))
       .some((error) => error.includes("view must be territory or chronicle")),
   );
 });
@@ -277,18 +244,10 @@ test("profile validation rejects unknown records, handlers, preconditions and du
   };
   const errors = api.validateProfiles(
     bad,
-    new Set([
-      "photo-251",
-      "photo-206",
-      "daily-2026-07-25",
-      "sound-12",
-      "tunnel",
-    ]),
+    new Set(["photo-251", "photo-206", "daily-2026-07-25", "sound-12", "tunnel"]),
   );
   assert.ok(errors.some((error) => error.includes("missing archive record")));
-  assert.ok(
-    errors.some((error) => error.includes("handlerId is not registered")),
-  );
+  assert.ok(errors.some((error) => error.includes("handlerId is not registered")));
   assert.ok(errors.some((error) => error.includes("unknown precondition")));
   assert.ok(errors.some((error) => error.includes(".id is duplicated")));
 });
@@ -331,29 +290,17 @@ test("rendering emits a compact accessible action and escapes authored text", ()
 
 test("execution rechecks entity identity and preconditions before dispatching the registered machine handler", () => {
   const { api, calls, events } = fixture();
-  const result = api.execute(
-    "memory-weave-photo-251",
-    "open-source-connections",
-    "photo-251",
-  );
+  const result = api.execute("memory-weave-photo-251", "open-source-connections", "photo-251");
   assert.equal(result.accepted, true);
   assert.equal(result.reason, null);
   assert.deepEqual(JSON.parse(JSON.stringify(calls)), [
-    [
-      "constellations",
-      { recordId: "photo-251", focusRecordId: "photo-251" },
-      "photo-251",
-    ],
+    ["constellations", { recordId: "photo-251", focusRecordId: "photo-251" }, "photo-251"],
   ]);
   assert.equal(events.length, 1);
   assert.equal(events[0].type, "experience-affordance-used");
   assert.equal(events[0].detail.persistence, "none");
 
-  const mismatch = api.execute(
-    "memory-weave-photo-251",
-    "open-source-connections",
-    "photo-206",
-  );
+  const mismatch = api.execute("memory-weave-photo-251", "open-source-connections", "photo-206");
   assert.equal(mismatch.accepted, false);
   assert.equal(mismatch.reason, "profile-entity-mismatch");
   assert.equal(calls.length, 1);
@@ -364,11 +311,7 @@ test("execution rechecks preconditions immediately before dispatch", () => {
   const before = api.resolveAffordances("photo-251");
   assert.equal(before[0].available, true);
   setRelationships(false);
-  const after = api.execute(
-    "memory-weave-photo-251",
-    "open-source-connections",
-    "photo-251",
-  );
+  const after = api.execute("memory-weave-photo-251", "open-source-connections", "photo-251");
   assert.equal(after.accepted, false);
   assert.equal(after.reason, "no-source-relationships");
   assert.equal(calls.length, 0);

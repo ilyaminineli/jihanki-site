@@ -23,10 +23,7 @@ function createRuntime({ includeMarkdown = false } = {}) {
 
 test("shared HTML escaping covers every special character in a single pass", () => {
   const window = createRuntime();
-  assert.equal(
-    window.JIHANKI_SHARED.escapeHTML("&<>\"'"),
-    "&amp;&lt;&gt;&quot;&#039;",
-  );
+  assert.equal(window.JIHANKI_SHARED.escapeHTML("&<>\"'"), "&amp;&lt;&gt;&quot;&#039;");
   assert.equal(window.JIHANKI_SHARED.escapeHTML(null), "");
   assert.equal(window.JIHANKI_SHARED.escapeHTML(42), "42");
   assert.equal(
@@ -40,17 +37,11 @@ test("shared media patterns distinguish audio extensions from audio paths", () =
   const patterns = createRuntime().JIHANKI_REGEX;
   for (const extension of ["mp3", "wav", "ogg", "m4a", "aac", "flac", "opus"]) {
     assert.equal(patterns.audioExtension.test(extension), true, extension);
-    assert.equal(
-      patterns.audioFilePath.test("media/sound/sample." + extension),
-      true,
-    );
+    assert.equal(patterns.audioFilePath.test("media/sound/sample." + extension), true);
   }
   assert.equal(patterns.audioExtension.test("mp4"), false);
   assert.equal(patterns.audioFilePath.test("media/video/sample.mp4"), false);
-  assert.equal(
-    patterns.audioFilePath.test("media/sound/sample.opus?download=1"),
-    false,
-  );
+  assert.equal(patterns.audioFilePath.test("media/sound/sample.opus?download=1"), false);
 });
 
 test("shared global Markdown patterns can be reused across independent renders", () => {
@@ -81,10 +72,7 @@ test("the public Markdown renderer consumes shared patterns without changing its
     "https://jihanki.invalid/",
   );
 
-  assert.match(
-    rendered,
-    /&lt;script&gt;alert\(&quot;x&quot;\)&lt;\/script&gt;/,
-  );
+  assert.match(rendered, /&lt;script&gt;alert\(&quot;x&quot;\)&lt;\/script&gt;/);
   assert.match(rendered, /&amp; <strong>bold<\/strong> and <em>italic<\/em>/);
   assert.match(rendered, /<audio controls preload="metadata"/);
   assert.equal(window.JIHANKI_MARKDOWN.escape("<tag>"), "&lt;tag&gt;");
@@ -103,9 +91,7 @@ test("the shared utility scripts load before every runtime that consumes them", 
     "js/experience-runtime.js",
     "js/game/cabinet-host.mjs",
   ];
-  const positions = orderedScripts.map((path) =>
-    indexHtml.indexOf('src="' + path + '"'),
-  );
+  const positions = orderedScripts.map((path) => indexHtml.indexOf('src="' + path + '"'));
 
   assert.ok(positions.every((position) => position >= 0));
   assert.deepEqual(

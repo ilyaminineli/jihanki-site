@@ -14,10 +14,7 @@
       "persistent",
       "useTargets"
     ],
-    "anyOf": [
-      { "required": ["inspectionText"] },
-      { "required": ["inspectText"] }
-    ],
+    "anyOf": [{ "required": ["inspectionText"] }, { "required": ["inspectText"] }],
     "properties": {
       "id": { "type": "string", "minLength": 1 },
       "name": { "type": "string", "minLength": 1 },

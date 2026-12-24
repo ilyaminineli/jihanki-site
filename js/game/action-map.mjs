@@ -22,8 +22,7 @@ export const CABINET_GAME_ACTIONS = Object.freeze(
       id: "compare",
       label: "COMPARE",
       glyph: "compare",
-      accessibleName:
-        "COMPARE — Compare the relevant objects or archive records",
+      accessibleName: "COMPARE — Compare the relevant objects or archive records",
     },
     {
       id: "locate",
@@ -35,22 +34,19 @@ export const CABINET_GAME_ACTIONS = Object.freeze(
       id: "preserve",
       label: "PRESERVE",
       glyph: "bookmark",
-      accessibleName:
-        "PRESERVE — Keep the focused record in your personal Museum",
+      accessibleName: "PRESERVE — Keep the focused record in your personal Museum",
     },
     {
       id: "context",
       label: "CONTEXT",
       glyph: "notebook",
-      accessibleName:
-        "CONTEXT — Open the Pocket, Field Notebook and scene tools",
+      accessibleName: "CONTEXT — Open the Pocket, Field Notebook and scene tools",
     },
     {
       id: "return",
       label: "RETURN",
       glyph: "threshold",
-      accessibleName:
-        "RETURN — Go back one level in the current machine context",
+      accessibleName: "RETURN — Go back one level in the current machine context",
     },
   ].map((e) => Object.freeze({ ...e })),
 );
@@ -58,11 +54,7 @@ function e(e, n) {
   return (e?.scenes || []).find((e) => e?.id === n) || null;
 }
 function n(e) {
-  return Array.isArray(e?.spots)
-    ? e.spots
-    : Array.isArray(e?.hotspots)
-      ? e.hotspots
-      : [];
+  return Array.isArray(e?.spots) ? e.spots : Array.isArray(e?.hotspots) ? e.hotspots : [];
 }
 function t(e, t) {
   return n(e).find((e) => e?.cabinetAction === t) || null;
@@ -93,12 +85,8 @@ function a(e, a, c) {
     u = i(d),
     h = (function (e = {}, n = {}, t = null) {
       const r = new Set(e.confirmedArchiveConnectionIds || []),
-        o = Array.isArray(t?.archiveConnectionIds)
-          ? new Set(t.archiveConnectionIds)
-          : null;
-      return (n.archiveConnections || []).filter(
-        (e) => (!o || o.has(e.id)) && !r.has(e.id),
-      );
+        o = Array.isArray(t?.archiveConnectionIds) ? new Set(t.archiveConnectionIds) : null;
+      return (n.archiveConnections || []).filter((e) => (!o || o.has(e.id)) && !r.has(e.id));
     })(d, l, c),
     p = h[0] || null,
     f = a.focusedRecordId || null;
@@ -151,9 +139,7 @@ function a(e, a, c) {
       return (
         (t &&
           n(e).find(
-            (e) =>
-              "connect" === (e.action || e.type) &&
-              String(e.connectionId || "") === String(t),
+            (e) => "connect" === (e.action || e.type) && String(e.connectionId || "") === String(t),
           )) ||
         null
       );
@@ -214,9 +200,7 @@ function d(t) {
       const o = Object.fromEntries(
           (e.dimensions || []).map((e) => [
             e.id,
-            "boolean" == typeof i[e.flagId]
-              ? i[e.flagId]
-              : Boolean(e.initialValue),
+            "boolean" == typeof i[e.flagId] ? i[e.flagId] : Boolean(e.initialValue),
           ]),
         ),
         s = o[r.id],
@@ -234,10 +218,7 @@ function d(t) {
         reason:
           [
             r.contextLabel && (s ? r.onLabel : r.offLabel)
-              ? "CURRENT " +
-                r.contextLabel.toUpperCase() +
-                " / " +
-                (s ? r.onLabel : r.offLabel)
+              ? "CURRENT " + r.contextLabel.toUpperCase() + " / " + (s ? r.onLabel : r.offLabel)
               : "",
             (s ? t.onText : t.offText) || c?.label || "",
             "toggle" !== n.operation
@@ -267,17 +248,11 @@ export function resolveCabinetGameAction(n, r = {}) {
           tools: d({ ...r, sceneId: s }),
         };
   if ("return" === n) {
-    if (l)
-      return u
-        ? { id: n, kind: "return-panel", panel: u }
-        : { id: n, kind: "return-scene" };
+    if (l) return u ? { id: n, kind: "return-panel", panel: u } : { id: n, kind: "return-scene" };
     const e = t(c, "return");
     return e
       ? { id: n, kind: "hotspot", target: e.id }
-      : o(
-          n,
-          "There is no in-world return action here. Use physical HOME to leave JIHANKI.",
-        );
+      : o(n, "There is no in-world return action here. Use physical HOME to leave JIHANKI.");
   }
   if ("locate" === n)
     return {
@@ -336,25 +311,16 @@ export function normalizeCabinetSlotCategory(e) {
 export function resolveCabinetSlotEvidence(e, n = {}) {
   const t = normalizeCabinetSlotCategory(e),
     r = Array.isArray(n.archiveRecords) ? n.archiveRecords : [],
-    o = Array.isArray(n.world?.archiveRecordIds)
-      ? n.world.archiveRecordIds.map(String)
-      : [],
+    o = Array.isArray(n.world?.archiveRecordIds) ? n.world.archiveRecordIds.map(String) : [],
     i = new Map(r.map((e) => [String(e?.id || ""), e])),
     s = r.filter(
-      (e) =>
-        normalizeCabinetSlotCategory(
-          e?.machineCategory || e?.category || e?.type,
-        ) === t,
+      (e) => normalizeCabinetSlotCategory(e?.machineCategory || e?.category || e?.type) === t,
     ),
     a = new Set((n.snapshot?.viewedArchiveRecordIds || []).map(String)),
     c = o
       .map((e) => i.get(e))
       .filter(
-        (e) =>
-          !!e &&
-          normalizeCabinetSlotCategory(
-            e.machineCategory || e.category || e.type,
-          ) === t,
+        (e) => !!e && normalizeCabinetSlotCategory(e.machineCategory || e.category || e.type) === t,
       )
       .map((e) => ({
         id: String(e.id),
@@ -373,34 +339,21 @@ export function resolveCabinetSlotEvidence(e, n = {}) {
   };
 }
 export function resolveCabinetTraceActions(e = {}) {
-  return (
-    Array.isArray(e?.hotspots)
-      ? e.hotspots
-      : Array.isArray(e?.spots)
-        ? e.spots
-        : []
-  )
+  return (Array.isArray(e?.hotspots) ? e.hotspots : Array.isArray(e?.spots) ? e.spots : [])
     .map((e, n) => {
       const t = e?.position || {};
       return {
         spot: e,
         index: n,
-        x: Number.isFinite(Number(t.x))
-          ? Math.min(96, Math.max(4, Number(t.x)))
-          : 50,
-        y: Number.isFinite(Number(t.y))
-          ? Math.min(91, Math.max(8, Number(t.y)))
-          : 50,
+        x: Number.isFinite(Number(t.x)) ? Math.min(96, Math.max(4, Number(t.x))) : 50,
+        y: Number.isFinite(Number(t.y)) ? Math.min(91, Math.max(8, Number(t.y))) : 50,
         order:
           Number.isInteger(e?.traceOrder) && e.traceOrder >= 0
             ? e.traceOrder
             : Number.POSITIVE_INFINITY,
       };
     })
-    .sort(
-      (e, n) =>
-        e.order - n.order || e.x - n.x || e.y - n.y || e.index - n.index,
-    )
+    .sort((e, n) => e.order - n.order || e.x - n.x || e.y - n.y || e.index - n.index)
     .slice(0, 8)
     .map(({ spot: e }) => e);
 }

@@ -66,9 +66,7 @@ const U = window.JIHANKI_SHARED.escapeHTML,
       '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.5h12v15l-6-4-6 4z"/></svg>',
   }),
   B = new MutationObserver(() => {
-    (h && r && ((N = Boolean(r.querySelector(".crt-game"))), N || Ae()),
-      q(),
-      G());
+    (h && r && ((N = Boolean(r.querySelector(".crt-game"))), N || Ae()), q(), G());
   }),
   K = new MutationObserver(() => {
     (l?.classList.contains("open") ? Te() : (v = null), q(), G());
@@ -77,9 +75,7 @@ function x() {
   const e = r?.querySelector(".crt-game-notice"),
     t = e?.querySelectorAll?.(".crt-game-notice-copy") || [];
   if (!e || t.length < 2) return;
-  const a = Number(
-      t[0].scrollWidth || t[0].getBoundingClientRect?.().width || 0,
-    ),
+  const a = Number(t[0].scrollWidth || t[0].getBoundingClientRect?.().width || 0),
     n = a > Number(e.clientWidth || 0) + 4;
   if ((e.classList.toggle("is-scrolling", n), n)) {
     const t = Math.max(12, Math.min(42, a / 22));
@@ -129,58 +125,40 @@ function G() {
       r = s && n ? a(s.id, n) : null,
       c = o.querySelector("[data-game-action-icon]"),
       l = o.querySelector("[data-game-action-label]"),
-      d = g.querySelector(
-        '[data-game-action-caption="' + o.dataset.gameControl + '"]',
-      ),
-      p = g.querySelector(
-        '[data-game-action-description="' + o.dataset.gameControl + '"]',
-      );
+      d = g.querySelector('[data-game-action-caption="' + o.dataset.gameControl + '"]'),
+      p = g.querySelector('[data-game-action-description="' + o.dataset.gameControl + '"]');
     (c && (c.innerHTML = (s && P[s.glyph]) || ""),
       l && (l.textContent = s ? s.label : ""),
       d && (d.textContent = s ? s.label : ""),
-      p &&
-        (p.textContent = s
-          ? s.accessibleName.replace(s.label + " — ", "")
-          : ""));
+      p && (p.textContent = s ? s.accessibleName.replace(s.label + " — ", "") : ""));
     const u = !t || !s || !r || "unavailable" === r.kind || "noop" === r.kind;
     ((o.disabled = u),
       s && d && p
         ? (o.setAttribute("aria-labelledby", d.id),
           o.setAttribute("aria-describedby", p.id),
-          (o.title = r?.reason
-            ? s.accessibleName + " / " + r.reason
-            : s.accessibleName))
+          (o.title = r?.reason ? s.accessibleName + " / " + r.reason : s.accessibleName))
         : (o.removeAttribute("aria-labelledby"),
           o.removeAttribute("aria-describedby"),
           o.removeAttribute("title")));
   });
 }
 function F() {
-  return Array.from(
-    document.querySelectorAll?.("#products .product[data-category]") || [],
-  );
+  return Array.from(document.querySelectorAll?.("#products .product[data-category]") || []);
 }
 function q() {
   const e = F(),
     t = Boolean(h && A && !J()),
     a = Boolean(t && N && !b);
-  (c?.setAttribute("data-game-mode", String(t)),
-    c?.setAttribute("data-game-active", String(a)));
+  (c?.setAttribute("data-game-mode", String(t)), c?.setAttribute("data-game-active", String(a)));
   const n = a ? V().machineDisplay : null,
     r = n ? o(n) : [];
   e.forEach((e, n) => {
     const o = e.querySelector(".product-label"),
-      c =
-        e.dataset.originalProductLabel ||
-        o?.textContent.trim() ||
-        e.textContent.trim();
+      c = e.dataset.originalProductLabel || o?.textContent.trim() || e.textContent.trim();
     e.dataset.originalProductLabel || (e.dataset.originalProductLabel = c);
     const l = e.dataset.originalAriaLabel || e.getAttribute("aria-label") || c;
     e.dataset.originalAriaLabel || (e.dataset.originalAriaLabel = l);
-    const d =
-      void 0 !== e.dataset.originalTitle
-        ? e.dataset.originalTitle
-        : e.title || "";
+    const d = void 0 !== e.dataset.originalTitle ? e.dataset.originalTitle : e.title || "";
     if (
       (void 0 === e.dataset.originalTitle && (e.dataset.originalTitle = d),
       e.classList.toggle("is-game-trace-slot", a),
@@ -203,9 +181,7 @@ function q() {
         (e.disabled = !1),
         e.setAttribute(
           "aria-label",
-          "B" +
-            (n + 1) +
-            " / RETURN TO YOUR TRACE. Restore the same scene and keep your progress.",
+          "B" + (n + 1) + " / RETURN TO YOUR TRACE. Restore the same scene and keep your progress.",
         ),
         void (e.title = "RETURN TO YOUR TRACE")
       );
@@ -286,8 +262,7 @@ function j() {
       a = e.querySelector("[data-game-evidence-status]");
     if (!t) return void a?.remove();
     const n = a || document.createElement("small");
-    ((n.className = "archive-game-evidence"),
-      n.setAttribute("data-game-evidence-status", ""));
+    ((n.className = "archive-game-evidence"), n.setAttribute("data-game-evidence-status", ""));
     const o = t.read ? "TRACE SOURCE / READ" : "TRACE SOURCE / UNREAD";
     (n.textContent !== o && (n.textContent = o),
       a || e.append(n),
@@ -297,10 +272,7 @@ function j() {
     q());
 }
 function W(e) {
-  return (
-    (window.JIHANKI_ARCHIVE || []).find((t) => String(t.id) === String(e)) ||
-    null
-  );
+  return (window.JIHANKI_ARCHIVE || []).find((t) => String(t.id) === String(e)) || null;
 }
 function z() {
   return "machine-interior" === V().machineDisplay.sceneId ? "service" : "idle";
@@ -315,9 +287,7 @@ function X(e) {
     plate: (e.inspectedHotspotIds || []).includes("relay-plate")
       ? "MARKS INSPECTED"
       : "NOT INSPECTED",
-    pipe: (e.heardHotspotIds || []).includes("return-pipe")
-      ? "3 PULSES / PAUSE"
-      : "NOT READ",
+    pipe: (e.heardHotspotIds || []).includes("return-pipe") ? "3 PULSES / PAUSE" : "NOT READ",
     relay: e.flags?.["cooling-relay-on"] ? "VIBRATING" : "IDLE",
     cycle: e.flags?.["three-pulse-cycle-selected"] ? "THREE / REST" : "STEADY",
   };
@@ -336,8 +306,7 @@ function Q(e, t, a, n) {
           ? "CAN'T OPEN THIS WINDOW WHILE AN ARCHIVE TRANSACTION IS PENDING. FINISH OR CANCEL IT FIRST."
           : "machine-in-service" === e
             ? "CAN'T OPEN THIS WINDOW WHILE THE MACHINE IS IN SERVICE."
-            : "MACHINE WINDOW UNAVAILABLE / " +
-              e.replace(/-/g, " ").toUpperCase();
+            : "MACHINE WINDOW UNAVAILABLE / " + e.replace(/-/g, " ").toUpperCase();
     return ((O = t), _(t), !1);
   }
   return (G(), !0);
@@ -354,24 +323,13 @@ function Z(e) {
     n = String(t.inspectText || ""),
     o = new Set(Array.isArray(t.useTargets) ? t.useTargets : []),
     i = (T?.scenes || []).flatMap((e) =>
-      (e.spots || [])
-        .filter((e) => o.has(e.id))
-        .map((t) => ({ scene: e.title, label: t.label })),
+      (e.spots || []).filter((e) => o.has(e.id)).map((t) => ({ scene: e.title, label: t.label })),
     ),
-    s = (Array.isArray(t.sourceRecordIds) ? t.sourceRecordIds : [])
-      .map(W)
-      .filter(Boolean),
+    s = (Array.isArray(t.sourceRecordIds) ? t.sourceRecordIds : []).map(W).filter(Boolean),
     r = i.length
       ? '<section class="game-pocket-section"><h3>WHERE IT CAN BE USED</h3><ul>' +
         i
-          .map(
-            (e) =>
-              "<li><strong>" +
-              U(e.scene) +
-              "</strong><span>" +
-              U(e.label) +
-              "</span></li>",
-          )
+          .map((e) => "<li><strong>" + U(e.scene) + "</strong><span>" + U(e.label) + "</span></li>")
           .join("") +
         "</ul></section>"
       : "",
@@ -486,21 +444,15 @@ function oe() {
     return;
   const e = A.reset();
   if (!e.accepted)
-    return void $(
-      "RESET NOT AVAILABLE / " +
-        String(e.reason || "UNKNOWN REASON").toUpperCase(),
-    );
+    return void $("RESET NOT AVAILABLE / " + String(e.reason || "UNKNOWN REASON").toUpperCase());
   ((S = null), (R = null));
   const t = window.JIHANKI_MACHINE?.closeGameDialog?.("game-save-tools");
   t?.accepted
-    ? ((O =
-        "GAME SAVE RESET. YOUR COLLECTION, RECEIPTS AND CREDITS ARE UNCHANGED."),
+    ? ((O = "GAME SAVE RESET. YOUR COLLECTION, RECEIPTS AND CREDITS ARE UNCHANGED."),
       window.JIHANKI_BOOT_STATUS?.signal("gameSave", { operation: "RESET" }),
       ne(),
       _(O))
-    : $(
-        "SAVE RESET, BUT THE WINDOW COULD NOT CLOSE. CLOSE IT TO RETURN TO THE GAME.",
-      );
+    : $("SAVE RESET, BUT THE WINDOW COULD NOT CLOSE. CLOSE IT TO RETURN TO THE GAME.");
 }
 async function ie(e) {
   if (e && A)
@@ -508,10 +460,7 @@ async function ie(e) {
       const t = await e.text(),
         a = A.importSave(t);
       if (!a.accepted)
-        return void $(
-          "IMPORT REJECTED / " +
-            String(a.reason || "INVALID SAVE").toUpperCase(),
-        );
+        return void $("IMPORT REJECTED / " + String(a.reason || "INVALID SAVE").toUpperCase());
       ((S = null), (R = null));
       const n = window.JIHANKI_MACHINE?.closeGameDialog?.("game-save-tools");
       if (!n?.accepted)
@@ -529,11 +478,7 @@ async function ie(e) {
     }
 }
 function se(e, t) {
-  return (
-    (e ? "panel:" + e : "scene") +
-    ":" +
-    String(t?.machineDisplay?.sceneId || "unknown")
-  );
+  return (e ? "panel:" + e : "scene") + ":" + String(t?.machineDisplay?.sceneId || "unknown");
 }
 function re() {
   if (!r || !k) return;
@@ -576,12 +521,9 @@ function le(e) {
                 ? e
                     .map((e) => {
                       const t = String(
-                          e.description ||
-                            e.inspectText ||
-                            "No description available.",
+                          e.description || e.inspectText || "No description available.",
                         ),
-                        a =
-                          t.length > 120 ? t.slice(0, 117).trimEnd() + "…" : t,
+                        a = t.length > 120 ? t.slice(0, 117).trimEnd() + "…" : t,
                         n = U(e.name);
                       return (
                         '<li class="crt-game-pocket-item"><div class="crt-game-list-heading"><strong>' +
@@ -643,9 +585,7 @@ function le(e) {
                       ? '<p class="crt-game-panel-summary" role="status">A previous game save was found, but it could not be safely imported. Its original browser data has been left unchanged; this session starts separately.</p>'
                       : "recovery-available" === e.persistence?.loadWarning
                         ? '<p class="crt-game-panel-summary" role="status">A previous game recovery copy is available. It has not been overwritten.</p>'
-                        : String(e.persistence?.loadedFrom || "").startsWith(
-                              "legacy-",
-                            )
+                        : String(e.persistence?.loadedFrom || "").startsWith("legacy-")
                           ? '<p class="crt-game-panel-summary" role="status">Previous game progress was imported. The original save has been retained as a local rollback copy.</p>'
                           : "";
                 return (
@@ -668,16 +608,8 @@ function le(e) {
                     }),
                     o = [
                       ["pocket", "POCKET", "Inspect carried objects"],
-                      [
-                        "notebook",
-                        "FIELD NOTEBOOK",
-                        "Record discoveries and impressions",
-                      ],
-                      [
-                        "status",
-                        "SAVE / STATUS",
-                        "Manage and back up game progress",
-                      ],
+                      ["notebook", "FIELD NOTEBOOK", "Record discoveries and impressions"],
+                      ["status", "SAVE / STATUS", "Manage and back up game progress"],
                     ]
                       .map(
                         ([e, t, a]) =>
@@ -700,11 +632,7 @@ function le(e) {
                           "><strong>" +
                           U(e.label) +
                           "</strong><span>" +
-                          U(
-                            e.reason ||
-                              e.accessibleName ||
-                              "Use this machine-world control",
-                          ) +
+                          U(e.reason || e.accessibleName || "Use this machine-world control") +
                           "</span></button>",
                       )
                       .join(""),
@@ -728,11 +656,7 @@ function le(e) {
                     t = e.machineDisplay,
                     a = "machine-interior" === t.sceneId,
                     n = "memory-weave" === t.sceneId,
-                    o = n
-                      ? "crt-memory-weave"
-                      : a
-                        ? "crt-return-channel"
-                        : "crt-yard",
+                    o = n ? "crt-memory-weave" : a ? "crt-return-channel" : "crt-yard",
                     i = String(t.truthLayer || "fictional").toUpperCase(),
                     s = String(t.description || "").trim(),
                     r = U(t.title || "CABINET YARD"),
@@ -740,25 +664,21 @@ function le(e) {
                     l = e.currentScene?.orientation || s,
                     d = n
                       ? (function (e) {
-                          if ("memory-weave" !== e.machineDisplay?.sceneId)
-                            return "";
+                          if ("memory-weave" !== e.machineDisplay?.sceneId) return "";
                           const t = new Set(e.viewedArchiveRecordIds || []),
                             a = new Set(e.confirmedArchiveConnectionIds || []);
                           return (
                             '<section class="crt-game-thread-state" aria-label="Archive relationships"><div class="crt-game-thread-summary"><strong>UNO-MISAKI / RELATIONSHIPS</strong></div><ul>' +
                             (T?.archiveConnections || [])
                               .map((e) => {
-                                const n = (e.endpointRecordIds || []).map(
-                                    (e) => {
-                                      const t = W(e);
-                                      return {
-                                        id: e,
-                                        title: String(t?.title || e),
-                                      };
-                                    },
-                                  ),
-                                  o =
-                                    n.length > 0 && n.every((e) => t.has(e.id)),
+                                const n = (e.endpointRecordIds || []).map((e) => {
+                                    const t = W(e);
+                                    return {
+                                      id: e,
+                                      title: String(t?.title || e),
+                                    };
+                                  }),
+                                  o = n.length > 0 && n.every((e) => t.has(e.id)),
                                   i = a.has(e.id),
                                   s = i
                                     ? "PRESERVED IN NOTEBOOK"
@@ -822,47 +742,24 @@ function le(e) {
                     '</p><section class="crt-game-stage ' +
                     o +
                     '" aria-label="Current scene"><div class="crt-game-stage-grid" aria-hidden="true"></div><span class="crt-game-stage-label" aria-hidden="true">' +
-                    (n
-                      ? "ARCHIVE / RELATIONSHIPS"
-                      : a
-                        ? "RETURN / INTERNAL"
-                        : "SURFACE / YARD") +
+                    (n ? "ARCHIVE / RELATIONSHIPS" : a ? "RETURN / INTERNAL" : "SURFACE / YARD") +
                     '</span></section><section class="crt-game-preview-state" aria-label="Additional scene and relationship status"><p class="crt-game-preview-full-description">' +
                     U(s) +
                     "</p>" +
                     (function (e) {
-                      if ("machine-interior" !== e.machineDisplay?.sceneId)
-                        return "";
+                      if ("machine-interior" !== e.machineDisplay?.sceneId) return "";
                       const t = X(e),
                         a = [
-                          [
-                            "SLIP",
-                            t.slip,
-                            "SEATED" === t.slip ? "complete" : "pending",
-                          ],
+                          ["SLIP", t.slip, "SEATED" === t.slip ? "complete" : "pending"],
                           [
                             "PLATE",
                             t.plate,
-                            "MARKS INSPECTED" === t.plate
-                              ? "complete"
-                              : "pending",
+                            "MARKS INSPECTED" === t.plate ? "complete" : "pending",
                           ],
-                          [
-                            "PIPE",
-                            t.pipe,
-                            "3 PULSES / PAUSE" === t.pipe
-                              ? "complete"
-                              : "pending",
-                          ],
-                          [
-                            "RELAY",
-                            t.relay,
-                            "VIBRATING" === t.relay ? "active" : "pending",
-                          ],
+                          ["PIPE", t.pipe, "3 PULSES / PAUSE" === t.pipe ? "complete" : "pending"],
+                          ["RELAY", t.relay, "VIBRATING" === t.relay ? "active" : "pending"],
                         ],
-                        n = a.filter(
-                          ([, , e]) => "complete" === e || "active" === e,
-                        ).length,
+                        n = a.filter(([, , e]) => "complete" === e || "active" === e).length,
                         o = "THREE / REST" === t.cycle;
                       return (
                         '<section class="crt-game-mechanism-state" aria-label="Return Channel mechanism state"><div class="crt-game-mechanism-heading"><span class="crt-game-mechanism-title">RETURN CHANNEL / STATUS</span><span class="crt-game-mechanism-progress">' +
@@ -880,11 +777,7 @@ function le(e) {
                               '</span><span class="crt-game-mechanism-value">' +
                               U(t) +
                               '</span><span class="crt-game-mechanism-mark" aria-hidden="true">' +
-                              ("complete" === a
-                                ? "OK"
-                                : "active" === a
-                                  ? "ON"
-                                  : "--") +
+                              ("complete" === a ? "OK" : "active" === a ? "ON" : "--") +
                               "</span></div>",
                           )
                           .join("") +
@@ -926,12 +819,9 @@ function de(e) {
     (S = null),
     (R = null),
     (function () {
-      if ("game" === window.JIHANKI_MACHINE?.getState?.().currentView)
-        return !0;
+      if ("game" === window.JIHANKI_MACHINE?.getState?.().currentView) return !0;
       const e = window.JIHANKI_MACHINE?.enterGameMode?.();
-      return (
-        !!e?.accepted || (_("THE RETURN CHANNEL IS UNAVAILABLE RIGHT NOW."), !1)
-      );
+      return !!e?.accepted || (_("THE RETURN CHANNEL IS UNAVAILABLE RIGHT NOW."), !1);
     })() && ((f = []), (y = []), e && (O = e), le()));
 }
 function pe() {
@@ -961,9 +851,7 @@ function ue({
   const l = document.createElement("div");
   l.className = "trace-navigation-panel__header";
   const d = document.createElement("span");
-  ((d.className = "trace-navigation-panel__kicker"),
-    (d.textContent = t),
-    l.append(d));
+  ((d.className = "trace-navigation-panel__kicker"), (d.textContent = t), l.append(d));
   const p = document.createElement("span");
   ((p.className = "trace-navigation-panel__marker"),
     p.setAttribute("aria-hidden", "true"),
@@ -974,16 +862,9 @@ function ue({
     (u.id = "trace-navigation-title"),
     (u.textContent = a));
   const m = document.createElement("p");
-  if (
-    ((m.className = "trace-navigation-panel__copy"),
-    (m.textContent = n),
-    c.append(l, u, m),
-    o)
-  ) {
+  if (((m.className = "trace-navigation-panel__copy"), (m.textContent = n), c.append(l, u, m), o)) {
     const e = document.createElement("p");
-    ((e.className = "trace-navigation-panel__context"),
-      (e.textContent = o),
-      c.append(e));
+    ((e.className = "trace-navigation-panel__context"), (e.textContent = o), c.append(e));
   }
   const E = document.createElement("div");
   E.className = "trace-navigation-panel__actions";
@@ -1014,20 +895,13 @@ function me(e) {
       Array.from(a).find((t) => {
         const a =
           t.getAttribute?.(e.attribute) ??
-          ("data-game-panel" === e.attribute
-            ? t.dataset?.gamePanel
-            : t.dataset?.openGameNotebook);
+          ("data-game-panel" === e.attribute ? t.dataset?.gamePanel : t.dataset?.openGameNotebook);
         return String(a ?? "") === e.value;
       }) || null;
   }
   return (
     t || !1 === e.element?.isConnected || (t = e.element),
-    !(
-      !t ||
-      t.disabled ||
-      "function" != typeof t.focus ||
-      (t.focus({ preventScroll: !0 }), 0)
-    )
+    !(!t || t.disabled || "function" != typeof t.focus || (t.focus({ preventScroll: !0 }), 0))
   );
 }
 function Ee(e) {
@@ -1042,9 +916,7 @@ function Ee(e) {
   if (!i) return;
   if (((H = e), "pickup-tray" === i.id))
     return (
-      _(
-        "A PAPER SLIP IS WAITING AT PICKUP. PRESS MEMORY / PICK UP TO RETRIEVE IT.",
-      ),
+      _("A PAPER SLIP IS WAITING AT PICKUP. PRESS MEMORY / PICK UP TO RETRIEVE IT."),
       window.JIHANKI_BOOT_STATUS?.signal("gameHint"),
       void E?.focus()
     );
@@ -1054,24 +926,18 @@ function Ee(e) {
     return (
       (O =
         "connection-evidence-not-reviewed" === s.reason
-          ? i.incompleteText ||
-            "OPEN THE REQUIRED SOURCE RECORDS BEFORE CONNECTING THIS THREAD."
-          : "quest-conditions-not-met" === s.reason &&
-              "three-cut-marks" === i.id
+          ? i.incompleteText || "OPEN THE REQUIRED SOURCE RECORDS BEFORE CONNECTING THIS THREAD."
+          : "quest-conditions-not-met" === s.reason && "three-cut-marks" === i.id
             ? (function (e) {
                 const t = X(e),
                   a = [];
                 return (
                   "NOT RETRIEVED" === t.slip
                     ? a.push("retrieve the Carbon Slip with MEMORY / PICK UP")
-                    : "SEATED" !== t.slip &&
-                      a.push("seat the Carbon Slip in the slot"),
-                  "MARKS INSPECTED" !== t.plate &&
-                    a.push("inspect the relay plate"),
+                    : "SEATED" !== t.slip && a.push("seat the Carbon Slip in the slot"),
+                  "MARKS INSPECTED" !== t.plate && a.push("inspect the relay plate"),
                   "3 PULSES / PAUSE" !== t.pipe &&
-                    a.push(
-                      "read the pipe's three-pulse / pause clue with LISTEN",
-                    ),
+                    a.push("read the pipe's three-pulse / pause clue with LISTEN"),
                   "VIBRATING" !== t.relay &&
                     a.push("operate the cooling relay until it is vibrating"),
                   a.length
@@ -1080,10 +946,8 @@ function Ee(e) {
                 );
               })(a)
             : "quest-conditions-not-met" === s.reason
-              ? i.incompleteText ||
-                "THE THREE-MARK COMPARISON IS NOT READY YET."
-              : i.missingObjectText ||
-                "ACTION NOT COMPLETED. CHECK THE OBJECT OR SCENE."),
+              ? i.incompleteText || "THE THREE-MARK COMPARISON IS NOT READY YET."
+              : i.missingObjectText || "ACTION NOT COMPLETED. CHECK THE OBJECT OR SCENE."),
       le(n),
       void window.JIHANKI_BOOT_STATUS?.signal("gameHint")
     );
@@ -1098,8 +962,7 @@ function Ee(e) {
     const e = W(i.archiveRecordId || s.result?.recordId);
     if (e && window.JIHANKI_MACHINE?.openItem)
       return (
-        (O =
-          "OPENING ARCHIVE RECORD / " + String(e.title || e.id).toUpperCase()),
+        (O = "OPENING ARCHIVE RECORD / " + String(e.title || e.id).toUpperCase()),
         void window.JIHANKI_MACHINE.openItem(e)
       );
   }
@@ -1130,14 +993,10 @@ function ge(e, t) {
         const t = { element: e };
         e.id && (t.id = String(e.id));
         const a = e.getAttribute?.("data-game-panel") ?? e.dataset?.gamePanel;
-        if (null != a)
-          ((t.attribute = "data-game-panel"), (t.value = String(a)));
+        if (null != a) ((t.attribute = "data-game-panel"), (t.value = String(a)));
         else {
-          const a =
-            e.getAttribute?.("data-open-game-notebook") ??
-            e.dataset?.openGameNotebook;
-          null != a &&
-            ((t.attribute = "data-open-game-notebook"), (t.value = String(a)));
+          const a = e.getAttribute?.("data-open-game-notebook") ?? e.dataset?.openGameNotebook;
+          null != a && ((t.attribute = "data-open-game-notebook"), (t.value = String(a)));
         }
         return t;
       })(t),
@@ -1179,8 +1038,7 @@ function Ae() {
       if ("text-index" === a?.activeCategory || "notes" === a?.activeCategory) {
         const e = document.createElement("button");
         ((e.type = "button"),
-          (e.className =
-            "trace-navigation-action trace-navigation-action--secondary"),
+          (e.className = "trace-navigation-action trace-navigation-action--secondary"),
           (e.dataset.openGameNotebook = "true"),
           (e.textContent = "GAME FIELD NOTEBOOK"),
           e.setAttribute("aria-label", "Open the game Field Notebook"),
@@ -1213,8 +1071,7 @@ function Te() {
               context: "RETURN TARGET / FIELD NOTEBOOK",
               action: "notebook",
               actionLabel: "BACK TO FIELD NOTEBOOK",
-              actionName:
-                "Back to the Field Notebook and restore the saved entry context",
+              actionName: "Back to the Field Notebook and restore the saved entry context",
             }
           : {
               kind: "archive-return",
@@ -1236,14 +1093,11 @@ function Te() {
             context: "SOURCE RECORD / PHOTO-02",
             action: "follow",
             actionLabel: "FOLLOW RETURN TRACE",
-            actionName:
-              "Follow the fictional Return Channel trace from archive record photo-02",
+            actionName: "Follow the fictional Return Channel trace from archive record photo-02",
           },
     ),
     o = d.querySelector(".artifact-meta");
-  o?.parentNode
-    ? o.insertAdjacentElement("afterend", n)
-    : e.parentNode.insertBefore(n, e);
+  o?.parentNode ? o.insertAdjacentElement("afterend", n) : e.parentNode.insertBefore(n, e);
 }
 function he(e) {
   const t = W(e?.dataset.gameNotebookSource || "");
@@ -1299,8 +1153,7 @@ function Ne(e) {
       window.JIHANKI_BOOT_STATUS?.signal("gameBlocked"),
       _(
         "transaction-busy" === n
-          ? e +
-              " TEMPORARILY UNAVAILABLE / FINISH OR CANCEL THE PENDING ARCHIVE TRANSACTION FIRST."
+          ? e + " TEMPORARILY UNAVAILABLE / FINISH OR CANCEL THE PENDING ARCHIVE TRANSACTION FIRST."
           : e + " EXIT FAILED / " + n.replace(/-/g, " ").toUpperCase(),
       ),
       !1
@@ -1351,46 +1204,30 @@ function Ne(e) {
       "click",
       (t) => {
         const n = t.target.closest("[data-game-control]");
-        if (
-          !n ||
-          n.disabled ||
-          !h ||
-          !N ||
-          J() ||
-          l?.classList.contains("open")
-        )
-          return;
+        if (!n || n.disabled || !h || !N || J() || l?.classList.contains("open")) return;
         (t.preventDefault(),
           t.stopImmediatePropagation(),
           window.JIHANKI_AUDIO &&
             (window.JIHANKI_AUDIO.start(), window.JIHANKI_AUDIO.sfx("button")));
-        const o =
-            Number(String(n.dataset.gameControl || "").replace("button_", "")) -
-            1,
+        const o = Number(String(n.dataset.gameControl || "").replace("button_", "")) - 1,
           i = e[o];
         i &&
           (function (e, t) {
             const n = a(e, Y());
-            if ("unavailable" === n.kind)
-              return ((O = n.reason), _(O), G(), !1);
+            if ("unavailable" === n.kind) return ((O = n.reason), _(O), G(), !1);
             if ("noop" === n.kind) return !0;
             if ("hotspot" === n.kind) return (Ee(n.target), !0);
             if ("archive-record" === n.kind) {
               const e = W(n.recordId);
               return e && window.JIHANKI_MACHINE?.openItem
                 ? ((L = String(e.id)),
-                  _(
-                    "FOLLOWING ARCHIVE RECORD / " +
-                      String(e.title || e.id).toUpperCase() +
-                      ".",
-                  ),
+                  _("FOLLOWING ARCHIVE RECORD / " + String(e.title || e.id).toUpperCase() + "."),
                   window.JIHANKI_MACHINE.openItem(e),
                   !0)
                 : (_("THE LINKED ARCHIVE RECORD IS NOT AVAILABLE."), !1);
             }
             if ("panel" === n.kind) return (ge(n.panel, t), !0);
-            if ("return-panel" === n.kind || "return-scene" === n.kind)
-              return (Ie(), !0);
+            if ("return-panel" === n.kind || "return-scene" === n.kind) return (Ie(), !0);
             if ("locate" === n.kind) {
               const e = window.JIHANKI_MAP;
               if (!e?.render || !e?.bind)
@@ -1407,19 +1244,13 @@ function Ne(e) {
               const e = window.JIHANKI_MUSEUM,
                 t = W(n.recordId);
               if (!t || !e?.isKept || !e?.toggleKeep)
-                return (
-                  _("THE PERSONAL MUSEUM IS NOT AVAILABLE FOR THIS RECORD."),
-                  !1
-                );
+                return (_("THE PERSONAL MUSEUM IS NOT AVAILABLE FOR THIS RECORD."), !1);
               if (e.isKept(t.id))
-                O =
-                  "ALREADY PRESERVED / " +
-                  String(t.title || t.id).toUpperCase();
+                O = "ALREADY PRESERVED / " + String(t.title || t.id).toUpperCase();
               else {
                 const a = e.toggleKeep(t.id);
                 O = a
-                  ? "PRESERVED IN YOUR MUSEUM / " +
-                    String(t.title || t.id).toUpperCase()
+                  ? "PRESERVED IN YOUR MUSEUM / " + String(t.title || t.id).toUpperCase()
                   : "THIS RECORD COULD NOT BE PRESERVED.";
               }
               return (_(O), le(b), !0);
@@ -1458,17 +1289,12 @@ function Ne(e) {
           s = e.target.closest("[data-game-panel]"),
           c = e.target.closest("[data-game-return]"),
           l = e.target.closest("[data-game-notebook-return]");
-        if (t)
-          return (e.preventDefault(), e.stopImmediatePropagation(), void he(t));
+        if (t) return (e.preventDefault(), e.stopImmediatePropagation(), void he(t));
         if (n) {
           (e.preventDefault(), e.stopImmediatePropagation());
           const t = n.dataset.gameDialog;
           let a = {
-            "notebook-history": [
-              "field-notebook-history",
-              "FIELD NOTEBOOK / FULL HISTORY",
-              te(),
-            ],
+            "notebook-history": ["field-notebook-history", "FIELD NOTEBOOK / FULL HISTORY", te()],
             "save-tools": [
               "game-save-tools",
               "GAME SAVE / BACKUP AND RECOVERY",
@@ -1520,8 +1346,7 @@ function Ne(e) {
             (R = null),
             void ge(s.dataset.gamePanel, s)
           );
-        if (c)
-          return (e.preventDefault(), e.stopImmediatePropagation(), void Ie());
+        if (c) return (e.preventDefault(), e.stopImmediatePropagation(), void Ie());
         if (!l)
           return e.target.closest("[data-game-export]")
             ? (e.preventDefault(), e.stopImmediatePropagation(), void ae())
@@ -1539,8 +1364,7 @@ function Ne(e) {
             (N = Boolean(r.querySelector(".crt-game"))),
             (b = N ? t : null),
             ce(n),
-            window.JIHANKI_AUDIO &&
-              window.JIHANKI_AUDIO.setState(N ? z() : "browsing"),
+            window.JIHANKI_AUDIO && window.JIHANKI_AUDIO.setState(N ? z() : "browsing"),
             me(a));
         } else Ie();
       },
@@ -1637,10 +1461,7 @@ function Ne(e) {
         const t = e.target.closest("[data-game-import]");
         t &&
           t.files?.[0] &&
-          (e.preventDefault(),
-          e.stopImmediatePropagation(),
-          ie(t.files[0]),
-          (t.value = ""));
+          (e.preventDefault(), e.stopImmediatePropagation(), ie(t.files[0]), (t.value = ""));
       },
       !0,
     )),
@@ -1648,9 +1469,7 @@ function Ne(e) {
     m.addEventListener(
       "click",
       (e) => {
-        h &&
-          !J() &&
-          (e.preventDefault(), e.stopImmediatePropagation(), Ne("HOME"));
+        h && !J() && (e.preventDefault(), e.stopImmediatePropagation(), Ne("HOME"));
       },
       !0,
     ),
@@ -1679,18 +1498,14 @@ function Ne(e) {
             window.JIHANKI_AUDIO && window.JIHANKI_AUDIO.sfx("button"),
             void _("THE CARBON SLIP IS ALREADY IN YOUR POCKET.")
           );
-        const i = (a.machineDisplay.hotspots || []).find(
-          (e) => "pickup-tray" === e.id,
-        );
+        const i = (a.machineDisplay.hotspots || []).find((e) => "pickup-tray" === e.id);
         if (
           !i ||
           !(function (e = V()) {
             return (
               "cabinet-yard" === e.machineDisplay?.sceneId &&
               !(e.inventory || []).some((e) => "obj-carbon-slip" === e.id) &&
-              (e.machineDisplay.hotspots || []).some(
-                (e) => "pickup-tray" === e.id,
-              )
+              (e.machineDisplay.hotspots || []).some((e) => "pickup-tray" === e.id)
             );
           })(a)
         )
@@ -1701,8 +1516,7 @@ function Ne(e) {
         const s = A.performAction("pickup-tray");
         s.accepted && !s.result?.alreadyCollected
           ? ((O = i.response || "CARBON SLIP RETRIEVED."),
-            window.JIHANKI_AUDIO &&
-              window.JIHANKI_AUDIO.eventSequence(["takeOff", "pickupClose"]),
+            window.JIHANKI_AUDIO && window.JIHANKI_AUDIO.eventSequence(["takeOff", "pickupClose"]),
             le())
           : ((O = "THE SLIP COULD NOT BE RETRIEVED. CHECK YOUR POCKET."), le());
       },
@@ -1723,14 +1537,8 @@ function Ne(e) {
             a = F().filter((e) => !e.disabled),
             n = a.indexOf(t);
           if (n < 0 || a.length < 2) return !1;
-          const o =
-            (n + ("ArrowRight" === e.key ? 1 : -1) + a.length) % a.length;
-          return (
-            e.preventDefault(),
-            e.stopImmediatePropagation(),
-            a[o].focus(),
-            !0
-          );
+          const o = (n + ("ArrowRight" === e.key ? 1 : -1) + a.length) % a.length;
+          return (e.preventDefault(), e.stopImmediatePropagation(), a[o].focus(), !0);
         })(e)
       ) {
         if (
@@ -1742,16 +1550,10 @@ function Ne(e) {
         ) {
           const t = I[Number(e.key) - 1];
           if (t && !t.disabled)
-            return (
-              e.preventDefault(),
-              e.stopImmediatePropagation(),
-              void t.click()
-            );
+            return (e.preventDefault(), e.stopImmediatePropagation(), void t.click());
         }
         if ("Escape" === e.key && N && !l?.classList.contains("open") && !J()) {
-          if (
-            (e.preventDefault(), e.stopImmediatePropagation(), b && f.length)
-          ) {
+          if ((e.preventDefault(), e.stopImmediatePropagation(), b && f.length)) {
             const e = f[f.length - 1],
               t = {
                 pocket: "THE POCKET",
@@ -1777,10 +1579,9 @@ function Ne(e) {
   (async function () {
     if (r && window.JIHANKI_GAME_ENGINE)
       try {
-        const e = await fetch(
-          new URL("../../data/game/world.json", import.meta.url),
-          { cache: "no-cache" },
-        );
+        const e = await fetch(new URL("../../data/game/world.json", import.meta.url), {
+          cache: "no-cache",
+        });
         if (!e.ok) throw new Error("world-definition-fetch-failed");
         ((T = await e.json()),
           (A = window.JIHANKI_GAME_ENGINE.create({

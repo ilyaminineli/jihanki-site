@@ -23,8 +23,7 @@ body.game-page {
   color: var(--ink);
   font-family: var(--pixel);
   background:
-    radial-gradient(at 50% -10%, #778b7121, #0000 58%),
-    linear-gradient(#161d18 0%, #0d120f 78%);
+    radial-gradient(at 50% -10%, #778b7121, #0000 58%), linear-gradient(#161d18 0%, #0d120f 78%);
   margin: 0;
   font-size: 14px;
 }
@@ -238,14 +237,7 @@ textarea:focus-visible {
   content: "";
   z-index: -1;
   background:
-    linear-gradient(
-      90deg,
-      #0000 8%,
-      #080c0a59 8.3%,
-      #0000 8.7% 91%,
-      #080c0a52 91.3%,
-      #0000 91.8%
-    ),
+    linear-gradient(90deg, #0000 8%, #080c0a59 8.3%, #0000 8.7% 91%, #080c0a52 91.3%, #0000 91.8%),
     repeating-linear-gradient(0deg, #0000 0 66px, #cbcdb209 67px 68px);
   position: absolute;
   inset: 0 0 15%;
@@ -253,11 +245,7 @@ textarea:focus-visible {
 .scene-stage[data-scene="cabinet-yard"]:after {
   content: "";
   z-index: -1;
-  background: repeating-linear-gradient(
-    174deg,
-    #101612 0 18px,
-    #151c17 19px 21px
-  );
+  background: repeating-linear-gradient(174deg, #101612 0 18px, #151c17 19px 21px);
   border-top: 1px solid #d8d2ad2e;
   height: 18%;
   position: absolute;
@@ -282,12 +270,7 @@ textarea:focus-visible {
 .scene-art[data-environment="machine-interior"] {
   background:
     radial-gradient(at 50% 48%, #adb5841f, #0000 48%),
-    repeating-linear-gradient(
-      90deg,
-      #0000 0 9%,
-      #c1bf9d11 9.1% 9.3%,
-      #0000 9.4% 18%
-    ),
+    repeating-linear-gradient(90deg, #0000 0 9%, #c1bf9d11 9.1% 9.3%, #0000 9.4% 18%),
     linear-gradient(#202a23 0%, #111914 75%);
 }
 .channel-architecture {

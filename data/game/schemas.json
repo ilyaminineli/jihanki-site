@@ -4,15 +4,7 @@
   "title": "JIHANKI game world schema",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "schemaVersion",
-    "id",
-    "title",
-    "startingSceneId",
-    "scenes",
-    "objects",
-    "quests"
-  ],
+  "required": ["schemaVersion", "id", "title", "startingSceneId", "scenes", "objects", "quests"],
   "properties": {
     "schemaVersion": { "const": 1 },
     "id": { "type": "string", "minLength": 1 },
@@ -75,14 +67,7 @@
     "mechanism": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "id",
-        "title",
-        "truthLayer",
-        "dimensions",
-        "states",
-        "inputs"
-      ],
+      "required": ["id", "title", "truthLayer", "dimensions", "states", "inputs"],
       "properties": {
         "id": { "type": "string", "minLength": 1 },
         "title": { "type": "string", "minLength": 1 },
@@ -232,14 +217,7 @@
     },
     "object": {
       "type": "object",
-      "required": [
-        "id",
-        "name",
-        "kind",
-        "truthLayer",
-        "description",
-        "sourceRecordIds"
-      ],
+      "required": ["id", "name", "kind", "truthLayer", "description", "sourceRecordIds"],
       "properties": {
         "id": { "type": "string", "minLength": 1 },
         "name": { "type": "string", "minLength": 1 },
@@ -319,10 +297,7 @@
             "required": ["type"]
           },
           "then": {
-            "anyOf": [
-              { "required": ["actionId"] },
-              { "required": ["hotspotId"] }
-            ]
+            "anyOf": [{ "required": ["actionId"] }, { "required": ["hotspotId"] }]
           }
         },
         {
@@ -338,10 +313,7 @@
             "required": ["type"]
           },
           "then": {
-            "anyOf": [
-              { "required": ["recordId"] },
-              { "required": ["archiveRecordId"] }
-            ]
+            "anyOf": [{ "required": ["recordId"] }, { "required": ["archiveRecordId"] }]
           }
         },
         {

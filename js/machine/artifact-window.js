@@ -33,10 +33,7 @@
         t.setAttribute("aria-hidden", "false"),
         void 0 !== e.label &&
           (t.removeAttribute("aria-labelledby"),
-          t.setAttribute(
-            "aria-label",
-            String(e.label || "JIHANKI machine window"),
-          )));
+          t.setAttribute("aria-label", String(e.label || "JIHANKI machine window"))));
     },
     focusInitial: function () {
       if (!e || "function" != typeof e.focus) return !1;

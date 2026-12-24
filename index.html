@@ -2,10 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width,initial-scale=1,viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta
       name="description"
       content="JIHANKI — exploratory art game and interactive memory archive. Explore photographs, field recordings, music, videos and documents through a Japanese vending machine. Follow links between records, revisit places on the Memory Map and Chronology, and investigate the machine from its CRT."
@@ -21,10 +18,7 @@
       property="og:description"
       content="JIHANKI — exploratory art game and interactive memory archive. Explore photographs, field recordings, music, videos and documents through a Japanese vending machine. Follow links between records, revisit places on the Memory Map and Chronology, and investigate the machine from its CRT."
     />
-    <meta
-      property="og:url"
-      content="https://ilyaminineli.github.io/jihanki-site/"
-    />
+    <meta property="og:url" content="https://ilyaminineli.github.io/jihanki-site/" />
     <meta
       property="og:image"
       content="https://ilyaminineli.github.io/jihanki-site/media/photo/link_preview.png"
@@ -59,10 +53,7 @@
         try {
           const t = document.documentElement,
             i = Math.max(1, t.clientWidth || window.innerWidth || 904),
-            n = Math.max(
-              1,
-              window.visualViewport?.height || window.innerHeight || 1656,
-            ),
+            n = Math.max(1, window.visualViewport?.height || window.innerHeight || 1656),
             e = Math.min(i / 904, 1),
             a = Math.min(n / 1656, 1),
             h = (i <= 560 || (i > n && n < 620)) && 1656 * e + 24 > n;
@@ -248,11 +239,7 @@
           data-game-control="button_1"
           disabled="disabled"
         >
-          <span
-            class="game-action-icon"
-            data-game-action-icon
-            aria-hidden="true"
-          ></span>
+          <span class="game-action-icon" data-game-action-icon aria-hidden="true"></span>
           <span class="game-action-verb" data-game-action-label></span>
         </button>
         <button
@@ -262,11 +249,7 @@
           data-game-control="button_2"
           disabled="disabled"
         >
-          <span
-            class="game-action-icon"
-            data-game-action-icon
-            aria-hidden="true"
-          ></span>
+          <span class="game-action-icon" data-game-action-icon aria-hidden="true"></span>
           <span class="game-action-verb" data-game-action-label></span>
         </button>
         <button
@@ -276,11 +259,7 @@
           data-game-control="button_3"
           disabled="disabled"
         >
-          <span
-            class="game-action-icon"
-            data-game-action-icon
-            aria-hidden="true"
-          ></span>
+          <span class="game-action-icon" data-game-action-icon aria-hidden="true"></span>
           <span class="game-action-verb" data-game-action-label></span>
         </button>
         <button
@@ -290,11 +269,7 @@
           data-game-control="button_4"
           disabled="disabled"
         >
-          <span
-            class="game-action-icon"
-            data-game-action-icon
-            aria-hidden="true"
-          ></span>
+          <span class="game-action-icon" data-game-action-icon aria-hidden="true"></span>
           <span class="game-action-verb" data-game-action-label></span>
         </button>
         <button
@@ -304,11 +279,7 @@
           data-game-control="button_5"
           disabled="disabled"
         >
-          <span
-            class="game-action-icon"
-            data-game-action-icon
-            aria-hidden="true"
-          ></span>
+          <span class="game-action-icon" data-game-action-icon aria-hidden="true"></span>
           <span class="game-action-verb" data-game-action-label></span>
         </button>
         <button
@@ -318,11 +289,7 @@
           data-game-control="button_6"
           disabled="disabled"
         >
-          <span
-            class="game-action-icon"
-            data-game-action-icon
-            aria-hidden="true"
-          ></span>
+          <span class="game-action-icon" data-game-action-icon aria-hidden="true"></span>
           <span class="game-action-verb" data-game-action-label></span>
         </button>
         <button
@@ -332,11 +299,7 @@
           data-game-control="button_7"
           disabled="disabled"
         >
-          <span
-            class="game-action-icon"
-            data-game-action-icon
-            aria-hidden="true"
-          ></span>
+          <span class="game-action-icon" data-game-action-icon aria-hidden="true"></span>
           <span class="game-action-verb" data-game-action-label></span>
         </button>
         <button
@@ -346,11 +309,7 @@
           data-game-control="button_8"
           disabled="disabled"
         >
-          <span
-            class="game-action-icon"
-            data-game-action-icon
-            aria-hidden="true"
-          ></span>
+          <span class="game-action-icon" data-game-action-icon aria-hidden="true"></span>
           <span class="game-action-verb" data-game-action-label></span>
         </button>
         <span
@@ -484,14 +443,8 @@
       tabindex="-1"
     >
       <div class="artifact-window">
-        <div
-          class="artifact-window-tools"
-          role="group"
-          aria-label="Machine window controls"
-        >
-          <button id="artifact-close" type="button" aria-label="Close">
-            ×
-          </button>
+        <div class="artifact-window-tools" role="group" aria-label="Machine window controls">
+          <button id="artifact-close" type="button" aria-label="Close">×</button>
         </div>
         <div id="artifact-content"></div>
       </div>

@@ -73,14 +73,8 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
   assert.equal(config.sceneId, "cabinet-yard");
   assert.equal(config.classification, "interpretive");
   assert.equal(config.activation.application, "index.html");
-  assert.match(
-    config.activation.start,
-    /original js\/audio\.js document pointerdown gesture/i,
-  );
-  assert.match(
-    config.activation.start,
-    /no separate game start screen or page transition/i,
-  );
+  assert.match(config.activation.start, /original js\/audio\.js document pointerdown gesture/i);
+  assert.match(config.activation.start, /no separate game start screen or page transition/i);
   assert.equal(config.activation.runtimeApi, "JIHANKI_AUDIO.start");
   assert.equal(config.runtimeIntegration.page, "index.html");
   assert.equal(config.runtimeIntegration.audioModule, "js/audio.js");
@@ -92,9 +86,7 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
   const cues = new Map(config.cues.map((cue) => [cue.id, cue]));
   assert.deepEqual(cues.get("control-operated").args, ["button"]);
   assert.deepEqual(cues.get("coin-accepted").args, ["coinDrop"]);
-  assert.deepEqual(cues.get("machine-item-taken").args, [
-    ["takeOff", "pickupClose"],
-  ]);
+  assert.deepEqual(cues.get("machine-item-taken").args, [["takeOff", "pickupClose"]]);
   assert.deepEqual(cues.get("receipt-issued").args, ["ticket"]);
 
   const expectedSourceIds = [
@@ -108,10 +100,7 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
     assert.ok(byId.has(id), "sound source archive ID should exist: " + id);
     const record = byId.get(id);
     const sourcePath = record.file || record.image;
-    assert.ok(
-      sourcePath,
-      "sound source should have a source media path: " + id,
-    );
+    assert.ok(sourcePath, "sound source should have a source media path: " + id);
     assert.ok(
       manifestPaths.has(sourcePath),
       "sound source should be in media manifest: " + sourcePath,
@@ -126,10 +115,7 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
     config.integrationEvents.status,
     "proposed-contract-align-with-systems-engineer-before-wiring",
   );
-  assert.match(
-    config.integrationEvents.note,
-    /not emitted by the Systems engine/i,
-  );
+  assert.match(config.integrationEvents.note, /not emitted by the Systems engine/i);
   assert.match(
     config.integrationEvents.note,
     /actual game action event types are machine-operated and object-collected/i,
@@ -144,15 +130,9 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
     engineEventMap.engineAudioOwnership,
     "The Systems engine is logic-only and does not play audio. The Web Developer's original cabinet host adapter owns all JIHANKI_AUDIO calls.",
   );
-  assert.deepEqual(engineEventMap.eventShape, [
-    "event.type",
-    "event.detail",
-    "event.events",
-  ]);
+  assert.deepEqual(engineEventMap.eventShape, ["event.type", "event.detail", "event.events"]);
 
-  const mappedEvents = new Map(
-    engineEventMap.events.map((event) => [event.type, event]),
-  );
+  const mappedEvents = new Map(engineEventMap.events.map((event) => [event.type, event]));
   assert.ok(
     mappedEvents.has("object-collected"),
     "the Systems event map must use the exact collection event name",
@@ -176,10 +156,7 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
   assert.deepEqual(collectionCue.engineEventDetail, {
     objectId: "obj-carbon-slip",
   });
-  assert.equal(
-    collectionCue.dispatchMode,
-    "direct-host-result-after-accepted-engine-command",
-  );
+  assert.equal(collectionCue.dispatchMode, "direct-host-result-after-accepted-engine-command");
   assert.match(
     collectionCue.runtimeCondition,
     /engine\.performAction\('pickup-tray'\) is accepted/,
@@ -192,21 +169,12 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
   assert.deepEqual(operationCue.engineEventDetail, {
     hotspotId: "cooling-switch",
   });
-  assert.equal(
-    operationCue.dispatchMode,
-    "direct-host-result-after-accepted-engine-command",
-  );
-  assert.match(
-    operationCue.runtimeCondition,
-    /engine\.performAction\(spotId\) is accepted/,
-  );
+  assert.equal(operationCue.dispatchMode, "direct-host-result-after-accepted-engine-command");
+  assert.match(operationCue.runtimeCondition, /engine\.performAction\(spotId\) is accepted/);
   assert.match(operationCue.runtimeCondition, /spot\.action === 'operate'/);
   assert.match(operationCue.runtimeCondition, /truthy spot\.flagId/);
 
-  const engineSource = await readFile(
-    new URL("../js/game-engine.js", import.meta.url),
-    "utf8",
-  );
+  const engineSource = await readFile(new URL("../js/game-engine.js", import.meta.url), "utf8");
   assert.match(
     engineSource,
     /N\(\s*"object-collected",\s*\{\s*objectId:\s*e\s*\}/,
@@ -220,10 +188,7 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
 });
 
 test("Sound Lab view tabs use the shared document-level cabinet press cue without a duplicate local handler", async () => {
-  const source = await readFile(
-    new URL("../js/soundscape.js", import.meta.url),
-    "utf8",
-  );
+  const source = await readFile(new URL("../js/soundscape.js", import.meta.url), "utf8");
   for (const view of ["field", "instrument", "trace"]) {
     assert.match(source, new RegExp('data-sound-view="' + view + '"'));
   }
@@ -241,30 +206,19 @@ test("Sound Lab view tabs use the shared document-level cabinet press cue withou
 });
 
 test("Sound Lab owns a flush full-viewport artifact surface on desktop and mobile", async () => {
-  const css = await readFile(
-    new URL("../css/sound-lab.css", import.meta.url),
-    "utf8",
-  );
+  const css = await readFile(new URL("../css/sound-lab.css", import.meta.url), "utf8");
   const overlayRules = [
     ...css.matchAll(/#artifact:has\(\.sound-installation\)\s*\{([^}]*)\}/g),
   ].map((match) => match[1]);
   const panelRules = [
-    ...css.matchAll(
-      /#artifact:has\(\.sound-installation\)\s+\.artifact-window\s*\{([^}]*)\}/g,
-    ),
+    ...css.matchAll(/#artifact:has\(\.sound-installation\)\s+\.artifact-window\s*\{([^}]*)\}/g),
   ].map((match) => match[1]);
   const mobileRuleIndex = Math.max(
     css.lastIndexOf("@media (width<=760px)"),
     css.lastIndexOf("@media (max-width: 760px)"),
   );
-  assert.ok(
-    overlayRules.length,
-    "Sound Lab must define a dedicated artifact overlay",
-  );
-  assert.ok(
-    panelRules.length >= 2,
-    "desktop and mobile need explicit viewport rules",
-  );
+  assert.ok(overlayRules.length, "Sound Lab must define a dedicated artifact overlay");
+  assert.ok(panelRules.length >= 2, "desktop and mobile need explicit viewport rules");
   assert.match(overlayRules.at(-1), /align-items:\s*stretch/);
   assert.match(overlayRules.at(-1), /justify-content:\s*stretch/);
   assert.match(overlayRules.at(-1), /padding:\s*0/);
@@ -280,14 +234,8 @@ test("Sound Lab owns a flush full-viewport artifact surface on desktop and mobil
     /safe-area-inset-(?:top|right|bottom|left)/,
     "mobile safe areas belong to internal content padding, not outer frame gutters",
   );
-  assert.ok(
-    mobileRuleIndex >= 0,
-    "mobile override must remain inside a responsive media query",
-  );
-  assert.doesNotMatch(
-    css,
-    /width:\s*min\(1240px,\s*calc\(100vw\s*-\s*48px\)\)/,
-  );
+  assert.ok(mobileRuleIndex >= 0, "mobile override must remain inside a responsive media query");
+  assert.doesNotMatch(css, /width:\s*min\(1240px,\s*calc\(100vw\s*-\s*48px\)\)/);
   assert.doesNotMatch(css, /height:\s*(?:90|92)dvh/);
 });
 
@@ -330,11 +278,7 @@ test("shared machine audio module exposes soundscape APIs, profiles and existing
     "shared JIHANKI mute should also mute direct Sound Lab media",
   );
   audio.toggleMute(false);
-  assert.equal(
-    soundLayerMedia.muted,
-    false,
-    "unmuting JIHANKI should restore Sound Lab media",
-  );
+  assert.equal(soundLayerMedia.muted, false, "unmuting JIHANKI should restore Sound Lab media");
   audio.releaseSoundLabLayer(soundLayerMedia);
   for (const method of [
     "start",
@@ -435,11 +379,7 @@ test("shared mute stops active one-shots and permanently cancels a queued pickup
   assert.match(eventCue.src, /coin_drop\.opus$/);
   assert.match(pickupCue.src, /take_off\.opus$/);
   for (const cue of [buttonCue, eventCue, pickupCue]) {
-    assert.equal(
-      cue.paused,
-      false,
-      "each one-shot should be active before mute",
-    );
+    assert.equal(cue.paused, false, "each one-shot should be active before mute");
   }
 
   const instanceCountAtMute = FakeAudio.instances.length;
@@ -447,11 +387,7 @@ test("shared mute stops active one-shots and permanently cancels a queued pickup
   assert.equal(audio.isMuted(), true);
   assert.equal(loop.muted, true);
   for (const cue of [buttonCue, eventCue, pickupCue]) {
-    assert.equal(
-      cue.paused,
-      true,
-      "shared mute must stop every active one-shot",
-    );
+    assert.equal(cue.paused, true, "shared mute must stop every active one-shot");
     assert.equal(cue.currentTime, 0, "stopped one-shots must be rewound");
   }
   assert.equal(
@@ -500,11 +436,7 @@ test("cabinet host emits exactly one button cue only for accepted flagged operat
   );
   const productionFunction = hostSource.slice(start, end).trim();
 
-  function executeCase({
-    spot,
-    accepted,
-    reason = "quest-conditions-not-met",
-  }) {
+  function executeCase({ spot, accepted, reason = "quest-conditions-not-met" }) {
     const cueCalls = [];
     const actionCalls = [];
     const timeline = [];
@@ -548,13 +480,9 @@ test("cabinet host emits exactly one button cue only for accepted flagged operat
         return null;
       },
     };
-    const performHotspot = vm.runInNewContext(
-      "(" + productionFunction + ")",
-      context,
-      {
-        filename: "js/game/cabinet-host.mjs",
-      },
-    );
+    const performHotspot = vm.runInNewContext("(" + productionFunction + ")", context, {
+      filename: "js/game/cabinet-host.mjs",
+    });
     performHotspot(spot.id);
     return {
       cueCalls,
@@ -639,42 +567,22 @@ test("cabinet host emits exactly one button cue only for accepted flagged operat
 
 test("optional game interaction accents are gated by registered assets and accepted actions", async () => {
   const config = JSON.parse(await readFile(configUrl, "utf8"));
-  const host = await readFile(
-    new URL("../js/game/cabinet-host.mjs", import.meta.url),
-    "utf8",
-  );
-  const audio = await readFile(
-    new URL("../js/audio.js", import.meta.url),
-    "utf8",
-  );
+  const host = await readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8");
+  const audio = await readFile(new URL("../js/audio.js", import.meta.url), "utf8");
   const layer = config.gameInteractionSoundLayer;
   assert.equal(layer.status, "host-hooks-integrated-awaiting-audio-assets");
   assert.equal(layer.progression.required, false);
-  assert.equal(
-    layer.progression.soundAloneMustNotUnlockEssentialProgression,
-    true,
-  );
+  assert.equal(layer.progression.soundAloneMustNotUnlockEssentialProgression, true);
   const assets = new Map(layer.assets.map((asset) => [asset.cueKey, asset]));
+  assert.equal(assets.get("memoryResonance").trigger.includes("uno-misaki-two-views"), true);
+  assert.equal(assets.get("electricalHum").condition.includes("cooling-relay-on"), true);
   assert.equal(
-    assets.get("memoryResonance").trigger.includes("uno-misaki-two-views"),
-    true,
-  );
-  assert.equal(
-    assets.get("electricalHum").condition.includes("cooling-relay-on"),
-    true,
-  );
-  assert.equal(
-    assets
-      .get("metallicBellCluster")
-      .trigger.includes("uno-misaki-field-to-work"),
+    assets.get("metallicBellCluster").trigger.includes("uno-misaki-field-to-work"),
     true,
   );
   for (const asset of layer.assets) {
     assert.equal(asset.runtimeAssetRegistered, undefined);
-    assert.match(
-      asset.targetPath,
-      /^media\/sound\/jihanki-sfx\/additional\/.+\.opus$/,
-    );
+    assert.match(asset.targetPath, /^media\/sound\/jihanki-sfx\/additional\/.+\.opus$/);
   }
   // Keep these checks independent of Prettier's local identifier choices.
   assert.match(
@@ -683,10 +591,7 @@ test("optional game interaction accents are gated by registered assets and accep
   );
   assert.match(host, /"uno-misaki-two-views"\s*:\s*"memoryResonance"/);
   assert.match(host, /"uno-misaki-field-to-work"\s*:\s*"metallicBellCluster"/);
-  assert.match(
-    host,
-    /"cooling-switch"\s*===\s*\w+\.id\s*&&\s*\w+\s*&&\s*\w+\("electricalHum"\)/,
-  );
+  assert.match(host, /"cooling-switch"\s*===\s*\w+\.id\s*&&\s*\w+\s*&&\s*\w+\("electricalHum"\)/);
   assert.match(host, /!0\s*!==\s*\w+\.result\?\.alreadyConnected/);
   assert.match(audio, /memoryResonance: 0\.18/);
   assert.match(audio, /electricalHum: 0\.12/);

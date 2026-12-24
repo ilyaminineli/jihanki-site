@@ -40,10 +40,7 @@ try {
     vm.runInContext(await read(relative), context, { filename: relative });
   }
 } catch (error) {
-  console.error(
-    "Experience validation could not load its runtime inputs:",
-    error.message,
-  );
+  console.error("Experience validation could not load its runtime inputs:", error.message);
   process.exit(1);
 }
 
@@ -76,12 +73,8 @@ context.JIHANKI_MACHINE = {
       context.JIHANKI_ARCHIVE_CATALOGUE?.get?.(recordId) ||
       context.JIHANKI_ARCHIVE?.find((item) => item.id === recordId) ||
       null;
-    const hasLinks =
-      record &&
-      (context.JIHANKI_RELATIONSHIPS?.links?.(record) || []).length > 0;
-    const allowed = (context.JIHANKI_ATLAS?.views?.() || []).some(
-      (entry) => entry.id === view,
-    );
+    const hasLinks = record && (context.JIHANKI_RELATIONSHIPS?.links?.(record) || []).length > 0;
+    const allowed = (context.JIHANKI_ATLAS?.views?.() || []).some((entry) => entry.id === view);
     return record && allowed && (view !== "constellations" || hasLinks)
       ? { available: true, reason: null }
       : {
@@ -109,35 +102,26 @@ try {
     read("data/game/world.json").then(JSON.parse),
   ]);
 } catch (error) {
-  console.error(
-    "Experience schema or current world could not be read:",
-    error.message,
-  );
+  console.error("Experience schema or current world could not be read:", error.message);
   process.exit(1);
 }
 
 const schemaHandlers = schema?.$defs?.affordance?.properties?.handlerId?.enum;
-const schemaPreconditions =
-  schema?.$defs?.affordance?.properties?.preconditions?.items?.enum;
+const schemaPreconditions = schema?.$defs?.affordance?.properties?.preconditions?.items?.enum;
 const runtimeHandlers = experience.handlerIds;
 const runtimePreconditions = experience.preconditionIds;
 if (
   !Array.isArray(schemaHandlers) ||
-  JSON.stringify([...schemaHandlers].sort()) !==
-    JSON.stringify([...runtimeHandlers].sort())
+  JSON.stringify([...schemaHandlers].sort()) !== JSON.stringify([...runtimeHandlers].sort())
 ) {
-  errors.push(
-    "experience schema handler IDs do not match the runtime registry",
-  );
+  errors.push("experience schema handler IDs do not match the runtime registry");
 }
 if (
   !Array.isArray(schemaPreconditions) ||
   JSON.stringify([...schemaPreconditions].sort()) !==
     JSON.stringify([...runtimePreconditions].sort())
 ) {
-  errors.push(
-    "experience schema preconditions do not match the runtime registry",
-  );
+  errors.push("experience schema preconditions do not match the runtime registry");
 }
 
 const worldRecordIds = new Set(world.archiveRecordIds || []);

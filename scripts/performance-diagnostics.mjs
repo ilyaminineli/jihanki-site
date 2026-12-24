@@ -18,9 +18,7 @@ function normalizeRequestUrl(value) {
 
 function imageRequest(entry, url) {
   const initiator = String(entry.initiatorType || "").toLowerCase();
-  return (
-    initiator === "img" || initiator === "image" || IMAGE_EXTENSION.test(url)
-  );
+  return initiator === "img" || initiator === "image" || IMAGE_EXTENSION.test(url);
 }
 
 function sortStrings(values) {
@@ -33,15 +31,11 @@ function sortStrings(values) {
  */
 export function summarizeDurationSamples(samples = []) {
   const values = samples
-    .map((sample) =>
-      typeof sample === "number" ? sample : Number(sample?.durationMs),
-    )
+    .map((sample) => (typeof sample === "number" ? sample : Number(sample?.durationMs)))
     .filter((value) => Number.isFinite(value) && value >= 0)
     .sort((a, b) => a - b);
   const percentile = (fraction) =>
-    values.length
-      ? values[Math.max(0, Math.ceil(values.length * fraction) - 1)]
-      : null;
+    values.length ? values[Math.max(0, Math.ceil(values.length * fraction) - 1)] : null;
   return {
     sampleCount: values.length,
     minMs: values.length ? values[0] : null,
@@ -77,9 +71,7 @@ export function summarizeModuleOperationSamples(samples = []) {
     }
     group.longTaskCount += Number(sample?.longTaskDelta?.count || 0);
     group.longTaskDurationMs += Number(sample?.longTaskDelta?.durationMs || 0);
-    for (const [callbackOwner, metrics] of Object.entries(
-      sample?.callbackDelta || {},
-    )) {
+    for (const [callbackOwner, metrics] of Object.entries(sample?.callbackDelta || {})) {
       const ownerTotals = (group.callbackByOwner[callbackOwner] ||= {
         eventListener: { count: 0, totalMs: 0 },
         mutationObserver: { count: 0, totalMs: 0 },
@@ -97,8 +89,7 @@ export function summarizeModuleOperationSamples(samples = []) {
       }
     }
     for (const interval of sample?.frameSample?.intervalsMs || []) {
-      if (Number.isFinite(Number(interval)))
-        group.frameIntervals.push(Number(interval));
+      if (Number.isFinite(Number(interval))) group.frameIntervals.push(Number(interval));
     }
     group.lateFrameCount += Number(sample?.frameSample?.lateFrameCount || 0);
     groups.set(key, group);
@@ -127,11 +118,7 @@ export function summarizeModuleOperationSamples(samples = []) {
       frameInterval: summarizeDurationSamples(group.frameIntervals),
       lateFrameCount: group.lateFrameCount,
     }))
-    .sort(
-      (a, b) =>
-        a.owner.localeCompare(b.owner) ||
-        a.operation.localeCompare(b.operation),
-    );
+    .sort((a, b) => a.owner.localeCompare(b.owner) || a.operation.localeCompare(b.operation));
 }
 
 /**
@@ -147,9 +134,7 @@ export function analyzeResourceRequestSegments(segments = []) {
   const segmentSummaries = [];
 
   for (const [segmentPosition, segment] of segments.entries()) {
-    const segmentId = String(
-      segment.segmentId || "segment-" + (segmentPosition + 1),
-    );
+    const segmentId = String(segment.segmentId || "segment-" + (segmentPosition + 1));
     const label = String(segment.label || segmentId);
     const documentIndex = Number.isFinite(Number(segment.documentIndex))
       ? Number(segment.documentIndex)
@@ -242,9 +227,7 @@ export function analyzeResourceRequestSegments(segments = []) {
       documentPath,
       capturedAt: segment.capturedAt || null,
       resourceCount: entries.length,
-      validResourceCount: entries.filter((entry) =>
-        normalizeRequestUrl(entry?.url),
-      ).length,
+      validResourceCount: entries.filter((entry) => normalizeRequestUrl(entry?.url)).length,
       imageRequestCount,
     });
   }
@@ -255,9 +238,7 @@ export function analyzeResourceRequestSegments(segments = []) {
         (a, b) => a.documentIndex - b.documentIndex,
       );
       const segmentDetails = [...bucket.segments.values()].sort(
-        (a, b) =>
-          a.documentIndex - b.documentIndex ||
-          a.segmentId.localeCompare(b.segmentId),
+        (a, b) => a.documentIndex - b.documentIndex || a.segmentId.localeCompare(b.segmentId),
       );
       const perDocumentRepeats = documents.reduce(
         (sum, document) => sum + Math.max(0, document.requestCount - 1),
@@ -297,29 +278,19 @@ export function analyzeResourceRequestSegments(segments = []) {
     .map(([pathname, variants]) => ({
       pathname,
       urls: variants.map((variant) => variant.url),
-      requestCount: variants.reduce(
-        (sum, variant) => sum + variant.requestCount,
-        0,
-      ),
+      requestCount: variants.reduce((sum, variant) => sum + variant.requestCount, 0),
       note: "Distinct exact URLs share a pathname; this may reflect query-based variants or separate request contexts.",
     }))
     .sort((a, b) => a.pathname.localeCompare(b.pathname));
 
   return {
     segmentCount: segmentSummaries.length,
-    totalResourceRequests: allUrls.reduce(
-      (sum, item) => sum + item.requestCount,
-      0,
-    ),
+    totalResourceRequests: allUrls.reduce((sum, item) => sum + item.requestCount, 0),
     totalUniqueResourceUrls: allUrls.length,
-    totalImageRequests: imageUrls.reduce(
-      (sum, item) => sum + item.requestCount,
-      0,
-    ),
+    totalImageRequests: imageUrls.reduce((sum, item) => sum + item.requestCount, 0),
     uniqueImageUrlCount: imageUrls.length,
     repeatedExactUrlCount: repeatedUrls.length,
-    repeatedImageUrlCount: imageUrls.filter((item) => item.requestCount > 1)
-      .length,
+    repeatedImageUrlCount: imageUrls.filter((item) => item.requestCount > 1).length,
     resourceSegments: segmentSummaries,
     imageUrls,
     repeatedUrls,
@@ -338,23 +309,15 @@ export function analyzeResourceRequestSegments(segments = []) {
  * difference is a variant candidate only; this does not prove srcset selection.
  */
 export function compareViewportImageRequests(desktop = {}, mobile = {}) {
-  const desktopImages = Array.isArray(desktop.imageUrls)
-    ? desktop.imageUrls
-    : [];
+  const desktopImages = Array.isArray(desktop.imageUrls) ? desktop.imageUrls : [];
   const mobileImages = Array.isArray(mobile.imageUrls) ? mobile.imageUrls : [];
   const desktopByUrl = new Map(desktopImages.map((item) => [item.url, item]));
   const mobileByUrl = new Map(mobileImages.map((item) => [item.url, item]));
   const desktopSet = new Set(desktopByUrl.keys());
   const mobileSet = new Set(mobileByUrl.keys());
-  const sharedUrls = sortStrings(
-    [...desktopSet].filter((url) => mobileSet.has(url)),
-  );
-  const desktopOnlyUrls = sortStrings(
-    [...desktopSet].filter((url) => !mobileSet.has(url)),
-  );
-  const mobileOnlyUrls = sortStrings(
-    [...mobileSet].filter((url) => !desktopSet.has(url)),
-  );
+  const sharedUrls = sortStrings([...desktopSet].filter((url) => mobileSet.has(url)));
+  const desktopOnlyUrls = sortStrings([...desktopSet].filter((url) => !mobileSet.has(url)));
+  const mobileOnlyUrls = sortStrings([...mobileSet].filter((url) => !desktopSet.has(url)));
   const byPath = new Map();
   for (const item of desktopImages) {
     const group = byPath.get(item.pathname) || {

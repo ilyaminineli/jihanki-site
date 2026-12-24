@@ -14,10 +14,7 @@ const apiPromise = (async () => {
     "js/game-save.js",
     "js/game-engine.js",
   ]) {
-    const source = await readFile(
-      new URL("../" + path, import.meta.url),
-      "utf8",
-    );
+    const source = await readFile(new URL("../" + path, import.meta.url), "utf8");
     vm.runInContext(source, context, { filename: path });
   }
   return context.JIHANKI_GAME_ENGINE;
@@ -151,31 +148,22 @@ test("persistence snapshot reports save-load recovery diagnostics", async () => 
   assert.equal(freshDiagnostics.available, true);
   assert.equal(freshDiagnostics.readOnly, false);
   assert.equal(
-    JSON.parse(corruptOnlyStorage.getItem("jihanki.game-engine.recovery.v1"))
-      .raw,
+    JSON.parse(corruptOnlyStorage.getItem("jihanki.game-engine.recovery.v1")).raw,
     "{broken",
   );
 
   const invalidBackupStorage = new MemoryStorage();
-  invalidBackupStorage.setItem(
-    "jihanki.game-engine.backup.v1",
-    "{broken-backup",
-  );
+  invalidBackupStorage.setItem("jihanki.game-engine.backup.v1", "{broken-backup");
   const freshAfterInvalidBackup = api.create({
     ...definition(),
     storage: invalidBackupStorage,
   });
-  const invalidBackupDiagnostics =
-    freshAfterInvalidBackup.getSnapshot().persistence;
+  const invalidBackupDiagnostics = freshAfterInvalidBackup.getSnapshot().persistence;
   assert.equal(invalidBackupDiagnostics.loadedFrom, "new");
   assert.equal(invalidBackupDiagnostics.recovered, true);
+  assert.equal(invalidBackupDiagnostics.loadWarning, "invalid-backup-corrupt-json");
   assert.equal(
-    invalidBackupDiagnostics.loadWarning,
-    "invalid-backup-corrupt-json",
-  );
-  assert.equal(
-    JSON.parse(invalidBackupStorage.getItem("jihanki.game-engine.recovery.v1"))
-      .raw,
+    JSON.parse(invalidBackupStorage.getItem("jihanki.game-engine.recovery.v1")).raw,
     "{broken-backup",
   );
 
@@ -287,10 +275,7 @@ test("storage denial falls back to volatile memory without breaking interactions
   assert.equal(engine.getSnapshot().persistence.available, false);
   assert.equal(engine.getSnapshot().persistence.loadedFrom, "new");
   assert.equal(engine.getSnapshot().persistence.recovered, false);
-  assert.equal(
-    engine.getSnapshot().persistence.loadWarning,
-    "storage-unavailable",
-  );
+  assert.equal(engine.getSnapshot().persistence.loadWarning, "storage-unavailable");
   assert.equal(engine.collect("paper").accepted, true);
   assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), ["paper"]);
   assert.equal(engine.save().accepted, false);
@@ -313,9 +298,7 @@ test("non-persistent objects remain in the current session but are omitted from 
   });
   const engine = api.create({ ...content, storage });
   assert.equal(engine.collect("temporary-token").accepted, true);
-  assert.ok(
-    engine.getSnapshot().inventoryObjectIds.includes("temporary-token"),
-  );
+  assert.ok(engine.getSnapshot().inventoryObjectIds.includes("temporary-token"));
   const exported = JSON.parse(engine.exportSave());
   assert.deepEqual(plain(exported.state.inventoryObjectIds), []);
   const reloaded = api.create({ ...content, storage });
@@ -421,17 +404,12 @@ test("compatible legacy ESM saves migrate once and keep the original keys untouc
     { objectId: "paper", targetId: "paper-slot" },
   ]);
   assert.equal(snapshot.notebookEntries[0].kind, "visitor-impression");
-  assert.equal(
-    snapshot.notebookEntries[0].text,
-    "The return channel seems to remember pressure.",
-  );
+  assert.equal(snapshot.notebookEntries[0].text, "The return channel seems to remember pressure.");
   assert.equal(snapshot.settings.reducedMotion, true);
   assert.equal(snapshot.persistence.loadedFrom, "legacy-primary");
   assert.equal(storage.getItem("jihanki.game.save.v1"), legacy);
   assert.ok(storage.getItem("jihanki.game-engine.save.v1"));
-  const receipt = JSON.parse(
-    storage.getItem("jihanki.game-engine.legacy-esm-import.v1"),
-  );
+  const receipt = JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1"));
   assert.equal(receipt.status, "migrated");
   assert.equal(receipt.source, "primary");
   assert.equal(receipt.dropped.inspectedObjectIds, 1);
@@ -480,10 +458,7 @@ test("legacy completed prerequisite state is downgraded to ready when the curren
   const engine = api.create({ world, storage });
   const snapshot = engine.getSnapshot();
   assert.equal(snapshot.questProgress["quest-three-marks"].status, "ready");
-  assert.equal(
-    snapshot.questProgress["quest-three-marks"].rewardGranted,
-    false,
-  );
+  assert.equal(snapshot.questProgress["quest-three-marks"].rewardGranted, false);
   assert.equal(snapshot.questProgress["quest-three-marks"].completedAt, null);
   assert.ok(snapshot.inventoryObjectIds.includes("obj-return-rubbing"));
   assert.notEqual(snapshot.flags["three-pulse-cycle-selected"], true);
@@ -507,8 +482,7 @@ test("legacy backup is used when its primary is corrupt and both legacy keys rem
   assert.equal(storage.getItem("jihanki.game.save.v1"), corrupt);
   assert.equal(storage.getItem("jihanki.game.save.backup.v1"), backup);
   assert.equal(
-    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1"))
-      .source,
+    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1")).source,
     "backup",
   );
 });
@@ -520,33 +494,23 @@ test("unsupported legacy saves are preserved and never re-imported after reset",
   storage.setItem("jihanki.game.save.v1", future);
 
   const engine = api.create({ ...definition(), storage });
-  assert.equal(
-    engine.getSnapshot().persistence.loadWarning,
-    "legacy-save-preserved",
-  );
+  assert.equal(engine.getSnapshot().persistence.loadWarning, "legacy-save-preserved");
   assert.equal(engine.getSnapshot().currentSceneId, "cabinet");
   assert.equal(storage.getItem("jihanki.game.save.v1"), future);
   assert.equal(
-    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1"))
-      .status,
+    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1")).status,
     "preserved-unmigrated",
   );
 
-  const reloadedBeforeReset = api
-    .create({ ...definition(), storage })
-    .getSnapshot();
-  assert.equal(
-    reloadedBeforeReset.persistence.loadWarning,
-    "legacy-save-preserved",
-  );
+  const reloadedBeforeReset = api.create({ ...definition(), storage }).getSnapshot();
+  assert.equal(reloadedBeforeReset.persistence.loadWarning, "legacy-save-preserved");
 
   engine.reset();
   const afterReset = api.create({ ...definition(), storage }).getSnapshot();
   assert.equal(afterReset.currentSceneId, "cabinet");
   assert.equal(afterReset.persistence.loadWarning, null);
   assert.equal(
-    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1"))
-      .status,
+    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1")).status,
     "preserved-after-user-reset",
   );
   assert.equal(storage.getItem("jihanki.game.save.v1"), future);
@@ -572,8 +536,7 @@ test("an existing production save always wins over a legacy ESM save", async () 
   assert.equal(storage.getItem("jihanki.game-engine.save.v1"), currentRaw);
   assert.equal(storage.getItem("jihanki.game.save.v1"), legacy);
   assert.equal(
-    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1"))
-      .status,
+    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1")).status,
     "skipped-existing-production-save",
   );
 });
@@ -601,16 +564,10 @@ test("import rejects malformed envelope metadata without changing current save o
     assert.equal(
       result.accepted,
       false,
-      "invalid envelope " +
-        index +
-        " must be rejected: " +
-        JSON.stringify(invalid),
+      "invalid envelope " + index + " must be rejected: " + JSON.stringify(invalid),
     );
     assert.equal(storage.getItem("jihanki.game-engine.save.v1"), beforeSave);
-    assert.equal(
-      storage.getItem("jihanki.game-engine.backup.v1"),
-      beforeBackup,
-    );
+    assert.equal(storage.getItem("jihanki.game-engine.backup.v1"), beforeBackup);
     assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), ["paper"]);
   }
 });

@@ -206,11 +206,7 @@
         {
           "type": "list",
           "ordered": false,
-          "items": [
-            "High-quality headphones.",
-            "A Hatsune Miku figure.",
-            "A trackball."
-          ]
+          "items": ["High-quality headphones.", "A Hatsune Miku figure.", "A trackball."]
         },
         {
           "type": "paragraph",

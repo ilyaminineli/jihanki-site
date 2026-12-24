@@ -13,8 +13,7 @@
       "performance",
     ],
     i = n.filter((n) => !Array.isArray(o[n]));
-  if (i.length)
-    throw new Error("JIHANKI archive collections missing: " + i.join(", "));
+  if (i.length) throw new Error("JIHANKI archive collections missing: " + i.join(", "));
   const t = {};
   n.forEach((n) => {
     t[n] = o[n];

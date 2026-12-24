@@ -81,15 +81,12 @@ if (/<style\b/i.test(index)) {
   issues.push("index.html must keep presentation rules in linked stylesheets.");
 }
 
-const linkTags = [...index.matchAll(/<link\b[^>]*>/gi)].map(
-  (match) => match[0],
-);
+const linkTags = [...index.matchAll(/<link\b[^>]*>/gi)].map((match) => match[0]);
 const styleLinks = linkTags
   .filter((tag) => /\brel=["']stylesheet["']/i.test(tag))
   .map((tag) => tag.match(/\bhref=["']([^"']+)["']/i)?.[1])
   .filter(Boolean);
-if (!styleLinks.length)
-  issues.push("No linked stylesheets found in index.html.");
+if (!styleLinks.length) issues.push("No linked stylesheets found in index.html.");
 
 const shellVersion = serviceWorkerShell.match(
   /self\.JIHANKI_SHELL_VERSION\s*=\s*["']([^"']+)["']/,
@@ -99,9 +96,7 @@ const shellArray = serviceWorkerShell.match(
 );
 let cachedPaths = [];
 if (!shellVersion || !shellArray) {
-  issues.push(
-    "Generated offline-shell version or dependency array is missing.",
-  );
+  issues.push("Generated offline-shell version or dependency array is missing.");
 } else {
   try {
     cachedPaths = JSON.parse(shellArray[1]);
@@ -179,16 +174,8 @@ for (const asset of [
 const viewport = blockFor(shellCss, "#viewport {");
 const cabinet = blockFor(shellCss, "#jihanki {");
 const screen = blockFor(screenCss, "#screen {");
-requireText(
-  viewport,
-  /width:\s*904px/,
-  "Machine artboard width changed from 904px.",
-);
-requireText(
-  viewport,
-  /height:\s*1656px/,
-  "Machine artboard height changed from 1656px.",
-);
+requireText(viewport, /width:\s*904px/, "Machine artboard width changed from 904px.");
+requireText(viewport, /height:\s*1656px/, "Machine artboard height changed from 1656px.");
 requireText(cabinet, /left:\s*3px/, "Physical cabinet X position changed.");
 requireText(cabinet, /top:\s*8px/, "Physical cabinet Y position changed.");
 requireText(cabinet, /width:\s*899px/, "Physical cabinet width changed.");
@@ -198,12 +185,8 @@ requireText(screen, /top:\s*134\.87px/, "CRT top coordinate changed.");
 requireText(screen, /width:\s*549\.18px/, "CRT width changed.");
 requireText(screen, /height:\s*431\.25px/, "CRT height changed.");
 
-const scaleX = Number.parseFloat(
-  tokenCss.match(/--jhk-crt-scale-x:\s*([\d.]+)/)?.[1] || "NaN",
-);
-const scaleY = Number.parseFloat(
-  tokenCss.match(/--jhk-crt-scale-y:\s*([\d.]+)/)?.[1] || "NaN",
-);
+const scaleX = Number.parseFloat(tokenCss.match(/--jhk-crt-scale-x:\s*([\d.]+)/)?.[1] || "NaN");
+const scaleY = Number.parseFloat(tokenCss.match(/--jhk-crt-scale-y:\s*([\d.]+)/)?.[1] || "NaN");
 if (!Number.isFinite(scaleX) || scaleX <= 0)
   issues.push("Horizontal CRT scale token must be positive.");
 if (!Number.isFinite(scaleY) || scaleY <= 0)
@@ -276,9 +259,7 @@ requireText(
   "Game dialog content must have its own stylesheet owner.",
 );
 if (/\.game-dialog-panel|\.game-pocket-detail/.test(artifactCss))
-  issues.push(
-    "Game dialog and Pocket detail styling must remain in css/game-dialog.css.",
-  );
+  issues.push("Game dialog and Pocket detail styling must remain in css/game-dialog.css.");
 requireText(
   artifactWindow,
   /function captureReturnFocus/,
@@ -311,9 +292,9 @@ requireText(
 );
 
 /* Machine controllers: state and behavior live in their extracted owners. */
-const scriptTags = [
-  ...index.matchAll(/<script\b[^>]*src=["']([^"']+)["'][^>]*>/gi),
-].map((match) => match[1]);
+const scriptTags = [...index.matchAll(/<script\b[^>]*src=["']([^"']+)["'][^>]*>/gi)].map(
+  (match) => match[1],
+);
 for (const dependency of [
   "js/machine-layout.js",
   "js/machine/artifact-window.js",
@@ -323,8 +304,7 @@ for (const dependency of [
   "js/machine/maintenance-controller.js",
   "js/machine/public-api.js",
 ]) {
-  if (!scriptTags.includes(dependency))
-    issues.push("index.html must load " + dependency + ".");
+  if (!scriptTags.includes(dependency)) issues.push("index.html must load " + dependency + ".");
   if (!cachedPaths.includes("./" + dependency))
     issues.push("Offline shell must cache " + dependency + ".");
 }
@@ -341,20 +321,10 @@ if (
     "js/machine.js",
   ])
 ) {
-  issues.push(
-    "Machine modules must load before the machine host, in dependency order.",
-  );
+  issues.push("Machine modules must load before the machine host, in dependency order.");
 }
-if (
-  !ordered(scriptTags, [
-    "js/game-state.js",
-    "js/game-save.js",
-    "js/game-engine.js",
-  ])
-) {
-  issues.push(
-    "The classic game engine must load after its state and save modules.",
-  );
+if (!ordered(scriptTags, ["js/game-state.js", "js/game-save.js", "js/game-engine.js"])) {
+  issues.push("The classic game engine must load after its state and save modules.");
 }
 requireText(
   machine,
@@ -396,16 +366,8 @@ requireText(
   /JIHANKI_MACHINE_API\.create/,
   "Public machine methods must be composed by the machine API module.",
 );
-requireText(
-  machineApi,
-  /METHOD_NAMES/,
-  "The machine API must keep an explicit method contract.",
-);
-requireText(
-  machineApi,
-  /Object\.freeze\(api\)/,
-  "The public machine API must remain immutable.",
-);
+requireText(machineApi, /METHOD_NAMES/, "The machine API must keep an explicit method contract.");
+requireText(machineApi, /Object\.freeze\(api\)/, "The public machine API must remain immutable.");
 requireText(
   machine,
   /openGameDialog:\s*function/,
@@ -463,16 +425,7 @@ requireText(
 );
 
 /* Canonical physical selectors and the separately owned game action bank. */
-const categoryIds = [
-  "video",
-  "photo",
-  "note",
-  "yokai",
-  "music",
-  "sound",
-  "text",
-  "other",
-];
+const categoryIds = ["video", "photo", "note", "yokai", "music", "sound", "text", "other"];
 const productCount = countMatches(index, /class=["']product["']/g);
 if (productCount !== 8)
   issues.push("The physical archive must retain its eight category selectors.");
@@ -485,16 +438,8 @@ requireText(
   /"sound" === t \? ne\(\) : re\(t\)/,
   "The physical SOUND selector must open the integrated Acoustic Field; other selectors open archive categories.",
 );
-requireText(
-  index,
-  /id="coin-button"/,
-  "Physical COIN control must remain in the machine shell.",
-);
-requireText(
-  index,
-  /id="home-button"/,
-  "Physical HOME control must remain in the machine shell.",
-);
+requireText(index, /id="coin-button"/, "Physical COIN control must remain in the machine shell.");
+requireText(index, /id="home-button"/, "Physical HOME control must remain in the machine shell.");
 requireText(
   index,
   /id="memory-button"/,
@@ -512,18 +457,12 @@ requireText(
 );
 const actionControls = countMatches(index, /data-game-control="button_[1-8]"/g);
 if (actionControls !== 8)
-  issues.push(
-    "The secondary game action bank must retain eight physical controls.",
-  );
+  issues.push("The secondary game action bank must retain eight physical controls.");
 if (countMatches(index, /data-game-action-icon/g) !== 8)
   issues.push("All eight game controls must retain an icon mount.");
 if (countMatches(index, /data-game-action-label/g) !== 8)
   issues.push("All eight game controls must retain an accessible verb mount.");
-requireText(
-  index,
-  /id="game-action-buttons"[^>]*hidden/,
-  "Game action bank must start hidden.",
-);
+requireText(index, /id="game-action-buttons"[^>]*hidden/, "Game action bank must start hidden.");
 requireText(
   gameActionCss,
   /\.game-action-button\s*\{[^}]*width:\s*62\.76px[^}]*height:\s*60\.24px/s,
@@ -581,11 +520,7 @@ requireText(
   /data-sound-view="field"[\s\S]*?data-sound-view="instrument"[\s\S]*?data-sound-view="trace"/,
   "Acoustic Field must keep its Field, Instrument, and Trace views in one module.",
 );
-requireText(
-  soundscape,
-  /data-sound-record=/,
-  "Field recordings must remain directly selectable.",
-);
+requireText(soundscape, /data-sound-record=/, "Field recordings must remain directly selectable.");
 requireText(
   soundscape,
   /data-sound-trace-form/,
@@ -611,11 +546,7 @@ requireText(
   /THREE LAYERS OCCUPIED/,
   "The instrument must communicate its three-layer limit.",
 );
-requireText(
-  soundscape,
-  /03 LAYERS/,
-  "The Instrument view must display its three-layer capacity.",
-);
+requireText(soundscape, /03 LAYERS/, "The Instrument view must display its three-layer capacity.");
 requireText(
   soundscape,
   /reversed:\s*e\.reversed/,
@@ -701,14 +632,8 @@ requireText(
   /window\.JIHANKI_SOUNDSCAPE\s*=\s*Object\.freeze/,
   "Acoustic Field must expose one frozen public module API.",
 );
-if (
-  /JIHANKI_LISTENING_ROOM|data-install-action|data-install-volume/.test(
-    machine + index,
-  )
-)
-  issues.push(
-    "Retired Listening Room and duplicate Sound Lab entry points must remain absent.",
-  );
+if (/JIHANKI_LISTENING_ROOM|data-install-action|data-install-volume/.test(machine + index))
+  issues.push("Retired Listening Room and duplicate Sound Lab entry points must remain absent.");
 
 /* Archive audio/video use the shared media renderer and audio lifecycle. */
 requireText(
@@ -716,21 +641,9 @@ requireText(
   /removeAttribute\("controls"\)/,
   "Custom media controls must replace browser-native controls after binding.",
 );
-requireText(
-  mediaRecord,
-  /data-media-play/,
-  "Media records must expose play/pause controls.",
-);
-requireText(
-  mediaRecord,
-  /data-media-seek/,
-  "Media records must expose a seek control.",
-);
-requireText(
-  mediaRecord,
-  /data-media-volume/,
-  "Media records must expose a volume control.",
-);
+requireText(mediaRecord, /data-media-play/, "Media records must expose play/pause controls.");
+requireText(mediaRecord, /data-media-seek/, "Media records must expose a seek control.");
+requireText(mediaRecord, /data-media-volume/, "Media records must expose a volume control.");
 requireText(
   mediaRecord,
   /JIHANKI_MEDIA_RECORD\s*=\s*Object\.freeze/,
@@ -782,8 +695,7 @@ for (const token of [
   "--jhk-type-body",
   "--jhk-type-display",
 ]) {
-  if (!tokenCss.includes(token + ":"))
-    issues.push("Missing shared typography token: " + token);
+  if (!tokenCss.includes(token + ":")) issues.push("Missing shared typography token: " + token);
 }
 requireText(
   screenCss,
@@ -824,9 +736,7 @@ const typographySheets =
   temporalCss +
   atlasCss;
 if (/IBM Plex Sans/i.test(typographySheets))
-  issues.push(
-    "Retired IBM Plex Sans must not re-enter shared interface typography.",
-  );
+  issues.push("Retired IBM Plex Sans must not re-enter shared interface typography.");
 
 /* Atlas, map and Chronicle retain their shared return/navigation owners. */
 requireText(
@@ -864,16 +774,8 @@ requireText(
   /data-return-map/,
   "Map-origin returns must be recognized by the navigation controller.",
 );
-requireText(
-  temporal,
-  /data-temporal-open/,
-  "Temporal renderer must produce record-open controls.",
-);
-requireText(
-  atlas,
-  /JIHANKI_TEMPORAL/,
-  "Atlas Chronicle must use the shared Temporal renderer.",
-);
+requireText(temporal, /data-temporal-open/, "Temporal renderer must produce record-open controls.");
+requireText(atlas, /JIHANKI_TEMPORAL/, "Atlas Chronicle must use the shared Temporal renderer.");
 requireText(
   mapCss,
   /\.memory-map-panel/,
@@ -910,9 +812,7 @@ const expectedStyleOrder = [
   "css/artifact-wide.css",
 ];
 if (!ordered(styleLinks, expectedStyleOrder))
-  issues.push(
-    "Shared tokens and modular machine/view stylesheets must load in dependency order.",
-  );
+  issues.push("Shared tokens and modular machine/view stylesheets must load in dependency order.");
 requireText(
   mediaRecordCss,
   /\.media-record-controls/,

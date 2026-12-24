@@ -5,20 +5,12 @@
     d = e.placeLinks,
     t = e.trails;
   if (!r || !Array.isArray(d) || !Array.isArray(t))
-    throw new Error(
-      "JIHANKI relationship definitions must load before js/relationships.js",
-    );
+    throw new Error("JIHANKI relationship definitions must load before js/relationships.js");
   function a() {
-    return (
-      window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() || window.JIHANKI_ARCHIVE || []
-    );
+    return window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() || window.JIHANKI_ARCHIVE || [];
   }
   function s(e) {
-    return (
-      window.JIHANKI_ARCHIVE_CATALOGUE?.get?.(e) ||
-      a().find((r) => r.id === e) ||
-      null
-    );
+    return window.JIHANKI_ARCHIVE_CATALOGUE?.get?.(e) || a().find((r) => r.id === e) || null;
   }
   function i(e) {
     return Array.isArray(e?.metadata?.related) ? e.metadata.related : [];
@@ -37,25 +29,14 @@
           })),
           a = new Set();
         return [...d, ...t]
-          .filter(
-            (r) =>
-              !(
-                !r.id ||
-                r.id === e?.id ||
-                a.has(r.id) ||
-                !s(r.id) ||
-                (a.add(r.id), 0)
-              ),
-          )
+          .filter((r) => !(!r.id || r.id === e?.id || a.has(r.id) || !s(r.id) || (a.add(r.id), 0)))
           .map((r) => {
             const d = "metadata" === r.origin ? "metadata" : "curated",
               t = { ...r, item: s(r.id), origin: d };
             return (
               "metadata" === d
                 ? ((t.direction = "unspecified"), (t.recordIds = [e.id, r.id]))
-                : ((t.direction = "outgoing"),
-                  (t.fromRecordId = e.id),
-                  (t.toRecordId = r.id)),
+                : ((t.direction = "outgoing"), (t.fromRecordId = e.id), (t.toRecordId = r.id)),
               t
             );
           });
@@ -103,14 +84,10 @@
           ...e,
           recordIds: Array.isArray(e.recordIds) ? e.recordIds.slice() : [],
           sourceIds: Array.isArray(e.sourceIds) ? e.sourceIds.slice() : [],
-          documentIds: Array.isArray(e.documentIds)
-            ? e.documentIds.slice()
-            : [],
+          documentIds: Array.isArray(e.documentIds) ? e.documentIds.slice() : [],
           placeIds: Array.isArray(e.placeIds) ? e.placeIds.slice() : [],
           supports: Array.isArray(e.supports) ? e.supports.slice() : [],
-          limitations: Array.isArray(e.limitations)
-            ? e.limitations.slice()
-            : [],
+          limitations: Array.isArray(e.limitations) ? e.limitations.slice() : [],
         }))
       : [];
   }
@@ -131,9 +108,7 @@
   }
   function I() {
     return (
-      Array.isArray(window.JIHANKI_EVENT_DATA?.events)
-        ? window.JIHANKI_EVENT_DATA.events
-        : []
+      Array.isArray(window.JIHANKI_EVENT_DATA?.events) ? window.JIHANKI_EVENT_DATA.events : []
     ).map((e) => ({
       ...e,
       sourceIds: Array.isArray(e.sourceIds) ? e.sourceIds.slice() : [],
@@ -145,19 +120,13 @@
           : [],
       dayIds: Array.isArray(e.dayIds) ? e.dayIds.slice() : [],
       documentIds: Array.isArray(e.documentIds) ? e.documentIds.slice() : [],
-      excludedRecordIds: Array.isArray(e.excludedRecordIds)
-        ? e.excludedRecordIds.slice()
-        : [],
-      sourceDateConflict: e.sourceDateConflict
-        ? { ...e.sourceDateConflict }
-        : null,
+      excludedRecordIds: Array.isArray(e.excludedRecordIds) ? e.excludedRecordIds.slice() : [],
+      sourceDateConflict: e.sourceDateConflict ? { ...e.sourceDateConflict } : null,
       sourceDocuments: Array.isArray(e.sourceDocuments)
         ? e.sourceDocuments.map((e) => ({
             ...e,
             supports: Array.isArray(e.supports) ? e.supports.slice() : [],
-            limitations: Array.isArray(e.limitations)
-              ? e.limitations.slice()
-              : [],
+            limitations: Array.isArray(e.limitations) ? e.limitations.slice() : [],
           }))
         : [],
       date: e.date && "object" == typeof e.date ? { ...e.date } : e.date,
@@ -186,17 +155,13 @@
         r = u(),
         d = p(),
         t = new Set(a().map((e) => e.id)),
-        s = new Set(
-          window.JIHANKI_GEOGRAPHY?.places?.().map((e) => e.name) || [],
-        ),
+        s = new Set(window.JIHANKI_GEOGRAPHY?.places?.().map((e) => e.name) || []),
         i = window.JIHANKI_DOCUMENTS?.entries?.() || [],
         n = new Set(window.JIHANKI_DOCUMENTS?.ids?.() || i.map((e) => e.id)),
         o = new Set(
           i
             .filter(
-              (e) =>
-                "travel-diary" === e.documentType ||
-                String(e.id || "").startsWith("daily-"),
+              (e) => "travel-diary" === e.documentType || String(e.id || "").startsWith("daily-"),
             )
             .map((e) => e.id),
         ),
@@ -204,9 +169,7 @@
           ...(e.documentIds || []),
           ...(e.sourceDocuments || []).map((e) => e.documentId).filter(Boolean),
         ]),
-        l = r.flatMap((e) =>
-          (e.evidence || []).map((r) => ({ trailId: e.id, entry: r })),
-        ),
+        l = r.flatMap((e) => (e.evidence || []).map((r) => ({ trailId: e.id, entry: r }))),
         m = d.flatMap((e) =>
           (e.evidence || []).map((r) => ({
             edge: e.from + " → " + e.to,
@@ -218,19 +181,13 @@
           .filter((e) => e.archiveRecordId && !t.has(e.archiveRecordId))
           .map((e) => ({ eventId: e.id, recordId: e.archiveRecordId })),
         unresolvedEventSources: e.flatMap((e) =>
-          e.sourceIds
-            .filter((e) => !t.has(e))
-            .map((r) => ({ eventId: e.id, sourceId: r })),
+          e.sourceIds.filter((e) => !t.has(e)).map((r) => ({ eventId: e.id, sourceId: r })),
         ),
         unresolvedEventExclusions: e.flatMap((e) =>
-          e.excludedRecordIds
-            .filter((e) => !t.has(e))
-            .map((r) => ({ eventId: e.id, recordId: r })),
+          e.excludedRecordIds.filter((e) => !t.has(e)).map((r) => ({ eventId: e.id, recordId: r })),
         ),
         unresolvedEventPlaces: e.flatMap((e) =>
-          e.placeIds
-            .filter((e) => !s.has(e))
-            .map((r) => ({ eventId: e.id, placeId: r })),
+          e.placeIds.filter((e) => !s.has(e)).map((r) => ({ eventId: e.id, placeId: r })),
         ),
         unresolvedEventDocuments: e.flatMap((e) =>
           [
@@ -273,14 +230,10 @@
           ),
         ],
         unresolvedPlaceEvidenceDocuments: m.flatMap(({ edge: e, entry: r }) =>
-          (r.documentIds || [])
-            .filter((e) => !n.has(e))
-            .map((r) => ({ edge: e, documentId: r })),
+          (r.documentIds || []).filter((e) => !n.has(e)).map((r) => ({ edge: e, documentId: r })),
         ),
         unresolvedPlaceEvidenceRecords: m.flatMap(({ edge: e, entry: r }) =>
-          (r.recordIds || [])
-            .filter((e) => !t.has(e))
-            .map((r) => ({ edge: e, recordId: r })),
+          (r.recordIds || []).filter((e) => !t.has(e)).map((r) => ({ edge: e, recordId: r })),
         ),
       };
     },
@@ -310,17 +263,14 @@
             d.add(t));
         });
       });
-      const u = new Set(
-          window.JIHANKI_GEOGRAPHY?.places().map((e) => e.name) || [],
-        ),
+      const u = new Set(window.JIHANKI_GEOGRAPHY?.places().map((e) => e.name) || []),
         I = d.filter((e) => !u.has(e.from) || !u.has(e.to)),
         p = new Set(),
         m = [];
       return (
         d.forEach((e) => {
           const r = [e.from, e.to, e.kind].join("|");
-          (p.has(r) && m.push({ from: e.from, to: e.to, kind: e.kind }),
-            p.add(r));
+          (p.has(r) && m.push({ from: e.from, to: e.to, kind: e.kind }), p.add(r));
         }),
         {
           unresolvedSources: t,

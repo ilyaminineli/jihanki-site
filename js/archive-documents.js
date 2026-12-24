@@ -7,8 +7,7 @@
     a = new Map();
   function o(e) {
     const t = String(e || "").trim();
-    if (!t || /^(javascript|data|vbscript):/i.test(t) || t.startsWith("//"))
-      return "#";
+    if (!t || /^(javascript|data|vbscript):/i.test(t) || t.startsWith("//")) return "#";
     try {
       const e = new URL(t, new URL("./", location.href));
       return ["http:", "https:"].includes(e.protocol) ? e.href : "#";
@@ -36,20 +35,11 @@
     return (
       (r = r.replace(s, (e, t) => a("<code>" + t + "</code>"))),
       (r = r
-        .replace(
-          window.JIHANKI_REGEX.markdown.strongAsterisk,
-          "<strong>$1</strong>",
-        )
-        .replace(
-          window.JIHANKI_REGEX.markdown.strongUnderscore,
-          "<strong>$1</strong>",
-        )),
+        .replace(window.JIHANKI_REGEX.markdown.strongAsterisk, "<strong>$1</strong>")
+        .replace(window.JIHANKI_REGEX.markdown.strongUnderscore, "<strong>$1</strong>")),
       (r = r
         .replace(window.JIHANKI_REGEX.markdown.emphasisAsterisk, "<em>$1</em>")
-        .replace(
-          window.JIHANKI_REGEX.markdown.emphasisUnderscore,
-          "<em>$1</em>",
-        )),
+        .replace(window.JIHANKI_REGEX.markdown.emphasisUnderscore, "<em>$1</em>")),
       (r = r.replace(/\n/g, "<br>")),
       r.replace(/@@JHDOC(\d+)@@/g, (e, t) => n[Number(t)])
     );
@@ -96,21 +86,12 @@
       "internal-casefile",
       "internal-review",
     ]),
-    l = new Set([
-      "concept",
-      "memory",
-      "quote",
-      "observation",
-      "record",
-      "caution",
-    ]);
+    l = new Set(["concept", "memory", "quote", "observation", "record", "caution"]);
   function d(t, r) {
     const n = o(t.src);
     if ("#" === n) return "";
     const a = t.caption
-      ? '<figcaption class="markdown-image-caption">' +
-        s(t.caption) +
-        "</figcaption>"
+      ? '<figcaption class="markdown-image-caption">' + s(t.caption) + "</figcaption>"
       : "";
     return (
       '<figure class="' +
@@ -132,10 +113,7 @@
           const e = String(t.fragmentId || "");
           if (a.has("fragment:" + e)) return "";
           const o = new Set(a);
-          return (
-            o.add("fragment:" + e),
-            u(r.sharedFragments?.[e] || [], r, n, o)
-          );
+          return (o.add("fragment:" + e), u(r.sharedFragments?.[e] || [], r, n, o));
         }
         if ("include-section" === t.type) {
           const e = String(t.sectionId || "");
@@ -157,9 +135,7 @@
             t.label,
             ...(Array.isArray(t.items)
               ? t.items.flatMap((e) =>
-                  e && "object" == typeof e
-                    ? [e.label, e.value, e.alt, e.caption, e.src]
-                    : [e],
+                  e && "object" == typeof e ? [e.label, e.value, e.alt, e.caption, e.src] : [e],
                 )
               : []),
           ]
@@ -196,13 +172,9 @@
                 };
               })(t);
               if (!r) return "<p>" + s(t || "") + "</p>";
-              const n = r.date
-                  ? '<span class="archive-block-date">' + e(r.date) + "</span>"
-                  : "",
+              const n = r.date ? '<span class="archive-block-date">' + e(r.date) + "</span>" : "",
                 a = r.context
-                  ? '<span class="archive-block-context">' +
-                    e(r.context) +
-                    "</span>"
+                  ? '<span class="archive-block-context">' + e(r.context) + "</span>"
                   : "";
               return (
                 '<div class="archive-document-paragraph archive-document-paragraph--tagged archive-document-paragraph--' +
@@ -246,11 +218,7 @@
                 ? '<aside class="note-callout note-callout--' +
                     n +
                     '">' +
-                    (t.label
-                      ? '<span class="note-callout-label">' +
-                        e(t.label) +
-                        "</span>"
-                      : "") +
+                    (t.label ? '<span class="note-callout-label">' + e(t.label) + "</span>" : "") +
                     '<div class="note-callout-copy">' +
                     s(t.text) +
                     "</div></aside>"
@@ -262,19 +230,9 @@
                 r = "feature" === e.layout ? "feature" : "strip",
                 n = t
                   .slice(0, 8)
-                  .map((e) =>
-                    e && "object" == typeof e
-                      ? d(e, "note-gallery-figure")
-                      : "",
-                  )
+                  .map((e) => (e && "object" == typeof e ? d(e, "note-gallery-figure") : ""))
                   .join("");
-              return n
-                ? '<div class="note-gallery note-gallery--' +
-                    r +
-                    '">' +
-                    n +
-                    "</div>"
-                : "";
+              return n ? '<div class="note-gallery note-gallery--' + r + '">' + n + "</div>" : "";
             })(t);
           case "quote":
             return "<blockquote>" + s(t.text || "") + "</blockquote>";
@@ -283,9 +241,7 @@
             return "<h" + e + ">" + s(t.text || "") + "</h" + e + ">";
           }
           case "flow":
-            return (
-              '<pre class="archive-document-flow">' + e(t.text || "") + "</pre>"
-            );
+            return '<pre class="archive-document-flow">' + e(t.text || "") + "</pre>";
           case "divider":
             return "<hr>";
           case "list": {
@@ -294,9 +250,7 @@
               "<" +
               e +
               ">" +
-              (Array.isArray(t.items) ? t.items : [])
-                .map((e) => "<li>" + s(e) + "</li>")
-                .join("") +
+              (Array.isArray(t.items) ? t.items : []).map((e) => "<li>" + s(e) + "</li>").join("") +
               "</" +
               e +
               ">"
@@ -305,9 +259,7 @@
           case "image": {
             const r = o(t.src),
               n = t.caption
-                ? '<figcaption class="markdown-image-caption">' +
-                  s(t.caption) +
-                  "</figcaption>"
+                ? '<figcaption class="markdown-image-caption">' + s(t.caption) + "</figcaption>"
                 : "";
             return (
               '<figure class="markdown-image-frame"><img class="markdown-image" src="' +
@@ -363,12 +315,7 @@
           throw new Error("Invalid document body: " + a);
         return (t.set(a, e), e);
       })
-      .catch(
-        (e) => (
-          console.error("JIHANKI document could not be loaded:", a, e),
-          null
-        ),
-      )
+      .catch((e) => (console.error("JIHANKI document could not be loaded:", a, e), null))
       .finally(() => n.delete(a));
     return (n.set(a, s), s);
   }
@@ -415,8 +362,7 @@
       r = 2 === t.length ? 2 : 3,
       n = new Set();
     if (t.length < r) return [];
-    for (let e = 0; e <= t.length - r; e += 1)
-      n.add(t.slice(e, e + r).join(""));
+    for (let e = 0; e <= t.length - r; e += 1) n.add(t.slice(e, e + r).join(""));
     return [...n];
   }
   async function S() {
@@ -432,8 +378,7 @@
                 2 !== e?.schemaVersion ||
                 !Array.isArray(e.documents) ||
                 1 !== t?.schemaVersion ||
-                "alphabetical-document-shards-with-ngram-shard-bitmasks" !==
-                  t.strategy ||
+                "alphabetical-document-shards-with-ngram-shard-bitmasks" !== t.strategy ||
                 !Array.isArray(t.documentShards) ||
                 !Array.isArray(t.termShards)
               )
@@ -445,18 +390,13 @@
                   !e.id.trim() ||
                   r.has(e.id) ||
                   "string" != typeof e.path ||
-                  (!e.path.startsWith("events/") &&
-                    !e.path.startsWith("documents/"))
+                  (!e.path.startsWith("events/") && !e.path.startsWith("documents/"))
                 )
-                  throw new Error(
-                    "Invalid or duplicate document manifest entry",
-                  );
+                  throw new Error("Invalid or duplicate document manifest entry");
                 r.set(e.id, e);
               });
               const n = new Set(
-                [...r.values()]
-                  .filter((e) => "internal" !== e.visibility)
-                  .map((e) => e.id),
+                [...r.values()].filter((e) => "internal" !== e.visibility).map((e) => e.id),
               );
               let a = 0;
               if (
@@ -464,8 +404,7 @@
                   if (
                     !e ||
                     !/^(?:[a-z]|0-9|other)$/u.test(e.key) ||
-                    e.path !==
-                      "documents/search-index/documents/" + e.key + ".json" ||
+                    e.path !== "documents/search-index/documents/" + e.key + ".json" ||
                     !Number.isInteger(e.count) ||
                     e.count < 1 ||
                     g.has(e.key)
@@ -475,9 +414,7 @@
                 }),
                 g.size > 30)
               )
-                throw new Error(
-                  "Document search shard bitmask exceeds its supported width",
-                );
+                throw new Error("Document search shard bitmask exceeds its supported width");
               if (
                 ((y = [...g.keys()]),
                 (b = 2 ** y.length - 1),
@@ -487,16 +424,14 @@
                   "Document search shard count does not match public document manifest",
                 );
               for (const e of n)
-                if (!g.has(k(e)))
-                  throw new Error("Missing document search shard for " + e);
+                if (!g.has(k(e))) throw new Error("Missing document search shard for " + e);
               let o = 0;
               if (
                 (t.termShards.forEach((e) => {
                   if (
                     !e ||
                     !/^(?:[a-z]|0-9|other)$/u.test(e.key) ||
-                    e.path !==
-                      "documents/search-index/terms/" + e.key + ".json" ||
+                    e.path !== "documents/search-index/terms/" + e.key + ".json" ||
                     !Number.isInteger(e.count) ||
                     e.count < 1 ||
                     w.has(e.key)
@@ -510,27 +445,13 @@
               return !0;
             })
             .catch((e) => {
-              throw (
-                (v = null),
-                r.clear(),
-                g.clear(),
-                w.clear(),
-                (y = []),
-                (b = 0),
-                e
-              );
+              throw ((v = null), r.clear(), g.clear(), w.clear(), (y = []), (b = 0), e);
             })),
           v)),
         !0
       );
     } catch (e) {
-      return (
-        console.error(
-          "JIHANKI modular document indexes could not be loaded:",
-          e,
-        ),
-        !1
-      );
+      return (console.error("JIHANKI modular document indexes could not be loaded:", e), !1);
     }
   }
   function x(e) {
@@ -557,9 +478,7 @@
             a.has(t.id) ||
             t.terms.some((e) => "string" != typeof e)
           )
-            throw new Error(
-              "Invalid or duplicate document entry in shard: " + e,
-            );
+            throw new Error("Invalid or duplicate document entry in shard: " + e);
           n.add(t.id);
         }
         for (const e of r.documents) a.set(e.id, e.terms);
@@ -568,11 +487,7 @@
       .catch(
         (t) => (
           h.delete(e),
-          console.error(
-            "JIHANKI document search shard could not be loaded:",
-            e,
-            t,
-          ),
+          console.error("JIHANKI document search shard could not be loaded:", e, t),
           !1
         ),
       );
@@ -701,8 +616,7 @@
           })
           .sort(
             (e, t) =>
-              String(t.date || "").localeCompare(String(e.date || "")) ||
-              e.id.localeCompare(t.id),
+              String(t.date || "").localeCompare(String(e.date || "")) || e.id.localeCompare(t.id),
           )
           .slice(0, o);
       },
@@ -715,12 +629,8 @@
               '<header class="note-document-header note-document-header--' +
               (c.has(r.style) ? r.style : "standard") +
               '">' +
-              (r.eyebrow
-                ? '<p class="note-document-eyebrow">' + e(r.eyebrow) + "</p>"
-                : "") +
-              (r.subtitle
-                ? '<p class="note-document-subtitle">' + s(r.subtitle) + "</p>"
-                : "") +
+              (r.eyebrow ? '<p class="note-document-eyebrow">' + e(r.eyebrow) + "</p>" : "") +
+              (r.subtitle ? '<p class="note-document-subtitle">' + s(r.subtitle) + "</p>" : "") +
               (r.hero
                 ? d(
                     {
@@ -750,11 +660,7 @@
               n.credits
                 .map(
                   (e) =>
-                    "<li><strong>" +
-                    s(e.role || "") +
-                    ":</strong> " +
-                    s(e.name || "") +
-                    "</li>",
+                    "<li><strong>" + s(e.role || "") + ":</strong> " + s(e.name || "") + "</li>",
                 )
                 .join("") +
               "</ul></section>"
@@ -815,9 +721,7 @@
         return (
           a +
           (n.fictionNotice
-            ? '<p class="archive-document-notice">' +
-              s(n.fictionNotice) +
-              "</p>"
+            ? '<p class="archive-document-notice">' + s(n.fictionNotice) + "</p>"
             : "") +
           l +
           m +

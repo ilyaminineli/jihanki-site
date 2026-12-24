@@ -180,8 +180,7 @@ test("machine and behavior controller delegate navigation lifecycle to the extra
 
   assert.match(html, /js\/machine\/navigation-coordinator\.js/);
   assert.ok(
-    html.indexOf("js/machine/navigation-coordinator.js") <
-      html.indexOf("js/machine.js"),
+    html.indexOf("js/machine/navigation-coordinator.js") < html.indexOf("js/machine.js"),
     "the coordinator must load before the machine controller",
   );
   assert.match(machine, /JIHANKI_MACHINE_NAVIGATION\.create/);
@@ -189,8 +188,7 @@ test("machine and behavior controller delegate navigation lifecycle to the extra
   assert.ok(
     html.indexOf("js/machine/navigation-coordinator.js") <
       html.indexOf("js/machine/navigation-controller.js") &&
-      html.indexOf("js/machine/navigation-controller.js") <
-        html.indexOf("js/machine.js"),
+      html.indexOf("js/machine/navigation-controller.js") < html.indexOf("js/machine.js"),
     "the behavior controller must load after the state coordinator and before machine.js",
   );
   assert.match(machine, /JIHANKI_MACHINE_NAVIGATION_CONTROLLER\.create/);
@@ -270,8 +268,5 @@ test("Soundscape remains independent and unchanged by the navigation extraction"
   assert.match(machine, /JIHANKI_SOUNDSCAPE\.render\(\)/);
   assert.match(machine, /JIHANKI_SOUNDSCAPE\.dispose\(a\)/);
   assert.match(soundscape, /JIHANKI_SOUNDSCAPE/);
-  assert.doesNotMatch(
-    soundscape,
-    /JIHANKI_MACHINE_NAVIGATION|JIHANKI_ATLAS|JIHANKI_TEMPORAL/,
-  );
+  assert.doesNotMatch(soundscape, /JIHANKI_MACHINE_NAVIGATION|JIHANKI_ATLAS|JIHANKI_TEMPORAL/);
 });

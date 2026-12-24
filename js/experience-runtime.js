@@ -8,11 +8,7 @@
         const n = e.JIHANKI_MACHINE;
         return "function" != typeof n?.openAtlasFromRecord
           ? { accepted: !1, reason: "machine-handler-unavailable" }
-          : n.openAtlasFromRecord(
-              "constellations",
-              { recordId: r.id, focusRecordId: r.id },
-              r.id,
-            );
+          : n.openAtlasFromRecord("constellations", { recordId: r.id, focusRecordId: r.id }, r.id);
       },
     }),
     "machine.open-record-atlas-view": Object.freeze({
@@ -28,8 +24,7 @@
         const o = { recordId: r.id, focusRecordId: r.id };
         if ("territory" === i) {
           const e = n(r);
-          if (!e)
-            return { accepted: !1, reason: "no-reviewed-place-membership" };
+          if (!e) return { accepted: !1, reason: "no-reviewed-place-membership" };
           o.place = e;
         }
         return t.openAtlasFromRecord(i, o, r.id);
@@ -39,14 +34,8 @@
   function n(r) {
     const n = e.JIHANKI_GEOGRAPHY,
       a = n?.locations?.(r) || [],
-      i = new Set(
-        (n?.places?.() || [])
-          .map((e) => String(e?.name || "").trim())
-          .filter(Boolean),
-      );
-    return (
-      a.map((e) => String(e || "").trim()).find((e) => e && i.has(e)) || null
-    );
+      i = new Set((n?.places?.() || []).map((e) => String(e?.name || "").trim()).filter(Boolean));
+    return a.map((e) => String(e || "").trim()).find((e) => e && i.has(e)) || null;
   }
   const a = Object.freeze({
       "record-has-relationships": ({ record: r }) =>
@@ -54,14 +43,10 @@
           ? { available: !0 }
           : { available: !1, reason: "no-source-relationships" },
       "record-has-place": ({ record: e }) =>
-        n(e)
-          ? { available: !0 }
-          : { available: !1, reason: "no-reviewed-place-membership" },
+        n(e) ? { available: !0 } : { available: !1, reason: "no-reviewed-place-membership" },
       "record-has-date"({ record: r }) {
         const n = e.JIHANKI_TEMPORAL?.parseDate?.(r?.date);
-        return n
-          ? { available: !0 }
-          : { available: !1, reason: "no-parseable-catalogue-date" };
+        return n ? { available: !0 } : { available: !1, reason: "no-parseable-catalogue-date" };
       },
       "archive-view-available"({ record: r, affordance: n }) {
         const a = e.JIHANKI_MACHINE,
@@ -97,9 +82,7 @@
     );
   }
   function l(e) {
-    return c().filter(
-      (r) => "record" === r?.entity?.kind && String(r.entity.id) === String(e),
-    );
+    return c().filter((r) => "record" === r?.entity?.kind && String(r.entity.id) === String(e));
   }
   function p(e) {
     const r = d(e);
@@ -138,8 +121,7 @@
       if (!e || "object" != typeof e || Array.isArray(e))
         return ["experience profiles must be an object"];
       if (
-        (1 !== e.schemaVersion &&
-          s.push("experience profiles schemaVersion must be 1"),
+        (1 !== e.schemaVersion && s.push("experience profiles schemaVersion must be 1"),
         !Array.isArray(e.profiles))
       )
         return (s.push("experience profiles must contain a profiles array"), s);
@@ -150,8 +132,7 @@
           const p = "profiles[" + l + "]";
           if (!e || "object" != typeof e || Array.isArray(e))
             return void s.push(p + " must be an object");
-          for (const r of Object.keys(e))
-            i.has(r) || s.push(p + " has unsupported field " + r);
+          for (const r of Object.keys(e)) i.has(r) || s.push(p + " has unsupported field " + r);
           "string" == typeof e.id && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.id)
             ? c.has(e.id)
               ? s.push(p + ".id is duplicated")
@@ -166,34 +147,24 @@
             "record" === f.kind && "string" == typeof f.id && f.id.trim()
               ? (d.has(f.id) && s.push(p + ".entity has more than one profile"),
                 d.add(f.id),
-                n &&
-                  !n.has(f.id) &&
-                  s.push(p + " references missing archive record " + f.id))
+                n && !n.has(f.id) && s.push(p + " references missing archive record " + f.id))
               : s.push(p + ".entity must reference a canonical record ID");
           }
-          if (
-            !Array.isArray(e.affordances) ||
-            e.affordances.length < 1 ||
-            e.affordances.length > 8
-          )
-            return void s.push(
-              p + ".affordances must contain between 1 and 8 entries",
-            );
+          if (!Array.isArray(e.affordances) || e.affordances.length < 1 || e.affordances.length > 8)
+            return void s.push(p + ".affordances must contain between 1 and 8 entries");
           const u = new Set();
           e.affordances.forEach((e, n) => {
             const i = p + ".affordances[" + n + "]";
             if (!e || "object" != typeof e || Array.isArray(e))
               return void s.push(i + " must be an object");
-            for (const r of Object.keys(e))
-              o.has(r) || s.push(i + " has unsupported field " + r);
+            for (const r of Object.keys(e)) o.has(r) || s.push(i + " has unsupported field " + r);
             "string" == typeof e.id && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.id)
               ? u.has(e.id)
                 ? s.push(i + ".id is duplicated in its profile")
                 : u.add(e.id)
               : s.push(i + ".id is invalid");
             for (const r of ["label", "description", "unavailableText"])
-              ("string" == typeof e[r] && e[r].trim()) ||
-                s.push(i + "." + r + " is required");
+              ("string" == typeof e[r] && e[r].trim()) || s.push(i + "." + r + " is required");
             const t = r[e.handlerId];
             if (
               (t
@@ -205,14 +176,8 @@
               "machine.open-record-atlas-view" === e.handlerId
                 ? "territory" !== e.view &&
                   "chronicle" !== e.view &&
-                  s.push(
-                    i +
-                      ".view must be territory or chronicle for the Atlas-view handler",
-                  )
-                : null != e.view &&
-                  s.push(
-                    i + ".view is only supported by the Atlas-view handler",
-                  ),
+                  s.push(i + ".view must be territory or chronicle for the Atlas-view handler")
+                : null != e.view && s.push(i + ".view is only supported by the Atlas-view handler"),
               Array.isArray(e.preconditions))
             ) {
               const r = new Set();
@@ -234,8 +199,7 @@
         ? '<section class="archive-experience-actions" aria-label="Contextual archive actions"><span class="archive-experience-actions__eyebrow">CONTEXTUAL ACTION</span><div class="archive-experience-actions__list">' +
             r
               .map((e) => {
-                const r =
-                  "experience-description-" + s(e.profileId) + "-" + s(e.id);
+                const r = "experience-description-" + s(e.profileId) + "-" + s(e.id);
                 return (
                   '<button type="button" class="archive-experience-action" data-experience-action data-experience-profile="' +
                   s(e.profileId) +
@@ -264,8 +228,7 @@
     },
     execute: function (n, a, i) {
       const t = c().find((e) => e.id === n);
-      if (!t || "record" !== t.entity?.kind)
-        return { accepted: !1, reason: "profile-not-found" };
+      if (!t || "record" !== t.entity?.kind) return { accepted: !1, reason: "profile-not-found" };
       if (String(t.entity.id) !== String(i))
         return { accepted: !1, reason: "profile-entity-mismatch" };
       const o = (t.affordances || []).find((e) => e.id === a);

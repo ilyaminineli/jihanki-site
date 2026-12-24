@@ -48,9 +48,7 @@
     c = "1" === localStorage.getItem(n);
   } catch (e) {}
   function S() {
-    return c || h.size > 0 || v.size > 0
-      ? 0
-      : (t[l] || t.idle).volume * (s ? 0.28 : 1);
+    return c || h.size > 0 || v.size > 0 ? 0 : (t[l] || t.idle).volume * (s ? 0.28 : 1);
   }
   function A() {
     if (((r = !0), (i = null), a.paused))
@@ -60,18 +58,13 @@
           e.catch((e) => {
             i = {
               name: String(e?.name || "PlaybackError").slice(0, 80),
-              message: String(
-                e?.message || "Ambient playback was rejected.",
-              ).slice(0, 180),
+              message: String(e?.message || "Ambient playback was rejected.").slice(0, 180),
             };
           });
       } catch (e) {
         i = {
           name: String(e?.name || "PlaybackError").slice(0, 80),
-          message: String(e?.message || "Ambient playback was rejected.").slice(
-            0,
-            180,
-          ),
+          message: String(e?.message || "Ambient playback was rejected.").slice(0, 180),
         };
       }
   }
@@ -133,29 +126,18 @@
       const t = g.get(e);
       O(t ? b.get(t) : null);
     };
-    (["pause", "ended", "emptied", "abort", "error"].forEach((n) =>
-      e.addEventListener(n, t),
-    ),
+    (["pause", "ended", "emptied", "abort", "error"].forEach((n) => e.addEventListener(n, t)),
       e.addEventListener("volumechange", () => {
         c ? e.muted || (e.muted = !0) : E.set(e, !!e.muted || 0 === e.volume);
       }));
   }
-  function x({
-    owner: e,
-    element: t,
-    elements: n,
-    mode: a = "foreground",
-  } = {}) {
+  function x({ owner: e, element: t, elements: n, mode: a = "foreground" } = {}) {
     const o = String(e || "").trim();
     if (!o) throw new TypeError("An audio session owner is required.");
-    const r = [...(t ? [t] : []), ...(Array.isArray(n) ? n : [])].filter(
-      Boolean,
-    );
+    const r = [...(t ? [t] : []), ...(Array.isArray(n) ? n : [])].filter(Boolean);
     let i = b.get(o);
     return (
-      i ||
-        ((i = { owner: o, mode: a, elements: new Set(), active: !1 }),
-        b.set(o, i)),
+      i || ((i = { owner: o, mode: a, elements: new Set(), active: !1 }), b.set(o, i)),
       (i.mode = "mix" === a ? "mix" : "foreground"),
       r.forEach((e) => {
         (j(e), g.set(e, o), i.elements.add(e));
@@ -299,11 +281,7 @@
       j(e);
       const n = Math.max(0, Math.min(1, Number(t) || 0));
       try {
-        return (
-          (e.volume = n),
-          0 === n ? E.set(e, !0) : (E.set(e, !1), (e.muted = c)),
-          !0
-        );
+        return ((e.volume = n), 0 === n ? E.set(e, !0) : (E.set(e, !1), (e.muted = c)), !0);
       } catch (e) {
         return !1;
       }
@@ -356,28 +334,18 @@
         } catch (e) {}
       return (
         c || A(),
-        window.JIHANKI_EVENTS?.record(
-          c ? "ambient-muted" : "ambient-unmuted",
-          {},
-        ),
+        window.JIHANKI_EVENTS?.record(c ? "ambient-muted" : "ambient-unmuted", {}),
         c
       );
     },
     isMuted: () => c,
     hasCue: (t) =>
-      "string" == typeof t &&
-      Object.prototype.hasOwnProperty.call(e, t) &&
-      Boolean(e[t]),
+      "string" == typeof t && Object.prototype.hasOwnProperty.call(e, t) && Boolean(e[t]),
     duck: function (e) {
       s = !!e;
     },
     clearMedia: function (e) {
-      e
-        ? I(e)
-        : ([...b.keys()].forEach(R),
-          [...y].forEach((e) => T(e, !0)),
-          h.clear(),
-          (s = !1));
+      e ? I(e) : ([...b.keys()].forEach(R), [...y].forEach((e) => T(e, !0)), h.clear(), (s = !1));
     },
     sfx: function (t, n) {
       if (c) return;
@@ -417,8 +385,7 @@
               metallicBellCluster: 0.16,
             }[t] ?? 0.42));
         const o = e.play();
-        (o?.catch && o.catch(a),
-          window.JIHANKI_EVENTS?.record("machine-audio-cue", { cue: t }));
+        (o?.catch && o.catch(a), window.JIHANKI_EVENTS?.record("machine-audio-cue", { cue: t }));
       } catch (e) {
         a();
       }
@@ -480,10 +447,7 @@
           i = n.createGain(),
           s = n.createGain(),
           u = n.createGain(),
-          d =
-            "function" == typeof n.createStereoPanner
-              ? n.createStereoPanner()
-              : null;
+          d = "function" == typeof n.createStereoPanner ? n.createStereoPanner() : null;
         ((o.gain.value = 1),
           (r.delayTime.value = 0.34),
           (i.gain.value = 0.22),
@@ -517,8 +481,7 @@
                   o = new ArrayBuffer(44 + a),
                   r = new DataView(o),
                   i = (e, t) => {
-                    for (let n = 0; n < t.length; n += 1)
-                      r.setUint8(e + n, t.charCodeAt(n));
+                    for (let n = 0; n < t.length; n += 1) r.setUint8(e + n, t.charCodeAt(n));
                   };
                 (i(0, "RIFF"),
                   r.setUint32(4, 36 + a, !0),
@@ -533,50 +496,29 @@
                   r.setUint16(34, 16, !0),
                   i(36, "data"),
                   r.setUint32(40, a, !0));
-                const c = Array.from({ length: t }, (t, n) =>
-                  e.getChannelData(n),
-                );
+                const c = Array.from({ length: t }, (t, n) => e.getChannelData(n));
                 let s = 44;
                 for (let e = 0; e < n; e += 1) {
                   const a = n - e - 1;
                   for (let e = 0; e < t; e += 1) {
                     const t = Math.max(-1, Math.min(1, c[e][a]));
-                    (r.setInt16(
-                      s,
-                      Math.round(t < 0 ? 32768 * t : 32767 * t),
-                      !0,
-                    ),
-                      (s += 2));
+                    (r.setInt16(s, Math.round(t < 0 ? 32768 * t : 32767 * t), !0), (s += 2));
                   }
                 }
                 return o;
               })(o),
               i = window.URL || URL;
-            return (
-              (l = i.createObjectURL(new Blob([r], { type: "audio/wav" }))),
-              l
-            );
+            return ((l = i.createObjectURL(new Blob([r], { type: "audio/wav" }))), l);
           },
           setGain: (e) => (
-            u.gain.setTargetAtTime(
-              Math.max(0, Math.min(1, Number(e) || 0)),
-              n.currentTime,
-              0.025,
-            ),
+            u.gain.setTargetAtTime(Math.max(0, Math.min(1, Number(e) || 0)), n.currentTime, 0.025),
             !0
           ),
           setPan: (e) =>
             !!d &&
-            (d.pan.setTargetAtTime(
-              Math.max(-1, Math.min(1, Number(e) || 0)),
-              n.currentTime,
-              0.025,
-            ),
+            (d.pan.setTargetAtTime(Math.max(-1, Math.min(1, Number(e) || 0)), n.currentTime, 0.025),
             !0),
-          setEcho: (e) => (
-            s.gain.setTargetAtTime(e ? 0.22 : 0, n.currentTime, 0.04),
-            !0
-          ),
+          setEcho: (e) => (s.gain.setTargetAtTime(e ? 0.22 : 0, n.currentTime, 0.04), !0),
           destroy() {
             if (
               ([a, o, r, i, s, u, d].filter(Boolean).forEach((e) => {
@@ -597,9 +539,7 @@
         });
         return (
           N.set(e, m),
-          "suspended" === n.state &&
-            "function" == typeof n.resume &&
-            n.resume().catch(() => {}),
+          "suspended" === n.state && "function" == typeof n.resume && n.resume().catch(() => {}),
           m
         );
       } catch (e) {

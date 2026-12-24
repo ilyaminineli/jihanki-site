@@ -18,15 +18,11 @@ class FakeMedia {
     this.listeners.set(name, callbacks);
   }
   matches(selector) {
-    return (
-      selector === "[data-sound-preview]" && this.isAcousticPreview === true
-    );
+    return selector === "[data-sound-preview]" && this.isAcousticPreview === true;
   }
   closest(selector) {
-    if (selector === "[data-sound-audio-bank]" && this.inSoundAudioBank)
-      return {};
-    if (selector === ".sound-installation" && this.inSoundInstallation)
-      return {};
+    if (selector === "[data-sound-audio-bank]" && this.inSoundAudioBank) return {};
+    if (selector === ".sound-installation" && this.inSoundInstallation) return {};
     return null;
   }
   emit(name) {
@@ -86,8 +82,7 @@ function makeDocument() {
       listeners.set(name, callbacks);
     },
     dispatch(name, event) {
-      for (const listener of listeners.get(name) || [])
-        listener.callback(event);
+      for (const listener of listeners.get(name) || []) listener.callback(event);
     },
   };
 }
@@ -126,23 +121,13 @@ test("foreground audio sessions arbitrate music records and restore ambient supp
 
   await trackA.play();
   assert.equal(audio.getState().foregroundCount, 1);
-  assert.equal(
-    audio.getSessionState().activeOwners.join(","),
-    "archive-record-track-a",
-  );
+  assert.equal(audio.getSessionState().activeOwners.join(","), "archive-record-track-a");
   assert.equal(audio.getState().targetVolume, 0);
 
   await trackB.play();
-  assert.equal(
-    trackA.paused,
-    true,
-    "starting a second foreground track stops the first",
-  );
+  assert.equal(trackA.paused, true, "starting a second foreground track stops the first");
   assert.equal(trackB.paused, false);
-  assert.equal(
-    audio.getSessionState().activeOwners.join(","),
-    "archive-record-track-b",
-  );
+  assert.equal(audio.getSessionState().activeOwners.join(","), "archive-record-track-b");
   assert.equal(audio.getState().foregroundCount, 1);
 
   trackB.pause();
@@ -178,19 +163,13 @@ test("the Acoustic Field may mix its own sources but yields to a foreground arch
   await layerB.play();
   assert.equal(layerA.paused, false);
   assert.equal(layerB.paused, false);
-  assert.equal(
-    audio.getSessionState().activeOwners.join(","),
-    "acoustic-field",
-  );
+  assert.equal(audio.getSessionState().activeOwners.join(","), "acoustic-field");
 
   await archiveTrack.play();
   assert.equal(layerA.paused, true);
   assert.equal(layerB.paused, true);
   assert.equal(archiveTrack.paused, false);
-  assert.equal(
-    audio.getSessionState().activeOwners.join(","),
-    "archive-record-track",
-  );
+  assert.equal(audio.getSessionState().activeOwners.join(","), "archive-record-track");
 });
 
 test("global mute pauses foreground sessions and unmute never restarts their media", async () => {
@@ -212,11 +191,7 @@ test("global mute pauses foreground sessions and unmute never restarts their med
   audio.toggleMute(false);
   assert.equal(track.paused, true, "unmute is not an implicit play gesture");
   assert.equal(track.muted, false);
-  assert.equal(
-    individuallyMuted.muted,
-    true,
-    "individual mute preference survives global mute",
-  );
+  assert.equal(individuallyMuted.muted, true, "individual mute preference survives global mute");
 });
 
 test("releasing one Sound Lab layer does not clear another layer in the same mix session", async () => {
@@ -232,10 +207,7 @@ test("releasing one Sound Lab layer does not clear another layer in the same mix
   assert.equal(audio.releaseMedia(makeRoot(layerA)), 1);
   assert.equal(layerA.paused, true);
   assert.equal(layerB.paused, false);
-  assert.equal(
-    audio.getSessionState().activeOwners.join(","),
-    "acoustic-field",
-  );
+  assert.equal(audio.getSessionState().activeOwners.join(","), "acoustic-field");
   audio.releaseMedia(makeRoot(layerB));
   assert.equal(audio.getSessionState().activeOwners.join(","), "");
 });
@@ -273,36 +245,18 @@ test("Acoustic Field preview yields to the instrument, while instrument layers c
 
   await preview.play();
   await layerA.play();
-  assert.equal(
-    preview.paused,
-    true,
-    "starting an instrument layer stops the source audition",
-  );
+  assert.equal(preview.paused, true, "starting an instrument layer stops the source audition");
 
   await layerB.play();
   assert.equal(layerA.paused, false, "instrument layer one remains active");
   assert.equal(layerB.paused, false, "instrument layer two joins the mix");
-  assert.equal(
-    audio.getSessionState().activeOwners.join(","),
-    "acoustic-field",
-  );
+  assert.equal(audio.getSessionState().activeOwners.join(","), "acoustic-field");
 
   await preview.play();
-  assert.equal(
-    layerA.paused,
-    true,
-    "source audition stops instrument layer one",
-  );
-  assert.equal(
-    layerB.paused,
-    true,
-    "source audition stops instrument layer two",
-  );
+  assert.equal(layerA.paused, true, "source audition stops instrument layer one");
+  assert.equal(layerB.paused, true, "source audition stops instrument layer two");
   assert.equal(preview.paused, false);
-  assert.equal(
-    audio.getSessionState().activeOwners.join(","),
-    "acoustic-field-preview",
-  );
+  assert.equal(audio.getSessionState().activeOwners.join(","), "acoustic-field-preview");
 });
 
 test("native media volume changes retain local mute preference across machine-wide mute", async () => {
@@ -315,11 +269,7 @@ test("native media volume changes retain local mute preference across machine-wi
   audio.toggleMute(true);
   audio.toggleMute(false);
 
-  assert.equal(
-    track.muted,
-    true,
-    "global unmute must preserve the user's local media mute",
-  );
+  assert.equal(track.muted, true, "global unmute must preserve the user's local media mute");
 });
 
 test("the ambient loop can be restarted after a panel lifecycle pauses it", async () => {
@@ -338,10 +288,9 @@ test("the ambient loop can be restarted after a panel lifecycle pauses it", asyn
 
 test("ambient playback rejection is observable and clears after a successful retry", async () => {
   const audio = await loadAudio();
-  FakeAudio.nextLoopPlayError = Object.assign(
-    new Error("Playback requires a user gesture."),
-    { name: "NotAllowedError" },
-  );
+  FakeAudio.nextLoopPlayError = Object.assign(new Error("Playback requires a user gesture."), {
+    name: "NotAllowedError",
+  });
 
   audio.start();
   await new Promise((resolve) => setImmediate(resolve));
@@ -349,10 +298,7 @@ test("ambient playback rejection is observable and clears after a successful ret
   assert.equal(audio.getState().ambientRequested, true);
   assert.equal(audio.getState().ambientPlaying, false);
   assert.equal(audio.getState().ambientPlayError?.name, "NotAllowedError");
-  assert.equal(
-    audio.getState().ambientPlayError?.message,
-    "Playback requires a user gesture.",
-  );
+  assert.equal(audio.getState().ambientPlayError?.message, "Playback requires a user gesture.");
 
   audio.start();
   await new Promise((resolve) => setImmediate(resolve));
@@ -379,11 +325,7 @@ test("document-level press feedback covers cabinet buttons and preserves bespoke
   const audio = await loadAudio();
   const document = audio.__testDocument;
   const buttonSource = "media/sound/jihanki-sfx/button-sound.opus";
-  const makeControl = ({
-    disabled = false,
-    ariaDisabled = null,
-    cue = null,
-  } = {}) => ({
+  const makeControl = ({ disabled = false, ariaDisabled = null, cue = null } = {}) => ({
     disabled,
     getAttribute(name) {
       if (name === "aria-disabled") return ariaDisabled;

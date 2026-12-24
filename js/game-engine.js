@@ -22,14 +22,8 @@
     r = Object.freeze(["inspect", "follow", "listen", "compare", "return"]),
     i = t.TRUTH_LAYERS,
     d = (e) => ("string" == typeof e ? e.trim() : ""),
-    c = (e) =>
-      Array.isArray(e.hotspots)
-        ? e.hotspots
-        : Array.isArray(e.spots)
-          ? e.spots
-          : [],
-    a = (e) =>
-      "string" == typeof e ? e : e?.sceneId || e?.targetSceneId || e?.to || "",
+    c = (e) => (Array.isArray(e.hotspots) ? e.hotspots : Array.isArray(e.spots) ? e.spots : []),
+    a = (e) => ("string" == typeof e ? e : e?.sceneId || e?.targetSceneId || e?.to || ""),
     u = (e) => (null == e ? [] : Array.isArray(e) ? e : [e]);
   function l(e) {
     return Array.isArray(e.stages)
@@ -49,8 +43,7 @@
   }
   function p(e, t, s) {
     const p = [];
-    if (!e || "object" != typeof e || Array.isArray(e))
-      return ["world must be an object"];
+    if (!e || "object" != typeof e || Array.isArray(e)) return ["world must be an object"];
     const h = e,
       f = Array.isArray(t) ? t : Array.isArray(h.objects) ? h.objects : [],
       I = Array.isArray(s) ? s : Array.isArray(h.quests) ? h.quests : [],
@@ -70,9 +63,7 @@
       g = new Set(h.archiveRecordIds || []);
     null == h.entryArchiveRecordId ||
       (d(h.entryArchiveRecordId) && g.has(h.entryArchiveRecordId)) ||
-      p.push(
-        "world.entryArchiveRecordId must reference world.archiveRecordIds",
-      );
+      p.push("world.entryArchiveRecordId must reference world.archiveRecordIds");
     for (const [e, t] of b.entries()) {
       const n = "world.archiveConnections[" + e + "]";
       t && "object" == typeof t && !Array.isArray(t)
@@ -82,24 +73,17 @@
               : v.add(t.id)
             : p.push(n + ".id is required"),
           !Array.isArray(t.endpointRecordIds) || t.endpointRecordIds.length < 2
-            ? p.push(
-                n + ".endpointRecordIds must contain at least two record IDs",
-              )
-            : (new Set(t.endpointRecordIds).size !==
-                t.endpointRecordIds.length &&
+            ? p.push(n + ".endpointRecordIds must contain at least two record IDs")
+            : (new Set(t.endpointRecordIds).size !== t.endpointRecordIds.length &&
                 p.push(n + ".endpointRecordIds must be unique"),
               t.endpointRecordIds.some((e) => !g.has(e)) &&
-                p.push(
-                  n +
-                    ".endpointRecordIds must reference world.archiveRecordIds",
-                )),
+                p.push(n + ".endpointRecordIds must reference world.archiveRecordIds")),
           i.includes(t.truthLayer) || p.push(n + ".truthLayer is invalid"),
           d(t.discoveryText) || p.push(n + ".discoveryText is required"))
         : p.push(n + " must be an object");
     }
     const A = null == h.mechanisms ? [] : h.mechanisms;
-    Array.isArray(A) ||
-      p.push("world.mechanisms must be an array when supplied");
+    Array.isArray(A) || p.push("world.mechanisms must be an array when supplied");
     const w = new Set(),
       j = new Map(),
       S = new Map(),
@@ -140,20 +124,14 @@
           else {
             r.add(i.flagId);
             const e = S.get(i.flagId);
-            e
-              ? p.push(s + ".flagId is already owned by mechanism " + e)
-              : S.set(i.flagId, t.id);
+            e ? p.push(s + ".flagId is already owned by mechanism " + e) : S.set(i.flagId, t.id);
           }
         else p.push(s + ".flagId is required");
-        "boolean" != typeof i.initialValue &&
-          p.push(s + ".initialValue must be boolean");
+        "boolean" != typeof i.initialValue && p.push(s + ".initialValue must be boolean");
         const c = [i.contextLabel, i.onLabel, i.offLabel];
         c.some((e) => null != e) &&
           (c.every((e) => d(e)) ||
-            p.push(
-              s +
-                ".contextLabel, onLabel and offLabel must be supplied together",
-            ),
+            p.push(s + ".contextLabel, onLabel and offLabel must be supplied together"),
           i.contextLabel &&
             i.contextLabel.length > 24 &&
             p.push(s + ".contextLabel must be 24 characters or fewer"),
@@ -186,11 +164,8 @@
         }
         const i = Object.keys(r);
         ((i.length !== o.size || i.some((e) => !o.has(e))) &&
-          p.push(
-            s + ".when must define every mechanism dimension exactly once",
-          ),
-          i.some((e) => "boolean" != typeof r[e]) &&
-            p.push(s + ".when values must be boolean"));
+          p.push(s + ".when must define every mechanism dimension exactly once"),
+          i.some((e) => "boolean" != typeof r[e]) && p.push(s + ".when values must be boolean"));
         const c = [...o]
           .sort()
           .map((e) => e + ":" + String(r[e]))
@@ -200,13 +175,9 @@
       (s.length > 0 &&
         s.every((e) => d(e.id) && "boolean" == typeof e.initialValue) &&
         !c.some((e) => s.every((t) => e?.when?.[t.id] === t.initialValue)) &&
-        p.push(
-          n + ".states must include the declared initial dimension values",
-        ),
+        p.push(n + ".states must include the declared initial dimension values"),
         c.length !== Math.pow(2, s.length) &&
-          p.push(
-            n + ".states must exhaust every boolean dimension combination",
-          ));
+          p.push(n + ".states must exhaust every boolean dimension combination"));
       const l = Array.isArray(t.inputs) ? t.inputs : [];
       l.length < 1 && p.push(n + ".inputs must contain at least one input");
       const h = new Set();
@@ -220,14 +191,10 @@
               : p.push(r + ".id is required"),
             d(s.hotspotId)
               ? q.has(s.hotspotId)
-                ? p.push(
-                    r +
-                      ".hotspotId is assigned to more than one mechanism input",
-                  )
+                ? p.push(r + ".hotspotId is assigned to more than one mechanism input")
                 : q.set(s.hotspotId, { mechanism: t, input: s })
               : p.push(r + ".hotspotId is required"),
-            o.has(s.dimensionId) ||
-              p.push(r + ".dimensionId references an unknown dimension"),
+            o.has(s.dimensionId) || p.push(r + ".dimensionId references an unknown dimension"),
             "toggle" !== s.operation &&
               p.push(r + ".operation must be the supported toggle operation"))
           : p.push(r + " must be an object");
@@ -255,29 +222,17 @@
             p.push(n + ".actionModel is unsupported"),
           null == t.archiveConnectionIds ||
             (Array.isArray(t.archiveConnectionIds) &&
-              !t.archiveConnectionIds.some(
-                (e) => "string" != typeof e || !e.trim(),
-              ) &&
-              new Set(t.archiveConnectionIds).size ===
-                t.archiveConnectionIds.length) ||
-            p.push(
-              n + ".archiveConnectionIds must contain unique connection IDs",
-            ),
+              !t.archiveConnectionIds.some((e) => "string" != typeof e || !e.trim()) &&
+              new Set(t.archiveConnectionIds).size === t.archiveConnectionIds.length) ||
+            p.push(n + ".archiveConnectionIds must contain unique connection IDs"),
           "ordered-archive-connections" !== t.actionModel ||
-            (Array.isArray(t.archiveConnectionIds) &&
-              0 !== t.archiveConnectionIds.length) ||
-            p.push(
-              n + ".actionModel requires a non-empty archiveConnectionIds list",
-            ),
+            (Array.isArray(t.archiveConnectionIds) && 0 !== t.archiveConnectionIds.length) ||
+            p.push(n + ".actionModel requires a non-empty archiveConnectionIds list"),
           i.includes(t.truthLayer) || p.push(n + ".truthLayer is invalid"),
-          null == t.exits ||
-            Array.isArray(t.exits) ||
-            p.push(n + ".exits must be an array"),
+          null == t.exits || Array.isArray(t.exits) || p.push(n + ".exits must be an array"),
           null == t.archiveRecordIds ||
             (Array.isArray(t.archiveRecordIds) &&
-              !t.archiveRecordIds.some(
-                (e) => "string" != typeof e || !e.trim(),
-              )) ||
+              !t.archiveRecordIds.some((e) => "string" != typeof e || !e.trim())) ||
             p.push(n + ".archiveRecordIds must contain stable archive IDs"));
         for (const [e, i] of c(t).entries()) {
           const c = n + ".hotspots[" + e + "]";
@@ -303,31 +258,19 @@
                   : s.add(i.cabinetAction)
                 : p.push(c + ".cabinetAction is unsupported")),
             null != i.traceOrder &&
-              (!Number.isInteger(i.traceOrder) ||
-              i.traceOrder < 0 ||
-              i.traceOrder > 99
+              (!Number.isInteger(i.traceOrder) || i.traceOrder < 0 || i.traceOrder > 99
                 ? p.push(c + ".traceOrder must be an integer from 0 to 99")
                 : a.has(i.traceOrder)
                   ? p.push(c + ".traceOrder is duplicated in the scene")
                   : a.add(i.traceOrder)));
           const l = i.action || i.type || "inspect";
           (o.includes(l) || p.push(c + ".action is unsupported"),
-            "enter" !== l ||
-              d(i.targetSceneId) ||
-              p.push(c + ".targetSceneId is required"),
-            "collect" !== l ||
-              d(i.objectId) ||
-              p.push(c + ".objectId is required"),
+            "enter" !== l || d(i.targetSceneId) || p.push(c + ".targetSceneId is required"),
+            "collect" !== l || d(i.objectId) || p.push(c + ".objectId is required"),
+            "connect" !== l || d(i.connectionId) || p.push(c + ".connectionId is required"),
             "connect" !== l ||
-              d(i.connectionId) ||
-              p.push(c + ".connectionId is required"),
-            "connect" !== l ||
-              (h.archiveConnections || []).some(
-                (e) => e.id === i.connectionId,
-              ) ||
-              p.push(
-                c + ".connectionId references an unknown archive connection",
-              ),
+              (h.archiveConnections || []).some((e) => e.id === i.connectionId) ||
+              p.push(c + ".connectionId references an unknown archive connection"),
             "archive-record" !== l ||
               d(i.archiveRecordId || i.recordId) ||
               p.push(c + ".archiveRecordId is required"),
@@ -339,8 +282,7 @@
     }
     for (const [e, t] of q) {
       const n = O.get(e),
-        s =
-          "world.mechanisms[" + t.mechanism.id + "].inputs[" + t.input.id + "]";
+        s = "world.mechanisms[" + t.mechanism.id + "].inputs[" + t.input.id + "]";
       if (!n) {
         p.push(s + ".hotspotId references an unknown hotspot");
         continue;
@@ -348,31 +290,18 @@
       const o = n.hotspot;
       ("operate" !== (o.action || o.type || "inspect") &&
         p.push(s + ".hotspotId must reference an operate hotspot"),
-        (o.mechanismId === t.mechanism.id &&
-          o.mechanismInputId === t.input.id) ||
-          p.push(
-            s +
-              " and hotspot mechanism references must match in both directions",
-          ));
-      const r = t.mechanism.dimensions?.find(
-        (e) => e.id === t.input.dimensionId,
-      );
+        (o.mechanismId === t.mechanism.id && o.mechanismInputId === t.input.id) ||
+          p.push(s + " and hotspot mechanism references must match in both directions"));
+      const r = t.mechanism.dimensions?.find((e) => e.id === t.input.dimensionId);
       r &&
         o.flagId !== r.flagId &&
-        p.push(
-          s +
-            " flagId must match its dimension flagId for legacy host presentation",
-        );
+        p.push(s + " flagId must match its dimension flagId for legacy host presentation");
     }
     for (const { hotspot: e } of O.values())
       if (e.mechanismId || e.mechanismInputId) {
         const t = q.get(e.id);
-        (t &&
-          t.mechanism.id === e.mechanismId &&
-          t.input.id === e.mechanismInputId) ||
-          p.push(
-            "hotspot " + e.id + " has an unknown or mismatched mechanism input",
-          );
+        (t && t.mechanism.id === e.mechanismId && t.input.id === e.mechanismInputId) ||
+          p.push("hotspot " + e.id + " has an unknown or mismatched mechanism input");
       }
     for (const e of m) {
       if ("ordered-archive-connections" !== e.actionModel) continue;
@@ -381,11 +310,7 @@
         s = [];
       for (const e of n) {
         const n = b.find((t) => t.id === e);
-        n
-          ? s.push(n)
-          : p.push(
-              t + ".archiveConnectionIds references unknown connection " + e,
-            );
+        n ? s.push(n) : p.push(t + ".archiveConnectionIds references unknown connection " + e);
       }
       const o = c(e);
       for (const e of s) {
@@ -395,9 +320,8 @@
               "archive-record" === (e.action || e.type) &&
               String(e.archiveRecordId || e.recordId || "") === String(n),
           ) || p.push(t + " is missing an archive-record hotspot for " + n);
-        o.some(
-          (t) => "connect" === (t.action || t.type) && t.connectionId === e.id,
-        ) || p.push(t + " is missing a connect hotspot for " + e.id);
+        o.some((t) => "connect" === (t.action || t.type) && t.connectionId === e.id) ||
+          p.push(t + " is missing a connect hotspot for " + e.id);
       }
     }
     R.has(y) || p.push("world.startingSceneId must reference a defined scene");
@@ -412,18 +336,15 @@
           d(t.name) || p.push(n + ".name is required"),
           d(t.description) || p.push(n + ".description is required"),
           i.includes(t.truthLayer) || p.push(n + ".truthLayer is invalid"),
-          Array.isArray(t.sourceRecordIds) ||
-            p.push(n + ".sourceRecordIds must be an array"),
+          Array.isArray(t.sourceRecordIds) || p.push(n + ".sourceRecordIds must be an array"),
           d(t.inspectionText || t.inspectText) ||
             p.push(n + ".inspectionText or .inspectText is required"),
-          "boolean" != typeof t.persistent &&
-            p.push(n + ".persistent must be boolean"),
+          "boolean" != typeof t.persistent && p.push(n + ".persistent must be boolean"),
           null == t.useTargets ||
             Array.isArray(t.useTargets) ||
             p.push(n + ".useTargets must be an array"),
           null == t.availableSceneIds ||
-            (Array.isArray(t.availableSceneIds) &&
-              !t.availableSceneIds.some((e) => !R.has(e))) ||
+            (Array.isArray(t.availableSceneIds) && !t.availableSceneIds.some((e) => !R.has(e))) ||
             p.push(n + ".availableSceneIds contains an unknown scene"))
         : p.push(n + " must be an object");
     }
@@ -438,9 +359,7 @@
           d(t.title) || p.push(n + ".title is required"),
           i.includes(t.truthLayer) || p.push(n + ".truthLayer is invalid"),
           null == t.status ||
-            ["optional", "required", "approved", "draft", "retired"].includes(
-              t.status,
-            ) ||
+            ["optional", "required", "approved", "draft", "retired"].includes(t.status) ||
             p.push(n + ".status is unsupported"),
           !t.completionActionId ||
             L.has(t.completionActionId) ||
@@ -460,9 +379,7 @@
       for (const e of Array.isArray(t.exits) ? t.exits : []) {
         R.has(a(e)) || p.push(s + ".exits contains an unknown scene");
         for (const [t, o] of u(e?.conditions).entries())
-          p.push(
-            ...n.validateCondition(o, T, s + ".exits.conditions[" + t + "]"),
-          );
+          p.push(...n.validateCondition(o, T, s + ".exits.conditions[" + t + "]"));
       }
       for (const [e, n] of c(t).entries()) {
         const t = s + ".hotspots[" + e + "]",
@@ -473,9 +390,7 @@
           "collect" !== o ||
             C.has(n.objectId) ||
             p.push(t + ".objectId references an unknown object"),
-          "compare" !== o ||
-            x.has(n.questId) ||
-            p.push(t + ".questId references an unknown quest"),
+          "compare" !== o || x.has(n.questId) || p.push(t + ".questId references an unknown quest"),
           "use" !== o ||
             C.has(n.requiredObjectId || n.objectId) ||
             p.push(t + ".requiredObjectId references an unknown object"));
@@ -483,10 +398,7 @@
     }
     for (const [e, t] of f.entries())
       for (const n of Array.isArray(t.useTargets) ? t.useTargets : [])
-        k.has(n) ||
-          p.push(
-            "objects[" + e + "].useTargets references an unknown hotspot: " + n,
-          );
+        k.has(n) || p.push("objects[" + e + "].useTargets references an unknown hotspot: " + n);
     for (const [e, t] of I.entries()) {
       const s = "quests[" + e + "]",
         o = l(t);
@@ -511,26 +423,14 @@
       for (const [e, o] of u(t.startConditions).entries())
         p.push(...n.validateCondition(o, T, s + ".startConditions[" + e + "]"));
       if (null != t.solutionConditions)
-        if (
-          Array.isArray(t.solutionConditions) &&
-          0 !== t.solutionConditions.length
-        )
+        if (Array.isArray(t.solutionConditions) && 0 !== t.solutionConditions.length)
           for (const [e, o] of t.solutionConditions.entries())
-            p.push(
-              ...n.validateCondition(
-                o,
-                T,
-                s + ".solutionConditions[" + e + "]",
-              ),
-            );
+            p.push(...n.validateCondition(o, T, s + ".solutionConditions[" + e + "]"));
         else p.push(s + ".solutionConditions must be a non-empty array");
       null != t.solutionFailureText &&
         "string" != typeof t.solutionFailureText &&
         p.push(s + ".solutionFailureText must be a string");
-      for (const [e, n] of (Array.isArray(t.rewards)
-        ? t.rewards
-        : []
-      ).entries()) {
+      for (const [e, n] of (Array.isArray(t.rewards) ? t.rewards : []).entries()) {
         const t = s + ".rewards[" + e + "]";
         "add-object" === n?.type || "grant-object" === n?.type
           ? C.has(n.objectId) || p.push(t + " references an unknown object")
@@ -600,8 +500,7 @@
         (g = Boolean(b.recovered)),
         (A = "storage-unavailable"));
       let w = b.state;
-      Array.isArray(w.confirmedArchiveConnectionIds) ||
-        (w.confirmedArchiveConnectionIds = []);
+      Array.isArray(w.confirmedArchiveConnectionIds) || (w.confirmedArchiveConnectionIds = []);
       let j = Boolean(b.readOnly),
         S = null;
       if (j)
@@ -616,10 +515,7 @@
       function R(e, t) {
         const n = {};
         for (const s of e.dimensions || [])
-          n[s.id] = Object.prototype.hasOwnProperty.call(
-            t.flags || {},
-            s.flagId,
-          )
+          n[s.id] = Object.prototype.hasOwnProperty.call(t.flags || {}, s.flagId)
             ? Boolean(t.flags[s.flagId])
             : s.initialValue;
         const s = (e.states || []).find((e) =>
@@ -637,8 +533,7 @@
       function C() {
         const e = t.clone(w);
         var n;
-        e.mechanisms =
-          ((n = w), (h.world.mechanisms || []).map((e) => R(e, n)));
+        e.mechanisms = ((n = w), (h.world.mechanisms || []).map((e) => R(e, n)));
         const s = h.world.scenes.find((e) => e.id === w.currentSceneId) || null;
         return (
           (e.currentScene = s ? t.clone(s) : null),
@@ -653,9 +548,7 @@
             layer: s?.layer || null,
             truthLayer: s?.truthLayer || null,
             hotspots: s ? t.clone(c(s)) : [],
-            returnToStartAvailable: Boolean(
-              s && s.id !== h.world.startingSceneId,
-            ),
+            returnToStartAvailable: Boolean(s && s.id !== h.world.startingSceneId),
           }),
           (e.inventory = w.inventoryObjectIds
             .map((e) => {
@@ -695,8 +588,7 @@
           } catch (e) {}
       }
       function k(e, n, s, o) {
-        (t.appendEvent(e, n, s, I()),
-          o.push({ type: n, detail: t.clone(s || {}) }));
+        (t.appendEvent(e, n, s, I()), o.push({ type: n, detail: t.clone(s || {}) }));
       }
       function L(e, n, s) {
         const o = t.appendNotebook(e, n, I());
@@ -714,9 +606,7 @@
         if ("string" == typeof e.completionAction && d(e.completionAction))
           return e.completionAction;
         for (const t of h.world.scenes) {
-          const n = c(t).find(
-            (t) => "compare" === (t.action || t.type) && t.questId === e.id,
-          );
+          const n = c(t).find((t) => "compare" === (t.action || t.type) && t.questId === e.id);
           if (n) return n.actionId || n.id;
         }
         return null;
@@ -730,12 +620,7 @@
                 if ("add-object" === s.type || "grant-object" === s.type)
                   t.inventoryObjectIds.includes(s.objectId) ||
                     (t.inventoryObjectIds.push(s.objectId),
-                    k(
-                      t,
-                      "object-collected",
-                      { objectId: s.objectId, source: "quest-reward" },
-                      n,
-                    ));
+                    k(t, "object-collected", { objectId: s.objectId, source: "quest-reward" }, n));
                 else if ("set-flag" === s.type) {
                   const e = s.flag || s.flagId;
                   ((t.flags[e] = !1 !== s.value),
@@ -748,8 +633,7 @@
                         text: s.text,
                         truthLayer: s.truthLayer || e.truthLayer,
                         kind: s.kind || "discovery",
-                        sourceRecordIds:
-                          s.sourceRecordIds || e.sourceRecordIds || [],
+                        sourceRecordIds: s.sourceRecordIds || e.sourceRecordIds || [],
                       },
                       n,
                     );
@@ -795,8 +679,7 @@
                 rewardGranted: !1,
                 completedAt: null,
               };
-              if (((e.questProgress[s.id] = o), "complete" === o.status))
-                continue;
+              if (((e.questProgress[s.id] = o), "complete" === o.status)) continue;
               if (!n.evaluateConditions(u(s.startConditions), e)) {
                 o.status = "locked";
                 continue;
@@ -807,18 +690,11 @@
                 const i = r[o.completedStageIds.length];
                 if (!n.evaluateConditions(u(i.conditions), e)) break;
                 (o.completedStageIds.push(i.id),
-                  k(
-                    e,
-                    "quest-stage-completed",
-                    { questId: s.id, stageId: i.id },
-                    t,
-                  ));
+                  k(e, "quest-stage-completed", { questId: s.id, stageId: i.id }, t));
                 const d =
                   i.notebookText ||
                   i.discoveryText ||
-                  ("string" == typeof i.feedback
-                    ? i.feedback
-                    : i.feedback?.text);
+                  ("string" == typeof i.feedback ? i.feedback : i.feedback?.text);
                 d &&
                   L(
                     e,
@@ -826,8 +702,7 @@
                       text: d,
                       truthLayer: i.truthLayer || s.truthLayer,
                       kind: "discovery",
-                      sourceRecordIds:
-                        i.sourceRecordIds || s.sourceRecordIds || [],
+                      sourceRecordIds: i.sourceRecordIds || s.sourceRecordIds || [],
                     },
                     t,
                   );
@@ -856,12 +731,7 @@
         const t = V(),
           s = (t?.exits || []).find((t) => a(t) === e);
         if (!t || !s) return M("scene-is-not-a-current-exit");
-        if (
-          !n.evaluateConditions(
-            u("object" == typeof s ? s.conditions : null),
-            w,
-          )
-        )
+        if (!n.evaluateConditions(u("object" == typeof s ? s.conditions : null), w))
           return M("exit-conditions-not-met");
         const o = h.world.scenes.find((t) => t.id === e);
         return o
@@ -892,11 +762,8 @@
           s = n && c(n).find((t) => t.id === e);
         return s
           ? N("hotspot-inspected", { hotspotId: e }, (o, r) => {
-              (o.inspectedHotspotIds.includes(e) ||
-                o.inspectedHotspotIds.push(e),
-                t &&
-                  !o.performedActionIds.includes(t) &&
-                  o.performedActionIds.push(t));
+              (o.inspectedHotspotIds.includes(e) || o.inspectedHotspotIds.push(e),
+                t && !o.performedActionIds.includes(t) && o.performedActionIds.push(t));
               const i = s.archiveRecordId || s.recordId;
               i &&
                 !o.viewedArchiveRecordIds.includes(i) &&
@@ -933,11 +800,7 @@
                   ? e.availableSceneIds.includes(t.id)
                   : e.sceneId
                     ? e.sceneId === t.id
-                    : c(t).some(
-                        (t) =>
-                          "collect" === (t.action || t.type) &&
-                          t.objectId === e.id,
-                      ))
+                    : c(t).some((t) => "collect" === (t.action || t.type) && t.objectId === e.id))
               );
             })(n, V())
             ? w.inventoryObjectIds.includes(e)
@@ -952,9 +815,7 @@
                   { objectId: e },
                   (n) => (
                     n.inventoryObjectIds.push(e),
-                    t &&
-                      !n.performedActionIds.includes(t) &&
-                      n.performedActionIds.push(t),
+                    t && !n.performedActionIds.includes(t) && n.performedActionIds.push(t),
                     { accepted: !0, result: { objectId: e } }
                   ),
                 )
@@ -964,17 +825,14 @@
       function D(e, t, n) {
         const s = h.objects.find((t) => t.id === e);
         if (!s) return M("unknown-object");
-        if (!w.inventoryObjectIds.includes(e))
-          return M("object-not-in-inventory");
+        if (!w.inventoryObjectIds.includes(e)) return M("object-not-in-inventory");
         const o = V(),
           r = o && c(o).find((e) => e.id === t);
         return r
           ? (Array.isArray(s.useTargets) && s.useTargets.includes(t)) ||
             r.requiredObjectId === e ||
             r.objectId === e
-            ? w.usedObjectTargets.some(
-                (n) => n.objectId === e && n.targetId === t,
-              )
+            ? w.usedObjectTargets.some((n) => n.objectId === e && n.targetId === t)
               ? {
                   accepted: !0,
                   reason: null,
@@ -986,9 +844,7 @@
                   { objectId: e, targetId: t },
                   (s) => (
                     s.usedObjectTargets.push({ objectId: e, targetId: t }),
-                    n &&
-                      !s.performedActionIds.includes(n) &&
-                      s.performedActionIds.push(n),
+                    n && !s.performedActionIds.includes(n) && s.performedActionIds.push(n),
                     r.flagOnUse && (s.flags[r.flagOnUse] = !1 !== r.flagValue),
                     {
                       accepted: !0,
@@ -1124,23 +980,18 @@
                       "The current configuration does not align. Change the mechanism and compare again.",
                   },
                 }
-              : N(
-                  "quest-comparison-confirmed",
-                  { questId: e.id, actionId: r },
-                  (t, s) => {
-                    const d = t.questProgress[e.id];
-                    return !d ||
-                      "ready" !== d.status ||
-                      !n.evaluateConditions(o, t) ||
-                      (i.length && !n.evaluateConditions(i, t))
-                      ? { accepted: !1, reason: "quest-conditions-not-met" }
-                      : ((d.completedStageIds = l(e).map((e) => e.id)),
-                        t.performedActionIds.includes(r) ||
-                          t.performedActionIds.push(r),
-                        T(e, d, t, s),
-                        { accepted: !0, result: { questId: e.id } });
-                  },
-                );
+              : N("quest-comparison-confirmed", { questId: e.id, actionId: r }, (t, s) => {
+                  const d = t.questProgress[e.id];
+                  return !d ||
+                    "ready" !== d.status ||
+                    !n.evaluateConditions(o, t) ||
+                    (i.length && !n.evaluateConditions(i, t))
+                    ? { accepted: !1, reason: "quest-conditions-not-met" }
+                    : ((d.completedStageIds = l(e).map((e) => e.id)),
+                      t.performedActionIds.includes(r) || t.performedActionIds.push(r),
+                      T(e, d, t, s),
+                      { accepted: !0, result: { questId: e.id } });
+                });
           }
           if ("connect" === o) return G(s.connectionId);
           if ("archive-record" === o) {
@@ -1149,10 +1000,8 @@
               "archive-record-viewed",
               { recordId: e, hotspotId: s.id },
               (t) => (
-                t.viewedArchiveRecordIds.includes(e) ||
-                  t.viewedArchiveRecordIds.push(e),
-                t.performedActionIds.includes(r) ||
-                  t.performedActionIds.push(r),
+                t.viewedArchiveRecordIds.includes(e) || t.viewedArchiveRecordIds.push(e),
+                t.performedActionIds.includes(r) || t.performedActionIds.push(r),
                 { accepted: !0, result: { recordId: e } }
               ),
             );
@@ -1162,10 +1011,8 @@
               "listen-selected",
               { hotspotId: s.id },
               (e) => (
-                e.heardHotspotIds.includes(s.id) ||
-                  e.heardHotspotIds.push(s.id),
-                e.performedActionIds.includes(r) ||
-                  e.performedActionIds.push(r),
+                e.heardHotspotIds.includes(s.id) || e.heardHotspotIds.push(s.id),
+                e.performedActionIds.includes(r) || e.performedActionIds.push(r),
                 {
                   accepted: !0,
                   result: { response: s.response || s.description || "" },
@@ -1173,20 +1020,14 @@
               ),
             );
           if ("operate" === o && (s.mechanismId || s.mechanismInputId)) {
-            const e = (h.world.mechanisms || []).find(
-                (e) => e.id === s.mechanismId,
-              ),
-              t = e?.inputs?.find(
-                (e) => e.id === s.mechanismInputId && e.hotspotId === s.id,
-              ),
+            const e = (h.world.mechanisms || []).find((e) => e.id === s.mechanismId),
+              t = e?.inputs?.find((e) => e.id === s.mechanismInputId && e.hotspotId === s.id),
               n = e?.dimensions?.find((e) => e.id === t?.dimensionId);
             if (!e || !t || !n) return M("mechanism-input-unavailable");
             const o = R(e, w),
               i = !o.values[n.id],
               d = { ...o.values, [n.id]: i },
-              c = e.states.find((e) =>
-                Object.entries(e.when || {}).every(([e, t]) => d[e] === t),
-              );
+              c = e.states.find((e) => Object.entries(e.when || {}).every(([e, t]) => d[e] === t));
             return o.stateId && c
               ? N(
                   "machine-operated",
@@ -1201,8 +1042,7 @@
                   },
                   (d, a) => (
                     (d.flags[n.flagId] = i),
-                    d.performedActionIds.includes(r) ||
-                      d.performedActionIds.push(r),
+                    d.performedActionIds.includes(r) || d.performedActionIds.push(r),
                     k(
                       d,
                       "machine-mechanism-transition",
@@ -1226,9 +1066,7 @@
                         stateId: c.id,
                         stateLabel: c.label,
                         value: i,
-                        response: i
-                          ? s.onText || s.response || ""
-                          : s.offText || s.response || "",
+                        response: i ? s.onText || s.response || "" : s.offText || s.response || "",
                         flagId: n.flagId,
                       },
                     }
@@ -1245,8 +1083,7 @@
                   e.flags[s.flagId] = t;
                 }
                 return (
-                  e.performedActionIds.includes(r) ||
-                    e.performedActionIds.push(r),
+                  e.performedActionIds.includes(r) || e.performedActionIds.push(r),
                   {
                     accepted: !0,
                     result: {
@@ -1260,8 +1097,7 @@
                 "action-performed",
                 { actionId: r, hotspotId: s.id },
                 (e) => (
-                  e.performedActionIds.includes(r) ||
-                    e.performedActionIds.push(r),
+                  e.performedActionIds.includes(r) || e.performedActionIds.push(r),
                   {
                     accepted: !0,
                     result: { response: s.response || s.description || "" },
@@ -1283,8 +1119,7 @@
                   "archive-record-viewed",
                   { recordId: t, source: "archive-viewer" },
                   (e) => (
-                    e.viewedArchiveRecordIds.includes(t) ||
-                      e.viewedArchiveRecordIds.push(t),
+                    e.viewedArchiveRecordIds.includes(t) || e.viewedArchiveRecordIds.push(t),
                     { accepted: !0, result: { recordId: t } }
                   ),
                 )
@@ -1326,9 +1161,7 @@
             ? (x({
                 type: "save-written",
                 detail: {},
-                events: [
-                  { type: "save-written", detail: { savedAt: w.savedAt } },
-                ],
+                events: [{ type: "save-written", detail: { savedAt: w.savedAt } }],
               }),
               { accepted: !0, reason: null, snapshot: C() })
             : M(e.reason || "storage-unavailable");

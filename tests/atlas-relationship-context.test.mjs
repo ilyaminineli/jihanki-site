@@ -8,18 +8,9 @@ const relationshipsSource = await readFile(
   new URL("../js/relationships.js", import.meta.url),
   "utf8",
 );
-const atlasSource = await readFile(
-  new URL("../js/atlas.js", import.meta.url),
-  "utf8",
-);
-const sharedRegexSource = await readFile(
-  new URL("../js/shared/regex.js", import.meta.url),
-  "utf8",
-);
-const sharedTextSource = await readFile(
-  new URL("../js/shared/text.js", import.meta.url),
-  "utf8",
-);
+const atlasSource = await readFile(new URL("../js/atlas.js", import.meta.url), "utf8");
+const sharedRegexSource = await readFile(new URL("../js/shared/regex.js", import.meta.url), "utf8");
+const sharedTextSource = await readFile(new URL("../js/shared/text.js", import.meta.url), "utf8");
 
 function loadArchiveContext() {
   const records = [
@@ -168,22 +159,15 @@ function loadArchiveContext() {
         return record?.locations || [];
       },
       entries(place) {
-        return records.filter((record) =>
-          (record.locations || []).includes(place),
-        );
+        return records.filter((record) => (record.locations || []).includes(place));
       },
       description(place) {
-        return (
-          this.places().find((entry) => entry.name === place)?.description || ""
-        );
+        return this.places().find((entry) => entry.name === place)?.description || "";
       },
     },
     JIHANKI_DOCUMENTS: {
       ids() {
-        return [
-          "event-2026-08-15-nagahama-furusato-festival",
-          "daily-2026-08-15",
-        ];
+        return ["event-2026-08-15-nagahama-furusato-festival", "daily-2026-08-15"];
       },
       entries() {
         return [
@@ -273,9 +257,7 @@ function loadArchiveContext() {
 test("relationship API preserves curated endpoints and direction relative to the selected record", () => {
   const { window, records } = loadArchiveContext();
   const portal = records.find((record) => record.id === "portal");
-  const links = new Map(
-    window.JIHANKI_RELATIONSHIPS.links(portal).map((link) => [link.id, link]),
-  );
+  const links = new Map(window.JIHANKI_RELATIONSHIPS.links(portal).map((link) => [link.id, link]));
 
   const outgoing = links.get("interior");
   assert.equal(outgoing.origin, "curated");
@@ -293,9 +275,7 @@ test("relationship API preserves curated endpoints and direction relative to the
 test("metadata.related remains an undirected, untyped association", () => {
   const { window, records } = loadArchiveContext();
   const portal = records.find((record) => record.id === "portal");
-  const links = new Map(
-    window.JIHANKI_RELATIONSHIPS.links(portal).map((link) => [link.id, link]),
-  );
+  const links = new Map(window.JIHANKI_RELATIONSHIPS.links(portal).map((link) => [link.id, link]));
 
   const outgoing = links.get("metadata-out");
   assert.equal(outgoing.origin, "metadata");
@@ -359,10 +339,7 @@ test("Chronicle calls the date field a catalogue date and does not assign event 
 
   assert.match(html, /CATALOGUE DATE FIELD/);
   assert.match(html, /2026-07-25T21:14/);
-  assert.match(
-    html,
-    /does not establish capture, event, inscription or import time/i,
-  );
+  assert.match(html, /does not establish capture, event, inscription or import time/i);
   assert.equal((html.match(/atlas-focus-record-date/g) || []).length, 1);
   assert.doesNotMatch(html, /atlas-focus-date/);
   assert.match(html, /EXISTING CHRONOLOGY/);
@@ -379,10 +356,7 @@ test("Trajectories only identify direct authored media references, never shared-
   assert.match(direct, /tunnel-visit/);
   assert.match(direct, /data-atlas-trail="tunnel-visit"/);
   assert.match(indirect, /NO AUTHORED TRAJECTORY REFERENCES THIS RECORD BY ID/);
-  assert.match(
-    indirect,
-    /Shared place membership is not used to infer a journey/i,
-  );
+  assert.match(indirect, /Shared place membership is not used to infer a journey/i);
 });
 
 test("missing focus records and empty relationship sources remain safe", () => {
@@ -425,13 +399,8 @@ test("event evidence preserves date precision, provenance and typed references",
   assert.deepEqual(Array.from(event.sourceIds), ["diary"]);
   assert.deepEqual(Array.from(event.placeIds), ["Uno-Misaki Tunnel"]);
   assert.deepEqual(Array.from(event.dailyChapterIds), ["daily-2026-08-15"]);
-  assert.deepEqual(Array.from(event.documentIds), [
-    "event-2026-08-15-nagahama-furusato-festival",
-  ]);
-  assert.equal(
-    event.sourceDocuments[0].documentId,
-    "event-2026-08-15-nagahama-furusato-festival",
-  );
+  assert.deepEqual(Array.from(event.documentIds), ["event-2026-08-15-nagahama-furusato-festival"]);
+  assert.equal(event.sourceDocuments[0].documentId, "event-2026-08-15-nagahama-furusato-festival");
   const validation = window.JIHANKI_RELATIONSHIPS.validateEvidenceReferences();
   assert.equal(validation.unresolvedEventRecords.length, 0);
   assert.equal(validation.unresolvedEventSources.length, 0);
@@ -486,16 +455,12 @@ test("M11–M12 relationship projections deep-copy nested provenance arrays", ()
   assert.deepEqual(Array.from(sourceTrail.evidence[0].limitations), [
     "No camera position is recorded.",
   ]);
-  assert.deepEqual(Array.from(sourceTrail.uncertainty.gaps), [
-    "Camera position remains unknown.",
-  ]);
+  assert.deepEqual(Array.from(sourceTrail.uncertainty.gaps), ["Camera position remains unknown."]);
 
   const edgeSource = window.JIHANKI_RELATIONSHIP_DATA.placeLinks[0];
   const edge = window.JIHANKI_RELATIONSHIPS.placeEvidence()[0];
   edge.evidence[0].documentIds.push("mutated");
-  assert.deepEqual(Array.from(edgeSource.evidence[0].documentIds), [
-    "daily-2026-08-15",
-  ]);
+  assert.deepEqual(Array.from(edgeSource.evidence[0].documentIds), ["daily-2026-08-15"]);
 });
 
 test("Kashima is a transit interchange, not a visited Kashima Jingū location", async () => {
@@ -513,18 +478,12 @@ test("Kashima is a transit interchange, not a visited Kashima Jingū location", 
     "data/archive.js",
     "js/geography.js",
   ]) {
-    vm.runInContext(
-      await readFile(resolve(process.cwd(), file), "utf8"),
-      context,
-      {
-        filename: file,
-      },
-    );
+    vm.runInContext(await readFile(resolve(process.cwd(), file), "utf8"), context, {
+      filename: file,
+    });
   }
 
-  const record = context.window.JIHANKI_ARCHIVE.find(
-    (item) => item.id === "takismana-katori",
-  );
+  const record = context.window.JIHANKI_ARCHIVE.find((item) => item.id === "takismana-katori");
   const places = context.window.JIHANKI_GEOGRAPHY.locations(record);
   assert.ok(places.includes("Kashima"));
   assert.ok(places.includes("Katori Station"));

@@ -25,10 +25,7 @@ const EXPECTED_METHODS = [
 ];
 
 async function loadApi() {
-  const source = await readFile(
-    new URL("../js/machine/public-api.js", import.meta.url),
-    "utf8",
-  );
+  const source = await readFile(new URL("../js/machine/public-api.js", import.meta.url), "utf8");
   const window = {};
   vm.runInNewContext(source, vm.createContext({ window }));
   return window.JIHANKI_MACHINE_API;
@@ -71,8 +68,7 @@ test("construction rejects every missing method instead of publishing a partial 
     assert.throws(
       () => api.create(operations),
       (error) =>
-        error?.name === "TypeError" &&
-        error.message.includes("requires " + missing + "()"),
+        error?.name === "TypeError" && error.message.includes("requires " + missing + "()"),
     );
   }
 });
@@ -85,9 +81,7 @@ test("non-function methods are rejected and unknown implementation keys do not l
 
   assert.throws(
     () => api.create(operations),
-    (error) =>
-      error?.name === "TypeError" &&
-      /requires openItem\(\)/.test(error.message),
+    (error) => error?.name === "TypeError" && /requires openItem\(\)/.test(error.message),
   );
 
   operations.openItem = () => "open";
@@ -114,10 +108,7 @@ test("machine host delegates public API assembly without moving operation behavi
 });
 
 test("the machine API façade does not acquire state, DOM, persistence, rendering or audio ownership", async () => {
-  const source = await readFile(
-    new URL("../js/machine/public-api.js", import.meta.url),
-    "utf8",
-  );
+  const source = await readFile(new URL("../js/machine/public-api.js", import.meta.url), "utf8");
 
   assert.doesNotMatch(
     source,

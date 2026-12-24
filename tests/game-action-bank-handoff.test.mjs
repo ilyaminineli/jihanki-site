@@ -15,9 +15,7 @@ function measurementBlock(source, name) {
 }
 
 function px(block, property) {
-  const match = block.match(
-    new RegExp("(?:^|\\n)\\s*" + property + ":\\s*([0-9.]+)px\\s*;"),
-  );
+  const match = block.match(new RegExp("(?:^|\\n)\\s*" + property + ":\\s*([0-9.]+)px\\s*;"));
   assert.ok(match, "expected a pixel " + property + " declaration");
   return Number(match[1]);
 }
@@ -33,9 +31,7 @@ function rule(source, selector) {
 
 test("the eight round controls retain their measured cabinet positions and fixed verb order", async () => {
   const reference = await readProjectFile("css/game-action-buttons.css");
-  const design = await readProjectFile(
-    "docs/design/CABINET_FORECOURT_GAME_DESIGN.md",
-  );
+  const design = await readProjectFile("docs/design/CABINET_FORECOURT_GAME_DESIGN.md");
   const actionMap = await readProjectFile("js/game/action-map.mjs");
   const positions = [
     ["button_1", 126, 883],
@@ -72,13 +68,8 @@ test("the eight round controls retain their measured cabinet positions and fixed
     assert.ok(actionMap.includes('label: "' + verbs[index][1] + '"'));
     const designRow = design
       .split("\n")
-      .find((line) =>
-        line.startsWith("| " + String(index + 1).padStart(2, "0")),
-      );
-    assert.ok(
-      designRow,
-      "design document must include action row " + (index + 1),
-    );
+      .find((line) => line.startsWith("| " + String(index + 1).padStart(2, "0")));
+    assert.ok(designRow, "design document must include action row " + (index + 1));
     const designCells = designRow.split("|").map((cell) => cell.trim());
     assert.equal(designCells[1], String(index + 1).padStart(2, "0"));
     assert.equal(designCells[2], "**" + verbs[index][1] + "**");
@@ -92,17 +83,11 @@ test("the active world and control grammar contain no inert WAIT action", async 
   assert.ok(
     world.scenes.every((scene) =>
       (scene.spots || []).every(
-        (spot) =>
-          spot.action !== "wait" &&
-          spot.id !== "yard-wait" &&
-          spot.id !== "channel-wait",
+        (spot) => spot.action !== "wait" && spot.id !== "yard-wait" && spot.id !== "channel-wait",
       ),
     ),
   );
-  assert.equal(
-    schema.$defs.spot.properties.action.enum.includes("wait"),
-    false,
-  );
+  assert.equal(schema.$defs.spot.properties.action.enum.includes("wait"), false);
   assert.doesNotMatch(activeEngine, /"wait"|action === "wait"/);
 });
 
@@ -115,9 +100,7 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
   const serviceWorker = await readProjectFile("sw.js");
   const serviceWorkerShell = await readProjectFile("sw-shell.js");
   assert.ok(html.includes('href="css/game-action-buttons.css"'));
-  const bankMatch = html.match(
-    /<div\s+id="game-action-buttons"[\s\S]*?<\/div>/,
-  );
+  const bankMatch = html.match(/<div\s+id="game-action-buttons"[\s\S]*?<\/div>/);
   assert.ok(bankMatch);
   const bank = bankMatch[0];
   assert.match(bank, /role="group"/);
@@ -150,13 +133,7 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
     assert.match(
       actionMapSource,
       new RegExp(
-        'id: "' +
-          id +
-          '"[\\s\\S]*?label: "' +
-          label +
-          '"[\\s\\S]*?glyph: "' +
-          glyph +
-          '"',
+        'id: "' + id + '"[\\s\\S]*?label: "' + label + '"[\\s\\S]*?glyph: "' + glyph + '"',
       ),
     );
   }
@@ -179,24 +156,13 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
     'o.setAttribute("aria-labelledby", d.id)',
     'o.setAttribute("aria-describedby", p.id)',
   ])
-    assert.ok(
-      sync.includes(contract),
-      "missing current action-bank sync contract " + contract,
-    );
+    assert.ok(sync.includes(contract), "missing current action-bank sync contract " + contract);
   assert.match(sync, /"unavailable" === r\.kind/);
-  const handlerStart = host.indexOf(
-    'g &&\n    g.addEventListener(\n      "click"',
-  );
-  const handlerEnd = host.indexOf(
-    "\n  c &&\n    c.addEventListener",
-    handlerStart,
-  );
+  const handlerStart = host.indexOf('g &&\n    g.addEventListener(\n      "click"');
+  const handlerEnd = host.indexOf("\n  c &&\n    c.addEventListener", handlerStart);
   assert.ok(handlerStart >= 0 && handlerEnd > handlerStart);
   const handler = host.slice(handlerStart, handlerEnd);
-  assert.match(
-    handler,
-    /!N[\s\S]*!h[\s\S]*J\(\)[\s\S]*classList\.contains\("open"\)/,
-  );
+  assert.match(handler, /!N[\s\S]*!h[\s\S]*J\(\)[\s\S]*classList\.contains\("open"\)/);
   assert.match(handler, /i = e\[o\]/);
   assert.match(handler, /a\(e, G\(\)\)/);
   assert.match(handler, /Ee\(n\.target\)/);
@@ -252,10 +218,7 @@ test("physical round-button activation uses one shared button cue and dispatches
   const hotspot = host.slice(hotspotStart, hotspotEnd);
   assert.match(hotspot, /A\.performAction\(e\)/);
   assert.match(hotspot, /"operate" === o\.action && o\.flagId/);
-  assert.match(
-    hotspot,
-    /const acceptedFlagValue = Boolean\(V\(\)\.flags\?\.\[o\.flagId\]\)/,
-  );
+  assert.match(hotspot, /const acceptedFlagValue = Boolean\(V\(\)\.flags\?\.\[o\.flagId\]\)/);
   const actionResult = hotspot.indexOf("A.performAction(e)");
   const operationCue = hotspot.indexOf('window.JIHANKI_AUDIO?.sfx?.("button")');
   assert.ok(actionResult >= 0 && operationCue > actionResult);
@@ -265,9 +228,7 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
   const index = await readProjectFile("index.html");
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const actionMap = await readProjectFile("js/game/action-map.mjs");
-  const bankMatch = index.match(
-    /<div\s+id="game-action-buttons"[\s\S]*?<\/div>/,
-  );
+  const bankMatch = index.match(/<div\s+id="game-action-buttons"[\s\S]*?<\/div>/);
   assert.ok(bankMatch);
   const iconSlots = [
     ...bankMatch[0].matchAll(
@@ -307,9 +268,9 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
     glyphNames.map((entry) => entry.name),
     expectedGlyphNames,
   );
-  const svgTemplates = [
-    ...glyphBlock.matchAll(/'(<svg\b[\s\S]*?<\/svg>)'/g),
-  ].map((match) => match[1]);
+  const svgTemplates = [...glyphBlock.matchAll(/'(<svg\b[\s\S]*?<\/svg>)'/g)].map(
+    (match) => match[1],
+  );
   assert.equal(svgTemplates.length, 15);
   for (const svg of svgTemplates) {
     assert.match(svg, /class="game-action-glyph"/);
@@ -329,10 +290,7 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
     ["return", "RETURN", "Go back one level in the current machine context"],
   ];
   for (const [id, label, description] of expected) {
-    assert.match(
-      actionMap,
-      new RegExp('id: "' + id + '"[\\s\\S]*?label: "' + label + '"'),
-    );
+    assert.match(actionMap, new RegExp('id: "' + id + '"[\\s\\S]*?label: "' + label + '"'));
     assert.ok(actionMap.includes(label + " — " + description));
   }
   assert.doesNotMatch(host, /GAME_ACTIONS_BY_SCENE/);
@@ -357,10 +315,7 @@ test("compact CRT panels route long-form content through the machine-owned game 
   const panelEnd = host.indexOf("\nfunction ", panelStart + 12);
   const panel = host.slice(panelStart, panelEnd);
   for (const panelName of ["pocket", "notebook", "status", "context"]) {
-    assert.ok(
-      panel.includes('"' + panelName + '"'),
-      "current projection includes " + panelName,
-    );
+    assert.ok(panel.includes('"' + panelName + '"'), "current projection includes " + panelName);
   }
   assert.match(panel, /data-game-dialog="pocket-details"/);
   assert.match(panel, /data-game-dialog="notebook-history"/);
@@ -379,45 +334,27 @@ test("compact CRT panels route long-form content through the machine-owned game 
   assert.match(machine, /closeGameDialog: function \(e\)/);
   assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.setReturnFocus\(s\)/);
 
-  const actionBank =
-    html.match(/<div\s+id="game-action-buttons"[\s\S]*?<\/div>/)?.[0] || "";
-  assert.equal(
-    (actionBank.match(/data-game-control="button_[1-8]"/g) || []).length,
-    8,
-  );
-  assert.equal(
-    (actionBank.match(/data-game-action-caption="button_[1-8]"/g) || []).length,
-    8,
-  );
+  const actionBank = html.match(/<div\s+id="game-action-buttons"[\s\S]*?<\/div>/)?.[0] || "";
+  assert.equal((actionBank.match(/data-game-control="button_[1-8]"/g) || []).length, 8);
+  assert.equal((actionBank.match(/data-game-action-caption="button_[1-8]"/g) || []).length, 8);
   assert.match(host, /g &&\s*g\.addEventListener\(\s*"click"/);
   assert.match(host, /function ge\(e, t\)/);
   assert.match(host, /function Ie\(\)/);
   assert.match(host, /me\(t\)/);
   assert.match(css, /\.game-action-caption/);
-  assert.match(
-    css,
-    /#screen-content \.crt-game-panel \.crt-game-back\s*\{[^}]*position:\s*static/,
-  );
+  assert.match(css, /#screen-content \.crt-game-panel \.crt-game-back\s*\{[^}]*position:\s*static/);
   assert.match(host, /resolveCabinetTraceActions as o/);
 });
 test("the existing home CRT and canonical PHOTO record route remain unchanged without a duplicate timeline control", async () => {
-  const machine = await readFile(
-    new URL("../js/machine.js", import.meta.url),
-    "utf8",
-  );
+  const machine = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");
   const homeStart = machine.indexOf("function q()");
   const homeEnd = machine.indexOf("function F(", homeStart);
   const home = machine.slice(homeStart, homeEnd);
   assert.match(home, /data-home-action="map"/);
   assert.doesNotMatch(home, /data-home-action="temporal"/);
   assert.match(home, /TRACE ATLAS/);
-  const navigationController = await readProjectFile(
-    "js/machine/navigation-controller.js",
-  );
-  assert.match(
-    navigationController,
-    /closest\(target, "\[data-temporal-open\]"\)/,
-  );
+  const navigationController = await readProjectFile("js/machine/navigation-controller.js");
+  assert.match(navigationController, /closest\(target, "\[data-temporal-open\]"\)/);
   assert.match(machine, /navigationController\.handleClick\(e\.target\)/);
   assert.match(machine, /function z\(e = "territory"/);
 });
@@ -445,16 +382,8 @@ test("the eight game actions map to the measured existing round cabinet buttons"
     assert.equal(px(measured, "top"), top);
     assert.equal(px(buttonRule, "left"), left);
     assert.equal(px(buttonRule, "top"), top);
-    assert.equal(
-      px(buttonRule, "left"),
-      left,
-      id + " must match the guide's X position",
-    );
-    assert.equal(
-      px(buttonRule, "top"),
-      top,
-      id + " must match the guide's Y position",
-    );
+    assert.equal(px(buttonRule, "left"), left, id + " must match the guide's X position");
+    assert.equal(px(buttonRule, "top"), top, id + " must match the guide's Y position");
   }
   assert.match(
     css,
@@ -587,10 +516,7 @@ function createGameDialogHarness(machineSource, options = {}) {
         classes.add("open");
         artifact.setAttribute("aria-hidden", "false");
         artifact.removeAttribute("aria-labelledby");
-        artifact.setAttribute(
-          "aria-label",
-          String(label || "JIHANKI machine window"),
-        );
+        artifact.setAttribute("aria-label", String(label || "JIHANKI machine window"));
       },
       focusInitial() {
         artifactClose.focus();
@@ -609,11 +535,7 @@ function createGameDialogHarness(machineSource, options = {}) {
         return result;
       },
       restoreFocus(target) {
-        if (
-          !target ||
-          target.isConnected !== true ||
-          typeof target.focus !== "function"
-        )
+        if (!target || target.isConnected !== true || typeof target.focus !== "function")
           return false;
         target.focus();
         return true;
@@ -642,8 +564,7 @@ function createGameDialogHarness(machineSource, options = {}) {
       window.JIHANKI_AUDIO.setState(audioState);
       window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", true);
       window.JIHANKI_ARTIFACT_WINDOW.captureReturnFocus(document.activeElement);
-      artifactContent.innerHTML =
-        '<div class="exploration-panel">' + content + "</div>";
+      artifactContent.innerHTML = '<div class="exploration-panel">' + content + "</div>";
       window.JIHANKI_ARTIFACT_WINDOW.open({ label: title });
       window.JIHANKI_ARTIFACT_WINDOW.focusInitial();
     },
@@ -661,8 +582,7 @@ function createGameDialogHarness(machineSource, options = {}) {
       if (wasOpen && closed.returnFocus) {
         window.JIHANKI_ARTIFACT_WINDOW.restoreFocus(closed.returnFocus);
       }
-      if (id)
-        window.JIHANKI_EVENTS.record("game-dialog-closed", { dialogId: id });
+      if (id) window.JIHANKI_EVENTS.record("game-dialog-closed", { dialogId: id });
     },
   };
   Object.defineProperties(context, {
@@ -697,26 +617,15 @@ function createGameDialogHarness(machineSource, options = {}) {
   const closeMarker = "closeGameDialog: function (e)";
   const openProperty = machineSource.indexOf(openMarker);
   const closeProperty = machineSource.indexOf(closeMarker, openProperty);
-  const nextProperty = machineSource.indexOf(
-    "\n      canOpenAtlasFromRecord:",
-    closeProperty,
-  );
+  const nextProperty = machineSource.indexOf("\n      canOpenAtlasFromRecord:", closeProperty);
   assert.ok(
-    openProperty >= 0 &&
-      closeProperty > openProperty &&
-      nextProperty > closeProperty,
+    openProperty >= 0 && closeProperty > openProperty && nextProperty > closeProperty,
     "public machine API must expose the game-dialog open and close methods",
   );
   const openStart = machineSource.indexOf("function ", openProperty);
   const closeStart = machineSource.indexOf("function ", closeProperty);
-  const openExpression = machineSource
-    .slice(openStart, closeProperty)
-    .trim()
-    .replace(/,\s*$/, "");
-  const closeExpression = machineSource
-    .slice(closeStart, nextProperty)
-    .trim()
-    .replace(/,\s*$/, "");
+  const openExpression = machineSource.slice(openStart, closeProperty).trim().replace(/,\s*$/, "");
+  const closeExpression = machineSource.slice(closeStart, nextProperty).trim().replace(/,\s*$/, "");
   const api = vm.runInNewContext(
     "(function () {\nconst openGameDialog = " +
       openExpression +
@@ -759,10 +668,7 @@ test("machine-owned game dialog opens in game mode and restores the exact connec
   assert.equal(harness.context.activeGameDialogId, "field-notebook-history");
   assert.equal(harness.artifact.classList.contains("open"), true);
   assert.equal(harness.calls.artifactAttributes["aria-hidden"], "false");
-  assert.equal(
-    harness.calls.artifactAttributes["aria-label"],
-    "FIELD NOTEBOOK / FULL HISTORY",
-  );
+  assert.equal(harness.calls.artifactAttributes["aria-label"], "FIELD NOTEBOOK / FULL HISTORY");
   assert.doesNotMatch(
     harness.artifactContent.innerHTML,
     /FIELD NOTEBOOK \/ FULL HISTORY|artifact-dialog-title/,
@@ -777,10 +683,7 @@ test("machine-owned game dialog opens in game mode and restores the exact connec
   assert.equal(harness.calls.transitions[0].payload.view, "game");
   assert.equal(harness.calls.events.length, 1);
   assert.equal(harness.calls.events[0].name, "game-dialog-opened");
-  assert.equal(
-    harness.calls.events[0].detail.dialogId,
-    "field-notebook-history",
-  );
+  assert.equal(harness.calls.events[0].detail.dialogId, "field-notebook-history");
 
   const mismatch = harness.api.closeGameDialog("other-dialog");
   assert.equal(mismatch.accepted, false);
@@ -798,10 +701,7 @@ test("machine-owned game dialog opens in game mode and restores the exact connec
   assert.equal(harness.context.activeGameDialogId, null);
   assert.equal(harness.artifact.classList.contains("open"), false);
   assert.equal(harness.calls.artifactAttributes["aria-hidden"], "true");
-  assert.equal(
-    harness.calls.artifactAttributes["aria-label"],
-    "JIHANKI machine window",
-  );
+  assert.equal(harness.calls.artifactAttributes["aria-label"], "JIHANKI machine window");
   assert.equal(opener.focusCalls, 1);
   assert.equal(harness.document.activeElement, opener);
   assert.equal(harness.calls.clearMedia, 1);
@@ -812,15 +712,9 @@ test("machine-owned game dialog opens in game mode and restores the exact connec
   assert.deepEqual(harness.calls.audioStates, ["browsing", "service"]);
   assert.equal(harness.calls.events.length, 2);
   assert.equal(harness.calls.events[0].name, "game-dialog-opened");
-  assert.equal(
-    harness.calls.events[0].detail.dialogId,
-    "field-notebook-history",
-  );
+  assert.equal(harness.calls.events[0].detail.dialogId, "field-notebook-history");
   assert.equal(harness.calls.events[1].name, "game-dialog-closed");
-  assert.equal(
-    harness.calls.events[1].detail.dialogId,
-    "field-notebook-history",
-  );
+  assert.equal(harness.calls.events[1].detail.dialogId, "field-notebook-history");
 });
 
 test("machine-owned game dialog rejects invalid content, maintenance, transactions, non-game views and existing overlays", async () => {
@@ -885,10 +779,7 @@ test("machine-owned game dialog rejects invalid content, maintenance, transactio
     assert.equal(result.accepted, false, entry.reason);
     assert.equal(result.reason, entry.reason);
     assert.equal(harness.context.activeGameDialogId, null);
-    assert.equal(
-      harness.artifact.classList.contains("open"),
-      entry.state.artifactOpen === true,
-    );
+    assert.equal(harness.artifact.classList.contains("open"), entry.state.artifactOpen === true);
     assert.deepEqual(harness.calls.transitions, []);
     assert.deepEqual(harness.calls.audioStates, []);
     assert.deepEqual(harness.calls.panelSuppression, []);
@@ -921,9 +812,7 @@ test("existing machine close, backdrop and Escape routes close game dialogs thro
   assert.equal(harness.document.activeElement, opener);
   assert.ok(
     harness.calls.events.some(
-      (event) =>
-        event.name === "game-dialog-closed" &&
-        event.detail.dialogId === "game-save-tools",
+      (event) => event.name === "game-dialog-closed" && event.detail.dialogId === "game-save-tools",
     ),
   );
 

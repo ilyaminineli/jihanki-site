@@ -25,8 +25,7 @@
       const r = new Date();
       let o = 1;
       try {
-        ((o = Number(localStorage.getItem(t) || "0") + 1),
-          localStorage.setItem(t, String(o)));
+        ((o = Number(localStorage.getItem(t) || "0") + 1), localStorage.setItem(t, String(o)));
       } catch (e) {}
       const c = String(r.getFullYear()).slice(-2),
         i = Math.random().toString(36).slice(2, 7).toUpperCase(),
@@ -94,9 +93,7 @@
         (c.href = new URL("css/modular-style.css", window.location.href).href),
         a.head.appendChild(c));
       const i = a.createElement("link");
-      ((i.rel = "preconnect"),
-        (i.href = "https://fonts.googleapis.com"),
-        a.head.appendChild(i));
+      ((i.rel = "preconnect"), (i.href = "https://fonts.googleapis.com"), a.head.appendChild(i));
       const d = a.createElement("link");
       ((d.rel = "preconnect"),
         (d.href = "https://fonts.gstatic.com"),
@@ -104,8 +101,7 @@
         a.head.appendChild(d));
       const s = a.createElement("link");
       ((s.rel = "stylesheet"),
-        (s.href =
-          "https://fonts.googleapis.com/css2?family=VT323&display=swap"),
+        (s.href = "https://fonts.googleapis.com/css2?family=VT323&display=swap"),
         a.head.appendChild(s));
       const l = a.createElement("style");
       ((l.textContent = [
@@ -159,9 +155,7 @@
       const C = a.createElement("div");
       ((C.className = "code"), (C.textContent = t.code), p.appendChild(C), E());
       const v = a.createElement("div");
-      ((v.className = "center"),
-        (v.textContent = t.statement),
-        p.appendChild(v));
+      ((v.className = "center"), (v.textContent = t.statement), p.appendChild(v));
       const I = () => n.requestAnimationFrame(() => n.print());
       return (
         a.fonts?.ready ? a.fonts.ready.then(I, I) : I(),

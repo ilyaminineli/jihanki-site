@@ -1,14 +1,8 @@
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
-export function createMemoryStorage({
-  initial = {},
-  failReads = false,
-  failWrites = false,
-} = {}) {
-  const values = new Map(
-    Object.entries(initial).map(([key, value]) => [key, String(value)]),
-  );
+export function createMemoryStorage({ initial = {}, failReads = false, failWrites = false } = {}) {
+  const values = new Map(Object.entries(initial).map(([key, value]) => [key, String(value)]));
   return {
     getItem(key) {
       if (failReads) throw new Error("Storage read denied");
@@ -42,10 +36,7 @@ export function createBrowserHarness({
   async function ensureSharedUtilities() {
     if (!sharedUtilitiesPromise) {
       sharedUtilitiesPromise = (async () => {
-        for (const relativePath of [
-          "js/shared/regex.js",
-          "js/shared/text.js",
-        ]) {
+        for (const relativePath of ["js/shared/regex.js", "js/shared/text.js"]) {
           const sharedSource = await readFile(
             new URL("../../" + relativePath, import.meta.url),
             "utf8",
@@ -62,10 +53,7 @@ export function createBrowserHarness({
     localStorage,
     async load(relativePath) {
       await ensureSharedUtilities();
-      const source = await readFile(
-        new URL("../../" + relativePath, import.meta.url),
-        "utf8",
-      );
+      const source = await readFile(new URL("../../" + relativePath, import.meta.url), "utf8");
       if (relativePath === "data/archive.js") {
         const collectionPaths = [
           "data/archive/collections/videos.js",

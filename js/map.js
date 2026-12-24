@@ -146,10 +146,7 @@
       const n = o[a];
       if (!n) return null;
       const [s, r] = n;
-      return [
-        ((r - i) / (145.820743 - i)) * e,
-        ((45.523885 - s) / 21.306299) * t,
-      ];
+      return [((r - i) / (145.820743 - i)) * e, ((45.523885 - s) / 21.306299) * t];
     },
     r = {
       "Lake Saiko": "西湖",
@@ -282,10 +279,7 @@
     const t = l(a) || a,
       i = l(a) ? a : "",
       o = Array.from(t).length,
-      n = Math.max(
-        112,
-        Math.min(224, Math.max(16.5 * o + 28, 5.7 * i.length + 30)),
-      ),
+      n = Math.max(112, Math.min(224, Math.max(16.5 * o + 28, 5.7 * i.length + 30))),
       s = Math.max(1, Math.floor((n - 20) / 17)),
       r = Math.max(1, Math.ceil(o / s)),
       p = i ? Math.max(1, Math.ceil((5.7 * i.length) / (n - 20))) : 0,
@@ -466,9 +460,7 @@
                   boxH: t.height,
                 };
               })
-              .sort(
-                (a, e) => e.count - a.count || a.name.localeCompare(e.name),
-              ),
+              .sort((a, e) => e.count - a.count || a.name.localeCompare(e.name)),
             t = [],
             i = (a, e, t, i) =>
               Math.abs(e - i.x) < (a.boxW + i.boxW) / 2 + 10 &&
@@ -481,8 +473,7 @@
           for (const a of e) {
             let e = null;
             for (let n = 0; n <= 500 && !e; n += 24) {
-              const s =
-                  0 === n ? 1 : Math.max(8, Math.ceil((2 * Math.PI * n) / 42)),
+              const s = 0 === n ? 1 : Math.max(8, Math.ceil((2 * Math.PI * n) / 42)),
                 r = (a.seed % 6283) / 1e3;
               for (let l = 0; l < s; l++) {
                 const p = r + (2 * Math.PI * l) / s,
@@ -498,10 +489,7 @@
               let i = null,
                 n = 1 / 0;
               for (let e = 0; e <= 680; e += 24) {
-                const s =
-                    0 === e
-                      ? 1
-                      : Math.max(8, Math.ceil((2 * Math.PI * e) / 42)),
+                const s = 0 === e ? 1 : Math.max(8, Math.ceil((2 * Math.PI * e) / 42)),
                   r = (a.seed % 6283) / 1e3;
                 for (let l = 0; l < s; l++) {
                   const p = r + (2 * Math.PI * l) / s,
@@ -543,14 +531,12 @@
               ? c
                   .filter((a) => !1 !== a.mapLine)
                   .flatMap((a) =>
-                    a.stops
-                      .slice(1)
-                      .map((e, t) => ({
-                        from: a.stops[t],
-                        to: e,
-                        kind: "chronology",
-                        label: a.kind,
-                      })),
+                    a.stops.slice(1).map((e, t) => ({
+                      from: a.stops[t],
+                      to: e,
+                      kind: "chronology",
+                      label: a.kind,
+                    })),
                   )
               : []
         )
@@ -559,10 +545,7 @@
               i = f(e.to);
             if (!t || !i) return "";
             const o = a(e.kind || "within"),
-              n =
-                "chronology" === e.kind
-                  ? ' marker-end="url(#map-route-arrow)"'
-                  : "";
+              n = "chronology" === e.kind ? ' marker-end="url(#map-route-arrow)"' : "";
             return (
               '<line class="map-edge-' +
               o +
@@ -660,9 +643,7 @@
               '"><span class="map-pin-jp">' +
               a(m.jp) +
               "</span>" +
-              (m.english
-                ? '<span class="map-pin-en">' + a(m.english) + "</span>"
-                : "") +
+              (m.english ? '<span class="map-pin-en">' + a(m.english) + "</span>" : "") +
               '<span class="map-pin-count">' +
               Number(i.count || 0) +
               " records</span></button>"
@@ -922,8 +903,7 @@
             (t.dataset.panY = String(l.y)),
             (t.dataset.panScale = String(r)),
             (t.style.transformOrigin = "0 0"),
-            (t.style.transform =
-              "translate3d(" + l.x + "px," + l.y + "px,0) scale(" + r + ")"),
+            (t.style.transform = "translate3d(" + l.x + "px," + l.y + "px,0) scale(" + r + ")"),
             i && (i.textContent = Math.round(100 * r) + "%"));
         },
         l = () => {
@@ -932,18 +912,9 @@
             i = Math.max(1, a.bottom - a.top),
             n = Math.min(
               42,
-              Math.max(
-                18,
-                Math.round(0.055 * Math.min(e.clientWidth, e.clientHeight)),
-              ),
+              Math.max(18, Math.round(0.055 * Math.min(e.clientWidth, e.clientHeight))),
             ),
-            l = o(
-              Math.min(
-                (e.clientWidth - 2 * n) / t,
-                (e.clientHeight - 2 * n) / i,
-                1.5,
-              ),
-            ),
+            l = o(Math.min((e.clientWidth - 2 * n) / t, (e.clientHeight - 2 * n) / i, 1.5)),
             p = (e.clientWidth - t * l) / 2 - a.left * l,
             u = (e.clientHeight - i * l) / 2 - a.top * l;
           r(p, u, l);
@@ -968,11 +939,7 @@
             a.preventDefault();
             const t = e.getBoundingClientRect(),
               i = n();
-            p(
-              i.scale * Math.exp(0.0015 * -a.deltaY),
-              a.clientX - t.left,
-              a.clientY - t.top,
-            );
+            p(i.scale * Math.exp(0.0015 * -a.deltaY), a.clientX - t.left, a.clientY - t.top);
           },
           { passive: !1 },
         ));
@@ -1003,10 +970,7 @@
             t.classList.toggle("is-dragging", a.length > 0));
         };
       (e.addEventListener("pointerdown", (a) => {
-        if (
-          !a.target.closest("button,a") &&
-          ("mouse" !== a.pointerType || 0 === a.button)
-        ) {
+        if (!a.target.closest("button,a") && ("mouse" !== a.pointerType || 0 === a.button)) {
           u.set(a.pointerId, m(a));
           try {
             e.setPointerCapture(a.pointerId);
@@ -1058,11 +1022,7 @@
     restore: function (a, e) {
       const t = a?.querySelector?.(".map-canvas"),
         i = t?.__jihankiMapController;
-      return !(
-        !i ||
-        !e ||
-        (i.write(Number(e.x) || 0, Number(e.y) || 0, Number(e.scale) || 1), 0)
-      );
+      return !(!i || !e || (i.write(Number(e.x) || 0, Number(e.y) || 0, Number(e.scale) || 1), 0));
     },
     positions: o,
     trails: c,

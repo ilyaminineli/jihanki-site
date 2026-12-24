@@ -24,12 +24,7 @@
       description:
         "A short performance by Takismana filmed inside Kadoya Shoten (かどや商店) in Nagahama. It was recorded at the same shop as the exterior photograph and the old shop counter.",
       metadata: {
-        locations: [
-          "Kadoya Shoten",
-          "Nagahama",
-          "Fujikawaguchiko",
-          "Yamanashi",
-        ],
+        locations: ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
         related: ["person-miura-masashige", "photo-183", "photo-29"],
       },
     },

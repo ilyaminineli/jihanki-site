@@ -7,8 +7,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const readJson = (relative) =>
-  JSON.parse(readFileSync(path.join(root, relative), "utf8"));
+const readJson = (relative) => JSON.parse(readFileSync(path.join(root, relative), "utf8"));
 
 function createRuntime({ failures = {} } = {}) {
   const requested = [];
@@ -37,16 +36,11 @@ function createRuntime({ failures = {} } = {}) {
     console: { error: (...args) => errors.push(args.join(" ")) },
   });
   for (const relativePath of ["js/shared/regex.js", "js/shared/text.js"]) {
-    vm.runInContext(
-      readFileSync(path.join(root, relativePath), "utf8"),
-      context,
-      { filename: relativePath },
-    );
+    vm.runInContext(readFileSync(path.join(root, relativePath), "utf8"), context, {
+      filename: relativePath,
+    });
   }
-  const source = readFileSync(
-    path.join(root, "js/archive-documents.js"),
-    "utf8",
-  );
+  const source = readFileSync(path.join(root, "js/archive-documents.js"), "utf8");
   vm.runInContext(source, context, { filename: "js/archive-documents.js" });
   return {
     api: context.window.JIHANKI_DOCUMENTS,
@@ -65,18 +59,13 @@ test("document boot fetches indexes only and leaves every body unloaded", async 
     "data/documents/search-index/index.json",
   ]);
   assert.equal(runtime.api.isLoaded("daily-2026-07-25"), false);
-  assert.equal(
-    runtime.api.ids().length,
-    readJson("data/documents/index.json").documents.length,
-  );
+  assert.equal(runtime.api.ids().length, readJson("data/documents/index.json").documents.length);
 });
 
 test("opening one public document fetches only its body and caches repeat loads", async () => {
   const runtime = createRuntime();
   assert.equal(await runtime.ready, true);
-  const entry = runtime.api
-    .entries()
-    .find((item) => item.id === "daily-2026-07-25");
+  const entry = runtime.api.entries().find((item) => item.id === "daily-2026-07-25");
   assert.ok(entry);
   const before = runtime.requested.length;
   const document = await runtime.api.load(entry.id);
@@ -97,16 +86,11 @@ test("editorial proof stays in its sidecar and outside visitor search/rendering"
   assert.ok(entry?.editorialPath);
   const editorial = readJson(path.join("data", entry.editorialPath));
   assert.ok(
-    editorial.citations.some(
-      (item) => item.url === "https://fujisan.ne.jp/sightseeing/1860/",
-    ),
+    editorial.citations.some((item) => item.url === "https://fujisan.ne.jp/sightseeing/1860/"),
   );
   assert.equal(await runtime.api.prepareQuery("fujisan"), true);
   assert.notEqual(runtime.api.searchText(id), "");
-  assert.equal(
-    runtime.api.searchText(id).includes("fujisan.ne.jp/sightseeing/1860"),
-    false,
-  );
+  assert.equal(runtime.api.searchText(id).includes("fujisan.ne.jp/sightseeing/1860"), false);
   await runtime.api.load(id);
   const html = runtime.api.render(id);
   assert.equal(html.includes("Sources and citations"), false);
@@ -134,9 +118,7 @@ test("resolved M11 references render as canonical lists and the corrected photo-
   const day = await runtime.api.load("daily-2026-07-24");
   assert.ok(day?.recordIds.includes("photo-224"));
   const dayHtml = runtime.api.render(day.id);
-  assert.ok(
-    dayHtml.includes("media/photo/photos_from_japan/July/28/28.7.26.08.09.jpg"),
-  );
+  assert.ok(dayHtml.includes("media/photo/photos_from_japan/July/28/28.7.26.08.09.jpg"));
   assert.ok(dayHtml.includes("Bamiyan sign"));
   assert.equal(
     dayHtml.includes("media/photo/photos_from_japan/July/24/28.7.26.08.09.jpg"),
@@ -152,9 +134,7 @@ test("Nagahama phrase is publicly searchable and lantern event references stay t
 
   const results = await runtime.api.search("fireworks opened above the lake");
   assert.ok(
-    results.some(
-      (entry) => entry.id === "event-2026-08-15-nagahama-furusato-festival",
-    ),
+    results.some((entry) => entry.id === "event-2026-08-15-nagahama-furusato-festival"),
     "all public query terms should resolve the Nagahama event",
   );
 
@@ -216,9 +196,9 @@ test("alphabetical document shards reproduce the exact former monolithic index",
     generated.searchShards.manifest.documentCount,
     generated.searchIndex.documents.length,
   );
-  const termShardEntries = Object.values(
-    generated.searchShards.termShards,
-  ).flatMap((shard) => shard.grams);
+  const termShardEntries = Object.values(generated.searchShards.termShards).flatMap(
+    (shard) => shard.grams,
+  );
   assert.ok(
     termShardEntries.every(
       (posting) =>
@@ -229,14 +209,11 @@ test("alphabetical document shards reproduce the exact former monolithic index",
     ),
     "n-gram postings should reference alphabetic shards, not repeat document IDs",
   );
-  const termPostingBytes = Object.entries(
-    generated.searchShards.termShards,
-  ).reduce(
+  const termPostingBytes = Object.entries(generated.searchShards.termShards).reduce(
     (total, [key, shard]) =>
       total +
       Buffer.byteLength(
-        JSON.stringify({ schemaVersion: 1, prefix: key, grams: shard.grams }) +
-          "\n",
+        JSON.stringify({ schemaVersion: 1, prefix: key, grams: shard.grams }) + "\n",
       ),
     0,
   );
@@ -253,8 +230,7 @@ test("alphabetical document shards reproduce the exact former monolithic index",
 
 test("sharded search results exactly match brute-force substring search from the flat projection", async () => {
   const { buildIndexes } = await import("../scripts/build-document-index.mjs");
-  const flat = (await buildIndexes(path.join(root, "data"))).searchIndex
-    .documents;
+  const flat = (await buildIndexes(path.join(root, "data"))).searchIndex.documents;
   const runtime = createRuntime();
   assert.equal(await runtime.ready, true);
 
@@ -276,14 +252,12 @@ test("sharded search results exactly match brute-force substring search from the
       .filter((term) => term.length > 1);
     const expected = flat
       .filter((entry) =>
-        tokens.every((term) =>
-          entry.terms.some((candidate) => candidate.includes(term)),
-        ),
+        tokens.every((term) => entry.terms.some((candidate) => candidate.includes(term))),
       )
       .map((entry) => {
-        const manifestEntry = readJson(
-          "data/documents/index.json",
-        ).documents.find((item) => item.id === entry.id);
+        const manifestEntry = readJson("data/documents/index.json").documents.find(
+          (item) => item.id === entry.id,
+        );
         return {
           id: entry.id,
           title: manifestEntry?.title || entry.id,
@@ -313,9 +287,7 @@ test("Japanese and Unicode substring search preserve the previous term matching"
   assert.ok(cjkSubstring.some((entry) => entry.id === "aokigahara-pentalogy"));
 
   const latinCaseInsensitive = await runtime.api.search("FUJI");
-  assert.ok(
-    latinCaseInsensitive.some((entry) => entry.id === "aokigahara-pentalogy"),
-  );
+  assert.ok(latinCaseInsensitive.some((entry) => entry.id === "aokigahara-pentalogy"));
 
   const internal = await runtime.api.search("julia");
   assert.equal(
@@ -331,20 +303,10 @@ test("query shard requests are cached and failed shard fetches can be retried", 
 
   assert.equal(await runtime.api.prepareQuery("fuji"), false);
   assert.equal(await runtime.api.prepareQuery("fuji"), true);
-  const retries = runtime.requested.filter(
-    (path) => path === failedPath,
-  ).length;
-  assert.equal(
-    retries,
-    3,
-    "two transient failures should be retried on the next query",
-  );
+  const retries = runtime.requested.filter((path) => path === failedPath).length;
+  assert.equal(retries, 3, "two transient failures should be retried on the next query");
 
   const before = runtime.requested.length;
   assert.equal(await runtime.api.prepareQuery("fuji"), true);
-  assert.equal(
-    runtime.requested.length,
-    before,
-    "successful shards remain cached",
-  );
+  assert.equal(runtime.requested.length, before, "successful shards remain cached");
 });

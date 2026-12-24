@@ -48,11 +48,7 @@ async function createArtifactWindow() {
   const document = {
     activeElement: null,
     getElementById(id) {
-      return id === "artifact"
-        ? root
-        : id === "artifact-close"
-          ? closeButton
-          : null;
+      return id === "artifact" ? root : id === "artifact-close" ? closeButton : null;
     },
   };
   function makeFocusable(name) {

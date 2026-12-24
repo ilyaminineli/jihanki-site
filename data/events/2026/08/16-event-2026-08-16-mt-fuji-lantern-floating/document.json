@@ -7,14 +7,7 @@
   "languages": ["en"],
   "projectId": "japan-expedition",
   "recordIds": ["photo-24", "photo-25", "photo-26", "photo-27", "photo-28"],
-  "tags": [
-    "Japan",
-    "Lake Kawaguchi",
-    "Oishi Park",
-    "Obon",
-    "lantern floating",
-    "family memorial"
-  ],
+  "tags": ["Japan", "Lake Kawaguchi", "Oishi Park", "Obon", "lantern floating", "family memorial"],
   "sections": [
     {
       "id": "overview",

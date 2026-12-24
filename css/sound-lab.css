@@ -694,10 +694,9 @@
   gap: var(--sound-space-2);
   color: var(--jhk-text-soft);
   font-size: var(--sound-size-meta);
-  grid-template-columns: repeat(4, minmax(52px, 0.7fr)) minmax(
-      110px,
-      0.9fr
-    ) minmax(140px, 1.1fr) minmax(120px, 0.9fr);
+  grid-template-columns:
+    repeat(4, minmax(52px, 0.7fr)) minmax(110px, 0.9fr)
+    minmax(140px, 1.1fr) minmax(120px, 0.9fr);
   display: grid;
 }
 .sound-layer-controls > button {
@@ -893,10 +892,7 @@
 }
 @container sound-lab (width>=1060px) {
   .sound-field-layout {
-    grid-template-columns: minmax(205px, 0.72fr) minmax(390px, 1.3fr) minmax(
-        290px,
-        0.9fr
-      );
+    grid-template-columns: minmax(205px, 0.72fr) minmax(390px, 1.3fr) minmax(290px, 0.9fr);
     gap: 14px;
   }
   .sound-field-detail {
@@ -1087,9 +1083,7 @@ body.sound-lab-open #viewport * {
     height: 100dvh;
     min-height: 100dvh;
     max-height: 100dvh;
-    padding: max(14px, env(safe-area-inset-top))
-      max(14px, env(safe-area-inset-right))
-      max(14px, env(safe-area-inset-bottom))
-      max(14px, env(safe-area-inset-left));
+    padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+      max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
   }
 }

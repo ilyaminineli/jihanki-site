@@ -30,9 +30,7 @@ function safeId(value) {
 
 function parseDatePrecision(value) {
   if (typeof value !== "string") return null;
-  const match = /^(\d{4})(?:-(\d{2})(?:-(\d{2})(?:T\d{2}:\d{2})?)?)?$/.exec(
-    value,
-  );
+  const match = /^(\d{4})(?:-(\d{2})(?:-(\d{2})(?:T\d{2}:\d{2})?)?)?$/.exec(value);
   if (!match) return null;
   const year = Number(match[1]);
   const month = match[2] ? Number(match[2]) : null;
@@ -58,9 +56,7 @@ function eventSlug(document) {
 }
 
 function bodyPath(document) {
-  const isEvent = ["travel-diary", "event-memory"].includes(
-    document.documentType,
-  );
+  const isEvent = ["travel-diary", "event-memory"].includes(document.documentType);
   if (isEvent) {
     const precision = parseDatePrecision(document.date);
     if (!precision) return "events/undated/" + document.id + "/document.json";
@@ -69,15 +65,7 @@ function bodyPath(document) {
       return "events/" + year + "/undated/" + document.id + "/document.json";
     const month = String(precision.month).padStart(2, "0");
     if (precision.day === null)
-      return (
-        "events/" +
-        year +
-        "/" +
-        month +
-        "/" +
-        eventSlug(document) +
-        "/document.json"
-      );
+      return "events/" + year + "/" + month + "/" + eventSlug(document) + "/document.json";
     const dailyId = /^daily-(\d{4})-(\d{2})-(\d{2})$/.exec(document.id);
     if (
       dailyId &&
@@ -85,24 +73,9 @@ function bodyPath(document) {
         Number(dailyId[2]) !== precision.month ||
         Number(dailyId[3]) !== precision.day)
     )
-      throw new Error(
-        "Daily document ID/date mismatch: " +
-          document.id +
-          " / " +
-          document.date,
-      );
+      throw new Error("Daily document ID/date mismatch: " + document.id + " / " + document.date);
     const day = String(precision.day).padStart(2, "0");
-    return (
-      "events/" +
-      year +
-      "/" +
-      month +
-      "/" +
-      day +
-      "-" +
-      document.id +
-      "/document.json"
-    );
+    return "events/" + year + "/" + month + "/" + day + "-" + document.id + "/document.json";
   }
   const directory =
     {
@@ -138,19 +111,14 @@ function extractDocument(document) {
 }
 
 export function planMigration(payload) {
-  if (
-    !payload ||
-    payload.schemaVersion !== 1 ||
-    !Array.isArray(payload.documents)
-  )
+  if (!payload || payload.schemaVersion !== 1 || !Array.isArray(payload.documents))
     throw new Error("Expected schemaVersion 1 with a documents array.");
   const seenIds = new Set();
   const seenPaths = new Set();
   const plans = payload.documents.map((document) => {
     if (!document || !safeId(document.id))
       throw new Error("Invalid stable document ID: " + String(document?.id));
-    if (seenIds.has(document.id))
-      throw new Error("Duplicate document ID: " + document.id);
+    if (seenIds.has(document.id)) throw new Error("Duplicate document ID: " + document.id);
     seenIds.add(document.id);
     if (typeof document.title !== "string" || !document.title.trim())
       throw new Error("Missing document title: " + document.id);
@@ -158,17 +126,14 @@ export function planMigration(payload) {
       throw new Error("Missing sections array: " + document.id);
     const relativePath = bodyPath(document);
     const extracted = extractDocument(document);
-    const editorialRelativePath = extracted.editorial
-      ? sidecarPath(document.id)
-      : null;
+    const editorialRelativePath = extracted.editorial ? sidecarPath(document.id) : null;
     for (const relative of [
       relativePath,
       ...(editorialRelativePath ? [editorialRelativePath] : []),
     ]) {
       if (path.isAbsolute(relative) || relative.split("/").includes(".."))
         throw new Error("Unsafe generated path: " + relative);
-      if (seenPaths.has(relative))
-        throw new Error("Output path collision: " + relative);
+      if (seenPaths.has(relative)) throw new Error("Output path collision: " + relative);
       seenPaths.add(relative);
     }
     return {
@@ -244,10 +209,7 @@ export async function migrate({ source, outputRoot }) {
   };
 }
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
-) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   try {
     const args = parseArgs(process.argv.slice(2));
     if (args.help) {
@@ -257,11 +219,7 @@ if (
     } else {
       const result = await migrate(args);
       process.stdout.write(
-        "Extracted " +
-          result.documents +
-          " documents into " +
-          result.files +
-          " files.\n",
+        "Extracted " + result.documents + " documents into " + result.files + " files.\n",
       );
     }
   } catch (error) {

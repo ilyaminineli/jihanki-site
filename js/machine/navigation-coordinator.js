@@ -45,9 +45,7 @@
             ? null
             : ((u = {
                 previousAtlasState: i(),
-                mapSnapshot: t(
-                  e.captureMapSnapshot?.() || r.mapSnapshot || null,
-                ),
+                mapSnapshot: t(e.captureMapSnapshot?.() || r.mapSnapshot || null),
                 windowScrollTop: Number(e.getMachineScrollTop?.() || 0),
                 contentScrollTop: Number(e.getContentScrollTop?.() || 0),
               }),

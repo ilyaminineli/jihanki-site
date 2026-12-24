@@ -1,11 +1,5 @@
 import assert from "node:assert/strict";
-import {
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -36,9 +30,7 @@ test("document index builder generates public terms and a dated event projection
         {
           id: "visit",
           title: "Tunnel",
-          blocks: [
-            { type: "paragraph", text: "Recorded near 宇の岬トンネル." },
-          ],
+          blocks: [{ type: "paragraph", text: "Recorded near 宇の岬トンネル." }],
         },
       ],
     }),
@@ -91,13 +83,9 @@ test("document index builder generates public terms and a dated event projection
     });
   const built = run("--write");
   assert.equal(built.status, 0, built.stderr || built.stdout);
-  const searchManifest = readJson(
-    path.join(root, "documents/search-index/index.json"),
-  );
+  const searchManifest = readJson(path.join(root, "documents/search-index/index.json"));
   assert.equal(searchManifest.documentCount, 1);
-  const documentShard = readJson(
-    path.join(root, searchManifest.documentShards[0].path),
-  );
+  const documentShard = readJson(path.join(root, searchManifest.documentShards[0].path));
   assert.deepEqual(
     documentShard.documents.map((item) => item.id),
     ["daily-2026-07-25"],
@@ -115,10 +103,7 @@ test("document index builder generates public terms and a dated event projection
 });
 
 function fsTemp() {
-  const root = path.join(
-    os.tmpdir(),
-    "jihanki-builder-" + process.pid + "-" + Date.now(),
-  );
+  const root = path.join(os.tmpdir(), "jihanki-builder-" + process.pid + "-" + Date.now());
   mkdirSync(root, { recursive: true });
   return root;
 }

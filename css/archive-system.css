@@ -2,8 +2,7 @@
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--jhk-color-gray-255-a-3800)
-    var(--jhk-color-gray-255-a-0400);
+  scrollbar-color: var(--jhk-color-gray-255-a-3800) var(--jhk-color-gray-255-a-0400);
   height: 100%;
   max-height: 100%;
   padding-right: 7px;
@@ -867,11 +866,7 @@ video[controls]:focus-visible,
 .collectible-object {
   border: 1px solid var(--jhk-color-gray-255-a-2400);
   background:
-    linear-gradient(
-      135deg,
-      var(--jhk-color-gray-255-a-0550),
-      var(--jhk-transparent) 58%
-    ),
+    linear-gradient(135deg, var(--jhk-color-gray-255-a-0550), var(--jhk-transparent) 58%),
     var(--jhk-color-gray-16);
   max-width: 520px;
   box-shadow: inset 0 0 22px var(--jhk-color-gray-255-a-0250);
@@ -1091,9 +1086,7 @@ select {
   border-color: var(--jhk-color-gray-255-a-2000) !important;
 }
 .artifact-window {
-  max-height: calc(
-    100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px
-  );
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
@@ -1214,11 +1207,7 @@ select {
 }
 .museum-intro {
   border: 1px solid var(--jhk-color-gray-255-a-1600);
-  background: linear-gradient(
-    120deg,
-    var(--jhk-color-gray-255-a-0500),
-    var(--jhk-transparent)
-  );
+  background: linear-gradient(120deg, var(--jhk-color-gray-255-a-0500), var(--jhk-transparent));
   padding: 14px;
 }
 .museum-intro > span,
@@ -1553,11 +1542,7 @@ select {
 .temporal-now {
   border: 1px solid var(--jhk-color-gray-255-a-1700);
   background:
-    linear-gradient(
-      130deg,
-      var(--jhk-color-gray-255-a-0600),
-      var(--jhk-transparent) 70%
-    ),
+    linear-gradient(130deg, var(--jhk-color-gray-255-a-0600), var(--jhk-transparent) 70%),
     var(--jhk-color-gray-13);
   gap: 7px;
   padding: 14px;
@@ -3978,10 +3963,7 @@ html.machine-scroll body {
   stroke-width: 1.75px;
   stroke-dasharray: 5 4;
 }
-.memory-map-panel
-  .map-memory-mode
-  .map-connections
-  line.map-edge-transit-corridor {
+.memory-map-panel .map-memory-mode .map-connections line.map-edge-transit-corridor {
   stroke-width: 2px;
   stroke-dasharray: 9 4 2 4;
 }
@@ -4084,18 +4066,13 @@ html.machine-scroll body {
   width: 4px;
   height: 4px;
 }
-.memory-map-panel
-  .map-pan-layer
-  .map-pin-dot-only.map-pin-precision-prefecture {
+.memory-map-panel .map-pan-layer .map-pin-dot-only.map-pin-precision-prefecture {
   border-color: var(--jhk-color-gray-205-a-9000);
   background: var(--jhk-color-gray-112-a-2400);
   width: 19px;
   height: 19px;
 }
-.memory-map-panel
-  .map-pan-layer
-  .map-pin-dot-only.map-pin-precision-prefecture
-  span {
+.memory-map-panel .map-pan-layer .map-pin-dot-only.map-pin-precision-prefecture span {
   width: 6px;
   height: 6px;
 }
@@ -4152,14 +4129,10 @@ html.machine-scroll body {
   height: 14px;
 }
 .memory-map-panel .map-pan-layer .map-pin-place-card.map-pin-precision-area,
-.memory-map-panel
-  .map-pan-layer
-  .map-pin-place-card.map-pin-precision-prefecture {
+.memory-map-panel .map-pan-layer .map-pin-place-card.map-pin-precision-prefecture {
   border-style: dashed;
 }
-.memory-map-panel
-  .map-pan-layer
-  .map-pin-place-card.map-pin-precision-locality {
+.memory-map-panel .map-pan-layer .map-pin-place-card.map-pin-precision-locality {
   border-color: var(--jhk-color-gray-172-a-7200);
 }
 .memory-map-panel .map-canvas:before {
@@ -4203,10 +4176,7 @@ html.machine-scroll body {
   stroke-width: 5px;
   stroke-dasharray: 10 5;
 }
-.memory-map-panel
-  .map-memory-mode
-  .map-connections
-  line.map-edge-transit-corridor {
+.memory-map-panel .map-memory-mode .map-connections line.map-edge-transit-corridor {
   stroke: var(--jhk-color-gray-246-a-9800);
   stroke-width: 6px;
   stroke-dasharray: 14 5 2 5;
@@ -4530,11 +4500,7 @@ html.machine-scroll body {
 }
 .archive-document-paragraph--planned {
   border-left-color: var(--jhk-color-gray-255-a-4200);
-  background: linear-gradient(
-    90deg,
-    var(--jhk-color-gray-255-a-0350),
-    transparent 80%
-  );
+  background: linear-gradient(90deg, var(--jhk-color-gray-255-a-0350), transparent 80%);
 }
 .archive-document-paragraph--planned .archive-block-status {
   border-style: dashed;

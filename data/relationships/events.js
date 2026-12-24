@@ -14,16 +14,8 @@ window.JIHANKI_EVENT_DATA = {
       },
       placeIds: ["Nagahama", "Lake Kawaguchi"],
       dailyChapterIds: [],
-      sourceIds: [
-        "photo-180",
-        "nagahama-vox-song_1",
-        "nagahama-vox-song_2",
-        "nagahama-vox-story",
-      ],
-      documentIds: [
-        "event-2026-08-15-nagahama-furusato-festival",
-        "japan-trip-2026",
-      ],
+      sourceIds: ["photo-180", "nagahama-vox-song_1", "nagahama-vox-song_2", "nagahama-vox-story"],
+      documentIds: ["event-2026-08-15-nagahama-furusato-festival", "japan-trip-2026"],
       sourceDateConflict: {
         recordId: "photo-180",
         sourceFilenameTimestamp: "2026-08-02T16:44",
@@ -39,21 +31,14 @@ window.JIHANKI_EVENT_DATA = {
           documentId: "event-2026-08-15-nagahama-furusato-festival",
           role: "primary-event-memory",
           visibility: "public",
-          supports: [
-            "event-title",
-            "event-date",
-            "Nagahama-locality",
-            "photo-and-audio-group",
-          ],
+          supports: ["event-title", "event-date", "Nagahama-locality", "photo-and-audio-group"],
         },
         {
           documentId: "japan-trip-2026",
           role: "journey-level-cross-reference",
           visibility: "public",
           supports: ["expedition-context", "event-record-cross-reference"],
-          limitations: [
-            "This is a journey document, not a day-specific chapter for 15 August.",
-          ],
+          limitations: ["This is a journey document, not a day-specific chapter for 15 August."],
         },
         {
           documentId: "photo-identification-evidence",
@@ -101,30 +86,20 @@ window.JIHANKI_EVENT_DATA = {
       placeIds: ["Oishi Park", "Lake Kawaguchi"],
       dailyChapterIds: [],
       sourceIds: ["photo-24", "photo-25", "photo-26", "photo-27", "photo-28"],
-      documentIds: [
-        "event-2026-08-16-mt-fuji-lantern-floating",
-        "japan-trip-2026",
-      ],
+      documentIds: ["event-2026-08-16-mt-fuji-lantern-floating", "japan-trip-2026"],
       sourceDocuments: [
         {
           documentId: "event-2026-08-16-mt-fuji-lantern-floating",
           role: "primary-event-memory",
           visibility: "public",
-          supports: [
-            "event-title",
-            "event-date",
-            "Oishi-Park-venue",
-            "five-linked-photographs",
-          ],
+          supports: ["event-title", "event-date", "Oishi-Park-venue", "five-linked-photographs"],
         },
         {
           documentId: "japan-trip-2026",
           role: "journey-level-cross-reference",
           visibility: "public",
           supports: ["expedition-context", "event-record-cross-reference"],
-          limitations: [
-            "This is a journey document, not a day-specific chapter for 16 August.",
-          ],
+          limitations: ["This is a journey document, not a day-specific chapter for 16 August."],
         },
       ],
       status: "source-derived",

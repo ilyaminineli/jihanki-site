@@ -34,16 +34,12 @@ for (const group of groupKeys) {
     filename: file,
   });
 }
-vm.runInContext(
-  await readFile(resolve(root, "data/archive.js"), "utf8"),
-  context,
-  { filename: "data/archive.js" },
-);
-vm.runInContext(
-  await readFile(resolve(root, "js/archive-catalogue.js"), "utf8"),
-  context,
-  { filename: "js/archive-catalogue.js" },
-);
+vm.runInContext(await readFile(resolve(root, "data/archive.js"), "utf8"), context, {
+  filename: "data/archive.js",
+});
+vm.runInContext(await readFile(resolve(root, "js/archive-catalogue.js"), "utf8"), context, {
+  filename: "js/archive-catalogue.js",
+});
 
 test("all nine canonical groups preserve exact order and counts", () => {
   assert.deepEqual(Object.keys(context.window.ARCHIVE), groupKeys);
@@ -62,19 +58,10 @@ test("all canonical IDs are nonempty and unique", () => {
 
 test("modular data equals the reviewed canonical source snapshot field-for-field", async () => {
   const baseline = JSON.parse(
-    await readFile(
-      resolve(root, "tests/fixtures/archive-catalogue-baseline.json"),
-      "utf8",
-    ),
+    await readFile(resolve(root, "tests/fixtures/archive-catalogue-baseline.json"), "utf8"),
   );
-  assert.deepEqual(
-    JSON.parse(JSON.stringify(context.window.ARCHIVE)),
-    baseline.groups,
-  );
-  assert.deepEqual(
-    JSON.parse(JSON.stringify(context.window.JIHANKI_ARCHIVE)),
-    baseline.records,
-  );
+  assert.deepEqual(JSON.parse(JSON.stringify(context.window.ARCHIVE)), baseline.groups);
+  assert.deepEqual(JSON.parse(JSON.stringify(context.window.JIHANKI_ARCHIVE)), baseline.records);
 });
 
 test("migration ledger maps every stable ID to its canonical module", async () => {
@@ -83,9 +70,7 @@ test("migration ledger maps every stable ID to its canonical module", async () =
   );
   assert.equal(ledger.records.length, 383);
   for (const row of ledger.records) {
-    assert.ok(
-      context.window.JIHANKI_ARCHIVE.some((record) => record.id === row.id),
-    );
+    assert.ok(context.window.JIHANKI_ARCHIVE.some((record) => record.id === row.id));
     assert.equal(row.canonicalModule, groupFiles[row.originalGroup]);
     assert.equal(row.eventAssociation, null);
     assert.equal(row.zoneAssociation, null);

@@ -1,9 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  createBrowserHarness,
-  createMemoryStorage,
-} from "./helpers/browser-harness.mjs";
+import { createBrowserHarness, createMemoryStorage } from "./helpers/browser-harness.mjs";
 
 const archiveRecord = {
   id: "photo-127",
@@ -39,10 +36,7 @@ test("collection and collectible survive a fresh module instance in the same bro
   assert.equal(first.api.objects().length, 1);
   assert.equal(first.api.objects()[0].archiveId, "photo-127");
   assert.equal(storage.snapshot()["jihanki.collection.v1"] !== undefined, true);
-  assert.equal(
-    storage.snapshot()["jihanki.collectibles.v1"] !== undefined,
-    true,
-  );
+  assert.equal(storage.snapshot()["jihanki.collectibles.v1"] !== undefined, true);
 
   const reloaded = await collectionFor(storage);
   assert.equal(reloaded.api.count(), 1);
@@ -86,12 +80,8 @@ test("field impressions use stable IDs and repeated awards are idempotent", asyn
   assert.equal(first.object.sourceIds.length, 2);
   assert.equal(api.objects().length, 1);
 
-  assert.throws(() =>
-    api.addFieldPass({ id: "ab", title: "Invalid", sourceIds: ["photo-127"] }),
-  );
-  assert.throws(() =>
-    api.addFieldPass({ id: "missing-source", title: "Invalid", sourceIds: [] }),
-  );
+  assert.throws(() => api.addFieldPass({ id: "ab", title: "Invalid", sourceIds: ["photo-127"] }));
+  assert.throws(() => api.addFieldPass({ id: "missing-source", title: "Invalid", sourceIds: [] }));
 });
 
 test("malformed collection imports fail before altering saved records", async () => {

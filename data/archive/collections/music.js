@@ -31,8 +31,7 @@
       author: "eli",
       group: "AOKIGAHARA / PENTALOGY",
       file: "media/music/fuji-sonicpi-01.opus",
-      description:
-        "A mountain piece built around weight, pressure and slow change.",
+      description: "A mountain piece built around weight, pressure and slow change.",
       metadata: { related: ["aokigahara-pentalogy"] },
     },
     {
@@ -44,8 +43,7 @@
       author: "eli",
       group: "AOKIGAHARA / PENTALOGY",
       file: "media/music/fuji-sonicpi-02.opus",
-      description:
-        "A forest piece shaped by dense layers, small events, growth and decay.",
+      description: "A forest piece shaped by dense layers, small events, growth and decay.",
       metadata: { related: ["aokigahara-pentalogy"] },
     },
     {
@@ -57,8 +55,7 @@
       author: "eli",
       group: "AOKIGAHARA / PENTALOGY",
       file: "media/music/fuji-sonicpi-03.opus",
-      description:
-        "A piece about water, distance and sounds that seem to return from elsewhere.",
+      description: "A piece about water, distance and sounds that seem to return from elsewhere.",
       metadata: { related: ["aokigahara-pentalogy"] },
     },
     {
@@ -70,8 +67,7 @@
       author: "eli",
       group: "AOKIGAHARA / PENTALOGY",
       file: "media/music/fuji-sonicpi-04.opus",
-      description:
-        "A piece built around human traces, infrastructure and routines left behind.",
+      description: "A piece built around human traces, infrastructure and routines left behind.",
       metadata: { related: ["aokigahara-pentalogy"] },
     },
     {

@@ -154,10 +154,7 @@
             "required": ["type"]
           },
           "then": {
-            "anyOf": [
-              { "required": ["actionId"] },
-              { "required": ["hotspotId"] }
-            ]
+            "anyOf": [{ "required": ["actionId"] }, { "required": ["hotspotId"] }]
           }
         },
         {
@@ -173,10 +170,7 @@
             "required": ["type"]
           },
           "then": {
-            "anyOf": [
-              { "required": ["recordId"] },
-              { "required": ["archiveRecordId"] }
-            ]
+            "anyOf": [{ "required": ["recordId"] }, { "required": ["archiveRecordId"] }]
           }
         },
         {

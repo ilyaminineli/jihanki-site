@@ -21,9 +21,7 @@ async function fingerprint(pathname) {
   return {
     size: bytes.length,
     gitBlobSha: createHash("sha1")
-      .update(
-        Buffer.concat([Buffer.from("blob " + bytes.length + "\0"), bytes]),
-      )
+      .update(Buffer.concat([Buffer.from("blob " + bytes.length + "\0"), bytes]))
       .digest("hex"),
   };
 }
@@ -33,25 +31,14 @@ for (const pathname of (await walk(mediaRoot)).sort()) {
   files.push({ path: relative, ...(await fingerprint(pathname)) });
 }
 const serialized =
-  JSON.stringify(
-    { format: "JIHANKI-MEDIA-MANIFEST", version: 1, files },
-    null,
-    2,
-  ) + "\n";
+  JSON.stringify({ format: "JIHANKI-MEDIA-MANIFEST", version: 1, files }, null, 2) + "\n";
 if (process.argv.includes("--check")) {
   const current = await readFile(output, "utf8").catch(() => "");
   if (current !== serialized) {
-    console.error(
-      "Media manifest is stale. Run node scripts/build-media-manifest.mjs",
-    );
+    console.error("Media manifest is stale. Run node scripts/build-media-manifest.mjs");
     process.exitCode = 1;
-  } else
-    console.log("Media manifest is current (" + files.length + " assets).");
+  } else console.log("Media manifest is current (" + files.length + " assets).");
 } else {
   await writeFile(output, serialized);
-  console.log(
-    "Wrote " +
-      files.length +
-      " media asset records to data/media-manifest.json.",
-  );
+  console.log("Wrote " + files.length + " media asset records to data/media-manifest.json.");
 }

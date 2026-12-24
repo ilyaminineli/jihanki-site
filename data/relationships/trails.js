@@ -18,11 +18,7 @@
           documentIds: ["daily-2026-07-21"],
           recordIds: [],
           placeIds: ["Haneda", "Shinjuku", "Kawaguchiko"],
-          supports: [
-            "airport-arrival",
-            "Haneda-to-Shinjuku-transfer",
-            "onward-arrival-context",
-          ],
+          supports: ["airport-arrival", "Haneda-to-Shinjuku-transfer", "onward-arrival-context"],
           provenance:
             "The 21 July daily chapter records the Haneda arrival and bus transfer toward Shinjuku. The existing route note also records a 21:00 Haneda Terminal 3 → Shinjuku Station West Exit ticket; that ticket has no separate canonical archive record ID yet.",
           limitations: [
@@ -39,11 +35,8 @@
           recordIds: [],
           placeIds: ["Haneda", "Shinjuku", "Kawaguchiko"],
           supports: ["named-endpoints"],
-          provenance:
-            "Place names are resolved against the JIHANKI geography registry.",
-          limitations: [
-            "Place membership does not establish a measured road or bus route.",
-          ],
+          provenance: "Place names are resolved against the JIHANKI geography registry.",
+          limitations: ["Place membership does not establish a measured road or bus route."],
         },
       ],
       uncertainty: {
@@ -76,11 +69,7 @@
           documentIds: ["daily-2026-08-03"],
           recordIds: ["photo-173", "photo-127"],
           placeIds: ["Lake Saiko", "Satyam 1"],
-          supports: [
-            "Koba-san-led-visit",
-            "Satyam-1-site-identification",
-            "sequence-context",
-          ],
+          supports: ["Koba-san-led-visit", "Satyam-1-site-identification", "sequence-context"],
           provenance:
             "The 3 August chapter records Koba-san driving the travellers from the Saiko residence to the former Kamikuishiki compound; the photographs distinguish the present clearing from an earlier lookout view.",
           limitations: [
@@ -152,11 +141,7 @@
             "photo-201",
           ],
           placeIds: ["Kawaguchiko", "Kyoto", "Osaka"],
-          supports: [
-            "two-day-car-journey",
-            "ordered-city-sequence",
-            "selected-visited-sites",
-          ],
+          supports: ["two-day-car-journey", "ordered-city-sequence", "selected-visited-sites"],
           provenance:
             "The source document describes a two-day car journey from the Lake Saiko / Kawaguchiko area through Kyoto and Osaka and back; its linked photographs document selected named visits.",
           limitations: [
@@ -173,11 +158,8 @@
           recordIds: [],
           placeIds: ["Kawaguchiko", "Kyoto", "Osaka"],
           supports: ["named-route-endpoints"],
-          provenance:
-            "Canonical place registry resolves the three city-level route references.",
-          limitations: [
-            "The sequence must not be read as a precise road alignment.",
-          ],
+          provenance: "Canonical place registry resolves the three city-level route references.",
+          limitations: ["The sequence must not be read as a precise road alignment."],
         },
       ],
       uncertainty: {
@@ -223,13 +205,7 @@
             "The second checkpoint: a wooden viewpoint where clouds moved across the view. Several videos were recorded here.",
         },
       ],
-      photoIds: [
-        "photo-219",
-        "photo-220",
-        "photo-221",
-        "photo-222",
-        "photo-223",
-      ],
+      photoIds: ["photo-219", "photo-220", "photo-221", "photo-222", "photo-223"],
       evidence: [
         {
           id: "daily-chapter",
@@ -239,15 +215,10 @@
           documentIds: ["daily-2026-07-27"],
           recordIds: ["photo-285"],
           placeIds: ["Lake Saiko", "First summit near Saiko"],
-          supports: [
-            "direct-ascent-from-Saikoneon",
-            "remembered-checkpoint-order",
-          ],
+          supports: ["direct-ascent-from-Saikoneon", "remembered-checkpoint-order"],
           provenance:
             "The 27 July account describes the ascent from Saikoneon and identifies the Manyōshū stone and cloud viewpoint as successive remembered checkpoints.",
-          limitations: [
-            "The exact summit and trail alignment are not named in the source.",
-          ],
+          limitations: ["The exact summit and trail alignment are not named in the source."],
         },
         {
           id: "outing-photographs",
@@ -255,13 +226,7 @@
           title: "Five photographs retained as an outing set",
           strength: "corroborating",
           documentIds: [],
-          recordIds: [
-            "photo-219",
-            "photo-220",
-            "photo-221",
-            "photo-222",
-            "photo-223",
-          ],
+          recordIds: ["photo-219", "photo-220", "photo-221", "photo-222", "photo-223"],
           placeIds: ["First summit near Saiko"],
           supports: ["outing-context", "visual-checkpoint-context"],
           provenance:
@@ -281,9 +246,7 @@
           supports: ["regional-anchor"],
           provenance:
             "The geography registry describes the destination as a first summit near Saiko and explicitly leaves the exact summit unnamed.",
-          limitations: [
-            "Neither place anchor is a precise trailhead or summit coordinate.",
-          ],
+          limitations: ["Neither place anchor is a precise trailhead or summit coordinate."],
         },
       ],
       uncertainty: {
@@ -316,11 +279,7 @@
           documentIds: ["daily-2026-07-24"],
           recordIds: [],
           placeIds: ["Kawaguchiko", "Tokyo", "Akihabara", "Shinjuku"],
-          supports: [
-            "first-car-journey-to-Tokyo",
-            "Akihabara-visit",
-            "later-Shinjuku-context",
-          ],
+          supports: ["first-car-journey-to-Tokyo", "Akihabara-visit", "later-Shinjuku-context"],
           provenance:
             "The 24 July chapter records the first car journey from Kawaguchiko to Tokyo, an Akihabara visit and a later transition toward Shinjuku.",
           limitations: [
@@ -429,13 +388,7 @@
             "photo-273",
             "photo-274",
           ],
-          placeIds: [
-            "Kawaguchiko",
-            "Tokyo",
-            "Kashima",
-            "Katori Station",
-            "Katori Jingu",
-          ],
+          placeIds: ["Kawaguchiko", "Tokyo", "Kashima", "Katori Station", "Katori Jingu"],
           supports: [
             "ordered-bus-train-taxi-memory",
             "Katori-Jingu-visit",
@@ -455,18 +408,8 @@
           strength: "contextual",
           documentIds: [],
           recordIds: [],
-          placeIds: [
-            "Kawaguchiko",
-            "Tokyo",
-            "Kashima",
-            "Katori Station",
-            "Katori Jingu",
-          ],
-          supports: [
-            "named-transit-interchange",
-            "visited-shrine",
-            "station-to-shrine-walk",
-          ],
+          placeIds: ["Kawaguchiko", "Tokyo", "Kashima", "Katori Station", "Katori Jingu"],
+          supports: ["named-transit-interchange", "visited-shrine", "station-to-shrine-walk"],
           provenance:
             "The geography registry distinguishes Kashima as the transit interchange from Katori Station and Katori Jingū as visited places.",
           limitations: [
@@ -565,11 +508,7 @@
             "photo-123",
             "photo-169",
           ],
-          placeIds: [
-            "Fujikawaguchiko",
-            "Mount Fuji",
-            "McDonald’s 139 Fujiyoshida",
-          ],
+          placeIds: ["Fujikawaguchiko", "Mount Fuji", "McDonald’s 139 Fujiyoshida"],
           supports: [
             "bus-approach",
             "summit-and-crater-visit",
@@ -590,11 +529,7 @@
           strength: "contextual",
           documentIds: [],
           recordIds: [],
-          placeIds: [
-            "Fujikawaguchiko",
-            "Mount Fuji",
-            "McDonald’s 139 Fujiyoshida",
-          ],
+          placeIds: ["Fujikawaguchiko", "Mount Fuji", "McDonald’s 139 Fujiyoshida"],
           supports: ["regional-climb-context", "identified-return-stop"],
           provenance:
             "The geography registry identifies the regional climb and the Fujiyoshida McDonald's branch shown in the Fuji-view photograph.",

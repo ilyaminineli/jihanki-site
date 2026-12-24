@@ -13,9 +13,7 @@
     l = (e) => {
       const t = c()?.get?.(e) || d().find((t) => String(t.id) === String(e));
       if (t) return t;
-      const a = window.JIHANKI_COLLECTION?.all().find(
-        (t) => String(t.id) === String(e),
-      );
+      const a = window.JIHANKI_COLLECTION?.all().find((t) => String(t.id) === String(e));
       return a ? window.JIHANKI_COLLECTION.resolve(a) || a : null;
     },
     u = window.JIHANKI_INTERACTION;
@@ -27,13 +25,10 @@
     E = I.view,
     N = null;
   function v() {
-    document
-      .querySelectorAll("#products .product[data-category]")
-      .forEach((e) => {
-        const t =
-          "text-index" === e.dataset.category ? "notes" : e.dataset.category;
-        e.setAttribute("aria-pressed", String(A === t));
-      });
+    document.querySelectorAll("#products .product[data-category]").forEach((e) => {
+      const t = "text-index" === e.dataset.category ? "notes" : e.dataset.category;
+      e.setAttribute("aria-pressed", String(A === t));
+    });
   }
   let g = 0,
     f = "overview",
@@ -80,19 +75,10 @@
       createReceipt: (e) => window.JIHANKI_RECEIPTS.create(e),
       addToCollection: (e, t) => window.JIHANKI_COLLECTION.add(e, t),
       playDispenseSequence: () =>
-        window.JIHANKI_AUDIO?.eventSequence?.([
-          "ticket",
-          "takeOff",
-          "pickupClose",
-        ]),
+        window.JIHANKI_AUDIO?.eventSequence?.(["ticket", "takeOff", "pickupClose"]),
       recordEvent: (e, t) => window.JIHANKI_EVENTS.record(e, t),
       openItem: ie,
-      feedbackBlocked: ({
-        reason: e,
-        item: t,
-        stockStatus: a,
-        artifactOpen: n,
-      }) =>
+      feedbackBlocked: ({ reason: e, item: t, stockStatus: a, artifactOpen: n }) =>
         "no-credit" === e
           ? n
             ? (U("NO CREDIT — INSERT A COIN BEFORE DISPENSING"), M())
@@ -104,22 +90,14 @@
                 "NO CREDIT WAS TAKEN",
               )
             : "not-in-live-catalogue" === e
-              ? k(
-                  "ARCHIVED RECORD",
-                  "NOT AVAILABLE FOR DISPENSING",
-                  "TRANSACTION CANCELLED",
-                )
+              ? k("ARCHIVED RECORD", "NOT AVAILABLE FOR DISPENSING", "TRANSACTION CANCELLED")
               : k(
                   window.JIHANKI_INVENTORY.label(t),
                   window.JIHANKI_INVENTORY.message(t),
                   "ITEM NOT DISPENSED",
                 ),
       feedbackFailure: () =>
-        k(
-          "TRANSACTION COULD NOT COMPLETE",
-          "YOUR CREDIT HAS BEEN RETURNED",
-          "PLEASE TRY AGAIN",
-        ),
+        k("TRANSACTION COULD NOT COMPLETE", "YOUR CREDIT HAS BEEN RETURNED", "PLEASE TRY AGAIN"),
     }),
     R = window.JIHANKI_MACHINE_MAINTENANCE_CONTROLLER.create({
       now: () => Date.now(),
@@ -144,10 +122,7 @@
       },
       exitService: () =>
         !!_("EXIT_SERVICE").accepted &&
-        ((A = null),
-        x(),
-        window.JIHANKI_EVENTS.record("maintenance-closed", {}),
-        !0),
+        ((A = null), x(), window.JIHANKI_EVENTS.record("maintenance-closed", {}), !0),
     });
   function H(e) {
     document.body.classList.toggle("sound-lab-open", Boolean(e));
@@ -190,8 +165,7 @@
     if (((p = t), i)) {
       const e = Array.from(
         { length: t },
-        () =>
-          '<i class="credit-token" data-credit-token aria-hidden="true"></i>',
+        () => '<i class="credit-token" data-credit-token aria-hidden="true"></i>',
       ).join("");
       ((i.innerHTML =
         '<span class="credit-token-stack" aria-hidden="true">' +
@@ -212,14 +186,8 @@
         if (!n || !o || !i) return;
         const r = u.LIMITS.credits,
           s = I.transaction || {},
-          c =
-            "accepted" === a.dataset.creditFeedback &&
-            "credit-accepted" === s.status &&
-            t > 0,
-          d =
-            "limit" === a.dataset.creditFeedback &&
-            "credit-limit" === s.reason &&
-            t >= r;
+          c = "accepted" === a.dataset.creditFeedback && "credit-accepted" === s.status && t > 0,
+          d = "limit" === a.dataset.creditFeedback && "credit-limit" === s.reason && t >= r;
         c
           ? ((n.textContent = "COIN ACCEPTED"),
             (o.textContent = t + " CREDIT" + (1 === t ? "" : "S")),
@@ -230,8 +198,7 @@
               (i.textContent = "DISPENSE AN ITEM FIRST"))
             : ((n.textContent = "CREDIT BALANCE"),
               (o.textContent = t + " / " + r + " CREDITS"),
-              (i.textContent =
-                t > 0 ? "PICK UP YOUR ITEM" : "INSERT A COIN TO CONTINUE"));
+              (i.textContent = t > 0 ? "PICK UP YOUR ITEM" : "INSERT A COIN TO CONTINUE"));
       })(t));
   }
   function J() {
@@ -277,12 +244,7 @@
         ? '<div class="museum-artifact-tools" aria-label="Personal collection actions"><button type="button" data-museum-keep>' +
           (l ? "REMOVE FROM KEPT WORKS" : "SAVE TO KEPT WORKS") +
           '</button><label class="museum-shelf-picker"><span>ADD THIS WORK TO A SHELF</span><select data-museum-shelf aria-label="Choose a personal shelf"><option value="">CHOOSE A SHELF</option>' +
-          u
-            .map(
-              (e) =>
-                '<option value="' + s(e.id) + '">' + s(e.name) + "</option>",
-            )
-            .join("") +
+          u.map((e) => '<option value="' + s(e.id) + '">' + s(e.name) + "</option>").join("") +
           '</select></label><button type="button" data-museum-add-shelf aria-label="Add this work to the selected shelf" ' +
           (u.length ? "" : "disabled") +
           '>ADD TO SHELF</button><p class="museum-shelf-help">' +
@@ -296,13 +258,7 @@
           ? '<button type="button" data-return-museum>Return to my collection</button>'
           : "";
     e.innerHTML =
-      '<span class="artifact-credit-status">CREDIT BALANCE / ' +
-      p +
-      "</span>" +
-      r +
-      c +
-      I +
-      m;
+      '<span class="artifact-credit-status">CREDIT BALANCE / ' + p + "</span>" + r + c + I + m;
   }
   function U(e) {
     let t = a.querySelector(".artifact-feedback");
@@ -345,25 +301,10 @@
           R.isAuthorized()
             ? t
               ? U("SERVICE SEQUENCE READY. HOLD / PICK UP")
-              : V(
-                  "SERVICE SEQUENCE READY",
-                  "HOLD / PICK UP",
-                  "INTERNAL SERVICE",
-                )
+              : V("SERVICE SEQUENCE READY", "HOLD / PICK UP", "INTERNAL SERVICE")
             : t
-              ? (U(
-                  "COIN ACCEPTED / " +
-                    p +
-                    " CREDIT" +
-                    (1 === p ? "" : "S") +
-                    " AVAILABLE",
-                ),
-                M())
-              : V(
-                  "COIN ACCEPTED",
-                  p + " CREDIT" + (1 === p ? "" : "S"),
-                  "PICK UP YOUR ITEM",
-                ),
+              ? (U("COIN ACCEPTED / " + p + " CREDIT" + (1 === p ? "" : "S") + " AVAILABLE"), M())
+              : V("COIN ACCEPTED", p + " CREDIT" + (1 === p ? "" : "S"), "PICK UP YOUR ITEM"),
           window.JIHANKI_EVENTS.record("coin-accepted", {
             credits: p,
             source: e || "physical",
@@ -383,10 +324,7 @@
       a = window.JIHANKI_AUDIO.isMuted(),
       n = a ? "SOUND / OFF" : "SOUND / ON",
       o = window.JIHANKI_PERSONALITY?.homeLine() || "SELECT A MEMORY",
-      i =
-        window.JIHANKI_QUIET_SIGNALS?.homeLine() ||
-        window.JIHANKI_BOOT_STATUS?.homeLine(o) ||
-        o;
+      i = window.JIHANKI_QUIET_SIGNALS?.homeLine() || window.JIHANKI_BOOT_STATUS?.homeLine(o) || o;
     ((e.innerHTML =
       '<div class="boot home-boot"><div class="home-wordmark-stack"><div class="boot-japanese">自販機</div><div class="boot-title">JIHANKI</div></div><div class="boot-loading">' +
       s(i) +
@@ -424,12 +362,7 @@
         ),
         void D()
       );
-    const i =
-        "COIN ACCEPTED" === t
-          ? "accepted"
-          : "CREDIT LIMIT" === t
-            ? "limit"
-            : null,
+    const i = "COIN ACCEPTED" === t ? "accepted" : "CREDIT LIMIT" === t ? "limit" : null,
       r = i ? ' data-credit-feedback="' + i + '"' : "",
       c = i ? " data-credit-feedback-title" : "",
       d = i ? " data-credit-feedback-subtitle" : "",
@@ -485,10 +418,7 @@
       ),
       window.JIHANKI_BOOT_STATUS?.signal("search", { query: t }));
     const n = a.querySelector("#archive-search-input"),
-      o = !!(
-        window.matchMedia?.("(pointer: coarse)").matches ||
-        navigator.maxTouchPoints > 0
-      );
+      o = !!(window.matchMedia?.("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
     n && !o && (n.focus(), n.setSelectionRange(n.value.length, n.value.length));
   }
   function j(e, t) {
@@ -522,16 +452,10 @@
             s(I.title || I.recordId) +
             "</button></div>"
           : "";
-    ("constellations" === i &&
-      u.query &&
-      (await window.JIHANKI_DOCUMENTS?.prepareQuery?.(u.query)),
-      F(
-        "TRACE ATLAS",
-        m + window.JIHANKI_ATLAS.render(i, u),
-        "reading",
-        "atlas",
-        { preserveExperienceReturn: p },
-      ),
+    ("constellations" === i && u.query && (await window.JIHANKI_DOCUMENTS?.prepareQuery?.(u.query)),
+      F("TRACE ATLAS", m + window.JIHANKI_ATLAS.render(i, u), "reading", "atlas", {
+        preserveExperienceReturn: p,
+      }),
       "territory" === i &&
         (window.JIHANKI_MAP?.bind?.(a),
         u.mapSnapshot && window.JIHANKI_MAP?.restore?.(a, u.mapSnapshot)),
@@ -552,12 +476,9 @@
       return { available: !1, reason: "unsupported-atlas-view" };
     const i = String(a?.place || "").trim();
     if (i) {
-      if ("territory" !== e)
-        return { available: !1, reason: "place-requires-territory-view" };
+      if ("territory" !== e) return { available: !1, reason: "place-requires-territory-view" };
       if (
-        !(window.JIHANKI_GEOGRAPHY?.locations?.(o) || []).some(
-          (e) => String(e || "").trim() === i,
-        )
+        !(window.JIHANKI_GEOGRAPHY?.locations?.(o) || []).some((e) => String(e || "").trim() === i)
       )
         return { available: !1, reason: "place-not-linked-to-source-record" };
       if (
@@ -650,9 +571,7 @@
                   "</span>" +
                   (e.date ? "<small>" + s(e.date) + "</small>" : "") +
                   (e.description
-                    ? '<div class="archive-description">' +
-                      s(e.description) +
-                      "</div>"
+                    ? '<div class="archive-description">' + s(e.description) + "</div>"
                     : "") +
                   "</button>",
               )
@@ -678,18 +597,14 @@
       y(i + " archive. " + a.length + " records, " + r + " available."),
       D());
   }
-  function ae({
-    preserveMapReturn: e = !1,
-    preserveExperienceReturn: t = !1,
-  } = {}) {
+  function ae({ preserveMapReturn: e = !1, preserveExperienceReturn: t = !1 } = {}) {
     const n = window.JIHANKI_ARTIFACT_WINDOW.isOpen(),
       o = n ? h : null,
       i = n && "game" === E ? O : null;
     (o && (h = null), n && (O = null), (g += 1));
     const r = window.JIHANKI_ARTIFACT_WINDOW.close();
     (window.JIHANKI_BOOT_STATUS?.flush?.(),
-      a.querySelector(".sound-installation") &&
-        (H(!1), window.JIHANKI_SOUNDSCAPE.dispose(a)),
+      a.querySelector(".sound-installation") && (H(!1), window.JIHANKI_SOUNDSCAPE.dispose(a)),
       a.querySelectorAll("audio,video").forEach((e) => {
         try {
           e.pause();
@@ -704,21 +619,16 @@
         _("CLOSE_OVERLAY")),
       window.JIHANKI_AUDIO.setState(i || J()),
       n && window.JIHANKI_AUDIO?.start?.(),
-      n &&
-        r.returnFocus &&
-        window.JIHANKI_ARTIFACT_WINDOW.restoreFocus(r.returnFocus),
+      n && r.returnFocus && window.JIHANKI_ARTIFACT_WINDOW.restoreFocus(r.returnFocus),
       n && y("Closed record. Returned to " + E + "."),
-      o &&
-        window.JIHANKI_EVENTS?.record("game-dialog-closed", { dialogId: o }));
+      o && window.JIHANKI_EVENTS?.record("game-dialog-closed", { dialogId: o }));
   }
   function ne(e) {
     if (!e || "1" === e.dataset.imageFallbackBound) return;
     e.dataset.imageFallbackBound = "1";
     const t = e.dataset.originalSrc || e.getAttribute("src") || "";
     e.dataset.originalSrc = t;
-    const a = e.closest(
-      "figure, .markdown-image-frame, .temporal-record-media, .relation-media",
-    );
+    const a = e.closest("figure, .markdown-image-frame, .temporal-record-media, .relation-media");
     let n = a?.querySelector(".artifact-media-status");
     (!n &&
       a &&
@@ -731,10 +641,7 @@
         a?.classList.contains("temporal-record-media") &&
         n.classList.add("temporal-image-status"),
       e.addEventListener("error", () => {
-        if (
-          e.dataset.placeholderTried ||
-          /\/assets\/placeholder\.png(?:[?#]|$)/.test(t)
-        ) {
+        if (e.dataset.placeholderTried || /\/assets\/placeholder\.png(?:[?#]|$)/.test(t)) {
           if (
             n &&
             ((n.textContent = "IMAGE AND PLACEHOLDER UNAVAILABLE"),
@@ -748,9 +655,7 @@
           }
         } else
           ((e.dataset.placeholderTried = "1"),
-            n &&
-              (n.textContent =
-                "IMAGE UNAVAILABLE / SHOWING ARCHIVE PLACEHOLDER"),
+            n && (n.textContent = "IMAGE UNAVAILABLE / SHOWING ARCHIVE PLACEHOLDER"),
             (e.src = new URL("assets/placeholder.png", document.baseURI).href));
       }),
       e.addEventListener("load", () => {
@@ -782,9 +687,7 @@
             } catch (e) {}
           }),
           window.JIHANKI_AUDIO.clearMedia(a))
-        : window.JIHANKI_ARTIFACT_WINDOW.captureReturnFocus(
-            document.activeElement,
-          ),
+        : window.JIHANKI_ARTIFACT_WINDOW.captureReturnFocus(document.activeElement),
       (N = { item: e, receipt: t || null }));
     const i = ++g;
     (window.JIHANKI_AUDIO.start(),
@@ -815,11 +718,7 @@
         ? (function () {
             const e = I.transaction;
             return e?.receiptCode &&
-              [
-                "dispensed",
-                "receipt-download-started",
-                "print-dialog-opened",
-              ].includes(e.status)
+              ["dispensed", "receipt-download-started", "print-dialog-opened"].includes(e.status)
               ? '<div class="transaction-confirmation" role="status" aria-live="polite" data-transaction-confirmation>' +
                   ("receipt-download-started" === e.status
                     ? "RECEIPT DOWNLOAD STARTED"
@@ -865,26 +764,17 @@
               .slice(0, 8)
               .map((e) => {
                 const t = e.item,
-                  a =
-                    (("photo" === t.category || "image" === t.type) &&
-                      (t.image || t.file)) ||
-                    "",
+                  a = (("photo" === t.category || "image" === t.type) && (t.image || t.file)) || "",
                   n = a
                     ? '<span class="relation-card-preview"><span class="relation-media"><img src="' +
                       s(a) +
                       '" alt="" loading="lazy" decoding="async"></span></span>'
                     : "",
-                  o = String(
-                    t.machineCategory || t.category || t.type || "ARCHIVE",
-                  ).toUpperCase();
+                  o = String(t.machineCategory || t.category || t.type || "ARCHIVE").toUpperCase();
                 return (
                   '<button type="button" class="relation-link relation-card ' +
                   ((i = e.kind),
-                  "relation-kind-" +
-                    String(i || "related-record").replace(
-                      /[^a-z0-9-]/gi,
-                      "-",
-                    )) +
+                  "relation-kind-" + String(i || "related-record").replace(/[^a-z0-9-]/gi, "-")) +
                   (a ? "" : " relation-card--text-only") +
                   '" data-related-id="' +
                   s(t.id) +
@@ -966,10 +856,7 @@
           o = e.file || "",
           i = o.split("?")[0].split(".").pop().toLowerCase(),
           r = s(e.title || "UNTITLED");
-        if (
-          "voicebank" === e.type ||
-          ("utau" === e.machineCategory && e.image)
-        ) {
+        if ("voicebank" === e.type || ("utau" === e.machineCategory && e.image)) {
           const t = e.image
               ? '<figure class="voicebank-image"><img class="artifact-media" src="' +
                 s(e.image) +
@@ -1010,11 +897,7 @@
           if (t !== g || !window.JIHANKI_ARTIFACT_WINDOW.isOpen()) return;
           const o = (n && window.JIHANKI_DOCUMENTS?.render(e.documentId)) || "";
           return o
-            ? ((a.innerHTML =
-                c +
-                '<div class="artifact-text markdown-rendered">' +
-                o +
-                "</div>"),
+            ? ((a.innerHTML = c + '<div class="artifact-text markdown-rendered">' + o + "</div>"),
               a.querySelectorAll("img").forEach(ne),
               void window.JIHANKI_AUDIO.bindMedia(a))
             : void (a.innerHTML =
@@ -1046,9 +929,7 @@
               r +
               '" loading="eager" decoding="async">' +
               (e.description
-                ? '<figcaption class="artifact-caption">' +
-                  s(e.description) +
-                  "</figcaption>"
+                ? '<figcaption class="artifact-caption">' + s(e.description) + "</figcaption>"
                 : "") +
               '<figcaption class="artifact-media-status" aria-live="polite"></figcaption></figure>'),
             void ne(a.querySelector("img"))
@@ -1106,10 +987,7 @@
           )
         : k("SOLD OUT", "NO ITEMS IN STOCK", "PLEASE RETURN LATER"));
     }
-    re(
-      window.JIHANKI_PERSONALITY?.choose(e, w) ||
-        e[Math.floor(Math.random() * e.length)],
-    );
+    re(window.JIHANKI_PERSONALITY?.choose(e, w) || e[Math.floor(Math.random() * e.length)]);
   }
   function ce(t) {
     (ae({ preserveMapReturn: !0 }),
@@ -1119,8 +997,7 @@
     const a = window.JIHANKI_GEOGRAPHY.entries(t),
       n = a
         .map((e, t) => {
-          const a =
-              ("photo" === e.category || "image" === e.type) && Boolean(e.file),
+          const a = ("photo" === e.category || "image" === e.type) && Boolean(e.file),
             n = a
               ? '<img class="map-location-thumb" src="' +
                 s(e.file) +
@@ -1153,9 +1030,7 @@
       a.length +
       " RECORDS</span></div>" +
       z() +
-      (a.length
-        ? n
-        : '<div class="archive-item">NO RECORDS FOR THIS LOCATION</div>') +
+      (a.length ? n : '<div class="archive-item">NO RECORDS FOR THIS LOCATION</div>') +
       "</div>"),
       window.JIHANKI_EVENTS.record("location-opened", {
         place: t,
@@ -1178,29 +1053,18 @@
         (o = o.filter(
           (e) =>
             String(
-              e.item.machineCategory ||
-                e.item.category ||
-                e.item.type ||
-                "archive",
+              e.item.machineCategory || e.item.category || e.item.type || "archive",
             ).toLowerCase() === t,
         )),
       n &&
         (o = o.filter((e) =>
-          [
-            e.item.title,
-            e.item.author,
-            e.item.date,
-            e.item.group,
-            e.item.category,
-          ]
+          [e.item.title, e.item.author, e.item.date, e.item.group, e.item.category]
             .join(" ")
             .toLowerCase()
             .includes(n),
         )),
       "title" === a
-        ? o.sort((e, t) =>
-            String(e.item.title).localeCompare(String(t.item.title)),
-          )
+        ? o.sort((e, t) => String(e.item.title).localeCompare(String(t.item.title)))
         : "oldest" === a
           ? o.sort((e, t) =>
               String(e.record.firstCollectedAt || "").localeCompare(
@@ -1209,9 +1073,7 @@
             )
           : "most" === a &&
             o.sort(
-              (e, t) =>
-                Number(t.record.purchaseCount || 0) -
-                Number(e.record.purchaseCount || 0),
+              (e, t) => Number(t.record.purchaseCount || 0) - Number(e.record.purchaseCount || 0),
             ),
       o
         .map((e, t) => {
@@ -1234,21 +1096,11 @@
             "</small></button>"
           );
         })
-        .join("") ||
-        '<div class="collection-empty museum-empty">NO WORKS MATCH THIS VIEW.</div>'
+        .join("") || '<div class="collection-empty museum-empty">NO WORKS MATCH THIS VIEW.</div>'
     );
   }
   function le(e) {
-    ((f = [
-      "overview",
-      "works",
-      "objects",
-      "shelves",
-      "more",
-      "kept",
-      "trail",
-      "care",
-    ].includes(e)
+    ((f = ["overview", "works", "objects", "shelves", "more", "kept", "trail", "care"].includes(e)
       ? e
       : "overview"),
       F(
@@ -1282,11 +1134,7 @@
             const e = t.preferences();
             r =
               '<div class="museum-toolbar"><label>Find a work<input id="museum-search" type="search" placeholder="Title, artist, year…" autocomplete="off"></label><label>Category<select id="museum-category"><option value="all">All categories</option>' +
-              [
-                ...new Set(
-                  a.map((e) => String(e.category || "archive").toLowerCase()),
-                ),
-              ]
+              [...new Set(a.map((e) => String(e.category || "archive").toLowerCase()))]
                 .sort()
                 .map(
                   (t) =>
@@ -1314,17 +1162,9 @@
             r =
               '<div class="museum-more-list">' +
               [
-                [
-                  "kept",
-                  "Saved works",
-                  "Entries you saved without purchasing.",
-                ],
+                ["kept", "Saved works", "Entries you saved without purchasing."],
                 ["trail", "Visit trail", "Records you have opened."],
-                [
-                  "care",
-                  "Backup and storage",
-                  "Export, restore or clear local data.",
-                ],
+                ["care", "Backup and storage", "Export, restore or clear local data."],
               ]
                 .map(
                   ([e, t, a]) =>
@@ -1341,9 +1181,7 @@
           else if ("objects" === e) {
             const e = n.filter((e) => "field-impression" === e.kind),
               t = n.filter((e) => "memory-trace" === e.kind),
-              a = n.filter(
-                (e) => !["field-impression", "memory-trace"].includes(e.kind),
-              ),
+              a = n.filter((e) => !["field-impression", "memory-trace"].includes(e.kind)),
               o = (e) =>
                 e
                   .map(
@@ -1431,8 +1269,7 @@
                         s(
                           (function (e) {
                             const t = new Date(e);
-                            if (!Number.isFinite(t.getTime()))
-                              return "DATE UNAVAILABLE";
+                            if (!Number.isFinite(t.getTime())) return "DATE UNAVAILABLE";
                             const a = new Intl.DateTimeFormat("en-GB", {
                                 day: "2-digit",
                                 month: "short",
@@ -1441,8 +1278,7 @@
                                 minute: "2-digit",
                                 hourCycle: "h23",
                               }).formatToParts(t),
-                              n = (e) =>
-                                a.find((t) => t.type === e)?.value || "";
+                              n = (e) => a.find((t) => t.type === e)?.value || "";
                             return (
                               n("day") +
                               " " +
@@ -1625,8 +1461,7 @@
         (window.JIHANKI_AUDIO.start(),
         window.JIHANKI_AUDIO.sfx("button"),
         se(),
-        window.JIHANKI_ARTIFACT_WINDOW.isOpen() ||
-          window.JIHANKI_ANOMALIES.maybe("pickup"));
+        window.JIHANKI_ARTIFACT_WINDOW.isOpen() || window.JIHANKI_ANOMALIES.maybe("pickup"));
     }),
     n?.addEventListener("click", L),
     document.getElementById("artifact-close").addEventListener("click", ae),
@@ -1670,9 +1505,7 @@
       }
       const i = e.target.closest("[data-museum-object]");
       if (i) {
-        const e = window.JIHANKI_COLLECTION.objects().find(
-          (e) => e.id === i.dataset.museumObject,
-        );
+        const e = window.JIHANKI_COLLECTION.objects().find((e) => e.id === i.dataset.museumObject);
         return void (e && Ie(e));
       }
       if (e.target.closest("[data-museum-keep]") && N?.item)
@@ -1689,8 +1522,7 @@
         const t = a.querySelector("[data-museum-shelf]")?.value;
         if (!t) return void U("SELECT A SHELF FIRST.");
         try {
-          (window.JIHANKI_MUSEUM.addToShelf(t, N.item.id),
-            U("WORK ADDED TO YOUR SHELF."));
+          (window.JIHANKI_MUSEUM.addToShelf(t, N.item.id), U("WORK ADDED TO YOUR SHELF."));
         } catch (e) {
           U(e.message);
         }
@@ -1699,9 +1531,7 @@
       if (e.target.closest("[data-return-museum]")) return void le(f);
       if (e.target.closest("[data-museum-create-shelf]")) {
         try {
-          (window.JIHANKI_MUSEUM.createShelf(
-            a.querySelector("#museum-shelf-name")?.value || "",
-          ),
+          (window.JIHANKI_MUSEUM.createShelf(a.querySelector("#museum-shelf-name")?.value || ""),
             le("shelves"));
         } catch (e) {
           y(e.message);
@@ -1709,18 +1539,12 @@
         return;
       }
       const r = e.target.closest("[data-museum-export-shelf]");
-      if (r)
-        return void window.JIHANKI_MUSEUM.exportShelfCard(
-          r.dataset.museumExportShelf,
-        );
+      if (r) return void window.JIHANKI_MUSEUM.exportShelfCard(r.dataset.museumExportShelf);
       const s = e.target.closest("[data-museum-delete-shelf]");
       if (s)
         return void (
-          window.confirm(
-            "Delete this shelf? Works and souvenirs remain unchanged.",
-          ) &&
-          (window.JIHANKI_MUSEUM.deleteShelf(s.dataset.museumDeleteShelf),
-          le("shelves"))
+          window.confirm("Delete this shelf? Works and souvenirs remain unchanged.") &&
+          (window.JIHANKI_MUSEUM.deleteShelf(s.dataset.museumDeleteShelf), le("shelves"))
         );
       const c = e.target.closest("[data-museum-remove-shelf-item]");
       if (c)
@@ -1735,26 +1559,18 @@
       if (d)
         return void (function (e) {
           const t = window.JIHANKI_MUSEUM;
-          if ("export" === e)
-            return (t.exportFile(), void y("Personal museum backup exported."));
-          if ("import" === e)
-            return void a.querySelector("#museum-import-file")?.click();
-          if ("export-collection" === e)
-            return void window.JIHANKI_COLLECTION.exportFile();
+          if ("export" === e) return (t.exportFile(), void y("Personal museum backup exported."));
+          if ("import" === e) return void a.querySelector("#museum-import-file")?.click();
+          if ("export-collection" === e) return void window.JIHANKI_COLLECTION.exportFile();
           if ("import-collection" === e)
             return void a.querySelector("#collection-import-file")?.click();
           if ("reset-preferences" === e)
             return void (
               window.confirm("Reset museum view preference only?") &&
-              (t.resetPreferences(),
-              le("overview"),
-              y("Museum view preference reset."))
+              (t.resetPreferences(), le("overview"), y("Museum view preference reset."))
             );
           const n = {
-            "clear-kept": [
-              "Clear saved works from this browser's museum?",
-              () => t.clearKept(),
-            ],
+            "clear-kept": ["Clear saved works from this browser's museum?", () => t.clearKept()],
             "clear-shelves": [
               "Delete all personal shelves? Works and souvenirs remain.",
               () => t.clearShelves(),
@@ -1772,9 +1588,7 @@
               () => window.JIHANKI_PERSONALITY.reset(),
             ],
           }[e];
-          n &&
-            window.confirm(n[0]) &&
-            (n[1](), le(f), y("Selected local data cleared."));
+          n && window.confirm(n[0]) && (n[1](), le(f), y("Selected local data cleared."));
         })(d.dataset.museumCare);
       const u = e.target.closest("[data-search-open]");
       if (u) {
@@ -1817,27 +1631,20 @@
       const O = e.target.closest("[data-open-map]");
       if (O) return void j(O.dataset.openMap);
       const C = e.target.closest("[data-collectible-download]");
-      if (C)
-        return void window.JIHANKI_COLLECTION.downloadObject(
-          C.dataset.collectibleDownload,
-        );
+      if (C) return void window.JIHANKI_COLLECTION.downloadObject(C.dataset.collectibleDownload);
       const R = e.target.closest("[data-media-retry]");
       if (R) {
-        const e = R.closest(
-            "figure, .markdown-image-frame, .temporal-record-media",
-          ),
+        const e = R.closest("figure, .markdown-image-frame, .temporal-record-media"),
           t = e?.querySelector("img") || a.querySelector("#artifact-body img"),
           n = a.querySelector("#artifact-body audio, #artifact-body video");
         if (t) {
-          const a =
-              t.dataset.originalSrc || t.getAttribute("src").split(/[?#]/)[0],
+          const a = t.dataset.originalSrc || t.getAttribute("src").split(/[?#]/)[0],
             n = new URL(a, document.baseURI);
           (n.searchParams.set("retry", String(Date.now())),
             delete t.dataset.placeholderTried,
             (t.src = n.href));
           const o =
-            e?.querySelector(".artifact-media-status") ||
-            R.closest(".artifact-media-status");
+            e?.querySelector(".artifact-media-status") || R.closest(".artifact-media-status");
           o && (o.textContent = "RETRYING IMAGE LOAD…");
         } else if (n) {
           n.load();
@@ -1848,8 +1655,7 @@
       }
       const H = e.target.closest("button,a");
       if (H) {
-        if ("insert-credit-current" === H.dataset.action)
-          return (P("artifact"), void M());
+        if ("insert-credit-current" === H.dataset.action) return (P("artifact"), void M());
         if ("purchase-current" !== H.dataset.action) {
           if (H.dataset.objectSource) {
             const e = l(H.dataset.objectSource);
@@ -1886,9 +1692,7 @@
           o = t.value,
           i = String((Number(t.dataset.searchRequest) || 0) + 1);
         ((t.dataset.searchRequest = i),
-          n &&
-            (n.innerHTML =
-              '<div class="exploration-empty">SEARCHING THE ARCHIVE…</div>'),
+          n && (n.innerHTML = '<div class="exploration-empty">SEARCHING THE ARCHIVE…</div>'),
           window.JIHANKI_BOOT_STATUS?.signal("search", { query: o }),
           window.JIHANKI_DOCUMENTS?.prepareQuery?.(o).then(() => {
             n &&
@@ -1911,22 +1715,13 @@
           t = a.querySelector("#museum-category")?.value || "all",
           n = a.querySelector("#museum-sort")?.value || "recent",
           o = a.querySelector("#museum-work-list");
-        return (
-          o && (o.innerHTML = de(e, t, n)),
-          void window.JIHANKI_MUSEUM.setView(f, n, t)
-        );
+        return (o && (o.innerHTML = de(e, t, n)), void window.JIHANKI_MUSEUM.setView(f, n, t));
       }
       if ("museum-import-file" === e.target.id && e.target.files?.[0])
         try {
           const t = await window.JIHANKI_MUSEUM.importFile(e.target.files[0]);
           (le("care"),
-            y(
-              "Museum backup imported. " +
-                t.kept +
-                " saved works, " +
-                t.shelves +
-                " shelves.",
-            ));
+            y("Museum backup imported. " + t.kept + " saved works, " + t.shelves + " shelves."));
         } catch (e) {
           window.alert("Museum import failed: " + e.message);
         } finally {
@@ -1934,17 +1729,9 @@
         }
       else if ("collection-import-file" === e.target.id && e.target.files?.[0])
         try {
-          const t = await window.JIHANKI_COLLECTION.importFile(
-            e.target.files[0],
-          );
+          const t = await window.JIHANKI_COLLECTION.importFile(e.target.files[0]);
           (le("care"),
-            y(
-              "Collection imported. " +
-                t.records +
-                " works and " +
-                t.objects +
-                " objects.",
-            ));
+            y("Collection imported. " + t.records + " works and " + t.objects + " objects."));
         } catch (e) {
           window.alert("Collection import failed: " + e.message);
         } finally {
@@ -1954,16 +1741,10 @@
     e.addEventListener("change", async (e) => {
       if ("collection-import-file" === e.target.id && e.target.files?.[0])
         try {
-          const t = await window.JIHANKI_COLLECTION.importFile(
-            e.target.files[0],
-          );
+          const t = await window.JIHANKI_COLLECTION.importFile(e.target.files[0]);
           (ue(),
             y(
-              "Collection imported. " +
-                t.records +
-                " records and " +
-                t.objects +
-                " objects read.",
+              "Collection imported. " + t.records + " records and " + t.objects + " objects read.",
             ));
         } catch (e) {
           (y("Collection import failed. " + e.message),
@@ -1989,12 +1770,9 @@
             a.setAttribute("aria-pressed", String(!e)),
             a.setAttribute(
               "aria-label",
-              (e ? "Enable" : "Mute") +
-                " background ambience and vending-machine sounds",
+              (e ? "Enable" : "Mute") + " background ambience and vending-machine sounds",
             ),
-            (a.title = e
-              ? "Sound off. Activate to enable."
-              : "Sound on. Activate to mute."),
+            (a.title = e ? "Sound off. Activate to enable." : "Sound on. Activate to mute."),
             void (a.textContent = e ? "SOUND / OFF" : "SOUND / ON")
           );
         }
@@ -2037,8 +1815,7 @@
           void window.JIHANKI_MAINTENANCE.render("collection")
         );
       const r = t.target.closest("[data-maint-section]");
-      if (r && R.isActive())
-        return void window.JIHANKI_MAINTENANCE.render(r.dataset.maintSection);
+      if (r && R.isActive()) return void window.JIHANKI_MAINTENANCE.render(r.dataset.maintSection);
       if (t.target.closest("[data-maint-exit]")) return void R.exit();
       const s = t.target.closest("[data-service-item]");
       if (s && R.isActive()) {
@@ -2085,9 +1862,7 @@
           muted: e,
           source: "keyboard",
         }),
-          R.isActive()
-            ? window.JIHANKI_MAINTENANCE.render("ambient")
-            : A || x());
+          R.isActive() ? window.JIHANKI_MAINTENANCE.render("ambient") : A || x());
       }
     }),
     (window.JIHANKI_MACHINE = window.JIHANKI_MACHINE_API.create({
@@ -2103,20 +1878,12 @@
           return { accepted: !1, reason: "transaction-busy" };
         window.JIHANKI_ARTIFACT_WINDOW.isOpen() && ae();
         const e = _("ENTER_GAME_MODE");
-        return (
-          e.accepted &&
-            ((A = null), (T = null), window.JIHANKI_AUDIO.setState("idle")),
-          e
-        );
+        return (e.accepted && ((A = null), (T = null), window.JIHANKI_AUDIO.setState("idle")), e);
       },
       exitGameMode: function () {
         const e = _("EXIT_GAME_MODE");
         return e.accepted
-          ? (window.JIHANKI_ARTIFACT_WINDOW.isOpen() && ae(),
-            (A = null),
-            (T = null),
-            x(),
-            e)
+          ? (window.JIHANKI_ARTIFACT_WINDOW.isOpen() && ae(), (A = null), (T = null), x(), e)
           : e;
       },
       openGameDialog: function (e = {}) {
@@ -2135,16 +1902,11 @@
         if ("none" !== I.overlay || window.JIHANKI_ARTIFACT_WINDOW.isOpen())
           return { accepted: !1, reason: "overlay-open" };
         const i = t.returnFocus,
-          r =
-            i && i.isConnected && "function" == typeof i.focus
-              ? i
-              : document.activeElement,
+          r = i && i.isConnected && "function" == typeof i.focus ? i : document.activeElement,
           s = window.JIHANKI_AUDIO.getState?.().state || J();
         return (
           F(n, o, "browsing", "game"),
-          window.JIHANKI_ARTIFACT_WINDOW.isOpen() &&
-          "game" === E &&
-          "panel" === I.overlay
+          window.JIHANKI_ARTIFACT_WINDOW.isOpen() && "game" === E && "panel" === I.overlay
             ? ((h = a),
               (O = s),
               window.JIHANKI_ARTIFACT_WINDOW.setReturnFocus(r),
@@ -2175,15 +1937,10 @@
         const r = l(n);
         return (
           S.setExperienceReturn({ recordId: n, title: r.title || n }),
-          B(
-            e,
-            { ...o, recordId: n, focusRecordId: n },
-            { preserveExperienceReturn: !0 },
-          ),
+          B(e, { ...o, recordId: n, focusRecordId: n }, { preserveExperienceReturn: !0 }),
           window.JIHANKI_ARTIFACT_WINDOW.isOpen() && "atlas" === E
             ? { accepted: !0, reason: null }
-            : (S.clearExperienceReturn(),
-              { accepted: !1, reason: "atlas-open-failed" })
+            : (S.clearExperienceReturn(), { accepted: !1, reason: "atlas-open-failed" })
         );
       },
       openSearch: W,

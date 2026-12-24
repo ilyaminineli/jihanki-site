@@ -1,13 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import {
-  copyFile,
-  mkdtemp,
-  mkdir,
-  readFile,
-  rm,
-  writeFile,
-} from "node:fs/promises";
+import { copyFile, mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -50,13 +43,9 @@ async function createFixture(t) {
       schemaVersion: 1,
       strategy: "alphabetical-document-shards-with-ngram-postings",
       documentCount: 1,
-      documentShards: [
-        { key: "a", path: "documents/search-index/documents/a.json", count: 1 },
-      ],
+      documentShards: [{ key: "a", path: "documents/search-index/documents/a.json", count: 1 }],
       termShardCount: 1,
-      termShards: [
-        { key: "f", path: "documents/search-index/terms/f.json", count: 1 },
-      ],
+      termShards: [{ key: "f", path: "documents/search-index/terms/f.json", count: 1 }],
     }),
   );
   await writeFixture(
@@ -67,10 +56,7 @@ async function createFixture(t) {
     "data/documents/search-index/terms/f.json",
     JSON.stringify({ schemaVersion: 1, prefix: "f", grams: [] }),
   );
-  await writeFixture(
-    "data/events/index.json",
-    JSON.stringify({ schemaVersion: 1, events: [] }),
-  );
+  await writeFixture("data/events/index.json", JSON.stringify({ schemaVersion: 1, events: [] }));
   await writeFixture("data/media-manifest.json", "{}");
   await writeFixture(
     "data/game/world.json",
@@ -79,14 +65,8 @@ async function createFixture(t) {
   await writeFixture("data/game/schemas.json", "{}");
   await writeFixture("js/game/action-map.mjs", "export const actions = [];");
   await writeFixture("assets/maps/japan-prefectures.svg", "<svg/>");
-  await writeFixture(
-    "media/photo/photos_from_japan/August/9/9.8.26.20.29.png",
-    "photo fixture",
-  );
-  await writeFixture(
-    "js/audio.js",
-    'const cues = ["./media/sound/button.ogg"];',
-  );
+  await writeFixture("media/photo/photos_from_japan/August/9/9.8.26.20.29.png", "photo fixture");
+  await writeFixture("js/audio.js", 'const cues = ["./media/sound/button.ogg"];');
   await writeFixture("media/sound/button.ogg", "button audio fixture");
   await writeFixture("media/sound/world-ambience.ogg", "ambient audio fixture");
   await writeFixture(
@@ -113,9 +93,7 @@ async function createFixture(t) {
   const readShell = () => readFile(shellPath, "utf8");
   const readUrls = async () => {
     const source = await readShell();
-    const match = source.match(
-      /self\.JIHANKI_SHELL\s*=\s*Object\.freeze\((\[[\s\S]*?\])\);/,
-    );
+    const match = source.match(/self\.JIHANKI_SHELL\s*=\s*Object\.freeze\((\[[\s\S]*?\])\);/);
     assert.ok(match, "generated shell must expose the JIHANKI_SHELL array");
     return JSON.parse(match[1]);
   };
@@ -150,10 +128,7 @@ test("discovers fixed, audio, world and transitive CSS dependencies", async (t) 
     "./assets/shell-pattern.svg",
     "./css/nested-pattern.svg",
   ]) {
-    assert.ok(
-      urls.includes(dependency),
-      "missing generated dependency: " + dependency,
-    );
+    assert.ok(urls.includes(dependency), "missing generated dependency: " + dependency);
   }
 });
 
@@ -191,19 +166,11 @@ test("writes a canonical shell deterministically and passes repeated checks", as
   const secondWrite = fixture.run("--write");
   assert.equal(secondWrite.status, 0, secondWrite.stderr);
   const secondBytes = await fixture.readShell();
-  assert.equal(
-    secondBytes,
-    firstBytes,
-    "repeated generation must be byte-stable",
-  );
+  assert.equal(secondBytes, firstBytes, "repeated generation must be byte-stable");
 
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     const check = fixture.run("--check");
-    assert.equal(
-      check.status,
-      0,
-      "check " + attempt + " failed: " + check.stderr,
-    );
+    assert.equal(check.status, 0, "check " + attempt + " failed: " + check.stderr);
   }
 });
 
@@ -213,9 +180,7 @@ test("changes the shell version when dependency contents change", async (t) => {
   assert.equal(firstWrite.status, 0, firstWrite.stderr);
 
   const firstShell = await fixture.readShell();
-  const firstVersion = firstShell.match(
-    /self\.JIHANKI_SHELL_VERSION\s*=\s*["']([^"']+)["']/,
-  )?.[1];
+  const firstVersion = firstShell.match(/self\.JIHANKI_SHELL_VERSION\s*=\s*["']([^"']+)["']/)?.[1];
   assert.ok(firstVersion, "generated shell must include its version token");
 
   await writeFile(
@@ -230,11 +195,7 @@ test("changes the shell version when dependency contents change", async (t) => {
     /self\.JIHANKI_SHELL_VERSION\s*=\s*["']([^"']+)["']/,
   )?.[1];
   assert.ok(secondVersion);
-  assert.notEqual(
-    secondVersion,
-    firstVersion,
-    "content changes must invalidate the shell version",
-  );
+  assert.notEqual(secondVersion, firstVersion, "content changes must invalidate the shell version");
 });
 
 test("reports a malformed shell array directly instead of treating it as missing URLs", async (t) => {
@@ -248,11 +209,7 @@ test("reports a malformed shell array directly instead of treating it as missing
   await writeFile(fixture.shellPath, malformed);
 
   const result = fixture.run("--check");
-  assert.notEqual(
-    result.status,
-    0,
-    "invalid array entries must fail validation",
-  );
+  assert.notEqual(result.status, 0, "invalid array entries must fail validation");
   assert.match(
     result.stderr,
     /JIHANKI_SHELL.*(?:array|strings)|(?:array|strings).*JIHANKI_SHELL/i,

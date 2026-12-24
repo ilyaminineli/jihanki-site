@@ -200,13 +200,7 @@
       "description": "A relationship-led index for the named Uno-Misaki Tunnel and its connected field-memory thread. The canonical sources include two dated captures of the same place: the illuminated interior on 25 July and the named portal on 3 August 2026. Follow either authored relationship first; its source records support a specific claim and limitation. No source is hidden behind this scene.",
       "orientation": "Choose either relationship to explore first. Open the source records that support it, then use COMPARE to preserve its evidence-linked Notebook note. Each relationship is independent. RETURN takes you back to the Cabinet Yard; the archive remains browsable at all times.",
       "exits": ["cabinet-yard"],
-      "archiveRecordIds": [
-        "photo-251",
-        "photo-206",
-        "daily-2026-07-25",
-        "sound-12",
-        "tunnel"
-      ],
+      "archiveRecordIds": ["photo-251", "photo-206", "daily-2026-07-25", "sound-12", "tunnel"],
       "spots": [
         {
           "id": "thread-photo-portal",
@@ -295,10 +289,7 @@
         }
       ],
       "actionModel": "ordered-archive-connections",
-      "archiveConnectionIds": [
-        "uno-misaki-two-views",
-        "uno-misaki-field-to-work"
-      ]
+      "archiveConnectionIds": ["uno-misaki-two-views", "uno-misaki-field-to-work"]
     }
   ],
   "mechanisms": [
@@ -397,9 +388,7 @@
       "status": "approved",
       "visibility": "discoverable",
       "truthLayer": "fictional",
-      "startConditions": [
-        { "type": "scene-visited", "sceneId": "machine-interior" }
-      ],
+      "startConditions": [{ "type": "scene-visited", "sceneId": "machine-interior" }],
       "completionConditions": [
         { "type": "object-collected", "objectId": "obj-carbon-slip" },
         { "type": "hotspot-inspected", "hotspotId": "relay-plate" },

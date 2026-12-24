@@ -8,11 +8,7 @@
     r = new WeakSet(),
     o = window.JIHANKI_SHARED.escapeHTML;
   function i() {
-    return (
-      window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() ||
-      window.JIHANKI_ARCHIVE ||
-      []
-    ).filter(
+    return (window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() || window.JIHANKI_ARCHIVE || []).filter(
       (t) =>
         "audio" === t?.type &&
         "sound" === t.category &&
@@ -22,15 +18,10 @@
     );
   }
   function d(e) {
-    return (
-      window.JIHANKI_ARCHIVE_CATALOGUE?.get?.(e) ||
-      i().find((t) => t.id === e) ||
-      null
-    );
+    return window.JIHANKI_ARCHIVE_CATALOGUE?.get?.(e) || i().find((t) => t.id === e) || null;
   }
   function l(e) {
-    const t =
-      window.JIHANKI_GEOGRAPHY?.locations?.(e) || e?.metadata?.locations || [];
+    const t = window.JIHANKI_GEOGRAPHY?.locations?.(e) || e?.metadata?.locations || [];
     return [...new Set(t.map((e) => String(e || "").trim()).filter(Boolean))];
   }
   function u() {
@@ -75,28 +66,19 @@
       : [];
   }
   function E(e, t, a) {
-    return (
-      [...e.querySelectorAll("[" + t + "]")].find(
-        (e) => e.getAttribute(t) === a,
-      ) || null
-    );
+    return [...e.querySelectorAll("[" + t + "]")].find((e) => e.getAttribute(t) === a) || null;
   }
   function v() {
     try {
       const e = JSON.parse(window.localStorage?.getItem(t) || "[]");
-      return Array.isArray(e)
-        ? e.filter((e) => e && Array.isArray(e.sources)).slice(-30)
-        : [];
+      return Array.isArray(e) ? e.filter((e) => e && Array.isArray(e.sources)).slice(-30) : [];
     } catch (e) {
       return [];
     }
   }
   function I(e) {
     try {
-      return (
-        window.localStorage?.setItem(t, JSON.stringify(e.slice(-30))),
-        !0
-      );
+      return (window.localStorage?.setItem(t, JSON.stringify(e.slice(-30))), !0);
     } catch (e) {
       return !1;
     }
@@ -119,8 +101,7 @@
           layers: [],
           traces: v(),
           preview: e.querySelector("[data-sound-preview]"),
-          status:
-            "Select a recording to inspect its source and archive relationships.",
+          status: "Select a recording to inspect its source and archive relationships.",
         }),
         n.set(e, t)),
       t
@@ -129,11 +110,7 @@
   function R(e) {
     if (!Number.isFinite(e) || e < 0) return "--:--";
     const t = Math.floor(e);
-    return (
-      String(Math.floor(t / 60)).padStart(2, "0") +
-      ":" +
-      String(t % 60).padStart(2, "0")
-    );
+    return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
   }
   function g(e) {
     return d(e.selectedId);
@@ -177,8 +154,7 @@
       '</div></aside><section class="sound-field-main" aria-label="Archive relationships"><div class="sound-panel-heading"><span>02 / ACOUSTIC RELATIONS</span><small>ARCHIVE LINKS</small></div><p class="sound-field-context">Positions arrange recordings for navigation. Lines represent declared archive relationships, not inferred geographic routes.</p>' +
       (function (e, t) {
         const a = e.slice(0, 14);
-        if (!a.length)
-          return '<div class="sound-field-empty">NO RECORDINGS IN THIS FIELD</div>';
+        if (!a.length) return '<div class="sound-field-empty">NO RECORDINGS IN THIS FIELD</div>';
         const s = new Map();
         a.forEach((e, t) => {
           const n = -Math.PI / 2 + (2 * Math.PI * t) / a.length,
@@ -253,13 +229,7 @@
         );
       })(t, n?.id) +
       '<div class="sound-record-strip"><div class="sound-panel-heading"><span>RECORDINGS / ' +
-      o(
-        e.placeId === a
-          ? "ALL FIELDS"
-          : e.placeId === s
-            ? "UNLOCATED"
-            : e.placeId,
-      ) +
+      o(e.placeId === a ? "ALL FIELDS" : e.placeId === s ? "UNLOCATED" : e.placeId) +
       "</span><small>" +
       t.length +
       " RECORDS</small></div>" +
@@ -279,9 +249,7 @@
                   "</strong><small>" +
                   o(e.group || e.author || "FIELD ARCHIVE") +
                   "</small></span>" +
-                  (e.metadata?.eventId
-                    ? '<span class="sound-record-kind">EVENT</span>'
-                    : "") +
+                  (e.metadata?.eventId ? '<span class="sound-record-kind">EVENT</span>' : "") +
                   "</button>"
                 );
               })(e, e.id === n?.id),
@@ -292,25 +260,14 @@
       (n?.metadata?.eventId ? "EVENT RECORD" : "ARCHIVE") +
       "</small></div>" +
       (function (e) {
-        if (!e)
-          return '<div class="sound-detail-empty">NO RECORDINGS IN THIS FIELD.</div>';
+        if (!e) return '<div class="sound-detail-empty">NO RECORDINGS IN THIS FIELD.</div>';
         const t = e.metadata || {},
           a = l(e),
-          s = [
-            t.sourceConfidence,
-            t.locationConfidence,
-            t.animalIdentification,
-          ].filter(Boolean),
-          n = [t.locationContext, t.sourceContext, t.recordingContext].filter(
-            Boolean,
-          ),
+          s = [t.sourceConfidence, t.locationConfidence, t.animalIdentification].filter(Boolean),
+          n = [t.locationContext, t.sourceContext, t.recordingContext].filter(Boolean),
           r = p(e),
           i = a.length
-            ? a
-                .map(
-                  (e) => '<span class="sound-detail-tag">' + o(e) + "</span>",
-                )
-                .join("")
+            ? a.map((e) => '<span class="sound-detail-tag">' + o(e) + "</span>").join("")
             : '<span class="sound-detail-tag is-unresolved">LOCATION UNRESOLVED</span>',
           d = r.length
             ? r
@@ -323,9 +280,7 @@
                     "</strong><small>" +
                     o(e.label || "RELATED RECORD") +
                     " / " +
-                    ("curated" === e.origin
-                      ? "CURATED LINK"
-                      : "SOURCE METADATA") +
+                    ("curated" === e.origin ? "CURATED LINK" : "SOURCE METADATA") +
                     "</small></button>",
                 )
                 .join("")
@@ -474,9 +429,7 @@
                 String(t).padStart(2, "0") +
                 ' / 03 LAYERS</span></div><p class="sound-view-description">Load up to three individual archive recordings and work with repetition, playback speed, spatial position and level. Original files are never modified.</p>' +
                 (t
-                  ? '<div class="sound-layer-list">' +
-                    e.layers.map(S).join("") +
-                    "</div>"
+                  ? '<div class="sound-layer-list">' + e.layers.map(S).join("") + "</div>"
                   : '<div class="sound-instrument-empty"><strong>NO SOURCE LOADED</strong><span>Return to FIELD and select a recording to load it here.</span></div>') +
                 '<div class="sound-instrument-actions"><button type="button" data-sound-weave' +
                 (t ? "" : " disabled") +
@@ -555,8 +508,7 @@
             : m(t)),
       e.querySelectorAll("[data-sound-view]").forEach((e) => {
         const a = e.dataset.soundView === t.view;
-        (e.classList.toggle("is-active", a),
-          e.setAttribute("aria-pressed", String(a)));
+        (e.classList.toggle("is-active", a), e.setAttribute("aria-pressed", String(a)));
       }));
     const s = e.querySelector("[data-sound-status]");
     s && (s.textContent = t.status);
@@ -611,10 +563,7 @@
   }
   async function T(e, t, a, s = !a.reversed) {
     if (!a?.processor?.getReversedSource)
-      return (
-        y(e, t, "REVERSE REQUIRES WEB AUDIO SUPPORT IN THIS BROWSER."),
-        !1
-      );
+      return (y(e, t, "REVERSE REQUIRES WEB AUDIO SUPPORT IN THIS BROWSER."), !1);
     if (a.reversing || s === a.reversed) return !1;
     ((a.reversing = !0), D(e, a));
     const n = a.audio,
@@ -622,13 +571,11 @@
       o = a.reversed ? a.reverseSource : a.originalSource;
     try {
       const o = s
-          ? a.reverseSource ||
-            (a.reverseSource = await a.processor.getReversedSource())
+          ? a.reverseSource || (a.reverseSource = await a.processor.getReversedSource())
           : a.originalSource,
         i = new Promise((e, t) => {
           const a = () => {
-              (n.removeEventListener("loadedmetadata", s),
-                n.removeEventListener("error", r));
+              (n.removeEventListener("loadedmetadata", s), n.removeEventListener("error", r));
             },
             s = () => {
               (a(), e());
@@ -648,11 +595,7 @@
         (n.currentTime = 0),
         (a.reversed = s),
         r && (await n.play()),
-        y(
-          e,
-          t,
-          (s ? "REVERSE APPLIED TO " : "REVERSE REMOVED FROM ") + a.id + ".",
-        ),
+        y(e, t, (s ? "REVERSE APPLIED TO " : "REVERSE REMOVED FROM ") + a.id + "."),
         window.JIHANKI_EVENTS?.record?.("sound-layer-reversed", {
           recordId: a.id,
           reversed: s,
@@ -671,17 +614,9 @@
   }
   function L(e, t, a, s = {}) {
     if (!a?.file) return null;
-    if (t.layers.some((e) => e.id === a.id))
-      return (y(e, t, a.id + " IS ALREADY LOADED."), null);
+    if (t.layers.some((e) => e.id === a.id)) return (y(e, t, a.id + " IS ALREADY LOADED."), null);
     if (t.layers.length >= 3)
-      return (
-        y(
-          e,
-          t,
-          "THREE LAYERS OCCUPIED. REMOVE A SOURCE BEFORE LOADING ANOTHER.",
-        ),
-        null
-      );
+      return (y(e, t, "THREE LAYERS OCCUPIED. REMOVE A SOURCE BEFORE LOADING ANOTHER."), null);
     const n = document.createElement("audio");
     ((n.preload = "metadata"),
       (n.loop = !!s.loop),
@@ -708,10 +643,7 @@
       };
     return (
       o
-        ? ((n.volume = 1),
-          o.setGain(i.volume),
-          o.setPan(i.pan),
-          o.setEcho(i.echo))
+        ? ((n.volume = 1), o.setGain(i.volume), o.setPan(i.pan), o.setEcho(i.echo))
         : (n.volume = i.volume),
       window.JIHANKI_AUDIO?.bindMedia?.(r),
       t.layers.push(i),
@@ -745,49 +677,32 @@
     const r = a.querySelector("[data-sound-layer-loop]");
     r &&
       (r.classList.toggle("is-active", t.loop),
-      r.setAttribute(
-        "aria-label",
-        (t.loop ? "Disable loop for " : "Enable loop for ") + s,
-      ),
+      r.setAttribute("aria-label", (t.loop ? "Disable loop for " : "Enable loop for ") + s),
       r.setAttribute("aria-pressed", String(t.loop)));
     const o = a.querySelector("[data-sound-layer-reverse]");
     o &&
       (o.classList.toggle("is-active", t.reversed),
-      o.setAttribute(
-        "aria-label",
-        (t.reversed ? "Disable reverse for " : "Reverse ") + s,
-      ),
+      o.setAttribute("aria-label", (t.reversed ? "Disable reverse for " : "Reverse ") + s),
       o.setAttribute("aria-pressed", String(t.reversed)),
       (o.disabled = !t.processor?.getReversedSource || t.reversing),
-      t.reversing
-        ? o.setAttribute("aria-busy", "true")
-        : o.removeAttribute("aria-busy"));
+      t.reversing ? o.setAttribute("aria-busy", "true") : o.removeAttribute("aria-busy"));
     const i = a.querySelector("[data-sound-layer-echo]");
     i &&
       (i.classList.toggle("is-active", t.echo),
-      i.setAttribute(
-        "aria-label",
-        (t.echo ? "Disable echo for " : "Enable echo for ") + s,
-      ),
+      i.setAttribute("aria-label", (t.echo ? "Disable echo for " : "Enable echo for ") + s),
       i.setAttribute("aria-pressed", String(t.echo)));
   }
   function U(e, t, a) {
     const s = window.JIHANKI_AUDIO;
     if (s?.isMuted?.())
-      return (
-        y(e, t, "SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL."),
-        D(e, a),
-        !1
-      );
+      return (y(e, t, "SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL."), D(e, a), !1);
     try {
       s?.acquire?.({ owner: "acoustic-field", element: a.audio, mode: "mix" });
       const n = a.audio.play();
       return (
         n?.catch &&
           n.catch(() => {
-            (s?.releaseMedia?.(a.audio),
-              y(e, t, "SOURCE UNAVAILABLE: " + a.id + "."),
-              D(e, a));
+            (s?.releaseMedia?.(a.audio), y(e, t, "SOURCE UNAVAILABLE: " + a.id + "."), D(e, a));
           }),
         D(e, a),
         !0
@@ -802,13 +717,9 @@
     }
   }
   function P(e, t) {
-    if (!t.layers.length)
-      return (y(e, t, "LOAD AT LEAST ONE RECORDING BEFORE WEAVING."), 0);
+    if (!t.layers.length) return (y(e, t, "LOAD AT LEAST ONE RECORDING BEFORE WEAVING."), 0);
     if (window.JIHANKI_AUDIO?.isMuted?.())
-      return (
-        y(e, t, "SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL."),
-        0
-      );
+      return (y(e, t, "SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL."), 0);
     const a = t.layers.filter((a) => U(e, t, a));
     return a.length
       ? (y(e, t, "WEAVING " + a.length + " ARCHIVE SOURCE(S)."),
@@ -837,8 +748,7 @@
         selectedId: i()[0]?.id || null,
         layers: [],
         traces: [],
-        status:
-          "Select a recording to inspect its source and archive relationships.",
+        status: "Select a recording to inspect its source and archive relationships.",
       };
       return (
         '<div class="sound-suite"><section class="sound-installation" aria-labelledby="sound-lab-heading"><header class="sound-lab-header"><div class="sound-lab-brand"><span class="sound-lab-kicker">自販機 / JIHANKI</span><h2 id="sound-lab-heading">SOUND LAB</h2><span class="sound-lab-subtitle">音のフィールド / ACOUSTIC FIELD</span></div><p>Navigate JIHANKI through sound.</p></header><nav class="sound-lab-nav" aria-label="Sound Lab views"><button type="button" data-sound-view="field" aria-controls="sound-lab-stage" class="is-active" aria-pressed="true"><span>01</span> FIELD</button><button type="button" data-sound-view="instrument" aria-controls="sound-lab-stage" aria-pressed="false"><span>02</span> INSTRUMENT</button><button type="button" data-sound-view="trace" aria-controls="sound-lab-stage" aria-pressed="false"><span>03</span> TRACE</button></nav><div id="sound-lab-stage" class="sound-lab-stage" data-sound-stage role="region" aria-label="Sound Lab workspace">' +
@@ -859,9 +769,7 @@
         a.preview?.addEventListener("timeupdate", () => h(t, a)),
         a.preview?.addEventListener("loadedmetadata", () => h(t, a)),
         a.preview?.addEventListener("ended", () => h(t, a)),
-        a.preview?.addEventListener("error", () =>
-          y(t, a, "SOURCE PREVIEW COULD NOT BE LOADED."),
-        ),
+        a.preview?.addEventListener("error", () => y(t, a, "SOURCE PREVIEW COULD NOT BE LOADED.")),
         t.addEventListener("click", (e) => {
           const s = e.target.closest?.("[data-sound-view]");
           if (s) return O(t, a, s.dataset.soundView);
@@ -888,11 +796,7 @@
               if (a && s) {
                 if (window.JIHANKI_AUDIO?.isMuted?.())
                   return (
-                    y(
-                      e,
-                      t,
-                      "SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.",
-                    ),
+                    y(e, t, "SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL."),
                     void h(e, t)
                   );
                 if (
@@ -925,17 +829,13 @@
           if (e.target.closest?.("[data-sound-add-layer]")) {
             const e = g(a);
             return void (
-              L(t, a, e) &&
-              (y(t, a, e.id + " LOADED INTO THE INSTRUMENT."),
-              O(t, a, "instrument"))
+              L(t, a, e) && (y(t, a, e.id + " LOADED INTO THE INSTRUMENT."), O(t, a, "instrument"))
             );
           }
           const o = e.target.closest?.("[data-sound-layer-play]");
           if (o) {
             const e = a.layers.find((e) => e.id === o.dataset.soundLayerPlay);
-            return void (
-              e && (e.audio.paused ? U(t, a, e) : (e.audio.pause(), D(t, e)))
-            );
+            return void (e && (e.audio.paused ? U(t, a, e) : (e.audio.pause(), D(t, e))));
           }
           const i = e.target.closest?.("[data-sound-layer-loop]");
           if (i) {
@@ -950,9 +850,7 @@
           }
           const l = e.target.closest?.("[data-sound-layer-reverse]");
           if (l) {
-            const e = a.layers.find(
-              (e) => e.id === l.dataset.soundLayerReverse,
-            );
+            const e = a.layers.find((e) => e.id === l.dataset.soundLayerReverse);
             return void (e && T(t, a, e));
           }
           const u = e.target.closest?.("[data-sound-layer-echo]");
@@ -963,20 +861,12 @@
               ((e.echo = !e.echo),
               e.processor.setEcho(e.echo),
               D(t, e),
-              y(
-                t,
-                a,
-                e.echo
-                  ? "ECHO APPLIED TO " + e.id + "."
-                  : "ECHO REMOVED FROM " + e.id + ".",
-              ))
+              y(t, a, e.echo ? "ECHO APPLIED TO " + e.id + "." : "ECHO REMOVED FROM " + e.id + "."))
             );
           }
           const p = e.target.closest?.("[data-sound-layer-remove]");
           if (p) {
-            const e = a.layers.findIndex(
-              (e) => e.id === p.dataset.soundLayerRemove,
-            );
+            const e = a.layers.findIndex((e) => e.id === p.dataset.soundLayerRemove);
             if (e >= 0) {
               const [s] = a.layers.splice(e, 1);
               (w(s), f(t, a), y(t, a, s.id + " REMOVED FROM THE INSTRUMENT."));
@@ -985,8 +875,7 @@
           }
           if (e.target.closest?.("[data-sound-weave]")) return P(t, a);
           if (e.target.closest?.("[data-sound-stop]")) return M(t, a);
-          if (e.target.closest?.("[data-sound-back-field]"))
-            return O(t, a, "field");
+          if (e.target.closest?.("[data-sound-back-field]")) return O(t, a, "field");
           const E = e.target.closest?.("[data-sound-trace-restore]");
           if (E)
             return (async function (e, t, a) {
@@ -1011,9 +900,7 @@
                   "TRACE RESTORED / " +
                     (s.name || s.id) +
                     (n.length ? " / MISSING SOURCES: " + n.join(", ") : "") +
-                    (r.length
-                      ? " / REVERSE UNAVAILABLE: " + r.join(", ")
-                      : "") +
+                    (r.length ? " / REVERSE UNAVAILABLE: " + r.join(", ") : "") +
                     ".",
                 ),
                 window.JIHANKI_EVENTS?.record?.("sound-trace-restored", {
@@ -1026,14 +913,8 @@
             ? (function (e, t, a) {
                 const s = t.traces.filter((e) => e.id !== a);
                 I(s)
-                  ? ((t.traces = s),
-                    y(e, t, "TRACE REMOVED FROM THIS BROWSER."),
-                    f(e, t))
-                  : y(
-                      e,
-                      t,
-                      "LOCAL STORAGE IS UNAVAILABLE. TRACE WAS NOT DELETED.",
-                    );
+                  ? ((t.traces = s), y(e, t, "TRACE REMOVED FROM THIS BROWSER."), f(e, t))
+                  : y(e, t, "LOCAL STORAGE IS UNAVAILABLE. TRACE WAS NOT DELETED.");
               })(t, a, v.dataset.soundTraceDelete)
             : void 0;
         }),
@@ -1042,9 +923,7 @@
           if (s && a.preview) {
             const e = Number(a.preview.duration);
             return (
-              Number.isFinite(e) &&
-                e > 0 &&
-                (a.preview.currentTime = (Number(s.value) / 1e3) * e),
+              Number.isFinite(e) && e > 0 && (a.preview.currentTime = (Number(s.value) / 1e3) * e),
               void h(t, a)
             );
           }
@@ -1053,16 +932,11 @@
             const e = a.layers.find((e) => e.id === n.dataset.soundLayerVolume);
             if (!e) return;
             ((e.volume = Math.max(0, Math.min(1, Number(n.value) / 100))),
-              e.processor
-                ? e.processor.setGain(e.volume)
-                : (e.audio.volume = e.volume));
+              e.processor ? e.processor.setGain(e.volume) : (e.audio.volume = e.volume));
             const s = E(t, "data-sound-layer-level", e.id);
             return (
               s && (s.textContent = Math.round(100 * e.volume) + "%"),
-              void n.setAttribute(
-                "aria-valuetext",
-                Math.round(100 * e.volume) + " percent",
-              )
+              void n.setAttribute("aria-valuetext", Math.round(100 * e.volume) + " percent")
             );
           }
           const r = e.target.closest?.("[data-sound-layer-pan]");
@@ -1073,8 +947,7 @@
             const s = e.processor?.setPan?.(e.pan),
               n = e.pan < -0.05 ? "Left" : e.pan > 0.05 ? "Right" : "Center",
               o = E(t, "data-sound-layer-pan-value", e.id);
-            (o &&
-              (o.textContent = "Left" === n ? "L" : "Right" === n ? "R" : "C"),
+            (o && (o.textContent = "Left" === n ? "L" : "Right" === n ? "R" : "C"),
               r.setAttribute("aria-valuetext", n),
               e.processor &&
                 !1 === s &&
@@ -1155,16 +1028,13 @@
       if (!t) return;
       const a = A(t);
       try {
-        (a.preview?.pause(),
-          a.preview?.removeAttribute("src"),
-          a.preview?.load());
+        (a.preview?.pause(), a.preview?.removeAttribute("src"), a.preview?.load());
       } catch (e) {}
       C(a);
     },
     getState: function (e) {
       const t = b(e);
-      if (!t)
-        return { view: "field", running: !1, activeIds: [], layerIds: [] };
+      if (!t) return { view: "field", running: !1, activeIds: [], layerIds: [] };
       const a = A(t),
         s = a.layers.filter((e) => !e.audio.paused).map((e) => e.id);
       return {

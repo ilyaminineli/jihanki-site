@@ -1406,10 +1406,7 @@
   stroke-width: 1.75px;
   stroke-dasharray: 5 4;
 }
-.memory-map-panel
-  .map-memory-mode
-  .map-connections
-  line.map-edge-transit-corridor {
+.memory-map-panel .map-memory-mode .map-connections line.map-edge-transit-corridor {
   stroke-width: 2px;
   stroke-dasharray: 9 4 2 4;
 }
@@ -1506,18 +1503,13 @@
   width: 4px;
   height: 4px;
 }
-.memory-map-panel
-  .map-pan-layer
-  .map-pin-dot-only.map-pin-precision-prefecture {
+.memory-map-panel .map-pan-layer .map-pin-dot-only.map-pin-precision-prefecture {
   border-color: var(--jhk-color-gray-205-a-9000);
   background: var(--jhk-color-gray-112-a-2400);
   width: 19px;
   height: 19px;
 }
-.memory-map-panel
-  .map-pan-layer
-  .map-pin-dot-only.map-pin-precision-prefecture
-  span {
+.memory-map-panel .map-pan-layer .map-pin-dot-only.map-pin-precision-prefecture span {
   width: 6px;
   height: 6px;
 }
@@ -1570,14 +1562,10 @@
   height: 14px;
 }
 .memory-map-panel .map-pan-layer .map-pin-place-card.map-pin-precision-area,
-.memory-map-panel
-  .map-pan-layer
-  .map-pin-place-card.map-pin-precision-prefecture {
+.memory-map-panel .map-pan-layer .map-pin-place-card.map-pin-precision-prefecture {
   border-style: dashed;
 }
-.memory-map-panel
-  .map-pan-layer
-  .map-pin-place-card.map-pin-precision-locality {
+.memory-map-panel .map-pan-layer .map-pin-place-card.map-pin-precision-locality {
   border-color: var(--jhk-color-gray-172-a-7200);
 }
 .memory-map-panel .map-canvas:before {
@@ -1618,10 +1606,7 @@
   stroke-width: 5px;
   stroke-dasharray: 10 5;
 }
-.memory-map-panel
-  .map-memory-mode
-  .map-connections
-  line.map-edge-transit-corridor {
+.memory-map-panel .map-memory-mode .map-connections line.map-edge-transit-corridor {
   stroke: var(--jhk-color-gray-246-a-9800);
   stroke-width: 6px;
   stroke-dasharray: 14 5 2 5;
@@ -1747,10 +1732,7 @@
 .artifact-relations .relation-card--text-only .relation-copy {
   grid-column: 1;
 }
-#artifact
-  .artifact-window.artifact-window--wide
-  #artifact-content
-  .artifact-section-label {
+#artifact .artifact-window.artifact-window--wide #artifact-content .artifact-section-label {
   font-size: 12px;
   line-height: 1.5;
 }
@@ -1797,17 +1779,10 @@
   font-size: 12px;
   line-height: 1.5;
 }
-#artifact
-  .artifact-window.artifact-window--wide
-  #artifact-content
-  .relation-place-edge {
+#artifact .artifact-window.artifact-window--wide #artifact-content .relation-place-edge {
   font-size: 13px;
   line-height: 1.6;
 }
-#artifact
-  .artifact-window.artifact-window--wide
-  #artifact-content
-  .relation-place-edge
-  small {
+#artifact .artifact-window.artifact-window--wide #artifact-content .relation-place-edge small {
   font-size: 11px;
 }

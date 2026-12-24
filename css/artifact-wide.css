@@ -15,11 +15,7 @@
   width: 100%;
   min-width: 0;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .artifact-locations
-  .location-link {
+#artifact .artifact-window #artifact-content .artifact-locations .location-link {
   white-space: normal;
   text-align: left;
   align-items: center;
@@ -48,22 +44,13 @@
   max-height: min(52vh, 540px);
   padding: 5px 0 14px;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .map-place-index
-  .map-place-list
-  button {
+#artifact .artifact-window #artifact-content .map-place-index .map-place-list button {
   min-height: 42px;
   padding: 8px 10px;
   font-size: var(--jhk-type-label) !important;
   line-height: 1.45 !important;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .artifact-locations
-  .artifact-section-label,
+#artifact .artifact-window #artifact-content .artifact-locations .artifact-section-label,
 #artifact .artifact-window #artifact-content .map-legend > span {
   font-size: var(--jhk-type-meta) !important;
 }
@@ -242,17 +229,13 @@
   height: 18px;
 }
 #artifact #artifact-content .media-record-controls--video {
-  grid-template-columns: 44px minmax(68px, auto) minmax(42px, 1fr) minmax(
-      100px,
-      auto
-    ) 44px;
+  grid-template-columns:
+    44px minmax(68px, auto) minmax(42px, 1fr) minmax(100px, auto)
+    44px;
   gap: 9px;
 }
 #artifact #artifact-content .media-record-controls--audio {
-  grid-template-columns: 44px minmax(68px, auto) minmax(42px, 1fr) minmax(
-      100px,
-      auto
-    );
+  grid-template-columns: 44px minmax(68px, auto) minmax(42px, 1fr) minmax(100px, auto);
   gap: 9px;
 }
 #artifact #artifact-content .media-record-range,
@@ -426,11 +409,7 @@
   font-size: var(--jhk-type-label);
   line-height: 1.4;
 }
-#artifact
-  #artifact-content
-  .memory-map-panel
-  .map-view-controls
-  button[data-map-fit] {
+#artifact #artifact-content .memory-map-panel .map-view-controls button[data-map-fit] {
   min-height: 44px;
   font-size: var(--jhk-type-meta);
 }
@@ -461,17 +440,13 @@
     font-size: var(--jhk-type-body);
   }
   #artifact #artifact-content .media-record-controls--video {
-    grid-template-columns: 44px minmax(64px, auto) minmax(28px, 1fr) minmax(
-        88px,
-        auto
-      ) 44px;
+    grid-template-columns:
+      44px minmax(64px, auto) minmax(28px, 1fr) minmax(88px, auto)
+      44px;
     gap: 6px;
   }
   #artifact #artifact-content .media-record-controls--audio {
-    grid-template-columns: 44px minmax(64px, auto) minmax(28px, 1fr) minmax(
-        88px,
-        auto
-      );
+    grid-template-columns: 44px minmax(64px, auto) minmax(28px, 1fr) minmax(88px, auto);
     gap: 6px;
   }
 }

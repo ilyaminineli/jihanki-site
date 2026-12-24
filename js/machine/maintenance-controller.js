@@ -14,9 +14,7 @@
       ];
       for (const e of t)
         if ("function" != typeof n[e])
-          throw new TypeError(
-            "Machine maintenance controller requires " + e + "().",
-          );
+          throw new TypeError("Machine maintenance controller requires " + e + "().");
       let r = [],
         i = 0,
         c = null,

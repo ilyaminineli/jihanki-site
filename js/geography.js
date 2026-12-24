@@ -1,10 +1,6 @@
 !(function () {
   const a = {
-      "fuji-six-yokai-video": [
-        "Mount Fuji",
-        "Yamanashi",
-        "Nojima Fujiyoshida Store",
-      ],
+      "fuji-six-yokai-video": ["Mount Fuji", "Yamanashi", "Nojima Fujiyoshida Store"],
       "mountain-remembers-mv": [
         "Mount Fuji",
         "Aokigahara",
@@ -17,12 +13,7 @@
       gonshan: ["Japan / 2026 expedition"],
       tunnel: ["Niikura Tunnel", "Yamanashi"],
       hotaru: ["Japan / 2026 expedition"],
-      "aokigahara-pentalogy": [
-        "Mount Fuji",
-        "Aokigahara",
-        "Lake Saiko",
-        "Fuji Five Lakes",
-      ],
+      "aokigahara-pentalogy": ["Mount Fuji", "Aokigahara", "Lake Saiko", "Fuji Five Lakes"],
       "daily-2026-07-20": ["Sheremetyevo", "Moscow"],
       "daily-2026-07-21": ["Haneda", "Shinjuku", "Kawaguchiko"],
       "daily-2026-07-22": ["Lake Saiko", "Aokigahara"],
@@ -35,13 +26,7 @@
         "Hard Off Kawaguchiko Store",
         "Nojima Fujiyoshida Store",
       ],
-      "daily-2026-07-24": [
-        "Tokyo",
-        "Shinjuku",
-        "Aokigahara",
-        "Fugaku Wind Cave",
-        "Akihabara",
-      ],
+      "daily-2026-07-24": ["Tokyo", "Shinjuku", "Aokigahara", "Fugaku Wind Cave", "Akihabara"],
       "daily-2026-07-25": ["Uno-Misaki Tunnel", "Onsen Yurari", "Yamanashi"],
       "daily-2026-07-26": [
         "Yamanashi",
@@ -50,12 +35,7 @@
         "Fujisan Sengen Shrine",
         "Kawaguchiko Nostalgic Toys Museum",
       ],
-      "daily-2026-07-27": [
-        "Mount Fuji",
-        "Yamanashi",
-        "Lake Saiko",
-        "First summit near Saiko",
-      ],
+      "daily-2026-07-27": ["Mount Fuji", "Yamanashi", "Lake Saiko", "First summit near Saiko"],
       "daily-2026-07-28": ["Tokyo"],
       "daily-2026-07-29": ["Ryugu Cave", "Koyodai"],
       "daily-2026-08-01": ["Mount Fuji", "Yamanashi"],
@@ -69,12 +49,7 @@
         "Katori",
       ],
       "takismana-fujisan": ["Fujikawaguchiko", "Mount Fuji", "Yamanashi"],
-      "person-miura-masashige": [
-        "Kadoya Shoten",
-        "Nagahama",
-        "Fujikawaguchiko",
-        "Yamanashi",
-      ],
+      "person-miura-masashige": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
       "photo-03": ["Lake Saiko", "Yamanashi"],
       "photo-04": ["Lake Saiko", "Yamanashi"],
       "photo-30": ["Fujiyoshida", "Yamanashi"],
@@ -106,40 +81,19 @@
       "photo-129": ["Tagonoura Port", "Fuji City", "Shizuoka"],
       "photo-131": ["Tagonoura Port", "Fuji City", "Shizuoka"],
       "photo-132": ["Tagonoura Port", "Fuji City", "Shizuoka"],
-      "photo-184": [
-        "Fujisan Dragon Tower",
-        "Tagonoura Minato Park",
-        "Fuji City",
-        "Shizuoka",
-      ],
+      "photo-184": ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
       "photo-185": ["Tagonoura Port", "Fuji City", "Shizuoka"],
       "photo-186": ["Tagonoura Port", "Fuji City", "Shizuoka"],
       "photo-192": ["Genko-an", "Kyoto"],
       "photo-269": ["Lake Saiko", "Yamanashi"],
       "photo-97": ["Lake Saiko", "Yamanashi"],
       "photo-233": ["Lake Saiko", "Yamanashi"],
-      "eli-texture-aoki-birds-and-crow": [
-        "Lake Saiko–Kawaguchiko shrine route",
-      ],
-      "eli-texture-aoki-birds-and-people": [
-        "Lake Saiko–Kawaguchiko shrine route",
-      ],
-      "eli-texture-aoki-birds-dialogue": [
-        "Lake Saiko–Kawaguchiko shrine route",
-      ],
+      "eli-texture-aoki-birds-and-crow": ["Lake Saiko–Kawaguchiko shrine route"],
+      "eli-texture-aoki-birds-and-people": ["Lake Saiko–Kawaguchiko shrine route"],
+      "eli-texture-aoki-birds-dialogue": ["Lake Saiko–Kawaguchiko shrine route"],
       "eli-texture-aoki-rain": ["Lake Saiko", "Yamanashi"],
-      "sound-03": [
-        "Fujisan Dragon Tower",
-        "Tagonoura Minato Park",
-        "Fuji City",
-        "Shizuoka",
-      ],
-      "sound-04": [
-        "Fujisan Dragon Tower",
-        "Tagonoura Minato Park",
-        "Fuji City",
-        "Shizuoka",
-      ],
+      "sound-03": ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
+      "sound-04": ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
       "eli-melody-drums-energetic-1": ["Lake Saiko", "Yamanashi"],
       "eli-melody-drums-energetic-2": ["Lake Saiko", "Yamanashi"],
       "sound-10": ["Lake Saiko–Kawaguchiko bicycle route"],
@@ -161,12 +115,7 @@
       ],
       "photo-174": ["Fugaku Wind Cave", "Aokigahara", "Narusawa", "Yamanashi"],
       "photo-177": ["Lake Saiko", "Yamanashi"],
-      "photo-183": [
-        "Kadoya Shoten",
-        "Nagahama",
-        "Fujikawaguchiko",
-        "Yamanashi",
-      ],
+      "photo-183": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
       "photo-187": [
         "Mt. Fuji Panoramic Ropeway",
         "Tenjoyama",
@@ -185,13 +134,7 @@
       "photo-196": ["Osaka Castle", "Osaka"],
       "photo-197": ["Osaka Castle", "Osaka"],
       "photo-201": ["CRYSTA Nagahori", "Shinsaibashi", "Osaka"],
-      "photo-173": [
-        "Satyam 1",
-        "Kamikuishiki",
-        "Fujikawaguchiko",
-        "Yamanashi",
-        "Mount Fuji",
-      ],
+      "photo-173": ["Satyam 1", "Kamikuishiki", "Fujikawaguchiko", "Yamanashi", "Mount Fuji"],
       "photo-175": ["Senbon Kitaoji", "Kyoto"],
       "photo-176": ["Tokyo"],
       "photo-179": ["Lake Saiko", "Yamanashi"],
@@ -233,11 +176,7 @@
         "Yamanashi",
         "Mount Fuji",
       ],
-      "photo-11": [
-        "Yamanaka Deguchi Inari Jinja",
-        "Lake Yamanaka",
-        "Yamanashi",
-      ],
+      "photo-11": ["Yamanaka Deguchi Inari Jinja", "Lake Yamanaka", "Yamanashi"],
       "photo-272": ["Shinsaibashi", "Osaka"],
       "photo-273": ["Katori"],
       "photo-274": ["Katori Station", "Katori"],
@@ -286,12 +225,10 @@
       "photo-288": ["Yamanashi"],
     },
     o = Object.freeze({
-      "Kawaguchiko Motor and Aviation Museum":
-        "Kawaguchiko Motor and Aviation Museum",
+      "Kawaguchiko Motor and Aviation Museum": "Kawaguchiko Motor and Aviation Museum",
       "Kawaguchiko Automobile Museum": "Kawaguchiko Motor and Aviation Museum",
       "FUJI Retromobile Museum": "Kawaguchiko Motor and Aviation Museum",
-      "FUJI Retromobile Museum & Air Museum HIKO KAN":
-        "Kawaguchiko Motor and Aviation Museum",
+      "FUJI Retromobile Museum & Air Museum HIKO KAN": "Kawaguchiko Motor and Aviation Museum",
       "Air Museum HIKO KAN": "Kawaguchiko Motor and Aviation Museum",
       "HIKO KAN": "Kawaguchiko Motor and Aviation Museum",
       "Hiko Kan": "Kawaguchiko Motor and Aviation Museum",
@@ -310,8 +247,7 @@
     e = Object.freeze({
       "Demachiyanagi–Sanjo–Otsu transit corridor":
         "A regional transit corridor; the archive does not identify one exact camera station or point along it.",
-      "Japan / 2026 expedition":
-        "A whole-expedition grouping rather than one geographic location.",
+      "Japan / 2026 expedition": "A whole-expedition grouping rather than one geographic location.",
       "Kyoto–Osaka corridor":
         "A regional travel corridor; the exact venue or camera point is not identified.",
       Kashima:
@@ -330,14 +266,12 @@
     n = {
       "Mount Fuji": "Mountain and surrounding landscape records",
       Aokigahara: "Forest walks, photographs and the Aokigahara pentalogy",
-      "Lake Saiko":
-        "Our stay at SAIKONEON, lakeside walks and field recordings",
+      "Lake Saiko": "Our stay at SAIKONEON, lakeside walks and field recordings",
       "Lake Saiko–Kawaguchiko shrine route":
         "A Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko; the shrine name is not recalled.",
       "Lake Saiko–Kawaguchiko bicycle route":
         "The bicycle route from Lake Saiko toward Kawaguchiko, where the Nagasaki remembrance siren was heard and recorded.",
-      "Lake Kawaguchi":
-        "The separate lake identified in the 2026 lantern-floating photographs",
+      "Lake Kawaguchi": "The separate lake identified in the 2026 lantern-floating photographs",
       "Oishi Park":
         "Lake Kawaguchi lantern-floating event venue; identified by event signage and official 2026 event information",
       "Fuji Five Lakes": "Regional audiovisual and expedition records",
@@ -375,8 +309,7 @@
         "Road tunnel around Lake Shōji, identified by the portal sign 宇の岬トンネル and photographed during the 25 July visit.",
       "Lake Yamanaka":
         "Named by the addition_5 national-park sign and navigation display; exact photographic camera position is not established",
-      "Lake Shōji":
-        "精進湖, displayed on the addition_5 car navigation screen.",
+      "Lake Shōji": "精進湖, displayed on the addition_5 car navigation screen.",
       Katori: "The town locality visible in street and station signage",
       "Katori Station":
         "JR Katori Station, identified by the かとり station sign and matching station interior photographs",
@@ -394,10 +327,8 @@
         "Laptop purchase and the material origin of two later video works",
       "Iyashi no Sato":
         "Saiko Iyashi no Sato Nenba; the full name is legible on the welcome sign and the village was visited on 23 July.",
-      "Fujisan Museum":
-        "Fuji worship and regional cultural history; visited on 23 July.",
-      Kyoto:
-        "Kansai road journey, hotel stay, friendship and found Nintendo DS",
+      "Fujisan Museum": "Fuji worship and regional cultural history; visited on 23 July.",
+      Kyoto: "Kansai road journey, hotel stay, friendship and found Nintendo DS",
       "Genko-an":
         "Kyoto temple with distinctive round and square windows and a traditional garden.",
       "Kinkaku-ji":
@@ -414,24 +345,19 @@
         "Yamanashi city on the northern side of Mount Fuji; a regional context for the Fuji-view McDonald's photograph and Fuji-Q area",
       "Fujisan Dragon Tower":
         "Angular observation tower at Tagonoura Minato Park, Fuji City, Shizuoka",
-      "Tagonoura Minato Park":
-        "Fuji City coastal park containing Fujisan Dragon Tower",
-      "Fuji City":
-        "Shizuoka city on Suruga Bay; location of Tagonoura Minato Park",
+      "Tagonoura Minato Park": "Fuji City coastal park containing Fujisan Dragon Tower",
+      "Fuji City": "Shizuoka city on Suruga Bay; location of Tagonoura Minato Park",
       Shizuoka: "Prefecture containing Fuji City and Tagonoura Minato Park",
-      "Tokyo Skytree":
-        "Recognisable Tokyo landmark visible above the residential street",
+      "Tokyo Skytree": "Recognisable Tokyo landmark visible above the residential street",
       "Sumida Ward":
         "Tokyo ward named by the waste-sorting notice in photo-157; Honjo and Mukojima police stations are also printed on the sign",
       Yamanashi:
         "Prefecture named by the Environment Agency / Yamanashi marker and erosion-control structure signs",
-      "Iga-Ueno":
-        "Iga City district in Mie Prefecture; location of Ueno Castle",
+      "Iga-Ueno": "Iga City district in Mie Prefecture; location of Ueno Castle",
       "Iga City": "Mie city containing Iga-Ueno and Ueno Castle",
       Mie: "Prefecture containing Iga-Ueno Castle",
       Osaka: "Kansai road journey; no concert attendance is recorded",
-      "Osaka Castle":
-        "Osaka-jo; shown from the opposite bank and in the nearby boat photograph",
+      "Osaka Castle": "Osaka-jo; shown from the opposite bank and in the nearby boat photograph",
       "Ueno Castle (Iga-Ueno)": "Ueno Castle in Iga City, Mie Prefecture.",
       Tokyo: "Urban expedition notes",
       "Ryugu Cave": "Expedition notes",
@@ -442,19 +368,15 @@
       Sheremetyevo: "Departure records",
       Moscow: "Departure records",
       Shrines: "Ritual observations",
-      "Odawara Castle":
-        "Castle shown in the illuminated stone-rampart photographs.",
+      "Odawara Castle": "Castle shown in the illuminated stone-rampart photographs.",
       "Ueno-ebisumachi":
         "Ueno-ebisumachi, the place name used in the source note; separate from Ueno Castle.",
-      Gokodai:
-        "Gokodai lookout on Mount Ashiwada, Yamanashi; clouds move through the viewpoint.",
+      Gokodai: "Gokodai lookout on Mount Ashiwada, Yamanashi; clouds move through the viewpoint.",
       "Mount Ashiwada": "Mountain on which the Gokodai lookout stands.",
-      Fujikawaguchiko:
-        "Town containing the Lake Kawaguchi sightseeing-boat landing.",
+      Fujikawaguchiko: "Town containing the Lake Kawaguchi sightseeing-boat landing.",
       "McDonald’s 139 Fujiyoshida":
         "１３９富士吉田店, the Fujiyoshida branch shown in the Mount Fuji window-view photograph.",
-      "Mt Fuji Station":
-        "Mt. Fuji Station area; exact camera position is not geotagged",
+      "Mt Fuji Station": "Mt. Fuji Station area; exact camera position is not geotagged",
       "Otsuki–Fujiyoshida junction":
         "Junction between Otsuki and Fujiyoshida; no exact camera point is assigned.",
       "Niikura Tunnel":
@@ -465,12 +387,10 @@
         "Lava tube in Aokigahara; photo sign names the cave and its historic natural-refrigerator display",
       "Mt. Fuji Panoramic Ropeway":
         "Tenjoyama ropeway above Lake Kawaguchi; identified through the cableway and lake-view sequence",
-      Tenjoyama:
-        "Mountain route and station area of the Mt. Fuji Panoramic Ropeway",
+      Tenjoyama: "Mountain route and station area of the Mt. Fuji Panoramic Ropeway",
       "Tagonoura Port":
         "Fuji City port named on the tsunami-hazard map and port-management-office marker",
-      Nagahama:
-        "Western shore district of Lake Kawaguchi, also known as Oku-Kawaguchiko",
+      Nagahama: "Western shore district of Lake Kawaguchi, also known as Oku-Kawaguchiko",
       "Kadoya Shoten":
         "Local sake shop at Nagahama 1338-7, Fujikawaguchiko; the archive links the shop-front photograph, the old counter inside, Takismana’s performance filmed there and our note about 三浦正重さん",
       "CRYSTA Nagahori":
@@ -481,16 +401,13 @@
         "Site in the former Kamikuishiki Aum compound. addition_4 (1) shows the cleared field today; photo-127 records an earlier lookout. Separate from the Satyam No. 7 sarin-production plant.",
       Kamikuishiki:
         "Former village area now within Fujikawaguchiko; location of Aum Shinrikyo’s former multi-building compound at Fujigamine",
-      "Senbon Kitaoji":
-        "Kyoto City Bus stop 千本北大路, listed by Kyoto City Transport",
+      "Senbon Kitaoji": "Kyoto City Bus stop 千本北大路, listed by Kyoto City Transport",
       "Kitaoji Shinmachi":
         "Kyoto bus-stop area 北大路新町; location remembered for the alcohol vending machine photograph",
       "Demachiyanagi–Sanjo–Otsu transit corridor":
         "Transit corridor linking Demachiyanagi, Sanjo and Otsu; no exact camera station is assigned.",
-      Demachiyanagi:
-        "Kyoto transit-area name in the Demachiyanagi–Sanjo–Otsu passage context",
-      Sanjo:
-        "Kyoto transit-area name in the Demachiyanagi–Sanjo–Otsu passage context",
+      Demachiyanagi: "Kyoto transit-area name in the Demachiyanagi–Sanjo–Otsu passage context",
+      Sanjo: "Kyoto transit-area name in the Demachiyanagi–Sanjo–Otsu passage context",
       Otsu: "Shiga city at the eastern end of the Demachiyanagi–Sanjo–Otsu corridor",
       Shiga: "Prefecture containing Otsu",
       "Kyoto–Osaka corridor":
@@ -499,8 +416,7 @@
         "Beach area in Odawara, Kanagawa; the school sign and nearby residential street belong to this outing",
       Odawara:
         "Kanagawa city containing Odawara Castle and Miyukihama; location of the illuminated moat and ishigaki photographs, plus the school-sign and residential-street sequence",
-      "Japan / 2026 expedition":
-        "Material whose precise location is not recorded",
+      "Japan / 2026 expedition": "Material whose precise location is not recorded",
       "Yamanaka Deguchi Inari Jinja":
         "The small shrine in Yamanaka, identified as 山中出口稲荷神社 by the official Yamanakako tourism association; the 5 August photograph's GPS is 35.4327861, 138.8428806.",
     },
@@ -511,12 +427,7 @@
         ? o.metadata.locations.filter((a) => !e.has(i(a)))
         : [],
       r = [...new Set([...n, ...(a[o?.id] || [])].map(i))];
-    return (
-      o?.metadata &&
-        Array.isArray(o.metadata.locations) &&
-        (o.metadata.locations = r),
-      r
-    );
+    return (o?.metadata && Array.isArray(o.metadata.locations) && (o.metadata.locations = r), r);
   }
   ((window.JIHANKI_GEOGRAPHY = {
     places() {
@@ -538,12 +449,9 @@
     locations: r,
     entries: function (a) {
       const o = i(a).toLowerCase();
-      return (window.JIHANKI_ARCHIVE || []).filter((a) =>
-        r(a).some((a) => a.toLowerCase() === o),
-      );
+      return (window.JIHANKI_ARCHIVE || []).filter((a) => r(a).some((a) => a.toLowerCase() === o));
     },
-    description: (a) =>
-      n[i(a)] || "Archive records associated with this location.",
+    description: (a) => n[i(a)] || "Archive records associated with this location.",
   }),
     (window.JIHANKI_ARCHIVE || []).forEach(r));
 })();

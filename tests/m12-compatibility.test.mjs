@@ -43,13 +43,11 @@ test("M12 place adapter preserves field-for-field legacy geography parity across
     id: record.id,
     locations: Array.from(geography.locations(record)),
   }));
-  const baselineLocationsByRecordId = new Map(
-    baselineRows.map((row) => [row.id, row.locations]),
-  );
-  const baselinePlaceCounts = Array.from(
-    geography.places(),
-    ({ name, count }) => ({ name, count }),
-  );
+  const baselineLocationsByRecordId = new Map(baselineRows.map((row) => [row.id, row.locations]));
+  const baselinePlaceCounts = Array.from(geography.places(), ({ name, count }) => ({
+    name,
+    count,
+  }));
 
   const before = JSON.stringify({
     records: records.map((record) => ({
@@ -74,9 +72,7 @@ test("M12 place adapter preserves field-for-field legacy geography parity across
     baselineRows.map((row) => [row.id, row.locations]),
   );
   assert.deepEqual(projection.places, baselinePlaceCounts);
-  assert.deepEqual(projection.appliedAssignmentIds, [
-    "assignment-photo-251-uno-misaki-tunnel",
-  ]);
+  assert.deepEqual(projection.appliedAssignmentIds, ["assignment-photo-251-uno-misaki-tunnel"]);
   assert.equal(
     JSON.stringify({
       records: records.map((record) => ({
@@ -95,19 +91,14 @@ test("M12 place adapter preserves field-for-field legacy geography parity across
 test("photo-251 retains its broad legacy context while its target site name is canonical", async () => {
   const window = await loadLegacyGeography();
   const record = window.JIHANKI_ARCHIVE.find((item) => item.id === "photo-251");
-  const baseline = new Map([
-    ["photo-251", Array.from(window.JIHANKI_GEOGRAPHY.locations(record))],
-  ]);
+  const baseline = new Map([["photo-251", Array.from(window.JIHANKI_GEOGRAPHY.locations(record))]]);
   const projection = buildLegacyGeographyProjection({
     records: [record],
     baselineLocationsByRecordId: baseline,
     placeEntities: window.JIHANKI_RELATIONSHIP_DATA.placeEntities,
     placeAssignments: window.JIHANKI_RELATIONSHIP_DATA.placeAssignments,
   });
-  assert.deepEqual(projection.records[0].locations, [
-    "Uno-Misaki Tunnel",
-    "Yamanashi",
-  ]);
+  assert.deepEqual(projection.records[0].locations, ["Uno-Misaki Tunnel", "Yamanashi"]);
 });
 
 test("unconfirmed assignments are ignored and ambiguous aliases are never selected arbitrarily", () => {
@@ -124,28 +115,18 @@ test("unconfirmed assignments are ignored and ambiguous aliases are never select
     placeEntities: fixture.places,
     placeAssignments: { assignments },
   });
-  assert.deepEqual(candidateProjection.records[0].locations, [
-    "Shared label",
-    "Example City",
-  ]);
+  assert.deepEqual(candidateProjection.records[0].locations, ["Shared label", "Example City"]);
   assert.deepEqual(candidateProjection.appliedAssignmentIds, []);
 
   assignments[0] = { ...assignments[0], status: "confirmed" };
   const ambiguousProjection = buildLegacyGeographyProjection({
     records: [record],
-    baselineLocationsByRecordId: new Map([
-      [record.id, ["Example Park", "例公園"]],
-    ]),
+    baselineLocationsByRecordId: new Map([[record.id, ["Example Park", "例公園"]]]),
     placeEntities: fixture.places,
     placeAssignments: { assignments },
   });
-  assert.deepEqual(ambiguousProjection.records[0].locations, [
-    "Example Park",
-    "例公園",
-  ]);
+  assert.deepEqual(ambiguousProjection.records[0].locations, ["Example Park", "例公園"]);
   assert.ok(
-    ambiguousProjection.diagnostics.some(
-      (issue) => issue.code === "M12_COMPAT_ALIAS_AMBIGUOUS",
-    ),
+    ambiguousProjection.diagnostics.some((issue) => issue.code === "M12_COMPAT_ALIAS_AMBIGUOUS"),
   );
 });

@@ -44,8 +44,7 @@ test("legacy coverage census resolves the approved tunnel and August event place
   ]) {
     assert.ok(
       report.resolvedNames.some(
-        (entry) =>
-          entry.label === label && entry.candidatePlaceIds.includes(placeId),
+        (entry) => entry.label === label && entry.candidatePlaceIds.includes(placeId),
       ),
       label + " must resolve to its reviewed stable place identity",
     );
@@ -61,9 +60,7 @@ test("legacy coverage census resolves the approved tunnel and August event place
   for (const counts of Object.values(report.domains)) {
     assert.equal(
       counts.totalOccurrences,
-      counts.resolvedOccurrences +
-        counts.unresolvedOccurrences +
-        counts.ambiguousOccurrences,
+      counts.resolvedOccurrences + counts.unresolvedOccurrences + counts.ambiguousOccurrences,
     );
   }
   assert.equal(report.mapLineAudit.true, 0);
@@ -73,9 +70,7 @@ test("legacy coverage census resolves the approved tunnel and August event place
 
 test("legacy alias resolution uses the target entity and never mints IDs from labels", () => {
   const report = buildM12LegacyNameCoverage({
-    events: [
-      { id: "legacy-test", placeIds: ["Unamisaki Tunnel", "Mystery Stop"] },
-    ],
+    events: [{ id: "legacy-test", placeIds: ["Unamisaki Tunnel", "Mystery Stop"] }],
     placeLinks: [],
     routes: [],
     placeEntities: {
@@ -97,10 +92,7 @@ test("legacy alias resolution uses the target entity and never mints IDs from la
 
   assert.equal(report.resolvedOccurrences, 1);
   assert.equal(report.unresolvedOccurrences, 1);
-  assert.equal(
-    report.resolvedNames[0].candidatePlaceIds[0],
-    "place-uno-misaki-tunnel",
-  );
+  assert.equal(report.resolvedNames[0].candidatePlaceIds[0], "place-uno-misaki-tunnel");
   assert.deepEqual(report.unresolvedNames[0].candidatePlaceIds, []);
 });
 
@@ -122,8 +114,5 @@ test("ambiguous place aliases retain every candidate instead of selecting one", 
   });
 
   assert.equal(report.ambiguousOccurrences, 1);
-  assert.deepEqual(report.ambiguousNames[0].candidatePlaceIds, [
-    "place-alpha",
-    "place-beta",
-  ]);
+  assert.deepEqual(report.ambiguousNames[0].candidatePlaceIds, ["place-alpha", "place-beta"]);
 });

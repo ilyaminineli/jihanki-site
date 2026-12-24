@@ -14,23 +14,15 @@
     t = window.ARCHIVE,
     e = window.JIHANKI_ARCHIVE;
   if (!t || !Array.isArray(e))
-    throw new Error(
-      "JIHANKI archive catalogue requires data/archive.js to load first",
-    );
+    throw new Error("JIHANKI archive catalogue requires data/archive.js to load first");
   const o = new Map();
   (r.forEach((r) => {
     const e = t[r];
-    if (!Array.isArray(e))
-      throw new Error("JIHANKI archive catalogue group is missing: " + r);
+    if (!Array.isArray(e)) throw new Error("JIHANKI archive catalogue group is missing: " + r);
     e.forEach((r) => {
       if (!r || "string" != typeof r.id || !r.id.trim())
-        throw new Error(
-          "JIHANKI archive catalogue contains a record without a stable ID",
-        );
-      if (o.has(r.id))
-        throw new Error(
-          "JIHANKI archive catalogue contains duplicate ID: " + r.id,
-        );
+        throw new Error("JIHANKI archive catalogue contains a record without a stable ID");
+      if (o.has(r.id)) throw new Error("JIHANKI archive catalogue contains duplicate ID: " + r.id);
       o.set(r.id, r);
     });
   }),

@@ -77,11 +77,7 @@
         {
           "type": "list",
           "ordered": false,
-          "items": [
-            "Artificial beings.",
-            "Contemporary folklore.",
-            "The first guardian of Japan."
-          ]
+          "items": ["Artificial beings.", "Contemporary folklore.", "The first guardian of Japan."]
         }
       ]
     },

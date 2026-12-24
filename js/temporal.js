@@ -17,9 +17,7 @@
     t = /\.(?:jpe?g|png|webp|gif|svg)$/i,
     r = window.JIHANKI_SHARED.escapeHTML;
   function a(e) {
-    const r = String(
-      e?.image || (t.test(String(e?.file || "")) ? e.file : "") || "",
-    ).trim();
+    const r = String(e?.image || (t.test(String(e?.file || "")) ? e.file : "") || "").trim();
     return !r ||
       !r.startsWith("media/") ||
       r.split("/").includes("..") ||
@@ -33,9 +31,7 @@
     let r = t.match(/^(\d{4})$/);
     if (r) {
       const e = Number(r[1]);
-      return e >= 1 && e <= 9999
-        ? { year: e, month: 0, day: 0, precision: "year", raw: t }
-        : null;
+      return e >= 1 && e <= 9999 ? { year: e, month: 0, day: 0, precision: "year", raw: t } : null;
     }
     if (((r = t.match(/^(\d{4})-(\d{2})$/)), r)) {
       const e = Number(r[1]),
@@ -44,8 +40,7 @@
         ? { year: e, month: a, day: 0, precision: "month", raw: t }
         : null;
     }
-    if (((r = t.match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/)), !r))
-      return null;
+    if (((r = t.match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/)), !r)) return null;
     const a = Number(r[1]),
       n = Number(r[2]),
       s = Number(r[3]),
@@ -73,11 +68,8 @@
     );
   }
   function s() {
-    const e =
-      window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() || window.JIHANKI_ARCHIVE;
-    return Array.isArray(e)
-      ? e.filter((e) => e && "string" == typeof e.id && e.id)
-      : [];
+    const e = window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() || window.JIHANKI_ARCHIVE;
+    return Array.isArray(e) ? e.filter((e) => e && "string" == typeof e.id && e.id) : [];
   }
   function o(e) {
     return e.slice().sort((e, t) => {
@@ -89,15 +81,9 @@
             "minute" === r.precision && "minute" === a.precision
               ? 60 * a.hour + a.minute - (60 * r.hour + r.minute)
               : 0;
-        return (
-          n || s || String(e.title || "").localeCompare(String(t.title || ""))
-        );
+        return n || s || String(e.title || "").localeCompare(String(t.title || ""));
       }
-      return r
-        ? -1
-        : a
-          ? 1
-          : String(e.title || "").localeCompare(String(t.title || ""));
+      return r ? -1 : a ? 1 : String(e.title || "").localeCompare(String(t.title || ""));
     });
   }
   function i(t) {
@@ -108,8 +94,7 @@
             if ("year" === t.precision) return String(t.year);
             if ("month" === t.precision) return e[t.month - 1] + " " + t.year;
             const r = new Date(0);
-            (r.setUTCHours(0, 0, 0, 0),
-              r.setUTCFullYear(t.year, t.month - 1, t.day));
+            (r.setUTCHours(0, 0, 0, 0), r.setUTCFullYear(t.year, t.month - 1, t.day));
             const a = new Intl.DateTimeFormat("en-GB", {
               day: "numeric",
               month: "short",
@@ -117,19 +102,13 @@
               timeZone: "UTC",
             }).format(r);
             return "minute" === t.precision
-              ? a +
-                  ", " +
-                  String(t.hour).padStart(2, "0") +
-                  ":" +
-                  String(t.minute).padStart(2, "0")
+              ? a + ", " + String(t.hour).padStart(2, "0") + ":" + String(t.minute).padStart(2, "0")
               : a;
           })(s)
         : t.date
           ? "Date as recorded: " + String(t.date)
           : "Date not recorded",
-      i = String(
-        t.machineCategory || t.category || t.type || "Archive",
-      ).replace(/[-_]/g, " "),
+      i = String(t.machineCategory || t.category || t.type || "Archive").replace(/[-_]/g, " "),
       l = a(t),
       c = l
         ? '<span class="temporal-record-media"><img src="' +
@@ -190,8 +169,7 @@
       });
       const c = new Map();
       r.forEach((e) => {
-        (c.has(e.parsed.year) || c.set(e.parsed.year, []),
-          c.get(e.parsed.year).push(e));
+        (c.has(e.parsed.year) || c.set(e.parsed.year, []), c.get(e.parsed.year).push(e));
       });
       const m = [...c.keys()].sort((e, t) => t - e),
         d = m[0] || null,
@@ -201,11 +179,7 @@
               .map((t) =>
                 (function (t, r, a) {
                   const n = r.filter((e) => "year" !== e.parsed.precision),
-                    s = o(
-                      r
-                        .filter((e) => "year" === e.parsed.precision)
-                        .map((e) => e.item),
-                    ),
+                    s = o(r.filter((e) => "year" === e.parsed.precision).map((e) => e.item)),
                     l = new Map();
                   n.forEach((e) => {
                     const t = String(e.parsed.month).padStart(2, "0");
@@ -223,8 +197,7 @@
                                 t.parsed.day - e.parsed.day ||
                                 Number("minute" === t.parsed.precision) -
                                   Number("minute" === e.parsed.precision) ||
-                                ("minute" === e.parsed.precision &&
-                                "minute" === t.parsed.precision
+                                ("minute" === e.parsed.precision && "minute" === t.parsed.precision
                                   ? 60 * t.parsed.hour +
                                     t.parsed.minute -
                                     (60 * e.parsed.hour + e.parsed.minute)
@@ -258,12 +231,9 @@
                       t +
                       '</span><span class="temporal-year-meta"><strong>' +
                       r.length +
-                      (1 === r.length
-                        ? " record</strong>"
-                        : " records</strong>") +
+                      (1 === r.length ? " record</strong>" : " records</strong>") +
                       '</span></summary><div class="temporal-year-body"><div class="temporal-year-months">' +
-                      (c ||
-                        '<p class="temporal-empty">No records at this date precision.</p>') +
+                      (c || '<p class="temporal-empty">No records at this date precision.</p>') +
                       "</div></div></details>"
                   );
                 })(t, c.get(t), d),
@@ -296,9 +266,7 @@
         total: e.length,
         ...l(e),
         images: e.filter((e) => !!a(e)).length,
-        years: [...new Set(e.map((e) => n(e.date)?.year).filter(Boolean))].sort(
-          (e, t) => e - t,
-        ),
+        years: [...new Set(e.map((e) => n(e.date)?.year).filter(Boolean))].sort((e, t) => e - t),
       };
     },
   };

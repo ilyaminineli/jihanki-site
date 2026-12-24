@@ -268,9 +268,7 @@
           supports: ["event-locality", "district-to-lake-association"],
           provenance:
             "The event memory and internal photo-identification review place the 15 August festival in Nagahama on Lake Kawaguchi's western shore.",
-          limitations: [
-            "photo-180's exact camera position is not established.",
-          ],
+          limitations: ["photo-180's exact camera position is not established."],
         },
       ],
     },
@@ -283,19 +281,11 @@
         {
           strength: "direct",
           documentIds: ["event-2026-08-16-mt-fuji-lantern-floating"],
-          recordIds: [
-            "photo-24",
-            "photo-25",
-            "photo-26",
-            "photo-27",
-            "photo-28",
-          ],
+          recordIds: ["photo-24", "photo-25", "photo-26", "photo-27", "photo-28"],
           supports: ["event-venue", "lake-association"],
           provenance:
             "The 16 August event document identifies Oishi Park on Lake Kawaguchi; the five dated photographs document the lantern event at that venue.",
-          limitations: [
-            "No camera coordinates or precise positions along the shore are assigned.",
-          ],
+          limitations: ["No camera coordinates or precise positions along the shore are assigned."],
         },
       ],
     },

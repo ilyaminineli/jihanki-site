@@ -30,10 +30,7 @@ export function buildM12LegacyNameCoverage({
   const aliasIndex = new Map();
 
   for (const place of places) {
-    const labels = [
-      place?.name,
-      ...list(place?.names).map((entry) => entry?.value),
-    ];
+    const labels = [place?.name, ...list(place?.names).map((entry) => entry?.value)];
     for (const label of labels) {
       if (typeof label !== "string" || !label.trim()) continue;
       const key = normalizeLabel(label);
@@ -78,9 +75,7 @@ export function buildM12LegacyNameCoverage({
 
   for (const occurrence of occurrences) {
     const key = normalizeLabel(occurrence.label);
-    const candidatePlaceIds = [...(aliasIndex.get(key) || [])].sort(
-      compareText,
-    );
+    const candidatePlaceIds = [...(aliasIndex.get(key) || [])].sort(compareText);
     const status =
       candidatePlaceIds.length === 0
         ? "unresolved"
@@ -123,17 +118,10 @@ export function buildM12LegacyNameCoverage({
     const items = occurrences.filter((item) => item.domain === domain);
     domains[domain] = {
       totalOccurrences: items.length,
-      resolvedOccurrences: items.filter((item) =>
-        resolvedOccurrences.includes(item),
-      ).length,
-      unresolvedOccurrences: items.filter((item) =>
-        unresolvedOccurrences.includes(item),
-      ).length,
-      ambiguousOccurrences: items.filter((item) =>
-        ambiguousOccurrences.includes(item),
-      ).length,
-      uniqueLabels: new Set(items.map((item) => normalizeLabel(item.label)))
-        .size,
+      resolvedOccurrences: items.filter((item) => resolvedOccurrences.includes(item)).length,
+      unresolvedOccurrences: items.filter((item) => unresolvedOccurrences.includes(item)).length,
+      ambiguousOccurrences: items.filter((item) => ambiguousOccurrences.includes(item)).length,
+      uniqueLabels: new Set(items.map((item) => normalizeLabel(item.label))).size,
     };
   }
 
@@ -145,16 +133,13 @@ export function buildM12LegacyNameCoverage({
       status: entry.status,
       candidatePlaceIds: entry.candidatePlaceIds,
     }))
-    .sort((left, right) =>
-      compareText(normalizeLabel(left.label), normalizeLabel(right.label)),
-    );
+    .sort((left, right) => compareText(normalizeLabel(left.label), normalizeLabel(right.label)));
 
   const mapLine = {
     true: list(routes).filter((route) => route?.mapLine === true).length,
     false: list(routes).filter((route) => route?.mapLine === false).length,
-    unspecified: list(routes).filter(
-      (route) => route?.mapLine !== true && route?.mapLine !== false,
-    ).length,
+    unspecified: list(routes).filter((route) => route?.mapLine !== true && route?.mapLine !== false)
+      .length,
   };
 
   return {
@@ -197,8 +182,7 @@ async function loadLegacyInputs() {
 }
 
 const directExecution =
-  process.argv[1] &&
-  pathToFileURL(resolve(process.argv[1])).href === import.meta.url;
+  process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url;
 
 if (directExecution) {
   const { events, relationships } = await loadLegacyInputs();

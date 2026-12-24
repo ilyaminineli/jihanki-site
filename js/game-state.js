@@ -39,15 +39,12 @@
           kind: String(s.kind || "discovery"),
           truthLayer: t.includes(s.truthLayer) ? s.truthLayer : "interpretive",
           text: s.text.trim().slice(0, 500),
-          sourceRecordIds: Array.isArray(s.sourceRecordIds)
-            ? [...s.sourceRecordIds]
-            : [],
+          sourceRecordIds: Array.isArray(s.sourceRecordIds) ? [...s.sourceRecordIds] : [],
           createdAt: o,
         };
       return (
         e.notebookEntries.push(i),
-        e.notebookEntries.length > n &&
-          e.notebookEntries.splice(0, e.notebookEntries.length - n),
+        e.notebookEntries.length > n && e.notebookEntries.splice(0, e.notebookEntries.length - n),
         i
       );
     },
@@ -58,9 +55,7 @@
       for (const t of e.quests)
         o[t.id] = {
           status:
-            Array.isArray(t.startConditions) && t.startConditions.length
-              ? "locked"
-              : "active",
+            Array.isArray(t.startConditions) && t.startConditions.length ? "locked" : "active",
           completedStageIds: [],
           rewardGranted: !1,
           completedAt: null,
@@ -88,13 +83,10 @@
     },
     validateGameState: function (e, o) {
       const i = [];
-      if (!e || "object" != typeof e || Array.isArray(e))
-        return ["save state must be an object"];
+      if (!e || "object" != typeof e || Array.isArray(e)) return ["save state must be an object"];
       1 !== e.schemaVersion && i.push("state.schemaVersion is unsupported");
       const c = o.world,
-        d = Array.isArray(c.archiveRecordIds)
-          ? new Set(c.archiveRecordIds)
-          : null,
+        d = Array.isArray(c.archiveRecordIds) ? new Set(c.archiveRecordIds) : null,
         a = Array.isArray(c.archiveConnections) ? c.archiveConnections : [],
         u = new Map(a.map((e) => [e.id, e])),
         p = new Set(c.scenes.map((e) => e.id)),
@@ -119,8 +111,7 @@
         "notebookEntries",
         "eventLog",
       ];
-      for (const t of y)
-        Array.isArray(e[t]) || i.push("state." + t + " must be an array");
+      for (const t of y) Array.isArray(e[t]) || i.push("state." + t + " must be an array");
       for (const t of [
         "visitedSceneIds",
         "inventoryObjectIds",
@@ -156,8 +147,7 @@
             break;
           }
           const e = s.objectId + "::" + s.targetId;
-          (t.has(e) && i.push("usedObjectTargets contains a duplicate pair"),
-            t.add(e));
+          (t.has(e) && i.push("usedObjectTargets contains a duplicate pair"), t.add(e));
         }
       }
       if (
@@ -166,9 +156,7 @@
           Array.isArray(e.flags) ||
           Object.values(e.flags).some((e) => "boolean" != typeof e)) &&
           i.push("flags must be an object containing boolean values"),
-        !e.questProgress ||
-          "object" != typeof e.questProgress ||
-          Array.isArray(e.questProgress))
+        !e.questProgress || "object" != typeof e.questProgress || Array.isArray(e.questProgress))
       )
         i.push("questProgress must be an object");
       else {
@@ -201,8 +189,7 @@
             i.push("questProgress is missing quest " + t.id);
       }
       if (Array.isArray(e.notebookEntries)) {
-        e.notebookEntries.length > n &&
-          i.push("notebookEntries exceeds the configured limit");
+        e.notebookEntries.length > n && i.push("notebookEntries exceeds the configured limit");
         for (const s of e.notebookEntries) {
           if (
             !s ||
@@ -219,9 +206,7 @@
             break;
           }
           if (!r(s.sourceRecordIds)) {
-            i.push(
-              "notebookEntries sourceRecordIds must contain unique non-empty strings",
-            );
+            i.push("notebookEntries sourceRecordIds must contain unique non-empty strings");
             break;
           }
           if (d && s.sourceRecordIds.some((e) => !d.has(e))) {
@@ -233,24 +218,15 @@
       if (null != e.confirmedArchiveConnectionIds)
         if (r(e.confirmedArchiveConnectionIds))
           if (e.confirmedArchiveConnectionIds.some((e) => !u.has(e)))
-            i.push(
-              "confirmedArchiveConnectionIds contains an unknown archive connection",
-            );
+            i.push("confirmedArchiveConnectionIds contains an unknown archive connection");
           else {
-            const t = Array.isArray(e.viewedArchiveRecordIds)
-              ? e.viewedArchiveRecordIds
-              : [];
+            const t = Array.isArray(e.viewedArchiveRecordIds) ? e.viewedArchiveRecordIds : [];
             e.confirmedArchiveConnectionIds.some((e) =>
               (u.get(e).endpointRecordIds || []).some((e) => !t.includes(e)),
             ) &&
-              i.push(
-                "confirmedArchiveConnectionIds contains a connection with unviewed endpoints",
-              );
+              i.push("confirmedArchiveConnectionIds contains a connection with unviewed endpoints");
           }
-        else
-          i.push(
-            "confirmedArchiveConnectionIds must contain unique non-empty strings",
-          );
+        else i.push("confirmedArchiveConnectionIds must contain unique non-empty strings");
       return (
         Array.isArray(e.eventLog) &&
           e.eventLog.length > s &&
@@ -258,9 +234,7 @@
         (e.settings &&
           "boolean" == typeof e.settings.reducedMotion &&
           !Object.prototype.hasOwnProperty.call(e.settings, "muted")) ||
-          i.push(
-            "settings must contain reducedMotion only; audio mute is shared with the cabinet",
-          ),
+          i.push("settings must contain reducedMotion only; audio mute is shared with the cabinet"),
         i
       );
     },

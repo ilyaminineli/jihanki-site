@@ -1,26 +1,13 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import {
-  existsSync,
-  mkdtempSync,
-  mkdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-const repoRoot = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-);
-const migrationScript = path.join(
-  repoRoot,
-  "scripts/migrate-legacy-documents.mjs",
-);
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const migrationScript = path.join(repoRoot, "scripts/migrate-legacy-documents.mjs");
 const indexScript = path.join(repoRoot, "scripts/build-document-index.mjs");
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
 
@@ -44,9 +31,7 @@ function fixture() {
             role: "original account",
           },
         ],
-        sourceProvenance: [
-          { sourceId: "field-note-1", reason: "translation reference" },
-        ],
+        sourceProvenance: [{ sourceId: "field-note-1", reason: "translation reference" }],
         claims: [
           {
             id: "claim-1",
@@ -119,9 +104,7 @@ function fixture() {
           {
             id: "event",
             title: "Event",
-            blocks: [
-              { type: "paragraph", text: "Fireworks opened above the lake." },
-            ],
+            blocks: [{ type: "paragraph", text: "Fireworks opened above the lake." }],
           },
         ],
       },
@@ -155,12 +138,7 @@ test("migration maps supported event dates without inventing day precision", (t)
   const source = path.join(temp, "legacy.json");
   const output = path.join(temp, "data");
   writeFileSync(source, JSON.stringify(fixture(), null, 2));
-  const result = run(migrationScript, [
-    "--source",
-    source,
-    "--output-root",
-    output,
-  ]);
+  const result = run(migrationScript, ["--source", source, "--output-root", output]);
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const manifest = readJson(path.join(output, "documents/index.json"));
   const byId = new Map(manifest.documents.map((entry) => [entry.id, entry]));
@@ -168,10 +146,7 @@ test("migration maps supported event dates without inventing day precision", (t)
     byId.get("daily-2026-07-25").path,
     "events/2026/07/25-daily-2026-07-25/document.json",
   );
-  assert.equal(
-    byId.get("daily-2026-08-road-trip").path,
-    "events/2026/08/road-trip/document.json",
-  );
+  assert.equal(byId.get("daily-2026-08-road-trip").path, "events/2026/08/road-trip/document.json");
   assert.equal(
     byId.get("japan-trip-2026").path,
     "documents/journeys/japan-trip-2026/document.json",
@@ -191,28 +166,14 @@ test("migration moves only editorial proof fields and preserves visitor document
   const source = path.join(temp, "legacy.json");
   const output = path.join(temp, "data");
   const original = fixture().documents[0];
-  writeFileSync(
-    source,
-    JSON.stringify({ schemaVersion: 1, documents: [original] }),
-  );
-  const result = run(migrationScript, [
-    "--source",
-    source,
-    "--output-root",
-    output,
-  ]);
+  writeFileSync(source, JSON.stringify({ schemaVersion: 1, documents: [original] }));
+  const result = run(migrationScript, ["--source", source, "--output-root", output]);
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const manifest = readJson(path.join(output, "documents/index.json"));
   const entry = manifest.documents[0];
   const body = readJson(path.join(output, entry.path));
   const editorial = readJson(path.join(output, entry.editorialPath));
-  const {
-    sourceDocuments,
-    sourceProvenance,
-    claims,
-    citations,
-    ...expectedBody
-  } = original;
+  const { sourceDocuments, sourceProvenance, claims, citations, ...expectedBody } = original;
   assert.deepEqual(body, expectedBody);
   assert.deepEqual(editorial, {
     documentId: original.id,
@@ -229,24 +190,15 @@ test("document-index builder includes public Latin and Japanese terms but exclud
   const source = path.join(temp, "legacy.json");
   const output = path.join(temp, "data");
   writeFileSync(source, JSON.stringify(fixture()));
-  const migrated = run(migrationScript, [
-    "--source",
-    source,
-    "--output-root",
-    output,
-  ]);
+  const migrated = run(migrationScript, ["--source", source, "--output-root", output]);
   assert.equal(migrated.status, 0, migrated.stderr || migrated.stdout);
   const built = run(indexScript, ["--root", output, "--write"]);
   assert.equal(built.status, 0, built.stderr || built.stdout);
-  const indexManifest = readJson(
-    path.join(output, "documents/search-index/index.json"),
-  );
+  const indexManifest = readJson(path.join(output, "documents/search-index/index.json"));
   const indexDocuments = indexManifest.documentShards.flatMap(
     (shard) => readJson(path.join(output, shard.path)).documents,
   );
-  const publicDoc = indexDocuments.find(
-    (item) => item.id === "daily-2026-07-25",
-  );
+  const publicDoc = indexDocuments.find((item) => item.id === "daily-2026-07-25");
   assert.ok(publicDoc.terms.includes("recorded"));
   assert.ok(publicDoc.terms.includes("宇の"));
   assert.equal(publicDoc.terms.includes("https"), false);
@@ -258,18 +210,11 @@ test("document-index builder includes public Latin and Japanese terms but exclud
   const eventIndex = readJson(path.join(output, "events/index.json"));
   assert.deepEqual(
     eventIndex.events.map((item) => item.id),
-    [
-      "daily-2026-07-25",
-      "daily-2026-08-road-trip",
-      "event-2026-08-15-nagahama-furusato-festival",
-    ],
+    ["daily-2026-07-25", "daily-2026-08-road-trip", "event-2026-08-15-nagahama-furusato-festival"],
   );
   const check = run(indexScript, ["--root", output, "--check"]);
   assert.equal(check.status, 0, check.stderr || check.stdout);
-  const firstDocumentShard = path.join(
-    output,
-    indexManifest.documentShards[0].path,
-  );
+  const firstDocumentShard = path.join(output, indexManifest.documentShards[0].path);
   writeFileSync(firstDocumentShard, "{}");
   const stale = run(indexScript, ["--root", output, "--check"]);
   assert.notEqual(stale.status, 0);
@@ -283,12 +228,7 @@ test("migration rejects duplicate IDs and refuses to overwrite existing document
   const duplicate = fixture();
   duplicate.documents.push({ ...duplicate.documents[0] });
   writeFileSync(source, JSON.stringify(duplicate));
-  const rejected = run(migrationScript, [
-    "--source",
-    source,
-    "--output-root",
-    output,
-  ]);
+  const rejected = run(migrationScript, ["--source", source, "--output-root", output]);
   assert.notEqual(rejected.status, 0);
   assert.equal(existsSync(path.join(output, "documents/index.json")), false);
   const validSource = path.join(temp, "valid.json");
@@ -299,17 +239,9 @@ test("migration rejects duplicate IDs and refuses to overwrite existing document
   mkdirSync(path.join(output, "events/2026/07/25-daily-2026-07-25"), {
     recursive: true,
   });
-  const sentinel = path.join(
-    output,
-    "events/2026/07/25-daily-2026-07-25/document.json",
-  );
+  const sentinel = path.join(output, "events/2026/07/25-daily-2026-07-25/document.json");
   writeFileSync(sentinel, "keep-existing");
-  const overwrite = run(migrationScript, [
-    "--source",
-    validSource,
-    "--output-root",
-    output,
-  ]);
+  const overwrite = run(migrationScript, ["--source", validSource, "--output-root", output]);
   assert.notEqual(overwrite.status, 0);
   assert.equal(readFileSync(sentinel, "utf8"), "keep-existing");
 });
@@ -321,18 +253,13 @@ test("the active archive is fully modular and the legacy aggregate file is absen
     "legacy aggregate file must remain deleted",
   );
   const manifest = readJson(path.join(repoRoot, "data/documents/index.json"));
-  const searchManifest = readJson(
-    path.join(repoRoot, "data/documents/search-index/index.json"),
-  );
+  const searchManifest = readJson(path.join(repoRoot, "data/documents/search-index/index.json"));
   const searchDocuments = searchManifest.documentShards.flatMap(
     (shard) => readJson(path.join(repoRoot, "data", shard.path)).documents,
   );
   const eventIndex = readJson(path.join(repoRoot, "data/events/index.json"));
   assert.equal(manifest.schemaVersion, 2);
-  assert.ok(
-    manifest.documents.length > 0,
-    "document manifest must not be empty",
-  );
+  assert.ok(manifest.documents.length > 0, "document manifest must not be empty");
   const ids = new Set(manifest.documents.map((entry) => entry.id));
   assert.equal(ids.size, manifest.documents.length);
   for (const entry of manifest.documents) {
@@ -352,9 +279,7 @@ test("the active archive is fully modular and the legacy aggregate file is absen
         "editorial field left in visitor body: " + entry.id + " / " + field,
       );
     if (entry.editorialPath) {
-      const sidecar = readJson(
-        path.join(repoRoot, "data", entry.editorialPath),
-      );
+      const sidecar = readJson(path.join(repoRoot, "data", entry.editorialPath));
       assert.equal(sidecar.documentId, entry.id);
       for (const key of Object.keys(sidecar))
         assert.ok(
@@ -376,10 +301,7 @@ test("the active archive is fully modular and the legacy aggregate file is absen
     .sort();
   assert.deepEqual(searchDocuments.map((entry) => entry.id).sort(), publicIds);
   const eventIds = manifest.documents
-    .filter(
-      (entry) =>
-        entry.path.startsWith("events/") && entry.visibility !== "internal",
-    )
+    .filter((entry) => entry.path.startsWith("events/") && entry.visibility !== "internal")
     .map((entry) => entry.id)
     .sort();
   assert.deepEqual(eventIndex.events.map((entry) => entry.id).sort(), eventIds);

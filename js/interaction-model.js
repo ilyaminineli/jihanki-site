@@ -96,10 +96,7 @@
       },
     });
   function i(e, n, t) {
-    return (
-      n && (e.revision += 1),
-      { accepted: n, reason: t || null, state: e }
-    );
+    return (n && (e.revision += 1), { accepted: n, reason: t || null, state: e });
   }
   window.JIHANKI_INTERACTION = Object.freeze({
     VIEWS: e,
@@ -165,25 +162,18 @@
         )
       )
         return i(o, !1, "invalid-source-state");
-      if ("EXIT_SERVICE" === a && "service" !== o.view)
-        return i(o, !1, "not-in-service");
+      if ("EXIT_SERVICE" === a && "service" !== o.view) return i(o, !1, "not-in-service");
       switch (a) {
         case "ENTER_GAME_MODE":
           return "service" === o.view
             ? i(o, !1, "machine-in-service")
             : o.purchasePending || "pending" === o.transaction.status
               ? i(o, !1, "transaction-busy")
-              : ((o.view = "game"),
-                (o.overlay = "none"),
-                (o.selectedId = null),
-                i(o, !0));
+              : ((o.view = "game"), (o.overlay = "none"), (o.selectedId = null), i(o, !0));
         case "EXIT_GAME_MODE":
           return o.purchasePending || "pending" === o.transaction.status
             ? i(o, !1, "transaction-busy")
-            : ((o.view = "idle"),
-              (o.overlay = "none"),
-              (o.selectedId = null),
-              i(o, !0));
+            : ((o.view = "idle"), (o.overlay = "none"), (o.selectedId = null), i(o, !0));
         case "NAVIGATE_HOME":
         case "BROWSE_CATEGORY":
         case "SHOW_LOCATION":
@@ -193,9 +183,7 @@
             (o.view = c.view),
             (o.overlay = c.overlay),
             c.clearsSelection && (o.selectedId = null),
-            ("NAVIGATE_HOME" !== a &&
-              "EXIT_SERVICE" !== a &&
-              "ENTER_SERVICE" !== a) ||
+            ("NAVIGATE_HOME" !== a && "EXIT_SERVICE" !== a && "ENTER_SERVICE" !== a) ||
               ((o.purchasePending = !1),
               "pending" === o.transaction.status &&
                 ((o.credits = Math.min(t.credits, o.credits + 1)),
@@ -211,20 +199,13 @@
         case "OPEN_PANEL": {
           const n = s.view || "exploration";
           return e.includes(n) && "service" !== n
-            ? ((o.view = n),
-              (o.overlay = "panel"),
-              (o.selectedId = null),
-              i(o, !0))
+            ? ((o.view = n), (o.overlay = "panel"), (o.selectedId = null), i(o, !0))
             : i(o, !1, "invalid-panel-view");
         }
         case "OPEN_RECORD":
-          return void 0 === s.itemId ||
-            null === s.itemId ||
-            "" === String(s.itemId)
+          return void 0 === s.itemId || null === s.itemId || "" === String(s.itemId)
             ? i(o, !1, "missing-record-id")
-            : ((o.overlay = "record"),
-              (o.selectedId = String(s.itemId)),
-              i(o, !0));
+            : ((o.overlay = "record"), (o.selectedId = String(s.itemId)), i(o, !0));
         case "CLOSE_OVERLAY":
           return "none" === o.overlay
             ? i(o, !1, "overlay-already-closed")

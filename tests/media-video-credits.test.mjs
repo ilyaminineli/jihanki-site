@@ -34,9 +34,7 @@ vm.runInNewContext(await read("../data/archive.js"), context);
 vm.runInNewContext(await read("../js/video.js"), context);
 vm.runInNewContext(await read("../js/media-record.js"), context);
 
-const videos = window.JIHANKI_ARCHIVE.filter(
-  (record) => record.type === "video",
-);
+const videos = window.JIHANKI_ARCHIVE.filter((record) => record.type === "video");
 const byId = (id) => videos.find((record) => record.id === id);
 
 test("each main video has a substantial description and explicit credit", () => {
@@ -86,8 +84,5 @@ test("Six Great Yōkai credits identify both the maker and the narrator", () => 
 test("SHIKI remains accurately attributed without an invented synopsis", () => {
   const description = window.JIHANKI_VIDEO.description(byId("shiki"));
   assert.match(description, /Takismana/);
-  assert.match(
-    description,
-    /no artist statement, synopsis or role-specific production details/i,
-  );
+  assert.match(description, /no artist statement, synopsis or role-specific production details/i);
 });

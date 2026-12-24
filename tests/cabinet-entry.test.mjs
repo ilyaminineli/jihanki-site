@@ -9,10 +9,7 @@ test("the retired standalone URL redirects to the single canonical cabinet inter
   ]);
 
   assert.match(gameHtml, /<meta name="robots" content="noindex, nofollow"/);
-  assert.match(
-    gameHtml,
-    /<meta http-equiv="refresh" content="0; url=\.\/index\.html"/,
-  );
+  assert.match(gameHtml, /<meta http-equiv="refresh" content="0; url=\.\/index\.html"/);
   assert.match(gameHtml, /window\.location\.replace\("\.\/index\.html"\)/);
   assert.match(archiveHtml, /id="game-action-buttons"/);
   assert.match(archiveHtml, /type="module" src="js\/game\/cabinet-host\.mjs"/);
@@ -25,17 +22,12 @@ test("the canonical cabinet host creates its engine through the exported factory
     readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
   ]);
 
-  const engineScript = archiveHtml.indexOf(
-    '<script src="js/game-engine.js"></script>',
-  );
+  const engineScript = archiveHtml.indexOf('<script src="js/game-engine.js"></script>');
   const hostModule = archiveHtml.indexOf(
     '<script type="module" src="js/game/cabinet-host.mjs"></script>',
   );
   assert.ok(engineScript >= 0, "canonical cabinet must load the game engine");
-  assert.ok(
-    hostModule > engineScript,
-    "cabinet host module must load after the engine factory",
-  );
+  assert.ok(hostModule > engineScript, "cabinet host module must load after the engine factory");
   assert.match(
     engineSource,
     /e\.JIHANKI_GAME_ENGINE\s*=\s*Object\.freeze\(\{\s*API_VERSION:\s*1,\s*create:\s*function\s*\(/s,
@@ -53,9 +45,6 @@ test("the Save / Status view explains an unsupported legacy save without deletin
     new URL("../js/game/cabinet-host.mjs", import.meta.url),
     "utf8",
   );
-  assert.match(
-    hostSource,
-    /A previous game save was found, but it could not be safely imported/,
-  );
+  assert.match(hostSource, /A previous game save was found, but it could not be safely imported/);
   assert.match(hostSource, /original browser data has been left unchanged/);
 });

@@ -74,10 +74,7 @@ test("preserves query strings as distinct URLs and reports same-path candidates"
 
   assert.equal(result.uniqueImageUrlCount, 2);
   assert.equal(result.samePathImageUrlVariants.length, 1);
-  assert.equal(
-    result.samePathImageUrlVariants[0].pathname,
-    "/media/photo-02.jpg",
-  );
+  assert.equal(result.samePathImageUrlVariants[0].pathname, "/media/photo-02.jpg");
 });
 
 test("compares viewport image URL sets without claiming the cause of differences", () => {

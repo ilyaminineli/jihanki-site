@@ -9,8 +9,7 @@
       author: "archive",
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
-      description:
-        "Flight departure from Sheremetyevo and the first leg of the journey to Japan.",
+      description: "Flight departure from Sheremetyevo and the first leg of the journey to Japan.",
       documentId: "daily-2026-07-20",
     },
     {
@@ -79,8 +78,7 @@
       author: "archive",
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
-      description:
-        "Onsen Yurari, the night drive around Lake Shōji and the Uno-Misaki Tunnel.",
+      description: "Onsen Yurari, the night drive around Lake Shōji and the Uno-Misaki Tunnel.",
       documentId: "daily-2026-07-25",
     },
     {
@@ -105,8 +103,7 @@
       author: "archive",
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
-      description:
-        "The morning dance at Saikoneon and the climb towards the Manyōshū stone.",
+      description: "The morning dance at Saikoneon and the climb towards the Manyōshū stone.",
       documentId: "daily-2026-07-27",
     },
     {
@@ -173,8 +170,7 @@
       author: "archive",
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
-      description:
-        "The Saiko Ryūgū Festival (西湖竜宮祭) and the evening fireworks at Lake Saiko.",
+      description: "The Saiko Ryūgū Festival (西湖竜宮祭) and the evening fireworks at Lake Saiko.",
       documentId: "daily-2026-08-02",
     },
     {
@@ -230,13 +226,7 @@
       documentId: "daily-2026-08-road-trip",
       metadata: {
         locations: ["Kawaguchiko", "Kyoto", "Osaka", "Genko-an"],
-        related: [
-          "photo-191",
-          "photo-192",
-          "photo-196",
-          "photo-197",
-          "photo-201",
-        ],
+        related: ["photo-191", "photo-192", "photo-196", "photo-197", "photo-201"],
       },
     },
     {
@@ -401,12 +391,7 @@
         "A note about 三浦正重さん of かどや商店 in Nagahama. The linked records include the shop-front photograph, the old counter inside and Takismana’s Performance fragment 02, filmed at the shop. We remember 三浦正重さん with gratitude for the poster, the gifts and the kindness shown to us in Japan.",
       documentId: "kadoya-shoten-miura",
       metadata: {
-        locations: [
-          "Kadoya Shoten",
-          "Nagahama",
-          "Fujikawaguchiko",
-          "Yamanashi",
-        ],
+        locations: ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
         related: ["photo-183", "photo-29", "dance-2"],
       },
     },

@@ -161,17 +161,11 @@ export function makeValidM12Fixture() {
           truthLayer: "documentary",
           status: "confirmed",
           evidence: [
-            documentaryEvidence(
-              "synthetic-event-alpha-document",
-              "event-occurrence-date",
-            ),
+            documentaryEvidence("synthetic-event-alpha-document", "event-occurrence-date"),
           ],
         },
         sourceIds: ["synthetic-photo-001"],
-        documentIds: [
-          "synthetic-event-alpha-document",
-          "synthetic-august-journey",
-        ],
+        documentIds: ["synthetic-event-alpha-document", "synthetic-august-journey"],
         dayChapterIds: ["synthetic-day-2026-08-15", "synthetic-day-2026-08-16"],
       },
       {
@@ -184,12 +178,7 @@ export function makeValidM12Fixture() {
           semantics: "event-occurrence",
           truthLayer: "documentary",
           status: "confirmed",
-          evidence: [
-            documentaryEvidence(
-              "synthetic-event-beta-document",
-              "event-occurrence-date",
-            ),
-          ],
+          evidence: [documentaryEvidence("synthetic-event-beta-document", "event-occurrence-date")],
         },
         sourceIds: ["synthetic-photo-002"],
         documentIds: ["synthetic-event-beta-document"],
@@ -209,12 +198,7 @@ export function makeValidM12Fixture() {
         spatialPrecision: "venue",
         truthLayer: "documentary",
         status: "confirmed",
-        evidence: [
-          documentaryEvidence(
-            "synthetic-event-alpha-document",
-            "park-in-photo",
-          ),
-        ],
+        evidence: [documentaryEvidence("synthetic-event-alpha-document", "park-in-photo")],
       },
       {
         id: "assignment-synthetic-event-park",
@@ -224,9 +208,7 @@ export function makeValidM12Fixture() {
         spatialPrecision: "venue",
         truthLayer: "documentary",
         status: "confirmed",
-        evidence: [
-          documentaryEvidence("synthetic-event-alpha-document", "event-venue"),
-        ],
+        evidence: [documentaryEvidence("synthetic-event-alpha-document", "event-venue")],
       },
       {
         id: "assignment-sequence-start",
@@ -240,9 +222,7 @@ export function makeValidM12Fixture() {
         spatialPrecision: "venue",
         truthLayer: "documentary",
         status: "confirmed",
-        evidence: [
-          documentaryEvidence("synthetic-august-journey", "sequence-origin"),
-        ],
+        evidence: [documentaryEvidence("synthetic-august-journey", "sequence-origin")],
       },
       {
         id: "assignment-sequence-end",
@@ -256,12 +236,7 @@ export function makeValidM12Fixture() {
         spatialPrecision: "city",
         truthLayer: "recollection",
         status: "confirmed",
-        evidence: [
-          documentaryEvidence(
-            "synthetic-august-journey",
-            "sequence-destination",
-          ),
-        ],
+        evidence: [documentaryEvidence("synthetic-august-journey", "sequence-destination")],
       },
       {
         id: "assignment-measured-start",
@@ -275,9 +250,7 @@ export function makeValidM12Fixture() {
         spatialPrecision: "venue",
         truthLayer: "documentary",
         status: "confirmed",
-        evidence: [
-          documentaryEvidence("synthetic-august-journey", "measured-origin"),
-        ],
+        evidence: [documentaryEvidence("synthetic-august-journey", "measured-origin")],
       },
       {
         id: "assignment-measured-end",
@@ -291,12 +264,7 @@ export function makeValidM12Fixture() {
         spatialPrecision: "city",
         truthLayer: "documentary",
         status: "confirmed",
-        evidence: [
-          documentaryEvidence(
-            "synthetic-august-journey",
-            "measured-destination",
-          ),
-        ],
+        evidence: [documentaryEvidence("synthetic-august-journey", "measured-destination")],
       },
       {
         id: "assignment-candidate-location",
@@ -306,12 +274,7 @@ export function makeValidM12Fixture() {
         spatialPrecision: "unknown",
         truthLayer: "uncertain",
         status: "candidate",
-        evidence: [
-          documentaryEvidence(
-            "synthetic-event-beta-document",
-            "candidate-context",
-          ),
-        ],
+        evidence: [documentaryEvidence("synthetic-event-beta-document", "candidate-context")],
       },
       {
         id: "assignment-interpretive-location",
@@ -322,10 +285,7 @@ export function makeValidM12Fixture() {
         truthLayer: "interpretive",
         status: "confirmed",
         evidence: [
-          documentaryEvidence(
-            "synthetic-event-beta-document",
-            "interpretive-association",
-          ),
+          documentaryEvidence("synthetic-event-beta-document", "interpretive-association"),
         ],
       },
     ],
@@ -344,17 +304,10 @@ export function makeValidM12Fixture() {
           semantics: "event-occurrence",
           truthLayer: "recollection",
           status: "confirmed",
-          evidence: [
-            documentaryEvidence("synthetic-august-journey", "route-month"),
-          ],
+          evidence: [documentaryEvidence("synthetic-august-journey", "route-month")],
         },
         mode: "car",
-        evidence: [
-          documentaryEvidence(
-            "synthetic-august-journey",
-            "ordered-city-sequence",
-          ),
-        ],
+        evidence: [documentaryEvidence("synthetic-august-journey", "ordered-city-sequence")],
         stops: [
           {
             id: "sequence-stop-001",
@@ -375,12 +328,7 @@ export function makeValidM12Fixture() {
         id: "synthetic-measured-route",
         title: "Synthetic measured segment",
         mode: "walk",
-        evidence: [
-          documentaryEvidence(
-            "synthetic-august-journey",
-            "measured-route-sequence",
-          ),
-        ],
+        evidence: [documentaryEvidence("synthetic-august-journey", "measured-route-sequence")],
         stops: [
           {
             id: "measured-stop-001",
@@ -422,9 +370,7 @@ export function makeValidM12Fixture() {
                 "observation-synthetic-track-002",
               ],
               coverage: "complete",
-              limitations: [
-                "Synthetic geometry; never use as a real map feature.",
-              ],
+              limitations: ["Synthetic geometry; never use as a real map feature."],
             },
           },
         ],
@@ -440,12 +386,7 @@ export function makeValidM12Fixture() {
         toPlaceId: "place-synthetic-city",
         kind: "within",
         label: "SYNTHETIC CONTAINMENT",
-        evidence: [
-          documentaryEvidence(
-            "synthetic-august-journey",
-            "synthetic-place-link",
-          ),
-        ],
+        evidence: [documentaryEvidence("synthetic-august-journey", "synthetic-place-link")],
       },
     ],
   };
@@ -482,9 +423,7 @@ export function makeInvalidM12Fixtures() {
     semantics: "event-occurrence",
     truthLayer: "documentary",
     status: "confirmed",
-    evidence: [
-      documentaryEvidence("synthetic-event-alpha-document", "impossible-date"),
-    ],
+    evidence: [documentaryEvidence("synthetic-event-alpha-document", "impossible-date")],
   };
   invalidDates.events.events[1].date = {
     kind: "interval",
@@ -494,16 +433,12 @@ export function makeInvalidM12Fixtures() {
     semantics: "event-occurrence",
     truthLayer: "documentary",
     status: "confirmed",
-    evidence: [
-      documentaryEvidence("synthetic-event-beta-document", "reversed-interval"),
-    ],
+    evidence: [documentaryEvidence("synthetic-event-beta-document", "reversed-interval")],
   };
 
   const invalidRoutes = makeValidM12Fixture();
   invalidRoutes.routes.routes[0].mapLine = true;
-  invalidRoutes.routes.routes[1].segments[0].geometry.coordinates[1] = [
-    140, 91,
-  ];
+  invalidRoutes.routes.routes[1].segments[0].geometry.coordinates[1] = [140, 91];
 
   const invalidDayLinks = makeValidM12Fixture();
   invalidDayLinks.events.events[0].dayChapterIds.push(
@@ -512,10 +447,8 @@ export function makeInvalidM12Fixtures() {
   );
 
   const duplicateGeometryObservation = makeValidM12Fixture();
-  const duplicateGeometry =
-    duplicateGeometryObservation.routes.routes[1].segments[0].geometry;
-  duplicateGeometry.sourceObservationIds[1] =
-    duplicateGeometry.sourceObservationIds[0];
+  const duplicateGeometry = duplicateGeometryObservation.routes.routes[1].segments[0].geometry;
+  duplicateGeometry.sourceObservationIds[1] = duplicateGeometry.sourceObservationIds[0];
   duplicateGeometry.coordinates[1] = duplicateGeometry.coordinates[0];
 
   return [
@@ -533,10 +466,7 @@ export function makeInvalidM12Fixtures() {
     {
       name: "fabricated and reversed date claims",
       fixture: invalidDates,
-      expectedCodes: [
-        "M12_DATE_POINT_VALUE_INVALID",
-        "M12_DATE_INTERVAL_REVERSED",
-      ],
+      expectedCodes: ["M12_DATE_POINT_VALUE_INVALID", "M12_DATE_INTERVAL_REVERSED"],
     },
     {
       name: "unsupported route geometry",
@@ -550,10 +480,7 @@ export function makeInvalidM12Fixtures() {
     {
       name: "invalid day/event relationship",
       fixture: invalidDayLinks,
-      expectedCodes: [
-        "M12_EVENT_DAY_REFERENCE_NOT_DAY",
-        "M12_REFERENCE_DUPLICATE",
-      ],
+      expectedCodes: ["M12_EVENT_DAY_REFERENCE_NOT_DAY", "M12_REFERENCE_DUPLICATE"],
     },
     {
       name: "duplicate observation cannot masquerade as measured geometry",

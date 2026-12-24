@@ -108,16 +108,8 @@
         "PLAYBACK / IN PROGRESS",
         "MEDIA / PLAYING",
       ],
-      mediaPaused: [
-        "PLAYBACK PAUSED / POSITION RETAINED",
-        "LISTENING / PAUSED",
-        "MEDIA / PAUSED",
-      ],
-      mediaEnded: [
-        "PLAYBACK COMPLETE",
-        "END OF RECORDING / CHOOSE ANOTHER TRACK",
-        "VIDEO / ENDED",
-      ],
+      mediaPaused: ["PLAYBACK PAUSED / POSITION RETAINED", "LISTENING / PAUSED", "MEDIA / PAUSED"],
+      mediaEnded: ["PLAYBACK COMPLETE", "END OF RECORDING / CHOOSE ANOTHER TRACK", "VIDEO / ENDED"],
       archaeology: [
         "CONNECTION MAP / OPEN",
         "ARCHIVE CONNECTIONS / SHOWN",
@@ -129,22 +121,13 @@
         "BACK TO TRACE / AVAILABLE",
         "SCENE / READY",
       ],
-      gameAction: [
-        "{value} / DONE",
-        "{value} / DONE",
-        "SCENE / UPDATED",
-        "ACTION / COMPLETE",
-      ],
+      gameAction: ["{value} / DONE", "{value} / DONE", "SCENE / UPDATED", "ACTION / COMPLETE"],
       gameHint: [
         "ACTION UNAVAILABLE / CHECK SCENE",
         "NOT READY / INSPECT THE SCENE",
         "NOT ALL CLUES HAVE BEEN FOUND",
       ],
-      gamePanel: [
-        "GAME PANEL / {value}",
-        "GAME INVENTORY / {value}",
-        "MACHINE NOTES / {value}",
-      ],
+      gamePanel: ["GAME PANEL / {value}", "GAME INVENTORY / {value}", "MACHINE NOTES / {value}"],
       gameDialog: [
         "GAME DETAILS / OPEN",
         "GAME DETAILS / OPEN IN MACHINE WINDOW",
@@ -155,45 +138,18 @@
         "NOTE / ADDED TO NOTEBOOK",
         "NOTE / SAVED IN THIS BROWSER",
       ],
-      gameSave: [
-        "GAME SAVE / {value}",
-        "SAVE / {value}",
-        "GAME SAVE / UPDATED",
-      ],
+      gameSave: ["GAME SAVE / {value}", "SAVE / {value}", "GAME SAVE / UPDATED"],
       gameExit: [
         "GAME CLOSED / PROGRESS SAVED",
         "BACK TO JIHANKI HOME / SAVE PRESERVED",
         "JIHANKI HOME / GAME SAVE PRESERVED",
       ],
-      gameBlocked: [
-        "CANNOT EXIT DURING THIS ACTION",
-        "PLEASE FINISH THE CURRENT ACTION FIRST",
-      ],
-      maintenance: [
-        "INTERNAL SERVICE / ACTIVE",
-        "SERVICE MODE / ACTIVE",
-        "MAINTENANCE / OPEN",
-      ],
-      maintenanceClosed: [
-        "SERVICE COMPLETE / HOME",
-        "SERVICE / FINISHED",
-        "MACHINE / STANDBY",
-      ],
-      soundMuted: [
-        "AMBIENT SOUND / MUTED",
-        "MACHINE SOUND / OFF",
-        "QUIET MODE / ACTIVE",
-      ],
-      soundEnabled: [
-        "AMBIENT SOUND / ENABLED",
-        "MACHINE SOUND / RESTORED",
-        "AMBIENT SOUND / ON",
-      ],
-      receipt: [
-        "RECEIPT / READY TO SAVE",
-        "RECEIPT / SAVED",
-        "RECEIPT / AVAILABLE",
-      ],
+      gameBlocked: ["CANNOT EXIT DURING THIS ACTION", "PLEASE FINISH THE CURRENT ACTION FIRST"],
+      maintenance: ["INTERNAL SERVICE / ACTIVE", "SERVICE MODE / ACTIVE", "MAINTENANCE / OPEN"],
+      maintenanceClosed: ["SERVICE COMPLETE / HOME", "SERVICE / FINISHED", "MACHINE / STANDBY"],
+      soundMuted: ["AMBIENT SOUND / MUTED", "MACHINE SOUND / OFF", "QUIET MODE / ACTIVE"],
+      soundEnabled: ["AMBIENT SOUND / ENABLED", "MACHINE SOUND / RESTORED", "AMBIENT SOUND / ON"],
+      receipt: ["RECEIPT / READY TO SAVE", "RECEIPT / SAVED", "RECEIPT / AVAILABLE"],
       purchaseBlocked: [
         "DISPENSING / NOT AVAILABLE",
         "ITEM NOT DISPENSED",
@@ -239,8 +195,7 @@
         place: S,
         query: N,
         panel: n(a.panel, "MACHINE", 18).replace(/-/g, " "),
-        scene:
-          "machine-interior" === a.scene ? "MACHINE INTERIOR" : "CABINET YARD",
+        scene: "machine-interior" === a.scene ? "MACHINE INTERIOR" : "CABINET YARD",
         action: n(a.action, "SCENE UPDATED", 24),
         credits: String(c),
         tab: n(a.tab, "OVERVIEW", 18),
@@ -270,8 +225,7 @@
       ];
     let C = E[e] || E.boot;
     return (
-      "collection" === e &&
-        (C = E.collection.map((e) => e.replace("{value}", o))),
+      "collection" === e && (C = E.collection.map((e) => e.replace("{value}", o))),
       "category" === e ||
       "record" === e ||
       "location" === e ||
@@ -304,9 +258,7 @@
       const e = document.querySelector(".sound-detail-title")?.textContent;
       return e || "ACOUSTIC SOURCE";
     }
-    return (
-      document.querySelector(".artifact-title")?.textContent || "ARCHIVE MEDIA"
-    );
+    return document.querySelector(".artifact-title")?.textContent || "ARCHIVE MEDIA";
   }
   (document.addEventListener(
     "play",

@@ -23,9 +23,7 @@
       if (!e) return;
       t.opened += 1;
       const n = String(o || "archive");
-      ((t.categories[n] = Number(t.categories[n] || 0) + 1),
-        (t.lastCategory = n),
-        r());
+      ((t.categories[n] = Number(t.categories[n] || 0) + 1), (t.lastCategory = n), r());
     })(n, a?.machineCategory || a?.category);
   }),
     (function () {
@@ -35,20 +33,14 @@
           const e = {};
           (Object.entries(r.categories || {}).forEach(([t, r]) => {
             const o = Number(r);
-            t &&
-              Number.isFinite(o) &&
-              o > 0 &&
-              (e[String(t).slice(0, 80)] = Math.floor(o));
+            t && Number.isFinite(o) && o > 0 && (e[String(t).slice(0, 80)] = Math.floor(o));
           }),
             (t = {
               version: 1,
               opened: Math.max(0, Math.floor(Number(r.opened) || 0)),
               purchases: Math.max(0, Math.floor(Number(r.purchases) || 0)),
               categories: e,
-              lastCategory:
-                "string" == typeof r.lastCategory
-                  ? r.lastCategory.slice(0, 80)
-                  : "",
+              lastCategory: "string" == typeof r.lastCategory ? r.lastCategory.slice(0, 80) : "",
             }));
         }
       } catch (e) {
@@ -72,17 +64,12 @@
               (1 +
                 0.18 *
                   Math.sqrt(
-                    Number(
-                      t.categories[
-                        e.machineCategory || e.category || "archive"
-                      ] || 0,
-                    ),
+                    Number(t.categories[e.machineCategory || e.category || "archive"] || 0),
                   )),
           ),
           s = a.reduce((e, t) => e + t, 0);
         let i = Math.random() * s;
-        for (let e = 0; e < n.length; e++)
-          if (((i -= a[e]), i <= 0)) return n[e];
+        for (let e = 0; e < n.length; e++) if (((i -= a[e]), i <= 0)) return n[e];
         return n[n.length - 1];
       },
       homeLine: function () {

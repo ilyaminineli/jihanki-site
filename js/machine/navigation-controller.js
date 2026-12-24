@@ -3,10 +3,7 @@
   window.JIHANKI_MACHINE_NAVIGATION_CONTROLLER = Object.freeze({
     create: function (t = {}) {
       const e = t.navigation;
-      if (!e)
-        throw new TypeError(
-          "Machine navigation controller requires a state coordinator.",
-        );
+      if (!e) throw new TypeError("Machine navigation controller requires a state coordinator.");
       function r(t, e) {
         return t?.closest?.(e) || null;
       }
@@ -32,11 +29,8 @@
             const o = t.resolveRecord?.(r.recordId);
             return (
               o
-                ? a() &&
-                  (l(o),
-                  n("RETURNED TO SOURCE RECORD: " + (o.title || o.id) + "."))
-                : (e.clearExperienceReturn(),
-                  n("THE SOURCE RECORD IS NO LONGER AVAILABLE.")),
+                ? a() && (l(o), n("RETURNED TO SOURCE RECORD: " + (o.title || o.id) + "."))
+                : (e.clearExperienceReturn(), n("THE SOURCE RECORD IS NO LONGER AVAILABLE.")),
               !0
             );
           }

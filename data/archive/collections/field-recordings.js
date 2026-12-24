@@ -139,8 +139,7 @@
         sourceSet: "eli-textures",
         role: "soundscape",
         locations: ["Aokigahara"],
-        listeningNotes:
-          "The recording level is good; no gain change is needed.",
+        listeningNotes: "The recording level is good; no gain change is needed.",
         editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
       },
     },
@@ -188,8 +187,7 @@
       author: "eli",
       group: "Field textures / Roadside",
       file: "media/sound/eli/textures/bicycle.opus",
-      description:
-        "A bicycle passing through the recorded roadside environment.",
+      description: "A bicycle passing through the recorded roadside environment.",
       metadata: { sourceSet: "eli-textures", role: "soundscape" },
     },
     {
@@ -238,8 +236,7 @@
         sourceSet: "eli-melodies",
         role: "musical-fragment",
         locations: ["Lake Saiko", "Yamanashi"],
-        sourceContext:
-          "Daytime bicycle visit to the craft village across Lake Saiko.",
+        sourceContext: "Daytime bicycle visit to the craft village across Lake Saiko.",
       },
     },
     {
@@ -257,8 +254,7 @@
         sourceSet: "eli-melodies",
         role: "musical-fragment",
         locations: ["Lake Saiko", "Yamanashi"],
-        sourceContext:
-          "Daytime bicycle visit to the craft village across Lake Saiko.",
+        sourceContext: "Daytime bicycle visit to the craft village across Lake Saiko.",
       },
     },
     {
@@ -275,13 +271,8 @@
       metadata: {
         sourceSet: "eli-melodies",
         role: "musical-fragment",
-        locations: [
-          "Kawaguchiko Music Forest Museum",
-          "Kawaguchiko",
-          "Yamanashi",
-        ],
-        sourceContext:
-          "One of two music boxes selected at the museum gift shop.",
+        locations: ["Kawaguchiko Music Forest Museum", "Kawaguchiko", "Yamanashi"],
+        sourceContext: "One of two music boxes selected at the museum gift shop.",
       },
     },
     {
@@ -346,8 +337,7 @@
       author: "eli",
       group: "Nagahama Furusato Festival / 15 August 2026",
       file: "media/sound/eli/vox/story.opus",
-      description:
-        "Spoken story recording from the Nagahama Furusato Festival, 15 August 2026.",
+      description: "Spoken story recording from the Nagahama Furusato Festival, 15 August 2026.",
       metadata: {
         sourceSet: "nagahama-furusato-festival",
         eventId: "event-2026-08-15-nagahama-furusato-festival",
@@ -389,8 +379,7 @@
         recordingContext:
           "Hand-held bells on sticks distributed to festival spectators; not a tunnel recording.",
         editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
-        sourceConfidence:
-          "Kawaguchiko-area festival likely; event not confirmed",
+        sourceConfidence: "Kawaguchiko-area festival likely; event not confirmed",
       },
     },
     {
@@ -506,11 +495,9 @@
         sourceSet: "eli-fx",
         role: "field-effect",
         locations: ["Uno-Misaki Tunnel", "Yamanashi"],
-        objectIdentification:
-          "Bicycle bell; original motorbike label was incorrect.",
+        objectIdentification: "Bicycle bell; original motorbike label was incorrect.",
         editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
-        sourceIdentity:
-          "Bicycle bell; legacy motobell filename is not a motorbike identification",
+        sourceIdentity: "Bicycle bell; legacy motobell filename is not a motorbike identification",
       },
     },
     {
@@ -522,17 +509,14 @@
       author: "eli",
       group: "Field effects / Uno-Misaki",
       file: "media/sound/eli/fx/uno_misaki_motobell_long.opus",
-      description:
-        "Longer recording of the same bicycle bell for the Uno-Misaki Tunnel work. ",
+      description: "Longer recording of the same bicycle bell for the Uno-Misaki Tunnel work. ",
       metadata: {
         sourceSet: "eli-fx",
         role: "field-effect",
         locations: ["Uno-Misaki Tunnel", "Yamanashi"],
-        objectIdentification:
-          "Bicycle bell; original motorbike label was incorrect.",
+        objectIdentification: "Bicycle bell; original motorbike label was incorrect.",
         editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
-        sourceIdentity:
-          "Bicycle bell; legacy motobell filename is not a motorbike identification",
+        sourceIdentity: "Bicycle bell; legacy motobell filename is not a motorbike identification",
       },
     },
     {

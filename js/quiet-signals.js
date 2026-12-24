@@ -22,9 +22,7 @@
   (i.pending ||
     i.delivered ||
     !(window.JIHANKI_COLLECTION?.objects?.() || []).some(
-      (e) =>
-        "OBJ-TRACE-SATYAM-1-THEN-VISIT-NOW" === e.id ||
-        e.archiveId === "memory-trace:" + n,
+      (e) => "OBJ-TRACE-SATYAM-1-THEN-VISIT-NOW" === e.id || e.archiveId === "memory-trace:" + n,
     ) ||
     ((i.pending = !0), t()),
     window.addEventListener("jihanki:event", (e) => {

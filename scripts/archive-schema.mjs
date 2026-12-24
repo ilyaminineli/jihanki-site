@@ -37,9 +37,7 @@ const OPTIONAL_STRINGS = [
 function validArchiveDate(value) {
   if (typeof value !== "string") return false;
   if (/^\d{4}$/.test(value)) return true;
-  const match = /^(\d{4})-(\d{2})(?:-(\d{2})(?:T(\d{2}):(\d{2}))?)?$/.exec(
-    value,
-  );
+  const match = /^(\d{4})-(\d{2})(?:-(\d{2})(?:T(\d{2}):(\d{2}))?)?$/.exec(value);
   if (!match) return false;
   const year = Number(match[1]),
     month = Number(match[2]),
@@ -75,9 +73,7 @@ export function validateRecordSchema(record) {
   });
   if (
     (type === "project" || type === "text") &&
-    ![record.file, record.documentId].some(
-      (value) => typeof value === "string" && value.trim(),
-    )
+    ![record.file, record.documentId].some((value) => typeof value === "string" && value.trim())
   ) {
     errors.push(type + " records require either file or documentId");
   }
@@ -98,16 +94,13 @@ export function validateRecordSchema(record) {
     record.date !== "" &&
     !validArchiveDate(record.date)
   ) {
-    errors.push(
-      "date must use YYYY, YYYY-MM, a real YYYY-MM-DD date, or YYYY-MM-DDTHH:mm",
-    );
+    errors.push("date must use YYYY, YYYY-MM, a real YYYY-MM-DD date, or YYYY-MM-DDTHH:mm");
   }
 
   if (record.url) {
     try {
       const url = new URL(record.url);
-      if (!["http:", "https:"].includes(url.protocol))
-        errors.push("url must use HTTP or HTTPS");
+      if (!["http:", "https:"].includes(url.protocol)) errors.push("url must use HTTP or HTTPS");
     } catch (_) {
       errors.push("url must be a valid HTTP or HTTPS URL");
     }
@@ -135,9 +128,7 @@ export function validateRecordSchema(record) {
           !credit.name.trim(),
       ))
   ) {
-    errors.push(
-      "credits must be an array of entries with non-empty role and name strings",
-    );
+    errors.push("credits must be an array of entries with non-empty role and name strings");
   }
 
   if (record.stock !== undefined && record.stock !== null) {
@@ -159,10 +150,7 @@ export function validateRecordSchema(record) {
         errors.push("stock.quantity must be a non-negative number or null");
       }
       for (const field of ["label", "note"]) {
-        if (
-          record.stock[field] !== undefined &&
-          typeof record.stock[field] !== "string"
-        ) {
+        if (record.stock[field] !== undefined && typeof record.stock[field] !== "string") {
           errors.push("stock." + field + " must be a string when provided");
         }
       }
@@ -177,15 +165,9 @@ export function validateRecordSchema(record) {
         if (
           record.metadata[field] !== undefined &&
           (!Array.isArray(record.metadata[field]) ||
-            record.metadata[field].some(
-              (value) => typeof value !== "string" || !value.trim(),
-            ))
+            record.metadata[field].some((value) => typeof value !== "string" || !value.trim()))
         ) {
-          errors.push(
-            "metadata." +
-              field +
-              " must be an array of non-empty strings when provided",
-          );
+          errors.push("metadata." + field + " must be an array of non-empty strings when provided");
         }
       }
     }

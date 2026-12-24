@@ -490,7 +490,6 @@ The [M16 Integrated Experience Acceptance brief](../implementation/M16_INTEGRATE
 
 **M11.6 relationship-kind census — 18 December 2026:** the complete mechanical inventory of all 128 kinds is in [M11.6 Relationship-Kind Census](../design/research/2026-12-18-JIHANKI-M11.6-RELATIONSHIP-KIND-CENSUS.md) and its [editable CSV](../design/research/2026-12-18-JIHANKI-M11.6-RELATIONSHIP-KIND-CENSUS.csv). It records counts, endpoint categories/types and repeated/reciprocal/duplicate signals. Editorial family, truth layer, evidence basis and limitations remain unassigned for human review.
 
-
 ## Current branch verification checkpoint — 24 December 2026
 
 **Inspected branch HEAD:** `a5ccb3fe3c40140600b536a3d021ff8755f81dbf` (`UNMINIFICATION`). This commit reformats a broad set of CSS, HTML, JavaScript, JSON and documentation sources. It is not covered by the older 19–20 December exact-head verification snapshots above.
@@ -513,7 +512,6 @@ The failure pattern includes source-shape assertions whose expected strings/iden
 5. Re-run the exact-head QA baseline and the complete Archive/Browser workflow. Update role handoffs only against the resulting tested SHA.
 
 **Milestone boundary:** M44.1–M44.16 remain historically accepted at their own exact tested commits; this new source-wide formatting commit does not inherit those test results. No further M44 extraction is authorised by this checkpoint. M11–M16 evidence gates and M17's block remain unchanged. No human, physical-device, assistive-technology, audible-output or owner acceptance is inferred.
-
 
 ## Maintenance and integration direction — 24 December 2026
 

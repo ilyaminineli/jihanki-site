@@ -1,8 +1,7 @@
 !(function (e) {
   "use strict";
   const t = e.JIHANKI_REGEX;
-  if (!t)
-    throw new Error("JIHANKI_REGEX must load before shared text utilities.");
+  if (!t) throw new Error("JIHANKI_REGEX must load before shared text utilities.");
   const r = Object.freeze({
     "&": "&amp;",
     "<": "&lt;",

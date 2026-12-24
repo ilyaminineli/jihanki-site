@@ -3,45 +3,24 @@
   const e = "jihanki.museum.v1",
     t = "jihanki.museum.preferences.v1",
     r = 250,
-    i = [
-      "overview",
-      "works",
-      "objects",
-      "shelves",
-      "more",
-      "kept",
-      "trail",
-      "care",
-    ],
+    i = ["overview", "works", "objects", "shelves", "more", "kept", "trail", "care"],
     s = (e) => (Array.isArray(e) ? e : []);
   let n = { version: 1, kept: [], shelves: [], trail: [] },
     o = { version: 1, lastTab: "overview", sort: "recent", category: "all" };
   function l(e) {
     return {
       version: 1,
-      kept: [
-        ...new Set(s(e.kept).filter((e) => "string" == typeof e && e)),
-      ].slice(0, 2e3),
+      kept: [...new Set(s(e.kept).filter((e) => "string" == typeof e && e))].slice(0, 2e3),
       shelves: s(e.shelves)
-        .filter(
-          (e) =>
-            e &&
-            "string" == typeof e.id &&
-            "string" == typeof e.name &&
-            e.name.trim(),
-        )
+        .filter((e) => e && "string" == typeof e.id && "string" == typeof e.name && e.name.trim())
         .slice(0, 12)
         .map((e) => ({
           id: e.id.slice(0, 100),
           name: e.name.trim().slice(0, 36),
-          itemIds: [
-            ...new Set(s(e.itemIds).filter((e) => "string" == typeof e && e)),
-          ].slice(0, r),
+          itemIds: [...new Set(s(e.itemIds).filter((e) => "string" == typeof e && e))].slice(0, r),
         })),
       trail: s(e.trail)
-        .filter(
-          (e) => e && "string" == typeof e.id && "string" == typeof e.title,
-        )
+        .filter((e) => e && "string" == typeof e.id && "string" == typeof e.title)
         .slice(-500)
         .map((e) => ({
           id: e.id.slice(0, 200),
@@ -152,27 +131,18 @@
           (e.visitedAt && Number.isNaN(Date.parse(e.visitedAt))),
       )
     )
-      throw new Error(
-        "Museum backup contains invalid saved items, shelves or visit entries.",
-      );
+      throw new Error("Museum backup contains invalid saved items, shelves or visit entries.");
     const t = l(n);
     if (
       ((t.kept = [...new Set([...t.kept, ...e.kept])].slice(0, 2e3)),
       e.shelves.forEach((e) => {
         const i = t.shelves.find((t) => t.id === e.id);
-        if (i)
-          i.itemIds = [...new Set([...i.itemIds, ...e.itemIds])].slice(0, r);
+        if (i) i.itemIds = [...new Set([...i.itemIds, ...e.itemIds])].slice(0, r);
         else {
-          const i = t.shelves.some(
-            (t) => t.name.toLowerCase() === e.name.trim().toLowerCase(),
-          );
+          const i = t.shelves.some((t) => t.name.toLowerCase() === e.name.trim().toLowerCase());
           t.shelves.push({
-            id: i
-              ? e.id + "-import-" + Math.random().toString(36).slice(2, 6)
-              : e.id,
-            name: i
-              ? (e.name + " (IMPORTED)").slice(0, 36)
-              : e.name.trim().slice(0, 36),
+            id: i ? e.id + "-import-" + Math.random().toString(36).slice(2, 6) : e.id,
+            name: i ? (e.name + " (IMPORTED)").slice(0, 36) : e.name.trim().slice(0, 36),
             itemIds: [...new Set(e.itemIds)].slice(0, r),
           });
         }
@@ -242,9 +212,7 @@
             category: "all",
             ...e,
             lastTab: i.includes(e.lastTab) ? e.lastTab : "overview",
-            sort: ["recent", "title", "oldest", "most"].includes(e.sort)
-              ? e.sort
-              : "recent",
+            sort: ["recent", "title", "oldest", "most"].includes(e.sort) ? e.sort : "recent",
             category: "string" == typeof e.category ? e.category : "all",
           });
       } catch (e) {
@@ -314,16 +282,11 @@
           .replace(/\s+/g, " ")
           .slice(0, 36);
         if (!t) throw new Error("Give the shelf a name first.");
-        if (n.shelves.length >= 12)
-          throw new Error("The museum can hold up to 12 shelves.");
+        if (n.shelves.length >= 12) throw new Error("The museum can hold up to 12 shelves.");
         if (n.shelves.some((e) => e.name.toLowerCase() === t.toLowerCase()))
           throw new Error("A shelf with that name already exists.");
         const r = {
-          id:
-            "shelf-" +
-            Date.now().toString(36) +
-            "-" +
-            Math.random().toString(36).slice(2, 7),
+          id: "shelf-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7),
           name: t,
           itemIds: [],
         };
@@ -341,8 +304,7 @@
           s = String(t || "");
         if (!i || !s) return !1;
         if (!i.itemIds.includes(s)) {
-          if (i.itemIds.length >= r)
-            throw new Error("This shelf has reached its item limit.");
+          if (i.itemIds.length >= r) throw new Error("This shelf has reached its item limit.");
           (i.itemIds.push(s), a());
         }
         return (
@@ -355,10 +317,7 @@
       },
       removeFromShelf: function (e, t) {
         const r = n.shelves.find((t) => t.id === String(e));
-        return (
-          !!r &&
-          ((r.itemIds = r.itemIds.filter((e) => e !== String(t))), a(), !0)
-        );
+        return !!r && ((r.itemIds = r.itemIds.filter((e) => e !== String(t))), a(), !0);
       },
       deleteShelf: function (e) {
         const t = n.shelves.length;
@@ -390,10 +349,7 @@
       setView: function (e, t, r) {
         return (
           e && (o.lastTab = i.includes(e) ? e : "overview"),
-          t &&
-            (o.sort = ["recent", "title", "oldest", "most"].includes(t)
-              ? t
-              : "recent"),
+          t && (o.sort = ["recent", "title", "oldest", "most"].includes(t) ? t : "recent"),
           r && (o.category = String(r)),
           c(),
           { ...o }
@@ -416,10 +372,7 @@
           i = document.createElement("a");
         return (
           (i.href = r),
-          (i.download =
-            "jihanki-museum-" +
-            new Date().toISOString().slice(0, 10) +
-            ".json"),
+          (i.download = "jihanki-museum-" + new Date().toISOString().slice(0, 10) + ".json"),
           document.body.appendChild(i),
           i.click(),
           i.remove(),

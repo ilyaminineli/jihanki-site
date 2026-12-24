@@ -25,9 +25,7 @@ function sceneDisplay(id) {
 
 test("Cabinet Yard trace actions fill B1–B6 in the authored priority order", () => {
   assert.deepEqual(
-    resolveCabinetTraceActions(sceneDisplay("cabinet-yard")).map(
-      (spot) => spot.id,
-    ),
+    resolveCabinetTraceActions(sceneDisplay("cabinet-yard")).map((spot) => spot.id),
     [
       "photo-two",
       "yard-hum",
@@ -41,9 +39,7 @@ test("Cabinet Yard trace actions fill B1–B6 in the authored priority order", (
 
 test("Return Channel trace actions fill B1–B7 in the authored priority order", () => {
   assert.deepEqual(
-    resolveCabinetTraceActions(sceneDisplay("machine-interior")).map(
-      (spot) => spot.id,
-    ),
+    resolveCabinetTraceActions(sceneDisplay("machine-interior")).map((spot) => spot.id),
     [
       "slip-slot",
       "relay-plate",
@@ -58,9 +54,7 @@ test("Return Channel trace actions fill B1–B7 in the authored priority order",
 
 test("Memory Weave trace actions fill all eight physical slots in the authored priority order", () => {
   assert.deepEqual(
-    resolveCabinetTraceActions(sceneDisplay("memory-weave")).map(
-      (spot) => spot.id,
-    ),
+    resolveCabinetTraceActions(sceneDisplay("memory-weave")).map((spot) => spot.id),
     [
       "thread-photo-portal",
       "thread-photo-interior",
@@ -101,16 +95,7 @@ test("unknown scenes still receive a stable spatial order and no more than eight
   };
   assert.deepEqual(
     resolveCabinetTraceActions(display).map((spot) => spot.id),
-    [
-      "upper-left",
-      "lower-left",
-      "extra-1",
-      "extra-2",
-      "extra-3",
-      "extra-4",
-      "centre",
-      "right",
-    ],
+    ["upper-left", "lower-left", "extra-1", "extra-2", "extra-3", "extra-4", "centre", "right"],
   );
 });
 
@@ -147,20 +132,14 @@ test("physical B1–B8 labels are compact uppercase names and preserve full worl
     assert.ok(authoredSpot, id + " must exist in world data");
     assert.equal(resolveCabinetTraceLabel(authoredSpot), label);
     assert.equal(label, label.toUpperCase());
-    assert.ok(
-      label.length <= 12,
-      id + " must fit the wider physical bay field",
-    );
+    assert.ok(label.length <= 12, id + " must fit the wider physical bay field");
     if (id.startsWith("thread-") || id.startsWith("connect-")) {
       assert.ok(label.length <= 8, id + " must fit its Memory Weave slot");
     }
   }
   const memoryWeaveDescriptions = new Map([
     ["thread-photo-portal", "Open the named tunnel portal photograph"],
-    [
-      "thread-photo-interior",
-      "Open the illuminated tunnel interior photograph",
-    ],
+    ["thread-photo-interior", "Open the illuminated tunnel interior photograph"],
     ["thread-diary", "Open the 25 July field diary"],
     ["thread-bell", "Open the bicycle-bell recording"],
     ["thread-work", "Open the TUNNEL audiovisual work"],
@@ -168,9 +147,7 @@ test("physical B1–B8 labels are compact uppercase names and preserve full worl
     ["connect-field-work", "Preserve the field-to-work relationship"],
   ]);
   for (const [id, description] of memoryWeaveDescriptions) {
-    const authoredSpot = scene("memory-weave").spots.find(
-      (spot) => spot.id === id,
-    );
+    const authoredSpot = scene("memory-weave").spots.find((spot) => spot.id === id);
     assert.equal(authoredSpot.label, description);
   }
   assert.equal(
@@ -190,32 +167,24 @@ test("physical B1–B8 labels are compact uppercase names and preserve full worl
   );
   assert.equal(
     resolveCabinetTraceSymbol(
-      scene("cabinet-yard").spots.find(
-        (spot) => spot.id === "archive-thread-entry",
-      ),
+      scene("cabinet-yard").spots.find((spot) => spot.id === "archive-thread-entry"),
     ),
     "⛓",
   );
   assert.equal(
     resolveCabinetTraceSymbol(
-      scene("machine-interior").spots.find(
-        (spot) => spot.id === "channel-return",
-      ),
+      scene("machine-interior").spots.find((spot) => spot.id === "channel-return"),
     ),
     "↩",
   );
   assert.equal(
     resolveCabinetTraceSymbol(
-      scene("memory-weave").spots.find(
-        (spot) => spot.id === "return-from-memory-weave",
-      ),
+      scene("memory-weave").spots.find((spot) => spot.id === "return-from-memory-weave"),
     ),
     "↩",
   );
   assert.equal(
-    resolveCabinetTraceSymbol(
-      scene("cabinet-yard").spots.find((spot) => spot.id === "photo-two"),
-    ),
+    resolveCabinetTraceSymbol(scene("cabinet-yard").spots.find((spot) => spot.id === "photo-two")),
     "",
   );
 });
@@ -241,31 +210,20 @@ test("Return Seam and Archive Link both enter their declared scenes and return w
     "js/game-save.js",
     "js/game-engine.js",
   ]) {
-    const source = await readFile(
-      new URL("../" + path, import.meta.url),
-      "utf8",
-    );
+    const source = await readFile(new URL("../" + path, import.meta.url), "utf8");
     vm.runInContext(source, context, { filename: path });
   }
   const engine = context.JIHANKI_GAME_ENGINE.create({ world, storage });
 
   const seam = engine.performAction("service-seam");
-  assert.equal(
-    seam.accepted,
-    true,
-    "B3 / RETURN SEAM must enter Return Channel",
-  );
+  assert.equal(seam.accepted, true, "B3 / RETURN SEAM must enter Return Channel");
   assert.equal(engine.getSnapshot().machineDisplay.sceneId, "machine-interior");
   const seamReturn = engine.performAction("channel-return");
   assert.equal(seamReturn.accepted, true);
   assert.equal(engine.getSnapshot().machineDisplay.sceneId, "cabinet-yard");
 
   const archiveLink = engine.performAction("archive-thread-entry");
-  assert.equal(
-    archiveLink.accepted,
-    true,
-    "B4 / ARCHIVE LINK must enter Memory Weave",
-  );
+  assert.equal(archiveLink.accepted, true, "B4 / ARCHIVE LINK must enter Memory Weave");
   assert.equal(engine.getSnapshot().machineDisplay.sceneId, "memory-weave");
   const archiveReturn = engine.performAction("return-from-memory-weave");
   assert.equal(archiveReturn.accepted, true);

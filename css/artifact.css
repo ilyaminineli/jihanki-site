@@ -1,9 +1,8 @@
 #artifact {
   z-index: 1000;
   box-sizing: border-box;
-  padding: max(10px, env(safe-area-inset-top))
-    max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom))
-    max(10px, env(safe-area-inset-left));
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
   overscroll-behavior: contain;
   background: var(--jhk-color-gray-0-a-9700);
   justify-content: center;
@@ -233,38 +232,23 @@
 #artifact .artifact-window #artifact-content .voicebank-artifact {
   max-width: 1100px;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .archive-document-paragraph--tagged {
+#artifact .artifact-window #artifact-content .archive-document-paragraph--tagged {
   width: 100%;
   max-width: 108ch;
   margin-left: auto;
   margin-right: auto;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .archive-document-paragraph--tagged
-  > p {
+#artifact .artifact-window #artifact-content .archive-document-paragraph--tagged > p {
   width: 100%;
   max-width: none;
 }
 #artifact .artifact-window #artifact-content .archive-document-notice,
 #artifact .artifact-window #artifact-content .archive-document-section p,
 #artifact .artifact-window #artifact-content .archive-document-section li,
-#artifact
-  .artifact-window
-  #artifact-content
-  .archive-document-section
-  blockquote,
+#artifact .artifact-window #artifact-content .archive-document-section blockquote,
 #artifact .artifact-window #artifact-content .archive-document-credits li,
 #artifact .artifact-window #artifact-content .archive-document-testimony li,
-#artifact
-  .artifact-window
-  #artifact-content
-  .archive-document-testimony
-  blockquote,
+#artifact .artifact-window #artifact-content .archive-document-testimony blockquote,
 #artifact .artifact-window #artifact-content .archive-document-testimony li p,
 #artifact .artifact-window #artifact-content .archive-document-notes li,
 #artifact .artifact-window #artifact-content .archive-document-evidence li,
@@ -511,9 +495,7 @@
 #artifact-content .note-gallery--feature .note-gallery-figure:first-child {
   grid-area: span 2 / span 4;
 }
-#artifact-content
-  .note-gallery--feature
-  .note-gallery-figure:not(:first-child) {
+#artifact-content .note-gallery--feature .note-gallery-figure:not(:first-child) {
   grid-column: span 2;
 }
 #artifact-content .note-gallery-figure {
@@ -650,15 +632,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
   #artifact-content .note-gallery--feature .note-gallery-figure:first-child,
-  #artifact-content
-    .note-gallery--feature
-    .note-gallery-figure:not(:first-child) {
+  #artifact-content .note-gallery--feature .note-gallery-figure:not(:first-child) {
     grid-area: auto;
   }
-  #artifact-content
-    .note-gallery--feature
-    .note-gallery-figure:first-child
-    img {
+  #artifact-content .note-gallery--feature .note-gallery-figure:first-child img {
     min-height: 0;
   }
   #artifact-content .note-meta-item {
@@ -688,9 +665,7 @@
   border-bottom-style: dashed;
   padding-bottom: 22px;
 }
-#artifact-content
-  .note-document-header--broadcast-fiction
-  .note-document-eyebrow {
+#artifact-content .note-document-header--broadcast-fiction .note-document-eyebrow {
   letter-spacing: 0.24em;
 }
 #artifact-content .note-document-header--sonic-dossier {
@@ -707,9 +682,7 @@
 #artifact-content .note-document-header--arrival-record {
   border-bottom-style: double;
 }
-#artifact-content
-  .note-document-header--departure-record
-  .note-document-eyebrow,
+#artifact-content .note-document-header--departure-record .note-document-eyebrow,
 #artifact-content .note-document-header--arrival-record .note-document-eyebrow {
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.2em;
@@ -727,9 +700,7 @@
 #artifact-content .note-document-header--companion-diary {
   border-bottom-style: double;
 }
-#artifact-content
-  .note-document-header--first-person-account
-  .note-document-subtitle {
+#artifact-content .note-document-header--first-person-account .note-document-subtitle {
   max-width: 56ch;
   font-style: italic;
 }
@@ -748,20 +719,12 @@
   background: var(--jhk-color-gray-17);
   padding: 13px 15px 18px;
 }
-#artifact-content
-  .note-document-header--internal-casefile
-  .note-document-eyebrow,
-#artifact-content
-  .note-document-header--internal-review
-  .note-document-eyebrow {
+#artifact-content .note-document-header--internal-casefile .note-document-eyebrow,
+#artifact-content .note-document-header--internal-review .note-document-eyebrow {
   letter-spacing: 0.2em;
 }
-#artifact-content
-  .note-document-header--internal-casefile
-  .note-document-subtitle,
-#artifact-content
-  .note-document-header--internal-review
-  .note-document-subtitle {
+#artifact-content .note-document-header--internal-casefile .note-document-subtitle,
+#artifact-content .note-document-header--internal-review .note-document-subtitle {
   font-size: clamp(16px, 1rem + 0.25vw, 19px);
 }
 @media (width<=600px) {

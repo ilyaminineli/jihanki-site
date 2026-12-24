@@ -88,10 +88,7 @@ test("chronology sorts month/day precision newest-first and separates year-only/
   );
   assert.match(html, /Year-only A/);
   assert.match(html, /Year-only B/);
-  assert.doesNotMatch(
-    html,
-    /Selected now|Local time|temporal-gap|No dated records for this year/,
-  );
+  assert.doesNotMatch(html, /Selected now|Local time|temporal-gap|No dated records for this year/);
 });
 
 test("records without image assets render as text rows rather than invented thumbnail tiles", () => {
@@ -107,18 +104,9 @@ test("Chronicle exposes only the random-record action and explains year-only rec
   const html = loadTemporal(fixture).render();
 
   assert.equal((html.match(/data-temporal-random/g) || []).length, 1);
-  assert.match(
-    html,
-    /class="temporal-actions" role="group" aria-label="Chronicle actions"/,
-  );
-  assert.equal(
-    (html.match(/class="temporal-precision-note"/g) || []).length,
-    1,
-  );
-  assert.equal(
-    (html.match(/Year-only entries are separated/g) || []).length,
-    1,
-  );
+  assert.match(html, /class="temporal-actions" role="group" aria-label="Chronicle actions"/);
+  assert.equal((html.match(/class="temporal-precision-note"/g) || []).length, 1);
+  assert.equal((html.match(/Year-only entries are separated/g) || []).length, 1);
   assert.doesNotMatch(
     html,
     /data-temporal-map|data-temporal-scroll|Jump to dates|>Map<|temporal-lead-grid|temporal-summary|temporal-locality|temporal-now|temporal-timeline-heading|temporal-year-stamp|Open year|records with year only|records without a usable date/,
@@ -137,10 +125,7 @@ test("year-only precision note appears once across multiple year groups", () => 
   ]);
   const html = loadTemporal(records).render();
 
-  assert.equal(
-    (html.match(/class="temporal-precision-note"/g) || []).length,
-    1,
-  );
+  assert.equal((html.match(/class="temporal-precision-note"/g) || []).length, 1);
   assert.equal((html.match(/temporal-year-only/g) || []).length, 2);
   assert.equal((html.match(/order within a year is unknown/g) || []).length, 1);
 });

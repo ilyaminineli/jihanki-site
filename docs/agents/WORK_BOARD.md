@@ -185,7 +185,6 @@ The only M11.6 participant activity is an optional, separately coded static conc
 
 **M11.6 relationship-kind census — 18 December 2026:** all 128 kinds now have a mechanical inventory row with counts, endpoint type pairs, reciprocal/duplicate patterns and source examples. Editorial fields are blank and marked NOT REVIEWED. Next action is human/editorial classification after the existing M11 uncoached round; do not infer semantics from kind names or counts.
 
-
 ## Current branch verification blocker — 24 December 2026
 
 The current shared `game-design` HEAD is `a5ccb3fe3c40140600b536a3d021ff8755f81dbf` (`UNMINIFICATION`). Do not use the 19 December exact-head baseline in the header as current-head verification.
@@ -196,7 +195,6 @@ The current shared `game-design` HEAD is `a5ccb3fe3c40140600b536a3d021ff8755f81d
 - Failure logs show multiple source-shape assertions that depend on the prior minified representation, alongside a JSON parse error and a test-evaluation `R is not defined` error. Treat these as unclassified until each is checked; do not label the full failure set cosmetic.
 
 **Next coordinator gate:** reconcile all 37 regression failures and six focused machine-navigation failures; repair test contracts without weakening ownership/behavior assertions; fix any actual source or harness defects; then rerun both workflows at one exact HEAD. Do not re-minify/revert wholesale. No further M44 extraction, new game content or M17 expansion is authorised while this gate is red. Human/device/assistive/audio/owner gates remain independently open.
-
 
 ## Owner direction — formatting, tests, Soundscape and M12–M17 sequence (24 December 2026)
 

@@ -418,9 +418,7 @@ button {
     font-size: 19px;
     line-height: 1.05;
   }
-  #products[data-game-mode="true"]
-    .product.is-game-trace-return
-    .product-label {
+  #products[data-game-mode="true"] .product.is-game-trace-return .product-label {
     font-size: 16px;
   }
 }
@@ -433,9 +431,7 @@ button {
   line-height: 1;
 }
 @media (width<=560px) {
-  #products[data-game-mode="true"]
-    .product.is-game-trace-symbol
-    .product-label {
+  #products[data-game-mode="true"] .product.is-game-trace-symbol .product-label {
     font-size: 34px;
   }
 }
