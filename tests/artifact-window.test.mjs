@@ -253,7 +253,7 @@ test("machine delegates artifact DOM lifecycle but keeps audio and overlay decis
       "machine host retains audio policy through " + method,
     );
   }
-  assert.match(machine, /JIHANKI_AUDIO\\?\.start\\?\.\(/);
+  assert.ok(machine.includes("JIHANKI_AUDIO?.start?.("));
   assert.match(machine, /artifact-panel/);
   assert.match(machine, /OPEN_PANEL/);
   assert.match(machine, /CLOSE_OVERLAY/);
