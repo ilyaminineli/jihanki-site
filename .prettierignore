@@ -1,0 +1,16 @@
+# Generated indexes and manifests — regenerate with their owning scripts.
+data/documents/search-index/
+data/events/index.json
+data/media-manifest.json
+sw-shell.js
+sitemap.xml
+
+# Local build, browser-test and dependency output.
+node_modules/
+artifacts/
+coverage/
+dist/
+build/
+
+# Binary/media collections are not Prettier source files.
+media/
