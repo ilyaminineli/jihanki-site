@@ -344,12 +344,16 @@ test("shared machine audio module exposes soundscape APIs, profiles and existing
     "isMuted",
     "sfx",
     "eventCue",
+    "hasCue",
     "eventSequence",
     "createSoundLabLayer",
     "releaseSoundLabLayer",
     "stop",
   ])
     assert.equal(typeof audio[method], "function");
+
+  assert.equal(audio.hasCue("memoryResonance"), true);
+  assert.equal(audio.hasCue("not-a-registered-cue"), false);
 
   assert.equal(audio.getState().state, "idle");
   assert.equal(audio.setState("service"), "service");
@@ -671,18 +675,18 @@ test("optional game interaction accents are gated by registered assets and accep
       /^media\/sound\/jihanki-sfx\/additional\/.+\.opus$/,
     );
   }
+  // Keep these checks independent of Prettier's local identifier choices.
   assert.match(
     host,
-    /function playOptionalInteractionCue\(e\)[\s\S]*?hasCue\?\.\(e\)[\s\S]*?eventCue\?\.\(e\)/,
+    /function\s+\w+\((\w+)\)\s*\{\s*const\s+(\w+)\s*=\s*window\.JIHANKI_AUDIO;\s*\2\?\.hasCue\?\.\(\1\)\s*&&\s*\2\.eventCue\?\.\(\1\)/,
   );
-  assert.match(host, /uno-misaki-two-views": "memoryResonance"/);
-  assert.match(host, /uno-misaki-field-to-work": "metallicBellCluster"/);
+  assert.match(host, /"uno-misaki-two-views"\s*:\s*"memoryResonance"/);
+  assert.match(host, /"uno-misaki-field-to-work"\s*:\s*"metallicBellCluster"/);
   assert.match(
     host,
-    /"cooling-switch" === o\.id && acceptedFlagValue && playOptionalInteractionCue\("electricalHum"\)/,
+    /"cooling-switch"\s*===\s*\w+\.id\s*&&\s*\w+\s*&&\s*\w+\("electricalHum"\)/,
   );
-  assert.match(host, /i\.result\?\.alreadyConnected !== true/);
-  assert.match(audio, /hasCue: \(name\) => typeof name === "string"/);
+  assert.match(host, /\.result\?\.alreadyConnected\s*!==\s*true/);
   assert.match(audio, /memoryResonance: 0\.18/);
   assert.match(audio, /electricalHum: 0\.12/);
   assert.match(audio, /metallicBellCluster: 0\.16/);
