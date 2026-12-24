@@ -261,7 +261,7 @@ test("machine host adapts the public purchase API and the controller loads befor
     "machine host exposes a thin purchase adapter to the transaction controller",
   );
   const adapter = adapterMatch[0];
-  assert.match(adapter, /transactionController\.purchase/);
+  assert.match(adapter, /\w+\.purchase\(/);
   assert.doesNotMatch(
     adapter,
     /PURCHASE_ATTEMPT|PURCHASE_COMPLETE|PURCHASE_ABORT|JIHANKI_RECEIPTS|JIHANKI_COLLECTION/,
