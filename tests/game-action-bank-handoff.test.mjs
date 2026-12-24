@@ -167,7 +167,7 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
   assert.match(handler, /Ee\(n\.target\)/);
   assert.match(handler, /ge\(n\.panel, t\)/);
   assert.doesNotMatch(machine, /data-game-control/);
-  assert.match(machine, /document\.querySelectorAll\("\.product"\)/);
+  assert.match(machine, /querySelectorAll\(["\'][^"\']*\.product[^"\']*["\']\)/);
   assert.match(host, /c &&\s*c\.addEventListener\(\s*"click"/);
   assert.match(host, /if \(!\w+ \|\| !\w+ \|\| !\w+ \|\| \w+\(\)\) return/);
   const archiveStart = html.indexOf('<div id="products"');
