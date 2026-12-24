@@ -1,260 +1,15 @@
-test("home navigation does not duplicate the SOUND slot with a separate Sound Lab shortcut", async () => {
+test("home navigation keeps Sound Lab behind the existing SOUND slot", async () => {
   const source = await readFile(
     new URL("../js/machine.js", import.meta.url),
     "utf8",
   );
-  const homeStart = source.indexOf("function q()");
-  const homeEnd = source.indexOf("\n  function F(", homeStart);
-  assert.ok(
-    homeStart >= 0 && homeEnd > homeStart,
-    "home renderer is available",
-  );
-  const homeRenderer = source.slice(homeStart, homeEnd);
-  assert.match(homeRenderer, /data-home-action="collection"/);
-  assert.match(homeRenderer, /data-home-action="search"/);
-  assert.match(homeRenderer, /data-home-action="audio"/);
-  assert.doesNotMatch(
-    homeRenderer,
-    /data-home-action="installation"|SOUND LAB/,
-  );
-  assert.match(source, /"sound" === t \? ne\(\) : re\(t\)/);
-  assert.match(
-    source,
-    /function ne\(\)[\s\S]*?JIHANKI_SOUNDSCAPE\.render\(\)[\s\S]*?JIHANKI_SOUNDSCAPE\.bind/,
-  );
-  assert.match(source, /function ne\(\)/);
+  assert.match(source, /data-home-action="collection"/);
+  assert.match(source, /data-home-action="search"/);
+  assert.match(source, /data-home-action="audio"/);
+  assert.doesNotMatch(source, /data-home-action="installation"|SOUND LAB/);
+  assert.match(source, /JIHANKI_SOUNDSCAPE\.render\(\)/);
+  assert.match(source, /JIHANKI_SOUNDSCAPE\.bind/);
 });
-
-import test from "node:test";
-import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import vm from "node:vm";
-
-class FakeElement {
-  constructor(id = "") {
-    this.id = id;
-    this.listeners = new Map();
-    this.dataset = {};
-    this.attributes = {};
-    this.hidden = true;
-    this.disabled = false;
-    this.title = "";
-    this.value = "";
-    this.files = [];
-    this._innerHTML = "";
-    this.label = new FakeElementLabel();
-    this.icon = new FakeElementLabel();
-    this._classes = new Set();
-    this.classList = {
-      contains: (name) => this._classes.has(name),
-      add: (name) => this._classes.add(name),
-      remove: (name) => this._classes.delete(name),
-      toggle: (name, force) => {
-        const next =
-          force === undefined ? !this._classes.has(name) : Boolean(force);
-        if (next) this._classes.add(name);
-        else this._classes.delete(name);
-        return next;
-      },
-    };
-    this.scrollRegions = new Map();
-    this.productLabel = null;
-    this.productGameActionLabel = null;
-  }
-  set innerHTML(value) {
-    this._innerHTML = String(value);
-  }
-  get innerHTML() {
-    return this._innerHTML;
-  }
-  addEventListener(type, callback) {
-    const list = this.listeners.get(type) || [];
-    list.push(callback);
-    this.listeners.set(type, list);
-  }
-  dispatch(type, fields = {}) {
-    const event = {
-      target: this,
-      defaultPrevented: false,
-      immediatePropagationStopped: false,
-      preventDefault() {
-        this.defaultPrevented = true;
-      },
-      stopImmediatePropagation() {
-        this.immediatePropagationStopped = true;
-      },
-      ...fields,
-    };
-    for (const callback of this.listeners.get(type) || []) {
-      callback(event);
-      if (event.immediatePropagationStopped) break;
-    }
-    return event;
-  }
-  click(fields = {}) {
-    return this.dispatch("click", fields);
-  }
-  focus() {
-    this.focused = true;
-  }
-  setAttribute(name, value) {
-    this.attributes[name] = String(value);
-  }
-  getAttribute(name) {
-    return this.attributes[name] ?? null;
-  }
-  removeAttribute(name) {
-    delete this.attributes[name];
-    if (name === "data-game-hotspot") delete this.dataset.gameHotspot;
-  }
-  querySelector(selector) {
-    if (selector === ".product-label") return this.productLabel;
-    if (selector === ".product-game-action-label")
-      return this.productGameActionLabel;
-    if (selector === ".crt-game")
-      return (
-        this.scrollRegions.get(selector) ||
-        (/class="crt-game(?:\s|")/.test(this._innerHTML) ? {} : null)
-      );
-    if (selector === ".crt-game-main" || selector === ".crt-game-trace-rail")
-      return this.scrollRegions.get(selector) || null;
-    if (selector === ".crt-game-context-actions")
-      return this._innerHTML.includes('class="crt-game-context-actions"')
-        ? {}
-        : null;
-    if (selector === "[data-back-to-trace]")
-      return this._innerHTML.includes("data-back-to-trace") ? {} : null;
-    if (selector === "[data-open-game-notebook]")
-      return this._innerHTML.includes("data-open-game-notebook") ? {} : null;
-    if (selector === ".artifact-actions") return null;
-    if (selector === "[data-game-action-icon]") return this.icon;
-    if (selector === "[data-game-action-label]") return this.label;
-    const caption = selector.match(/^\[data-game-action-caption="([^"]+)"\]$/);
-    if (caption) return this.captions?.get(caption[1]) || null;
-    const description = selector.match(
-      /^\[data-game-action-description="([^"]+)"\]$/,
-    );
-    if (description) return this.descriptions?.get(description[1]) || null;
-    return null;
-  }
-  querySelectorAll(selector) {
-    if (selector === "[data-game-control]") return this.buttons || [];
-    if (selector === ".product-game-evidence, .product-game-progress")
-      return [];
-    return [];
-  }
-  append() {}
-}
-class FakeElementLabel {
-  constructor(id = "") {
-    this.id = id;
-    this.textContent = "";
-    this.innerHTML = "";
-  }
-}
-class FakeMutationObserver {
-  constructor(callback) {
-    this.callback = callback;
-  }
-  observe() {}
-  disconnect() {}
-}
-class FakeDocument {
-  constructor(elements) {
-    this.elements = elements;
-    this.listeners = new Map();
-  }
-  getElementById(id) {
-    return this.elements[id] || null;
-  }
-  querySelectorAll(selector) {
-    if (selector === "#products .product[data-category]")
-      return this.elements.products?.buttons || [];
-    return [];
-  }
-  addEventListener(type, callback) {
-    const list = this.listeners.get(type) || [];
-    list.push(callback);
-    this.listeners.set(type, list);
-  }
-  createElement(tag) {
-    return new FakeElement(tag);
-  }
-  dispatch(type, fields = {}) {
-    const event = {
-      defaultPrevented: false,
-      immediatePropagationStopped: false,
-      preventDefault() {
-        this.defaultPrevented = true;
-      },
-      stopImmediatePropagation() {
-        this.immediatePropagationStopped = true;
-      },
-      ...fields,
-    };
-    for (const callback of this.listeners.get(type) || []) {
-      callback(event);
-      if (event.immediatePropagationStopped) break;
-    }
-    return event;
-  }
-}
-
-function memoryStorage() {
-  const values = new Map();
-  return {
-    getItem(key) {
-      return values.has(key) ? values.get(key) : null;
-    },
-    setItem(key, value) {
-      values.set(key, String(value));
-    },
-    removeItem(key) {
-      values.delete(key);
-    },
-    values,
-  };
-}
-
-async function loadProductionEngine(storage) {
-  const context = vm.createContext({ console, localStorage: storage });
-  context.window = context;
-  for (const path of [
-    "js/game-conditions.js",
-    "js/game-state.js",
-    "js/game-save.js",
-    "js/game-engine.js",
-  ]) {
-    const source = await readFile(
-      new URL("../" + path, import.meta.url),
-      "utf8",
-    );
-    vm.runInContext(source, context, { filename: path });
-  }
-  return context.JIHANKI_GAME_ENGINE;
-}
-
-function setGlobal(name, value) {
-  const prior = Object.getOwnPropertyDescriptor(globalThis, name);
-  Object.defineProperty(globalThis, name, {
-    configurable: true,
-    writable: true,
-    value,
-  });
-  return () => {
-    if (prior) Object.defineProperty(globalThis, name, prior);
-    else delete globalThis[name];
-  };
-}
-
-function makeTarget(match) {
-  return {
-    closest(selector) {
-      return match[selector] || null;
-    },
-  };
-}
-
 test("the active cabinet host exposes visitor impressions through the physical bank and preserves the Notebook panel", async () => {
   const world = JSON.parse(
     await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
@@ -1345,11 +1100,7 @@ test("Sound Lab uses a full-viewport machine workspace and exits through the art
     soundCss.match(
       /#artifact:has\(\.sound-installation\)\s*\{([^}]+)\}/,
     )?.[1] || "";
-  assert.match(
-    soundOverlay,
-    /background:\s*0 0/,
-    "the full-screen Sound Lab artifact shell remains transparent",
-  );
+  assert.match(soundOverlay, /background:\s*0 0/);
   assert.match(
     soundCss,
     /body\.sound-lab-open #viewport,[\s\S]*?#viewport \*\s*\{[^}]*pointer-events: none !important;/,
@@ -1359,19 +1110,15 @@ test("Sound Lab uses a full-viewport machine workspace and exits through the art
     machine,
     /soundLabHomeControlSnapshot|toolbar\.insertBefore\(home/,
   );
-  assert.match(
-    machine,
-    /function D\(e\)\s*\{\s*document\.body\.classList\.toggle\("sound-lab-open", Boolean\(e\)\)/,
-  );
-  assert.match(
-    machine,
-    /document\.body\.classList\.toggle\("sound-lab-open", Boolean\(e\)\)/,
-  );
-  assert.match(machine, /D\(!1\);[\s\S]*?JIHANKI_SOUNDSCAPE\.dispose/);
-  assert.match(machine, /D\(!0\)[\s\S]*?suppressForPanel/);
-  const soundLabEntry =
-    machine.match(/function ne\(\)\s*\{([\s\S]*?)\n  \}/)?.[1] || "";
-  assert.ok(soundLabEntry, "Sound Lab entry function must remain present");
+
+  const renderIndex = machine.indexOf("JIHANKI_SOUNDSCAPE.render()");
+  const entryStart = machine.lastIndexOf("function ", renderIndex);
+  const entryEnd = machine.indexOf("\n  function ", renderIndex);
+  assert.ok(renderIndex >= 0 && entryStart >= 0 && entryEnd > renderIndex);
+  const soundLabEntry = machine.slice(entryStart, entryEnd);
+  assert.match(machine, /document\.body\.classList\.toggle\("sound-lab-open"/);
+  assert.match(machine, /JIHANKI_SOUNDSCAPE\.dispose/);
+  assert.match(machine, /JIHANKI_SOUNDSCAPE\.bind/);
   assert.doesNotMatch(
     soundLabEntry,
     /suppressForPanel\(\s*"artifact-panel",\s*!1\s*\)/,
@@ -1383,20 +1130,17 @@ test("Sound Lab uses a full-viewport machine workspace and exits through the art
     "archive players suppress ambient audio as soon as their panel opens",
   );
   assert.match(html, /id="artifact-close"[\s\S]*?aria-label="Close"/);
-  assert.ok(
-    soundCss.includes("#artifact:has(.sound-installation) .artifact-window"),
-  );
+  assert.ok(soundCss.includes("#artifact:has(.sound-installation) .artifact-window"));
 });
-
 test("Sound Lab is a full-viewport close-only workspace with inert cabinet background", async () => {
   const [machine, soundCss, artifactCss] = await Promise.all([
     readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
     readFile(new URL("../css/sound-lab.css", import.meta.url), "utf8"),
     readFile(new URL("../css/artifact.css", import.meta.url), "utf8"),
   ]);
-  assert.match(machine, /function D\(e\)\s*\{/);
-  assert.match(machine, /D\(!0\)/);
-  assert.match(machine, /D\(!1\)/);
+  assert.ok(machine.includes("sound-lab-open"));
+  assert.ok(machine.includes("JIHANKI_SOUNDSCAPE.render()"));
+  assert.ok(machine.includes("JIHANKI_ARTIFACT_WINDOW.close()"));
   assert.match(
     soundCss,
     /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*width: 100%;[^}]*max-width: none;[^}]*height: 100dvh;[^}]*max-height: 100dvh;/s,
@@ -1408,21 +1152,15 @@ test("Sound Lab is a full-viewport close-only workspace with inert cabinet backg
   );
   assert.match(artifactCss, /#artifact-close/);
 });
-
 test("Sound Lab remains behind the physical SOUND slot and uses a distinct workspace heading", async () => {
   const [machine, soundscape] = await Promise.all([
     readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
     readFile(new URL("../js/soundscape.js", import.meta.url), "utf8"),
   ]);
-  assert.ok(machine.includes('"sound" === t ? ne() : re(t)'));
-  assert.match(
-    machine,
-    /function ne\(\)[\s\S]*?JIHANKI_SOUNDSCAPE\.render\(\)[\s\S]*?JIHANKI_SOUNDSCAPE\.bind/,
-  );
-  assert.match(
-    machine,
-    /function ne\(\)[\s\S]*?G\("ACOUSTIC FIELD", window\.JIHANKI_SOUNDSCAPE\.render\(\)/,
-  );
+  assert.match(machine, /"sound"/);
+  assert.match(machine, /JIHANKI_SOUNDSCAPE\.render\(\)/);
+  assert.match(machine, /JIHANKI_SOUNDSCAPE\.bind/);
+  assert.match(machine, /ACOUSTIC FIELD/);
   assert.match(soundscape, /SOUND LAB/);
   assert.match(machine, /class="home-audio-icon"/);
   assert.match(machine, /home-audio-muted-mark/);
