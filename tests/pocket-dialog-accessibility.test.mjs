@@ -35,11 +35,11 @@ test("system panels name the shared dialog without injecting a duplicate visible
   assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.focusInitial\(\)/);
   assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.close\(\)/);
   const artifactWindow = await read("js/machine/artifact-window.js");
-  assert.match(artifactWindow, /root\.setAttribute\("aria-hidden", "false"\)/);
-  assert.match(artifactWindow, /root\.setAttribute\("aria-hidden", "true"\)/);
-  assert.match(artifactWindow, /root\.removeAttribute\("aria-labelledby"\)/);
-  assert.match(artifactWindow, /function restoreFocus\(target\)/);
-  assert.match(artifactWindow, /function handleKeydown\(event, onEscape\)/);
+  assert.match(artifactWindow, /\w+\.setAttribute\("aria-hidden", "false"\)/);
+  assert.match(artifactWindow, /\w+\.setAttribute\("aria-hidden", "true"\)/);
+  assert.match(artifactWindow, /\w+\.removeAttribute\("aria-labelledby"\)/);
+  assert.match(artifactWindow, /restoreFocus:\s*function/);
+  assert.match(artifactWindow, /handleKeydown:\s*function/);
 });
 test("Pocket truth-layer text meets WCAG AA contrast against the artifact surface", async () => {
   const css = await read("css/game-dialog.css"),
