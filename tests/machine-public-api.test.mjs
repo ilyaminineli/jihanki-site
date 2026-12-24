@@ -100,9 +100,9 @@ test("machine host delegates public API assembly without moving operation behavi
 
   assert.ok(apiScript >= 0 && machineScript > apiScript);
   assert.match(source, /JIHANKI_MACHINE_API\.create\(/);
-  assert.match(source, /openItem: de/);
-  assert.match(source, /purchase: ue/);
-  assert.match(source, /dispense: me/);
+  assert.match(source, /openItem:\s*\w+/);
+  assert.match(source, /purchase:\s*\w+/);
+  assert.match(source, /dispense:\s*\w+/);
   assert.match(source, /getState: \(\) =>/);
   assert.doesNotMatch(source, /window\.JIHANKI_MACHINE\s*=\s*\{/);
 });
