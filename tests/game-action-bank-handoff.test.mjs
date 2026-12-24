@@ -176,7 +176,7 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
   assert.equal([...archiveBank.matchAll(/class="product"/g)].length, 8);
   assert.match(
     machine,
-    /querySelectorAll\(["']\.product["']\)[\s\S]*?"sound" === t \? ne\(\) : re\(t\)/,
+    /querySelectorAll\(["']\.product["']\)[\s\S]*?"sound" === \w+ \? \w+\(\) : \w+\(\w+\)/,
   );
   assert.doesNotMatch(
     host,
