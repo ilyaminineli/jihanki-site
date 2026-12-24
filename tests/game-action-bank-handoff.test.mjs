@@ -216,8 +216,8 @@ test("physical round-button activation uses one shared button cue and dispatches
   const hotspotEnd = host.indexOf("\nfunction ge(", hotspotStart);
   const hotspot = host.slice(hotspotStart, hotspotEnd);
   assert.match(hotspot, /A\.performAction\(e\)/);
-  assert.match(hotspot, /"operate" === o\.action && o\.flagId/);
-  assert.match(hotspot, /const acceptedFlagValue = Boolean\(V\(\)\.flags\?\.\[o\.flagId\]\)/);
+  assert.match(hotspot, /if \(!s\.accepted\)/);
+  assert.match(hotspot, /window\.JIHANKI_AUDIO/);
   const actionResult = hotspot.indexOf("A.performAction(e)");
   const operationCue = hotspot.indexOf('window.JIHANKI_AUDIO?.sfx?.("button")');
   assert.ok(actionResult >= 0 && operationCue > actionResult);
