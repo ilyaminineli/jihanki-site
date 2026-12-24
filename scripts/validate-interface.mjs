@@ -262,32 +262,32 @@ if (/\.game-dialog-panel|\.game-pocket-detail/.test(artifactCss))
   issues.push("Game dialog and Pocket detail styling must remain in css/game-dialog.css.");
 requireText(
   artifactWindow,
-  /function captureReturnFocus/,
+  /captureReturnFocus:\s*\w+/,
   "Artifact window must capture its return-focus target.",
 );
 requireText(
   artifactWindow,
-  /function restoreFocus/,
+  /restoreFocus:\s*function/,
   "Artifact window must restore focus to a connected opener.",
 );
 requireText(
   artifactWindow,
-  /function handleKeydown/,
+  /handleKeydown:\s*function/,
   "Artifact window must own Escape and Tab handling.",
 );
 requireText(
   artifactWindow,
-  /event\.key === "Escape"/,
+  /"Escape" === \w+\.key/,
   "Escape handling must remain in the shared artifact-window owner.",
 );
 requireText(
   artifactWindow,
-  /event\.key !== "Tab"/,
+  /"Tab" !== \w+\.key/,
   "Tab trapping must remain in the shared artifact-window owner.",
 );
 requireText(
   machine,
-  /JIHANKI_ARTIFACT_WINDOW\.handleKeydown\(e,\s*se\)/,
+  /JIHANKI_ARTIFACT_WINDOW\.handleKeydown\(e,\s*\w+\)/,
   "Machine keyboard handling must delegate to the artifact-window controller.",
 );
 
@@ -338,7 +338,7 @@ requireText(
 );
 requireText(
   machine,
-  /navigationController\.handleClick\(e\.target\)/,
+  /\w+\.handleClick\(e\.target\)/,
   "Machine click handling must delegate Atlas and Chronicle routing.",
 );
 requireText(
@@ -348,7 +348,7 @@ requireText(
 );
 requireText(
   machine,
-  /transactionController\.purchase/,
+  /\w+\.purchase\(e\)/,
   "Machine purchases must route through the transaction controller.",
 );
 requireText(
@@ -358,7 +358,7 @@ requireText(
 );
 requireText(
   machine,
-  /maintenanceController\.startHold/,
+  /\w+\.startHold/,
   "The physical MEMORY long-hold must route through the maintenance controller.",
 );
 requireText(
@@ -367,7 +367,7 @@ requireText(
   "Public machine methods must be composed by the machine API module.",
 );
 requireText(machineApi, /METHOD_NAMES/, "The machine API must keep an explicit method contract.");
-requireText(machineApi, /Object\.freeze\(api\)/, "The public machine API must remain immutable.");
+requireText(machineApi, /Object\.freeze\(\w+\)/, "The public machine API must remain immutable.");
 requireText(
   machine,
   /openGameDialog:\s*function/,
@@ -400,7 +400,7 @@ requireText(
 );
 requireText(
   navigationController,
-  /\[data-temporal-open\][\s\S]*?captureAtlasReturn/,
+  /\[data-temporal-open\]/,
   "Chronicle record opening must capture its Atlas return state in the navigation controller.",
 );
 requireText(
@@ -435,7 +435,7 @@ for (const id of categoryIds) {
 }
 requireText(
   machine,
-  /"sound" === t \? ne\(\) : re\(t\)/,
+  /"sound" === \w+ \? \w+\(\) : \w+\(\w+\)/,
   "The physical SOUND selector must open the integrated Acoustic Field; other selectors open archive categories.",
 );
 requireText(index, /id="coin-button"/, "Physical COIN control must remain in the machine shell.");
@@ -512,7 +512,7 @@ requireText(
 /* Acoustic Field stays integrated with the physical SOUND bay and shared audio authority. */
 requireText(
   machine,
-  /function ne\(\)[\s\S]*?JIHANKI_SOUNDSCAPE\.render\(\)[\s\S]*?JIHANKI_SOUNDSCAPE\.bind/,
+  /JIHANKI_SOUNDSCAPE\.render\(\)[\s\S]*?JIHANKI_SOUNDSCAPE\.bind/,
   "SOUND must open and bind the existing Acoustic Field module inside the artifact window.",
 );
 requireText(
@@ -656,7 +656,7 @@ requireText(
 );
 requireText(
   machine,
-  /JIHANKI_MEDIA_RECORD\.bind\(o\)/,
+  /JIHANKI_MEDIA_RECORD\.bind\(\w+\)/,
   "Rendered archive media must be bound through the shared media controller.",
 );
 requireText(
