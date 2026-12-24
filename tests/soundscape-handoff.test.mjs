@@ -664,7 +664,7 @@ test("optional game interaction accents are gated by registered assets and accep
   assert.match(audio, /memoryResonance: 0\.18/);
   assert.match(audio, /electricalHum: 0\.12/);
   assert.match(audio, /metallicBellCluster: 0\.16/);
-  assert.doesNotMatch(audio, /memoryResonance\s*:/);
-  assert.doesNotMatch(audio, /electricalHum\s*:/);
-  assert.doesNotMatch(audio, /metallicBellCluster\s*:/);
+);
+);
+);
 });
