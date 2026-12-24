@@ -397,7 +397,7 @@
             "Kashima-transit-interchange",
           ],
           provenance:
-            "The dated 19 August account narrates the early bus from Kawaguchiko to Tokyo, bus to Kashima, local train to Katori Station, the walk to Katori Jingū, return to Kashima and taxi to Tokyo airport.",
+            "The dated 19 August account narrates the early bus from Kawaguchiko to Tokyo, bus to Kashima, the stop at Kashima Jingū before the local train to Katori Station, the walk to Katori Jingū, return to Kashima and taxi to Tokyo airport.",
           limitations: [
             "The narrative calls this the last day in Japan but does not state a calendar date; the document date and linked 19 August photographs corroborate the date.",
             "The Kashima Jingū visit is owner-confirmed from the first-person account; no exact shrine entrance, camera position or walking geometry is asserted.",
@@ -410,10 +410,10 @@
           strength: "contextual",
           documentIds: [],
           recordIds: [],
-          placeIds: ["Kawaguchiko", "Tokyo", "Kashima", "Katori Station", "Katori Jingu"],
-          supports: ["named-transit-interchange", "visited-shrine", "station-to-shrine-walk"],
+          placeIds: ["Kawaguchiko", "Tokyo", "Kashima", "Kashima Jingū", "Katori Station", "Katori Jingu"],
+          supports: ["named-transit-interchange", "Kashima-Jingu-visit", "Katori-Jingu-visit", "station-to-shrine-walk"],
           provenance:
-            "The geography registry distinguishes Kashima as the transit interchange from Katori Station and Katori Jingū as visited places.",
+            "The geography registry distinguishes Kashima as the transit interchange from Kashima Jingū, Katori Station and Katori Jingū as separate visited places.",
           limitations: [
             "The airport is not identified by name; no exact bus, train or taxi path is plotted.",
           ],
