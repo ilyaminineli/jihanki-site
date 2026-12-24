@@ -194,7 +194,10 @@ test("machine and behavior controller delegate navigation lifecycle to the extra
     "the behavior controller must load after the state coordinator and before machine.js",
   );
   assert.match(machine, /JIHANKI_MACHINE_NAVIGATION_CONTROLLER\.create/);
-  assert.match(machine, /navigationController\.handleClick\(e\.target\)/);
+  assert.ok(
+    machine.includes("navigationController.handleClick("),
+    "machine delegates navigation events to the navigation controller",
+  );
   for (const selector of [
     "data-return-experience-record",
     "data-return-atlas",
@@ -227,44 +230,35 @@ test("machine and behavior controller delegate navigation lifecycle to the extra
       "machine controller must delegate " + method,
     );
   }
-  assert.doesNotMatch(machine, /R = null|H = null|L = \{ view:/);
   assert.match(machine, /data-return-atlas/);
   assert.match(machine, /data-return-experience-record/);
   assert.match(controller, /navigation\.consumeAtlasReturn\(\)/);
   assert.match(controller, /navigation\.getExperienceReturn\(\)/);
 });
 
-test("Atlas and Temporal retain renderer/domain ownership", async () => {
+test("Atlas and Temporal expose their own stable renderer and date APIs", async () => {
   const [atlas, temporal, coordinator] = await Promise.all([
     read("js/atlas.js"),
     read("js/temporal.js"),
     read("js/machine/navigation-coordinator.js"),
   ]);
 
-  assert.match(atlas, /normalizeState: p/);
-  assert.match(atlas, /currentViewMarkup: E/);
-  assert.match(atlas, /JIHANKI_TEMPORAL/);
+  // Assert public API keys, not local minified identifiers or formatting.
+  assert.match(atlas, /window\.JIHANKI_ATLAS\s*=\s*\{/);
+  assert.match(atlas, /\bcurrentViewMarkup\s*:/);
+  assert.match(atlas, /\bnormalizeState\s*:/);
+  assert.match(temporal, /window\.JIHANKI_TEMPORAL\s*=\s*\{/);
+  assert.match(temporal, /\bparseDate\s*:/);
   assert.match(temporal, /data-temporal-open=/);
-  assert.match(temporal, /parseDate: n/);
   assert.doesNotMatch(atlas, /JIHANKI_MACHINE_NAVIGATION/);
   assert.doesNotMatch(temporal, /JIHANKI_MACHINE_NAVIGATION|JIHANKI_MACHINE/);
   assert.doesNotMatch(coordinator, /render\(|innerHTML|data-temporal-open/);
 });
 
-test("Territory map snapshots remain in Atlas state across place details and record returns", async () => {
-  const [machine, coordinator, map] = await Promise.all([
-    read("js/machine.js"),
-    read("js/machine/navigation-coordinator.js"),
-    read("js/map.js"),
-  ]);
-
-  assert.match(machine, /currentState\.view === "territory"/);
-  assert.match(machine, /currentState\.mapSnapshot/);
-  assert.match(machine, /atlasState\.mapSnapshot/);
-  assert.match(coordinator, /atlasState\.mapSnapshot \|\| null/);
-  assert.match(map, /snapshot: function/);
-  assert.match(map, /restore: function/);
-});
+// Map snapshot capture and restoration are exercised behaviorally in
+// machine-navigation-controller.test.mjs ("BACK consumes the Atlas caller once
+// and restores lens, map and both scroll positions"). Avoid a second source-shape
+// test that duplicates that coverage and depends on implementation variable names.
 
 test("Soundscape remains independent and unchanged by the navigation extraction", async () => {
   const [machine, soundscape] = await Promise.all([
