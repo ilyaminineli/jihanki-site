@@ -1109,7 +1109,9 @@ function Ee(e) {
       ? o.onText || o.response || "RELAY OPERATED."
       : o.offText || o.response || "RELAY RETURNED TO IDLE.";
     window.JIHANKI_AUDIO?.sfx?.("button");
-    "cooling-switch" === o.id && acceptedFlagValue && playOptionalInteractionCue("electricalHum");
+    "cooling-switch" === o.id &&
+      acceptedFlagValue &&
+      playOptionalInteractionCue("electricalHum");
   } else O = i.result?.response || o.response || "MACHINE RESPONSE RECORDED.";
   const s = V().machineDisplay?.sceneId,
     r = s !== n.sceneId;

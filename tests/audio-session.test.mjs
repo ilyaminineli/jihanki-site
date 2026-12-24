@@ -462,7 +462,6 @@ test("document-level press feedback covers cabinet buttons and preserves bespoke
   );
 });
 
-
 test("optional game interaction cues stay unavailable until their source assets are registered", async () => {
   const audio = await loadAudio();
   assert.equal(audio.hasCue("button"), true);

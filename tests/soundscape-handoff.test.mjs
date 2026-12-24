@@ -632,7 +632,6 @@ test("cabinet host emits exactly one button cue only for accepted flagged operat
   );
 });
 
-
 test("optional game interaction accents are gated by registered assets and accepted actions", async () => {
   const config = JSON.parse(await readFile(configUrl, "utf8"));
   const host = await readFile(
@@ -646,19 +645,42 @@ test("optional game interaction accents are gated by registered assets and accep
   const layer = config.gameInteractionSoundLayer;
   assert.equal(layer.status, "host-hooks-integrated-awaiting-audio-assets");
   assert.equal(layer.progression.required, false);
-  assert.equal(layer.progression.soundAloneMustNotUnlockEssentialProgression, true);
+  assert.equal(
+    layer.progression.soundAloneMustNotUnlockEssentialProgression,
+    true,
+  );
   const assets = new Map(layer.assets.map((asset) => [asset.cueKey, asset]));
-  assert.equal(assets.get("memoryResonance").trigger.includes("uno-misaki-two-views"), true);
-  assert.equal(assets.get("electricalHum").condition.includes("cooling-relay-on"), true);
-  assert.equal(assets.get("metallicBellCluster").trigger.includes("uno-misaki-field-to-work"), true);
+  assert.equal(
+    assets.get("memoryResonance").trigger.includes("uno-misaki-two-views"),
+    true,
+  );
+  assert.equal(
+    assets.get("electricalHum").condition.includes("cooling-relay-on"),
+    true,
+  );
+  assert.equal(
+    assets
+      .get("metallicBellCluster")
+      .trigger.includes("uno-misaki-field-to-work"),
+    true,
+  );
   for (const asset of layer.assets) {
     assert.equal(asset.runtimeAssetRegistered, undefined);
-    assert.match(asset.targetPath, /^media\/sound\/jihanki-sfx\/additional\/.+\.opus$/);
+    assert.match(
+      asset.targetPath,
+      /^media\/sound\/jihanki-sfx\/additional\/.+\.opus$/,
+    );
   }
-  assert.match(host, /function playOptionalInteractionCue\(e\)[\s\S]*?hasCue\?\.\(e\)[\s\S]*?eventCue\?\.\(e\)/);
+  assert.match(
+    host,
+    /function playOptionalInteractionCue\(e\)[\s\S]*?hasCue\?\.\(e\)[\s\S]*?eventCue\?\.\(e\)/,
+  );
   assert.match(host, /uno-misaki-two-views": "memoryResonance"/);
   assert.match(host, /uno-misaki-field-to-work": "metallicBellCluster"/);
-  assert.match(host, /"cooling-switch" === o\.id && acceptedFlagValue && playOptionalInteractionCue\("electricalHum"\)/);
+  assert.match(
+    host,
+    /"cooling-switch" === o\.id && acceptedFlagValue && playOptionalInteractionCue\("electricalHum"\)/,
+  );
   assert.match(host, /i\.result\?\.alreadyConnected !== true/);
   assert.match(audio, /hasCue: \(name\) => typeof name === "string"/);
   assert.match(audio, /memoryResonance: 0\.18/);

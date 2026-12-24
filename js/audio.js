@@ -364,7 +364,10 @@
       );
     },
     isMuted: () => c,
-    hasCue: (name) => typeof name === "string" && Object.prototype.hasOwnProperty.call(e, name) && Boolean(e[name]),
+    hasCue: (name) =>
+      typeof name === "string" &&
+      Object.prototype.hasOwnProperty.call(e, name) &&
+      Boolean(e[name]),
     duck: function (e) {
       s = !!e;
     },
@@ -406,7 +409,13 @@
         const e = new Audio(n);
         ((a = U(e)),
           (e.preload = "none"),
-          (e.volume = ({ coinDrop: 0.48, memoryResonance: 0.18, electricalHum: 0.12, metallicBellCluster: 0.16 }[t] ?? 0.42)));
+          (e.volume =
+            {
+              coinDrop: 0.48,
+              memoryResonance: 0.18,
+              electricalHum: 0.12,
+              metallicBellCluster: 0.16,
+            }[t] ?? 0.42));
         const o = e.play();
         (o?.catch && o.catch(a),
           window.JIHANKI_EVENTS?.record("machine-audio-cue", { cue: t }));

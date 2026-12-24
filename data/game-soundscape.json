@@ -541,8 +541,7 @@
     "executableStatus": "The current file contains no selector blocks and no scale/transform declarations; it is not linked by index.html. Do not load it as a stylesheet without Web Developer translating the measurements into the actual machine layout.",
     "actualControlIdentitySource": "index.html #products .product elements and their IDs/data-category; the Game Designer and QA handoffs confirm their original category meanings.",
     "note": "The eight selector controls already exist in index.html. This file supplies additional physical geometry reference, not eight new runtime buttons."
-  }
-,
+  },
   "gameInteractionSoundLayer": {
     "status": "host-hooks-integrated-awaiting-audio-assets",
     "principle": "Rare, event-specific interaction accents. Existing machine cues and canonical archive recordings remain unchanged.",

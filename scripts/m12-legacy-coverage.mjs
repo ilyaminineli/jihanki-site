@@ -6,7 +6,10 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 function normalizeLabel(value) {
-  return String(value ?? "").normalize("NFKC").trim().toLocaleLowerCase();
+  return String(value ?? "")
+    .normalize("NFKC")
+    .trim()
+    .toLocaleLowerCase();
 }
 
 function compareText(left, right) {
@@ -75,7 +78,9 @@ export function buildM12LegacyNameCoverage({
 
   for (const occurrence of occurrences) {
     const key = normalizeLabel(occurrence.label);
-    const candidatePlaceIds = [...(aliasIndex.get(key) || [])].sort(compareText);
+    const candidatePlaceIds = [...(aliasIndex.get(key) || [])].sort(
+      compareText,
+    );
     const status =
       candidatePlaceIds.length === 0
         ? "unresolved"
@@ -118,16 +123,17 @@ export function buildM12LegacyNameCoverage({
     const items = occurrences.filter((item) => item.domain === domain);
     domains[domain] = {
       totalOccurrences: items.length,
-      resolvedOccurrences: items.filter(
-        (item) => resolvedOccurrences.includes(item),
+      resolvedOccurrences: items.filter((item) =>
+        resolvedOccurrences.includes(item),
       ).length,
-      unresolvedOccurrences: items.filter(
-        (item) => unresolvedOccurrences.includes(item),
+      unresolvedOccurrences: items.filter((item) =>
+        unresolvedOccurrences.includes(item),
       ).length,
-      ambiguousOccurrences: items.filter(
-        (item) => ambiguousOccurrences.includes(item),
+      ambiguousOccurrences: items.filter((item) =>
+        ambiguousOccurrences.includes(item),
       ).length,
-      uniqueLabels: new Set(items.map((item) => normalizeLabel(item.label))).size,
+      uniqueLabels: new Set(items.map((item) => normalizeLabel(item.label)))
+        .size,
     };
   }
 
@@ -139,12 +145,16 @@ export function buildM12LegacyNameCoverage({
       status: entry.status,
       candidatePlaceIds: entry.candidatePlaceIds,
     }))
-    .sort((left, right) => compareText(normalizeLabel(left.label), normalizeLabel(right.label)));
+    .sort((left, right) =>
+      compareText(normalizeLabel(left.label), normalizeLabel(right.label)),
+    );
 
   const mapLine = {
     true: list(routes).filter((route) => route?.mapLine === true).length,
     false: list(routes).filter((route) => route?.mapLine === false).length,
-    unspecified: list(routes).filter((route) => route?.mapLine !== true && route?.mapLine !== false).length,
+    unspecified: list(routes).filter(
+      (route) => route?.mapLine !== true && route?.mapLine !== false,
+    ).length,
   };
 
   return {

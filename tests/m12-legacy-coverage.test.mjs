@@ -32,7 +32,8 @@ test("legacy coverage census resolves the approved tunnel and August event place
   assert.equal(report.targetPlaceCount, 4);
   assert.ok(
     report.resolvedNames.some(
-      (entry) => entry.label === "Uno-Misaki Tunnel" &&
+      (entry) =>
+        entry.label === "Uno-Misaki Tunnel" &&
         entry.candidatePlaceIds.includes("place-uno-misaki-tunnel"),
     ),
   );
@@ -72,7 +73,9 @@ test("legacy coverage census resolves the approved tunnel and August event place
 
 test("legacy alias resolution uses the target entity and never mints IDs from labels", () => {
   const report = buildM12LegacyNameCoverage({
-    events: [{ id: "legacy-test", placeIds: ["Unamisaki Tunnel", "Mystery Stop"] }],
+    events: [
+      { id: "legacy-test", placeIds: ["Unamisaki Tunnel", "Mystery Stop"] },
+    ],
     placeLinks: [],
     routes: [],
     placeEntities: {
@@ -80,7 +83,13 @@ test("legacy alias resolution uses the target entity and never mints IDs from la
         {
           id: "place-uno-misaki-tunnel",
           name: "Uno-Misaki Tunnel",
-          names: [{ value: "Unamisaki Tunnel", language: "en", role: "transliteration" }],
+          names: [
+            {
+              value: "Unamisaki Tunnel",
+              language: "en",
+              role: "transliteration",
+            },
+          ],
         },
       ],
     },
@@ -88,7 +97,10 @@ test("legacy alias resolution uses the target entity and never mints IDs from la
 
   assert.equal(report.resolvedOccurrences, 1);
   assert.equal(report.unresolvedOccurrences, 1);
-  assert.equal(report.resolvedNames[0].candidatePlaceIds[0], "place-uno-misaki-tunnel");
+  assert.equal(
+    report.resolvedNames[0].candidatePlaceIds[0],
+    "place-uno-misaki-tunnel",
+  );
   assert.deepEqual(report.unresolvedNames[0].candidatePlaceIds, []);
 });
 
@@ -99,7 +111,11 @@ test("ambiguous place aliases retain every candidate instead of selecting one", 
     routes: [],
     placeEntities: {
       places: [
-        { id: "place-alpha", name: "Alpha", names: [{ value: "Shared label" }] },
+        {
+          id: "place-alpha",
+          name: "Alpha",
+          names: [{ value: "Shared label" }],
+        },
         { id: "place-beta", name: "Beta", names: [{ value: "Shared label" }] },
       ],
     },
