@@ -143,7 +143,6 @@ The parity test compares every current archive record's location array and aggre
 
 **Current result:** owner approval and place-geography preview parity are complete. M12 remains **IN PROGRESS / NOT ACCEPTED** until adapter coverage is expanded to populated target domains, consumer parity and runtime acceptance are demonstrated, and M11 dependencies relevant to further pilots are addressed.
 
-
 ## 12. Legacy-name coverage census — 21 December 2026
 
 `scripts/m12-legacy-coverage.mjs` and `tests/m12-legacy-coverage.test.mjs` provide a read-only coverage census across the current v2 event place labels, name-based place-link endpoints, route stops and route-evidence place names. Labels are resolved only against existing stable M12 place entities and their declared names/aliases. The report separates resolved, unresolved and ambiguous labels, preserves all candidate IDs for ambiguous names, and never derives an ID from a display string.

@@ -1,1 +1,212 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"https://jihanki.local/schemas/game-quest.schema.json","title":"JIHANKI quests","type":"array","items":{"type":"object","required":["id","title","truthLayer","status","stages"],"properties":{"id":{"type":"string","minLength":1},"title":{"type":"string","minLength":1},"description":{"type":"string"},"truthLayer":{"enum":["documentary","interpretive","fictional"]},"status":{"enum":["optional","required"]},"completionActionId":{"type":"string"},"startConditions":{"type":"array","items":{"$ref":"#/$defs/condition"}},"stages":{"type":"array","minItems":1,"items":{"type":"object","required":["id","conditions"],"properties":{"id":{"type":"string","minLength":1},"title":{"type":"string"},"conditions":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/condition"}},"truthLayer":{"enum":["documentary","interpretive","fictional"]},"notebookText":{"type":"string"},"discoveryText":{"type":"string"},"feedback":{"type":"string"},"sourceRecordIds":{"type":"array","items":{"type":"string"}}}}},"completionText":{"type":"string"},"sourceRecordIds":{"type":"array","items":{"type":"string"}},"rewards":{"type":"array","items":{"oneOf":[{"type":"object","required":["type","objectId"],"properties":{"type":{"enum":["add-object","grant-object"]},"objectId":{"type":"string"}}},{"type":"object","required":["type","flag"],"properties":{"type":{"const":"set-flag"},"flag":{"type":"string"},"value":{"type":"boolean"}}},{"type":"object","required":["type","text"],"properties":{"type":{"const":"notebook-entry"},"text":{"type":"string"},"truthLayer":{"enum":["documentary","interpretive","fictional"]},"kind":{"type":"string"},"sourceRecordIds":{"type":"array","items":{"type":"string"}}}}]}}}},"$defs":{"condition":{"type":"object","required":["type"],"properties":{"type":{"enum":["scene-visited","hotspot-inspected","object-collected","object-used","action-performed","listen-selected","archive-record-viewed","flag-set","spot-inspected","sound-heard"]},"sceneId":{"type":"string"},"hotspotId":{"type":"string"},"spotId":{"type":"string"},"objectId":{"type":"string"},"targetId":{"type":"string"},"actionId":{"type":"string"},"recordId":{"type":"string"},"archiveRecordId":{"type":"string"},"flag":{"type":"string"},"flagId":{"type":"string"},"value":{"type":"boolean"}},"allOf":[{"if":{"properties":{"type":{"const":"scene-visited"}},"required":["type"]},"then":{"required":["sceneId"]}},{"if":{"properties":{"type":{"const":"hotspot-inspected"}},"required":["type"]},"then":{"required":["hotspotId"]}},{"if":{"properties":{"type":{"const":"object-collected"}},"required":["type"]},"then":{"required":["objectId"]}},{"if":{"properties":{"type":{"const":"object-used"}},"required":["type"]},"then":{"required":["objectId","targetId"]}},{"if":{"properties":{"type":{"const":"action-performed"}},"required":["type"]},"then":{"anyOf":[{"required":["actionId"]},{"required":["hotspotId"]}]}},{"if":{"properties":{"type":{"const":"listen-selected"}},"required":["type"]},"then":{"required":["hotspotId"]}},{"if":{"properties":{"type":{"const":"archive-record-viewed"}},"required":["type"]},"then":{"anyOf":[{"required":["recordId"]},{"required":["archiveRecordId"]}]}},{"if":{"properties":{"type":{"const":"flag-set"}},"required":["type"]},"then":{"anyOf":[{"required":["flag"]},{"required":["flagId"]}]}},{"if":{"properties":{"type":{"const":"spot-inspected"}},"required":["type"]},"then":{"anyOf":[{"required":["spotId"]},{"required":["hotspotId"]}]}},{"if":{"properties":{"type":{"const":"sound-heard"}},"required":["type"]},"then":{"anyOf":[{"required":["hotspotId"]},{"required":["spotId"]}]}}]}}}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jihanki.local/schemas/game-quest.schema.json",
+  "title": "JIHANKI quests",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "title", "truthLayer", "status", "stages"],
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "title": { "type": "string", "minLength": 1 },
+      "description": { "type": "string" },
+      "truthLayer": { "enum": ["documentary", "interpretive", "fictional"] },
+      "status": { "enum": ["optional", "required"] },
+      "completionActionId": { "type": "string" },
+      "startConditions": {
+        "type": "array",
+        "items": { "$ref": "#/$defs/condition" }
+      },
+      "stages": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["id", "conditions"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "title": { "type": "string" },
+            "conditions": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/condition" }
+            },
+            "truthLayer": {
+              "enum": ["documentary", "interpretive", "fictional"]
+            },
+            "notebookText": { "type": "string" },
+            "discoveryText": { "type": "string" },
+            "feedback": { "type": "string" },
+            "sourceRecordIds": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      },
+      "completionText": { "type": "string" },
+      "sourceRecordIds": { "type": "array", "items": { "type": "string" } },
+      "rewards": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["type", "objectId"],
+              "properties": {
+                "type": { "enum": ["add-object", "grant-object"] },
+                "objectId": { "type": "string" }
+              }
+            },
+            {
+              "type": "object",
+              "required": ["type", "flag"],
+              "properties": {
+                "type": { "const": "set-flag" },
+                "flag": { "type": "string" },
+                "value": { "type": "boolean" }
+              }
+            },
+            {
+              "type": "object",
+              "required": ["type", "text"],
+              "properties": {
+                "type": { "const": "notebook-entry" },
+                "text": { "type": "string" },
+                "truthLayer": {
+                  "enum": ["documentary", "interpretive", "fictional"]
+                },
+                "kind": { "type": "string" },
+                "sourceRecordIds": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "condition": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": [
+            "scene-visited",
+            "hotspot-inspected",
+            "object-collected",
+            "object-used",
+            "action-performed",
+            "listen-selected",
+            "archive-record-viewed",
+            "flag-set",
+            "spot-inspected",
+            "sound-heard"
+          ]
+        },
+        "sceneId": { "type": "string" },
+        "hotspotId": { "type": "string" },
+        "spotId": { "type": "string" },
+        "objectId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "actionId": { "type": "string" },
+        "recordId": { "type": "string" },
+        "archiveRecordId": { "type": "string" },
+        "flag": { "type": "string" },
+        "flagId": { "type": "string" },
+        "value": { "type": "boolean" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "type": { "const": "scene-visited" } },
+            "required": ["type"]
+          },
+          "then": { "required": ["sceneId"] }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "hotspot-inspected" } },
+            "required": ["type"]
+          },
+          "then": { "required": ["hotspotId"] }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "object-collected" } },
+            "required": ["type"]
+          },
+          "then": { "required": ["objectId"] }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "object-used" } },
+            "required": ["type"]
+          },
+          "then": { "required": ["objectId", "targetId"] }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "action-performed" } },
+            "required": ["type"]
+          },
+          "then": {
+            "anyOf": [
+              { "required": ["actionId"] },
+              { "required": ["hotspotId"] }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "listen-selected" } },
+            "required": ["type"]
+          },
+          "then": { "required": ["hotspotId"] }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "archive-record-viewed" } },
+            "required": ["type"]
+          },
+          "then": {
+            "anyOf": [
+              { "required": ["recordId"] },
+              { "required": ["archiveRecordId"] }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "flag-set" } },
+            "required": ["type"]
+          },
+          "then": {
+            "anyOf": [{ "required": ["flag"] }, { "required": ["flagId"] }]
+          }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "spot-inspected" } },
+            "required": ["type"]
+          },
+          "then": {
+            "anyOf": [{ "required": ["spotId"] }, { "required": ["hotspotId"] }]
+          }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "sound-heard" } },
+            "required": ["type"]
+          },
+          "then": {
+            "anyOf": [{ "required": ["hotspotId"] }, { "required": ["spotId"] }]
+          }
+        }
+      ]
+    }
+  }
+}

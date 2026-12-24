@@ -516,16 +516,15 @@ The Sound clarification commit `99b6b391eb0acdbe8a705a91625637eae610f103` trigge
 
 The new evidence does not close Sound manual acceptance. Playback of `sound-12`, ambient suppression/recovery, the distinction between global machine mute and per-record mute, audible machine-cue balance/stop latency, and shared-mute persistence on a physical browser/device still require the owner's listening pass. The offline-shell failure is outside Sound-owned files.
 
-
 ## Optional game-interaction accents — 24 December 2026
 
 The interaction layer adds three rare accents without changing the established machine vocabulary. The original button, coin, receipt, pickup and HOME cues remain canonical and unchanged.
 
-| Asset | Accepted event | Intended role | Runtime key | Target file |
-| --- | --- | --- | --- | --- |
-| 003 / Memory Resonance | First confirmation of `uno-misaki-two-views` | A restrained resonance after the documentary relationship is preserved | `memoryResonance` | `media/sound/jihanki-sfx/additional/memory_resonance.opus` |
-| 007 / Electrical Hum | `cooling-switch` accepted with `cooling-relay-on === true` | A brief mechanical/electrical texture when the relay engages | `electricalHum` | `media/sound/jihanki-sfx/additional/electrical_hum.opus` |
-| 008 / Metallic Bell Cluster | First confirmation of `uno-misaki-field-to-work` | A rare, non-celebratory resonance after the interpretive field-memory relationship is preserved | `metallicBellCluster` | `media/sound/jihanki-sfx/additional/metallic_bell_cluster.opus` |
+| Asset                       | Accepted event                                             | Intended role                                                                                   | Runtime key           | Target file                                                     |
+| --------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------- | --------------------------------------------------------------- |
+| 003 / Memory Resonance      | First confirmation of `uno-misaki-two-views`               | A restrained resonance after the documentary relationship is preserved                          | `memoryResonance`     | `media/sound/jihanki-sfx/additional/memory_resonance.opus`      |
+| 007 / Electrical Hum        | `cooling-switch` accepted with `cooling-relay-on === true` | A brief mechanical/electrical texture when the relay engages                                    | `electricalHum`       | `media/sound/jihanki-sfx/additional/electrical_hum.opus`        |
+| 008 / Metallic Bell Cluster | First confirmation of `uno-misaki-field-to-work`           | A rare, non-celebratory resonance after the interpretive field-memory relationship is preserved | `metallicBellCluster` | `media/sound/jihanki-sfx/additional/metallic_bell_cluster.opus` |
 
 ### Runtime and availability
 
