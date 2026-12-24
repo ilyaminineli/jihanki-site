@@ -352,7 +352,8 @@ test("shared machine audio module exposes soundscape APIs, profiles and existing
   ])
     assert.equal(typeof audio[method], "function");
 
-  assert.equal(audio.hasCue("memoryResonance"), true);
+  assert.equal(audio.hasCue("coinDrop"), true);
+  assert.equal(audio.hasCue("memoryResonance"), false);
   assert.equal(audio.hasCue("not-a-registered-cue"), false);
 
   assert.equal(audio.getState().state, "idle");
