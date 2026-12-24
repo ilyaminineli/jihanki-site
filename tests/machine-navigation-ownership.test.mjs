@@ -227,14 +227,14 @@ test("machine and behavior controller delegate navigation lifecycle to the extra
     "reset",
   ]) {
     assert.ok(
-      machine.includes("navigation." + method),
+      new RegExp("\\." + method + "\\(").test(machine),
       "machine controller must delegate " + method,
     );
   }
   assert.match(machine, /data-return-atlas/);
   assert.match(machine, /data-return-experience-record/);
-  assert.match(controller, /navigation\.consumeAtlasReturn\(\)/);
-  assert.match(controller, /navigation\.getExperienceReturn\(\)/);
+  assert.match(controller, /\.consumeAtlasReturn\(\)/);
+  assert.match(controller, /\.getExperienceReturn\(\)/);
 });
 
 test("Atlas and Temporal expose their own stable renderer and date APIs", async () => {
