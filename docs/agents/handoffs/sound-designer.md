@@ -1,3 +1,22 @@
+## Optional interaction sound layer — 24 December 2026
+
+- **Repository / locked branch:** `ilyaminineli/jihanki-site` / `game-design` only.
+- **Starting HEAD:** `4910614e05e8b5b711f71e013e8931f7724a406d`.
+- **Scope:** optional interaction cue dispatch in the existing cabinet host/shared audio owner, declarative cue contract, regression assertions and Sound documentation.
+- **New accepted-action mappings:**
+  - 003 / `memoryResonance`: first accepted confirmation of `uno-misaki-two-views` only.
+  - 007 / `electricalHum`: accepted `cooling-switch` action only when the resulting `cooling-relay-on` flag is true.
+  - 008 / `metallicBellCluster`: first accepted confirmation of `uno-misaki-field-to-work` only.
+- **Exactly-once boundary:** connection actions returning `alreadyConnected: true` do not dispatch again. Rejected actions and relay-off transitions remain silent.
+- **Audio architecture:** Systems remains audio-agnostic. The cabinet host calls the existing `JIHANKI_AUDIO` owner. `hasCue()` prevents playback until an optional file is registered; global machine mute continues to apply. No new player, loop, mute preference, control, clue or progression gate.
+- **Existing sounds:** button, coin, ticket, takeOff, pickupClose and HOME are unchanged. The canonical `sound-12` bicycle-bell record is not layered with generated audio.
+- **Asset limitation:** the three target files are not yet present in the media manifest or shared audio cue map. Generation prompts and target paths are documented in `data/game-soundscape.json` and the Sound Design document. The OpenAI Sound-generation endpoint was not exposed as a callable tool in this session; no audio rendering or audible playback is claimed.
+- **Acceptance gate:** keep the uncoached Three Marks / Memory Weave evaluation unchanged. Generated assets require owner audition, media-manifest validation, browser/device playback, shared-mute and stop-latency checks before activation.
+- **Verification status:** regression tests are added for optional cue registration and accepted-action gating; exact-head CI and real audible/device acceptance remain pending.
+- **Changed paths:** `js/audio.js`, `js/game/cabinet-host.mjs`, `data/game-soundscape.json`, `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`, `docs/agents/handoffs/sound-designer.md`, `tests/audio-session.test.mjs`, `tests/soundscape-handoff.test.mjs`.
+
+---
+
 ## Current second-round Sound Designer continuation — 3 December 2026
 
 > This entry supersedes older source-head and CI-status statements below wherever they conflict. Historical handoff entries remain as an audit trail.

@@ -1030,6 +1030,10 @@ function me(e) {
     )
   );
 }
+function playOptionalInteractionCue(e) {
+  const t = window.JIHANKI_AUDIO;
+  t?.hasCue?.(e) && t.eventCue?.(e);
+}
 function Ee(e) {
   const t = V(),
     a = b,
@@ -1083,6 +1087,13 @@ function Ee(e) {
       le(a),
       void window.JIHANKI_BOOT_STATUS?.signal("gameHint")
     );
+  if ("connect" === o.action && i.result?.alreadyConnected !== true) {
+    const cue = {
+      "uno-misaki-two-views": "memoryResonance",
+      "uno-misaki-field-to-work": "metallicBellCluster",
+    }[String(i.result?.connectionId || "")];
+    cue && playOptionalInteractionCue(cue);
+  }
   if ("archive-record" === o.action) {
     const e = W(o.archiveRecordId || i.result?.recordId);
     if (e && window.JIHANKI_MACHINE?.openItem)
@@ -1098,6 +1109,7 @@ function Ee(e) {
       ? o.onText || o.response || "RELAY OPERATED."
       : o.offText || o.response || "RELAY RETURNED TO IDLE.";
     window.JIHANKI_AUDIO?.sfx?.("button");
+    "cooling-switch" === o.id && acceptedFlagValue && playOptionalInteractionCue("electricalHum");
   } else O = i.result?.response || o.response || "MACHINE RESPONSE RECORDED.";
   const s = V().machineDisplay?.sceneId,
     r = s !== n.sceneId;

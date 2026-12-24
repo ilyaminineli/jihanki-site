@@ -461,3 +461,13 @@ test("document-level press feedback covers cabinet buttons and preserves bespoke
     "global mute continues to suppress button feedback",
   );
 });
+
+
+test("optional game interaction cues stay unavailable until their source assets are registered", async () => {
+  const audio = await loadAudio();
+  assert.equal(audio.hasCue("button"), true);
+  assert.equal(audio.hasCue("memoryResonance"), false);
+  assert.equal(audio.hasCue("electricalHum"), false);
+  assert.equal(audio.hasCue("metallicBellCluster"), false);
+  assert.equal(audio.hasCue(""), false);
+});

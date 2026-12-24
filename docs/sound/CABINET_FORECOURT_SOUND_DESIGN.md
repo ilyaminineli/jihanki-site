@@ -515,3 +515,36 @@ The Sound clarification commit `99b6b391eb0acdbe8a705a91625637eae610f103` trigge
 - **Desktop/mobile Chromium job `144314301508`:** passed on the same workflow and source commit. The browser output reports **two viewports, zero page errors and zero warnings**. This is automated desktop/mobile emulation, not physical-device, screen-reader, audible-output or owner acceptance.
 
 The new evidence does not close Sound manual acceptance. Playback of `sound-12`, ambient suppression/recovery, the distinction between global machine mute and per-record mute, audible machine-cue balance/stop latency, and shared-mute persistence on a physical browser/device still require the owner's listening pass. The offline-shell failure is outside Sound-owned files.
+
+
+## Optional game-interaction accents — 24 December 2026
+
+The interaction layer adds three rare accents without changing the established machine vocabulary. The original button, coin, receipt, pickup and HOME cues remain canonical and unchanged.
+
+| Asset | Accepted event | Intended role | Runtime key | Target file |
+| --- | --- | --- | --- | --- |
+| 003 / Memory Resonance | First confirmation of `uno-misaki-two-views` | A restrained resonance after the documentary relationship is preserved | `memoryResonance` | `media/sound/jihanki-sfx/additional/memory_resonance.opus` |
+| 007 / Electrical Hum | `cooling-switch` accepted with `cooling-relay-on === true` | A brief mechanical/electrical texture when the relay engages | `electricalHum` | `media/sound/jihanki-sfx/additional/electrical_hum.opus` |
+| 008 / Metallic Bell Cluster | First confirmation of `uno-misaki-field-to-work` | A rare, non-celebratory resonance after the interpretive field-memory relationship is preserved | `metallicBellCluster` | `media/sound/jihanki-sfx/additional/metallic_bell_cluster.opus` |
+
+### Runtime and availability
+
+The Systems engine remains audio-agnostic. The cabinet host dispatches these accents only after an accepted action result. Repeated archive-connection confirmations do not replay a cue (`alreadyConnected`); rejected actions and relay-off transitions remain silent.
+
+The shared audio owner exposes `JIHANKI_AUDIO.hasCue(key)`. The host checks this before dispatch, so an unregistered optional asset is silent rather than causing a request for a missing file. Each cue is assigned a deliberately low initial gain (003: 0.18; 007: 0.12; 008: 0.16). The shared machine mute still governs playback.
+
+**Asset status:** event hooks and gain policy are integrated, but the three audio files are not yet registered or included in the media manifest. The OpenAI Sound-generation endpoint was not available as a callable tool in this implementation session; the prompts below are prepared for generation, not a claim that audio has already been rendered. Add each generated file to the manifest and register its path in `js/audio.js` before enabling audible playback.
+
+### Generation prompts
+
+- **003 / Memory Resonance:** Create a short, delicate memory-resonance sound effect: one small struck metallic object with glass-like upper partials, a slightly unstable pitch and a slow natural decay of about 2.8 seconds. Close, intimate, restrained and tactile, with a faint sense of distance. No melody, no music, no cinematic impact, no synthetic sci-fi beep, no voices. Leave a clean tail.
+- **007 / Electrical Hum:** Create a short, close-miked electrical-mechanical hum for a vintage vending-machine relay engaging. A low restrained transformer tone with a faint upper electrical vibration, a subtle startup fluctuation and a natural fade after roughly 2.2 seconds. Industrial and believable, not ominous, not cinematic, no alarm, no speech, no rhythmic pulse and no continuous loop.
+- **008 / Metallic Bell Cluster:** Create a rare, restrained cluster of three or four small metallic bell resonances, unevenly spaced and gently overlapping. Use delicate inharmonic partials, a slightly imperfect tuning relationship and a long but quiet decay of about 3.2 seconds. It should suggest separate traces finding a relation, not a reward or celebration. No melody, no musical chord progression, no magical sparkle, no game-success chime, no voices, no cinematic swell.
+
+### Non-negotiable boundaries
+
+- No generated sound replaces the existing machine sounds or canonical archive media.
+- Do not layer 008 over the actual bicycle-bell source record `sound-12`; that record remains in its canonical archive player.
+- No sound is a clue, prerequisite, or progression gate.
+- No hover/focus playback, random ambience, new player, second mute preference, or continuous background loop is introduced.
+- The existing Memory Weave evidence requirements and uncoached evaluation gate remain unchanged.
