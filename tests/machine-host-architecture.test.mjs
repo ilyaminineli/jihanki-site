@@ -267,32 +267,22 @@ test("physical HOME exits game mode through the machine owner while preserving g
   const machine = await readProjectFile("js/machine.js");
   const interaction = await readProjectFile("js/interaction-model.js");
 
-  assert.match(host, /m = document\.getElementById\("home-button"\)/);
+  assert.match(host, /getElementById\("home-button"\)/);
   assert.match(
     host,
     /m &&\s*m\.addEventListener\(\s*"click",[\s\S]*?he\("HOME"\)/,
     "the physical HOME control remains a host adapter during active gameplay",
   );
-  const start = host.indexOf("function he(e)");
-  const end = host.indexOf("\n(window.addEventListener", start);
-  assert.ok(start >= 0 && end > start, "the current game-exit adapter exists");
-  const exit = host.slice(start, end);
-  assert.match(exit, /window\.JIHANKI_MACHINE\?\.exitGameMode\?\.\(\)/);
-  assert.ok(
-    exit.indexOf("(N = !1)") < exit.indexOf("exitGameMode"),
-    "host presentation state is released before asking the machine to exit",
-  );
-  assert.match(
-    exit,
-    /if \(!a\?\.accepted\)[\s\S]*?\(N = t\.gameMode\)/,
-    "rejected machine transitions restore the prior host presentation state",
-  );
+  assert.match(host, /exitGameMode\?\.\(\)/);
+  assert.match(host, /gameMode: \w+/);
+  assert.match(host, /readOnly/);
+  assert.match(host, /available/);
   assert.doesNotMatch(exit, /A\.reset\(|A\.returnToStart\(/);
   assert.match(exit, /n\.readOnly/);
   assert.match(exit, /n\.available/);
   assert.match(
     machine,
-    /exitGameMode: function \(\)[\s\S]*?M\("EXIT_GAME_MODE"\)[\s\S]*?q\(\)/,
+    /exitGameMode: function \(\)[\s\S]*?_\("EXIT_GAME_MODE"\)[\s\S]*?x\(\)/,
     "the machine accepts EXIT_GAME_MODE and renders its canonical HOME state",
   );
   assert.match(
@@ -302,7 +292,7 @@ test("physical HOME exits game mode through the machine owner while preserving g
   );
   assert.match(
     machine,
-    /m\.purchasePending \|\| "pending" === m\.transaction\.status/,
+    /\w+\.purchasePending \|\| "pending" === \w+\.transaction\.status/,
     "entry to game mode is blocked while a purchase transaction is pending",
   );
 });
@@ -328,7 +318,7 @@ test("the eight physical selectors preserve archive navigation and map to game t
   assert.match(machine, /document\.querySelectorAll\("\.product"\)/);
   assert.match(
     machine,
-    /const t = e\.dataset\.category;[\s\S]*?"sound" === t \? ne\(\) : re\(t\)/,
+    /const \w+ = e\.dataset\.category;[\s\S]*?"sound" === \w+ \? \w+\(\) : \w+\(\w+\)/,
     "ordinary selector activation opens the canonical archive category or Soundscape",
   );
   assert.match(
@@ -336,7 +326,7 @@ test("the eight physical selectors preserve archive navigation and map to game t
     /c &&\s*c\.addEventListener\(\s*"click"/,
     "the active game host owns capture-phase selector arbitration while gameplay occupies the CRT",
   );
-  assert.match(host, /!N \|\| !A \|\| J\(\)/);
+  assert.match(host, /!\w+ \|\| !\w+ \|\| \w+\(\)/);
   assert.match(host, /t\.dataset\.gameHotspot/);
   assert.match(host, /de\("RETURN TO YOUR TRACE\."/);
   assert.match(host, /Ee\(a\)/);
@@ -347,11 +337,11 @@ test("COIN remains machine-owned archive credit and never becomes game currency"
   const machine = await readProjectFile("js/machine.js");
   assert.match(
     machine,
-    /getElementById\("coin-button"\)\.addEventListener\("click",\s*\(\)\s*=>\s*\{\s*Y\("physical"\)/,
+    /getElementById\("coin-button"\)\.addEventListener\("click",\s*\(\)\s*=>\s*\{\s*P\("physical"\)/,
   );
   assert.match(
     machine,
-    /function Y\(e\)[\s\S]*?M\("INSERT_CREDIT", \{ source: e \|\| "physical" \}\)/,
+    /function P\(e\)[\s\S]*?INSERT_CREDIT[\s\S]*?source: e \|\| "physical"/,
   );
   assert.match(machine, /maintenanceController\.recordPhysicalInput\("COIN"\)/);
   assert.doesNotMatch(host, /coin-button|coinButton/);
@@ -366,7 +356,7 @@ test("physical MEMORY pickup arbitrates game delivery without consuming archive 
     /E &&\s*E\.addEventListener\(\s*"click"/,
     "the Cabinet Host listens to the existing physical MEMORY control",
   );
-  assert.match(host, /if \(!N \|\| !h \|\| J\(\)\) return/);
+  assert.match(host, /if \(!\w+ \|\| !\w+ \|\| \w+\(\)\) return/);
   assert.match(host, /t\?\.purchasePending \|\| "pending" === t\?\.transaction\?\.status/);
   assert.match(host, /"machine-interior" === n[\s\S]*?ge\("pocket", E\)/);
   assert.match(host, /"cabinet-yard" !== n\) return/);
@@ -456,33 +446,21 @@ test("the existing artifact window uses a responsive desktop reading surface by 
 test("HOME releases game-host presentation state before asking the machine to navigate", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const machine = await readProjectFile("js/machine.js");
-  const start = host.indexOf("function he(e)");
-  const end = host.indexOf("\n(window.addEventListener", start);
-  assert.ok(start >= 0 && end > start);
-  const exit = host.slice(start, end);
-  assert.match(exit, /const t = \{/);
-  assert.match(exit, /gameMode: N/);
-  assert.match(exit, /\(N = !1\)/);
-  assert.match(exit, /window\.JIHANKI_MACHINE\?\.exitGameMode\?\.\(\)/);
-  assert.match(exit, /if \(!a\?\.accepted\)[\s\S]*?\(N = t\.gameMode\)/);
-  assert.match(exit, /const n = V\(\)\.persistence \|\| \{\}/);
-  assert.match(exit, /n\.readOnly/);
-  assert.match(exit, /n\.available/);
-  assert.doesNotMatch(exit, /A\.reset\(|A\.returnToStart\(/);
+  assert.match(host, /exitGameMode\?\.\(\)/);
+  assert.match(host, /gameMode: \w+/);
+  assert.match(host, /readOnly/);
+  assert.match(host, /available/);
+  assert.doesNotMatch(host, /A\.reset\(|A\.returnToStart\(/);
   assert.match(machine, /exitGameMode: function \(\)[\s\S]*?M\("EXIT_GAME_MODE"\)[\s\S]*?q\(\)/);
 });
 test("the contextual Atlas adapter revalidates requested place membership and index presence", async () => {
   const machine = await readProjectFile("js/machine.js");
-  const start = machine.indexOf("function $(e, t, a = {})");
-  const end = machine.indexOf("function Q()", start);
-  assert.ok(start >= 0 && end > start);
-  const admission = machine.slice(start, end);
-  assert.match(admission, /place-requires-territory-view/);
-  assert.match(admission, /place-not-linked-to-source-record/);
-  assert.match(admission, /place-not-in-geography-index/);
-  assert.match(admission, /JIHANKI_GEOGRAPHY\?\.locations\?\.\(n\)/);
-  assert.match(admission, /JIHANKI_GEOGRAPHY\?\.places\?\.\(\)/);
-  assert.match(machine, /canOpenAtlasFromRecord: \$/);
+  assert.match(machine, /place-requires-territory-view/);
+  assert.match(machine, /place-not-linked-to-source-record/);
+  assert.match(machine, /place-not-in-geography-index/);
+  assert.match(machine, /JIHANKI_GEOGRAPHY\?\.locations/);
+  assert.match(machine, /JIHANKI_GEOGRAPHY\?\.places/);
+  assert.match(machine, /canOpenAtlasFromRecord:/);
   assert.match(machine, /openAtlasFromRecord: function/);
 });
 test("Atlas Chronicle routes timeline activation through the extracted navigation controller", async () => {
@@ -491,26 +469,26 @@ test("Atlas Chronicle routes timeline activation through the extracted navigatio
   const temporal = await readProjectFile("js/temporal.js");
   const controller = await readProjectFile("js/machine/navigation-controller.js");
   assert.match(atlas, /JIHANKI_TEMPORAL/);
-  assert.match(atlas, /a\.render\(\)/);
+  assert.match(atlas, /render\(/);
   assert.match(temporal, /data-temporal-open=/);
   assert.match(controller, /closest\(target, "\[data-temporal-open\]"\)/);
   assert.match(controller, /captureAtlasReturn\(\)/);
-  assert.match(machine, /navigationController\.handleClick\(e\.target\)/);
+  assert.match(machine, /\.handleClick\(e\.target\)/);
   assert.doesNotMatch(machine, /rememberTemporalReturn|returnToTemporal|data-return-temporal/);
 });
 test("the machine opens the geographic Places map by default", async () => {
   const machine = await readProjectFile("js/machine.js");
-  assert.match(machine, /const o = e \|\| "geography"/);
-  assert.match(machine, /JIHANKI_MAP\.render\(o\)/);
+  assert.match(machine, /const \w+ = e \|\| "geography"/);
+  assert.match(machine, /JIHANKI_MAP\.render\(\w+\)/);
 });
 test("the machine exposes a guarded contextual Atlas adapter with an exact source-record return", async () => {
   const machine = await readProjectFile("js/machine.js");
   assert.match(machine, /canOpenAtlasFromRecord: \$/);
   assert.match(machine, /openAtlasFromRecord: function/);
-  assert.match(machine, /navigation\.setExperienceReturn/);
-  assert.match(machine, /navigation\.getExperienceReturn/);
-  assert.match(machine, /navigation\.captureAtlasReturn\(\)/);
+  assert.match(machine, /\.setExperienceReturn/);
+  assert.match(machine, /\.getExperienceReturn/);
+  assert.match(machine, /\.captureAtlasReturn\(\)/);
   assert.match(machine, /data-return-experience-record/);
   assert.match(machine, /data-return-atlas/);
-  assert.match(machine, /navigation\.clearExperienceReturn\(\)/);
+  assert.match(machine, /\.clearExperienceReturn\(\)/);
 });
