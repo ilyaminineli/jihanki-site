@@ -166,7 +166,7 @@ test("game scene is a readable CRT reader while trace actions live in the physic
   );
   assert.match(
     host,
-    /if \(!t \|\| !N \|\| !A \|\| J\(\)\) return/,
+    /if \(!\w+ \|\| !\w+ \|\| !\w+ \|\| \w+\(\)\) return/,
     "physical archive slot interception is gated to an active, non-maintenance game session",
   );
   assert.match(host, /e\.preventDefault\(\)/);
