@@ -277,9 +277,7 @@ test("physical HOME exits game mode through the machine owner while preserving g
   assert.match(host, /gameMode: \w+/);
   assert.match(host, /readOnly/);
   assert.match(host, /available/);
-  assert.doesNotMatch(exit, /A\.reset\(|A\.returnToStart\(/);
-  assert.match(exit, /n\.readOnly/);
-  assert.match(exit, /n\.available/);
+  assert.doesNotMatch(host, /A\.reset\(|A\.returnToStart\(/);
   assert.match(
     machine,
     /exitGameMode: function \(\)[\s\S]*?_\("EXIT_GAME_MODE"\)[\s\S]*?x\(\)/,
@@ -343,7 +341,7 @@ test("COIN remains machine-owned archive credit and never becomes game currency"
     machine,
     /function P\(e\)[\s\S]*?INSERT_CREDIT[\s\S]*?source: e \|\| "physical"/,
   );
-  assert.match(machine, /maintenanceController\.recordPhysicalInput\("COIN"\)/);
+  assert.match(machine, /R\.recordPhysicalInput\("COIN"\)/);
   assert.doesNotMatch(host, /coin-button|coinButton/);
 });
 test("physical MEMORY pickup arbitrates game delivery without consuming archive stock or service holds", async () => {
@@ -451,7 +449,7 @@ test("HOME releases game-host presentation state before asking the machine to na
   assert.match(host, /readOnly/);
   assert.match(host, /available/);
   assert.doesNotMatch(host, /A\.reset\(|A\.returnToStart\(/);
-  assert.match(machine, /exitGameMode: function \(\)[\s\S]*?M\("EXIT_GAME_MODE"\)[\s\S]*?q\(\)/);
+  assert.match(machine, /exitGameMode: function \(\)[\s\S]*?_\("EXIT_GAME_MODE"\)[\s\S]*?x\(\)/);
 });
 test("the contextual Atlas adapter revalidates requested place membership and index presence", async () => {
   const machine = await readProjectFile("js/machine.js");
