@@ -113,7 +113,7 @@ test("August event-place candidates validate against target event/date reference
   assert.deepEqual(Array.from(legacyEvents[1].placeIds), ["Oishi Park", "Lake Kawaguchi"]);
 });
 
-test("four event-place relations remain candidate and outside factual projections", async () => {
+test("four owner-approved event-place relations are factual at their recorded precision", async () => {
   const { window } = await loadSource();
   const relationships = window.JIHANKI_RELATIONSHIP_DATA;
   const assignments = relationships.placeAssignments.assignments;
@@ -121,13 +121,18 @@ test("four event-place relations remain candidate and outside factual projection
 
   assert.equal(relationships.placeEntities.places.length, 4);
   assert.equal(eventAssignments.length, 4);
-  assert.ok(eventAssignments.every((assignment) => assignment.status === "candidate"));
-  assert.ok(eventAssignments.every((assignment) => !isFactualPlaceAssignment(assignment)));
-  assert.equal(
-    assignments.filter(isFactualPlaceAssignment).length,
-    1,
-    "only the previously owner-approved photo-251 assignment is factual",
+  assert.ok(eventAssignments.every((assignment) => assignment.status === "confirmed"));
+  assert.ok(eventAssignments.every((assignment) => isFactualPlaceAssignment(assignment)));
+  assert.ok(
+    eventAssignments.every(
+      (assignment) =>
+        assignment.ownerApproval?.reviewer === "project-owner" &&
+        assignment.ownerApproval?.decision === "approved" &&
+        assignment.ownerApproval?.date === "2026-12-24",
+    ),
+    "each assignment records the project owner's explicit approval",
   );
+  assert.equal(assignments.filter(isFactualPlaceAssignment).length, 5);
 
   const relations = Array.from(eventAssignments, (assignment) => [
     assignment.subject.id,
@@ -142,6 +147,16 @@ test("four event-place relations remain candidate and outside factual projection
     ["event-2026-08-16-mt-fuji-lantern-floating", "place-lake-kawaguchi", "event-area", "site"],
   ]);
 
+  assert.ok(
+    eventAssignments.every((assignment) =>
+      assignment.evidence.every((evidence) =>
+        evidence.limitations.some((limitation) =>
+          /camera position|camera coordinate|shoreline point|route geometry/.test(limitation),
+        ),
+      ),
+    ),
+    "confirmation must retain the original spatial and route limitations",
+  );
   assert.ok(
     relationships.placeEntities.places.every((place) => place.spatialAnchor === null),
     "the bounded cluster must not invent coordinates",
