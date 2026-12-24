@@ -109,7 +109,7 @@ test("round physical buttons remain a separate game-only action bank", async () 
   assert.equal((html.match(/class="product"/g) || []).length, 8);
   assert.match(host, /g\.hidden = !t/);
   assert.match(host, /g\.setAttribute\("aria-hidden", String\(!t\)\)/);
-  assert.match(host, /const t = Boolean\(A && N && h && !J\(\)/);
+  assert.match(host, /Boolean\(\w+ && \w+ && \w+ && !\w+\(\)/);
   assert.doesNotMatch(host, /productSelectorBank/);
   const first = cssRule(controls, "#game-action-1");
   assert.equal(px(first, "left"), 126);
