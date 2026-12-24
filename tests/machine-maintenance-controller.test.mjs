@@ -308,12 +308,12 @@ test("machine host delegates maintenance timing and service view to the maintena
   );
   assert.match(machine, /JIHANKI_MACHINE_MAINTENANCE_CONTROLLER\.create\(/);
   assert.match(machine, /isServiceActive:\s*\(\)\s*=>\s*"service"\s*===\s*\w+\.view/);
-  assert.match(machine, /maintenanceController\.recordPhysicalInput\("HOME"\)/);
-  assert.match(machine, /maintenanceController\.recordPhysicalInput\("COIN"\)/);
-  assert.match(machine, /maintenanceController\.startHold\(\)/);
-  assert.match(machine, /maintenanceController\.cancelHold\(\)/);
-  assert.match(machine, /maintenanceController\.handleMemoryClick\(\)/);
-  assert.match(machine, /maintenanceController\.exit\(\)/);
+  assert.match(machine, /R\.recordPhysicalInput\("HOME"\)/);
+  assert.match(machine, /R\.recordPhysicalInput\("COIN"\)/);
+  assert.match(machine, /R\.startHold\(\)/);
+  assert.match(machine, /R\.cancelHold\(\)/);
+  assert.match(machine, /R\.handleMemoryClick\(\)/);
+  assert.match(machine, /R\.exit\(\)/);
   assert.doesNotMatch(
     machine,
     /HOME,HOME,HOME,COIN,COIN|setTimeout\(fe|Date\.now\(\) < v|maintenanceActive: A/,
