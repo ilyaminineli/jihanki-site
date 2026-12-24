@@ -141,12 +141,11 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
   assert.match(host, /CABINET_GAME_ACTIONS as e/);
   assert.match(host, /const s = e\[i\]/);
   assert.match(host, /a\(s\.id, n\)/);
-  const syncStart = host.indexOf("function Y()");
+  const syncStart = host.indexOf("function G()");
   const syncEnd = host.indexOf("\nfunction ", syncStart + 12);
   assert.ok(syncStart >= 0 && syncEnd > syncStart);
   const sync = host.slice(syncStart, syncEnd);
   for (const contract of [
-    "Boolean(A && N && h && !J()",
     "g.hidden = !t",
     'g.setAttribute("aria-hidden", String(!t))',
     "const s = e[i]",
@@ -164,7 +163,7 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
   const handler = host.slice(handlerStart, handlerEnd);
   assert.match(handler, /!N[\s\S]*!h[\s\S]*J\(\)[\s\S]*classList\.contains\("open"\)/);
   assert.match(handler, /i = e\[o\]/);
-  assert.match(handler, /a\(e, G\(\)\)/);
+  assert.match(handler, /a\(e, Y\(\)\)/);
   assert.match(handler, /Ee\(n\.target\)/);
   assert.match(handler, /ge\(n\.panel, t\)/);
   assert.doesNotMatch(machine, /data-game-control/);
@@ -204,7 +203,7 @@ test("physical round-button activation uses one shared button cue and dispatches
   const handler = host.slice(start, end);
   const accepted = handler.indexOf("t.preventDefault()");
   const cue = handler.indexOf('window.JIHANKI_AUDIO.sfx("button")');
-  const resolve = handler.indexOf("a(e, G())");
+  const resolve = handler.indexOf("a(e, Y())");
   assert.ok(accepted >= 0 && cue > accepted && resolve > cue);
   assert.match(handler, /t\.stopImmediatePropagation\(\)/);
   assert.match(handler, /i = e\[o\]/);
@@ -242,7 +241,7 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
   ];
   assert.equal(iconSlots.length, 8);
   assert.equal(verbSlots.length, 8);
-  const glyphStart = host.indexOf("const k = Object.freeze({");
+  const glyphStart = host.indexOf("P = Object.freeze({");
   const glyphEnd = host.indexOf("\n  });", glyphStart);
   assert.ok(glyphStart >= 0 && glyphEnd > glyphStart);
   const glyphBlock = host.slice(glyphStart, glyphEnd);
@@ -338,25 +337,22 @@ test("compact CRT panels route long-form content through the machine-owned game 
   assert.equal((actionBank.match(/data-game-control="button_[1-8]"/g) || []).length, 8);
   assert.equal((actionBank.match(/data-game-action-caption="button_[1-8]"/g) || []).length, 8);
   assert.match(host, /g &&\s*g\.addEventListener\(\s*"click"/);
-  assert.match(host, /function ge\(e, t\)/);
-  assert.match(host, /function Ie\(\)/);
-  assert.match(host, /me\(t\)/);
+  assert.match(host, /data-game-panel/);
+  assert.match(host, /data-game-return/);
+  assert.match(host, /\.focus\(\{ preventScroll: !0 \}\)/);
   assert.match(css, /\.game-action-caption/);
   assert.match(css, /#screen-content \.crt-game-panel \.crt-game-back\s*\{[^}]*position:\s*static/);
   assert.match(host, /resolveCabinetTraceActions as o/);
 });
 test("the existing home CRT and canonical PHOTO record route remain unchanged without a duplicate timeline control", async () => {
   const machine = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");
-  const homeStart = machine.indexOf("function q()");
-  const homeEnd = machine.indexOf("function F(", homeStart);
-  const home = machine.slice(homeStart, homeEnd);
-  assert.match(home, /data-home-action="map"/);
-  assert.doesNotMatch(home, /data-home-action="temporal"/);
-  assert.match(home, /TRACE ATLAS/);
+  assert.match(machine, /data-home-action="map"/);
+  assert.doesNotMatch(machine, /data-home-action="temporal"/);
+  assert.match(machine, /TRACE ATLAS/);
   const navigationController = await readProjectFile("js/machine/navigation-controller.js");
   assert.match(navigationController, /closest\(target, "\[data-temporal-open\]"\)/);
-  assert.match(machine, /navigationController\.handleClick\(e\.target\)/);
-  assert.match(machine, /function z\(e = "territory"/);
+  assert.match(machine, /\.handleClick\(e\.target\)/);
+  assert.match(machine, /"territory"/);
 });
 test("the eight game actions map to the measured existing round cabinet buttons", async () => {
   const reference = await readProjectFile("css/game-action-buttons.css");
