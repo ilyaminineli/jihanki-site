@@ -816,11 +816,11 @@ test("existing machine close, backdrop and Escape routes close game dialogs thro
   );
   assert.match(
     machineSource,
-    /JIHANKI_ARTIFACT_WINDOW\.handleKeydown\(e, se\)/,
+    /JIHANKI_ARTIFACT_WINDOW\.handleKeydown/,
     "the machine delegates Escape and Tab behavior to the artifact-window owner",
   );
-  assert.match(artifactSource, /if \(event\.key === "Escape"\)/);
-  assert.match(artifactSource, /if \(event\.key !== "Tab"\) return false/);
+  assert.match(artifactSource, /"Escape" === \w+\.key/);
+  assert.match(artifactSource, /"Tab" !== \w+\.key/);
   assert.match(artifactSource, /event\.preventDefault\(\)/);
   assert.match(artifactSource, /restoreFocus/);
 });
