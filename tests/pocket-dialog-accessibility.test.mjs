@@ -28,10 +28,8 @@ test("system panels name the shared dialog without injecting a duplicate visible
   const machine = await read("js/machine.js"),
     html = await read("index.html");
   assert.match(html, /id="artifact"[\s\S]*?role="dialog"[\s\S]*?aria-modal="true"/);
-  assert.match(
-    machine,
-    /function G\(e, i, r, s, c = \{\}\)[\s\S]*?a\.innerHTML = '<div class="exploration-panel">' \+ i/,
-  );
+  assert.match(machine, /innerHTML = '<div class="exploration-panel">' \+ \w+/);
+  assert.match(machine, /captureReturnFocus\(document\.activeElement\)/);
   assert.doesNotMatch(machine, /artifact-dialog-title|exploration-heading/);
   assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.open\(\{ label: e \}\)/);
   assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.focusInitial\(\)/);
