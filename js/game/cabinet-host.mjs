@@ -1030,11 +1030,11 @@ function me(e) {
     )
   );
 }
-function playOptionalInteractionCue(e) {
-  const t = window.JIHANKI_AUDIO;
-  t?.hasCue?.(e) && t.eventCue?.(e);
-}
 function Ee(e) {
+  function playOptionalInteractionCue(e) {
+    const t = window.JIHANKI_AUDIO;
+    t?.hasCue?.(e) && t.eventCue?.(e);
+  }
   const t = V(),
     a = b,
     n = t.machineDisplay,
