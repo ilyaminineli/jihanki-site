@@ -270,7 +270,7 @@ test("physical HOME exits game mode through the machine owner while preserving g
   assert.match(host, /getElementById\("home-button"\)/);
   assert.match(
     host,
-    /m &&\s*m\.addEventListener\(\s*"click",[\s\S]*?he\("HOME"\)/,
+    /\w+ &&\s*\w+\.addEventListener\(\s*"click",[\s\S]*?\w+\("HOME"\)/,
     "the physical HOME control remains a host adapter during active gameplay",
   );
   assert.match(host, /exitGameMode\?\.\(\)/);
