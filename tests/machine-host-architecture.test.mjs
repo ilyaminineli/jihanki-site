@@ -362,8 +362,8 @@ test("physical MEMORY pickup arbitrates game delivery without consuming archive 
   assert.match(host, /"obj-carbon-slip"/);
   assert.match(host, /function \(e = V\(\)\)[\s\S]*?"pickup-tray" === e\.id/);
   assert.match(machine, /getElementById\("memory-button"\)/);
-  assert.match(machine, /maintenanceController\.startHold\(\)/);
-  assert.match(machine, /maintenanceController\.cancelHold\(\)/);
+  assert.match(machine, /R\.startHold\(\)/);
+  assert.match(machine, /R\.cancelHold\(\)/);
 });
 test("MEMORY / PICK UP opens the game Pocket in Return Channel without entering archive dispense", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
