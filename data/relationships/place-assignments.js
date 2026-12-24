@@ -46,7 +46,17 @@
         role: "event-area",
         spatialPrecision: "district",
         truthLayer: "documentary",
-        status: "candidate",
+        status: "confirmed",
+        ownerApproval: {
+          reviewer: "project-owner",
+          decision: "approved",
+          date: "2026-12-24",
+          scope: [
+            "event-place-assignment: assignment-event-2026-08-15-nagahama-area",
+            "retain-existing-spatial-precision-and-role",
+            "no-camera-coordinate-or-route-geometry",
+          ],
+        },
         evidence: [
           {
             source: {
@@ -74,7 +84,17 @@
         role: "event-area",
         spatialPrecision: "site",
         truthLayer: "documentary",
-        status: "candidate",
+        status: "confirmed",
+        ownerApproval: {
+          reviewer: "project-owner",
+          decision: "approved",
+          date: "2026-12-24",
+          scope: [
+            "event-place-assignment: assignment-event-2026-08-15-lake-kawaguchi-area",
+            "retain-existing-spatial-precision-and-role",
+            "no-camera-coordinate-or-route-geometry",
+          ],
+        },
         evidence: [
           {
             source: {
@@ -101,7 +121,17 @@
         role: "event-venue",
         spatialPrecision: "venue",
         truthLayer: "documentary",
-        status: "candidate",
+        status: "confirmed",
+        ownerApproval: {
+          reviewer: "project-owner",
+          decision: "approved",
+          date: "2026-12-24",
+          scope: [
+            "event-place-assignment: assignment-event-2026-08-16-oishi-park-venue",
+            "retain-existing-spatial-precision-and-role",
+            "no-camera-coordinate-or-route-geometry",
+          ],
+        },
         evidence: [
           {
             source: {
@@ -129,7 +159,17 @@
         role: "event-area",
         spatialPrecision: "site",
         truthLayer: "documentary",
-        status: "candidate",
+        status: "confirmed",
+        ownerApproval: {
+          reviewer: "project-owner",
+          decision: "approved",
+          date: "2026-12-24",
+          scope: [
+            "event-place-assignment: assignment-event-2026-08-16-lake-kawaguchi-area",
+            "retain-existing-spatial-precision-and-role",
+            "no-camera-coordinate-or-route-geometry",
+          ],
+        },
         evidence: [
           {
             source: {
