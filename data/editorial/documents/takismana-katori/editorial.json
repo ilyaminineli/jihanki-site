@@ -1,12 +1,1 @@
-{
-  "documentId": "takismana-katori",
-  "sourceProvenance": [
-    {
-      "format": "markdown",
-      "gitBlobSha": "1940df5ce4b84c9c72f2d786705ae5073ba51cab",
-      "role": "original first-person account; authorial voice and wording preserved",
-      "migrationStatus": "migrated-to-json; source-file-removed",
-      "runtimeDependency": false
-    }
-  ]
-}
+{"documentId":"takismana-katori","sourceProvenance":[{"format":"markdown","gitBlobSha":"1940df5ce4b84c9c72f2d786705ae5073ba51cab","role":"original first-person account; authorial voice and wording preserved","migrationStatus":"migrated-to-json; source-file-removed","runtimeDependency":false}]}

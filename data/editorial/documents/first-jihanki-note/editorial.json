@@ -1,12 +1,1 @@
-{
-  "documentId": "first-jihanki-note",
-  "sourceProvenance": [
-    {
-      "format": "markdown",
-      "gitBlobSha": "8c33e983aef6186060fcec1036b2d95059c3aaa7",
-      "role": "source-derived field / project-origin note",
-      "migrationStatus": "migrated-to-json; source-file-removed",
-      "runtimeDependency": false
-    }
-  ]
-}
+{"documentId":"first-jihanki-note","sourceProvenance":[{"format":"markdown","gitBlobSha":"8c33e983aef6186060fcec1036b2d95059c3aaa7","role":"source-derived field / project-origin note","migrationStatus":"migrated-to-json; source-file-removed","runtimeDependency":false}]}

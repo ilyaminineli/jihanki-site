@@ -1,12 +1,1 @@
-{
-  "documentId": "japan-trip-2026",
-  "sourceProvenance": [
-    {
-      "format": "markdown-editorial-index",
-      "gitBlobSha": "e0d22933b5e887e0fd8bebfbe5491811056d6b36",
-      "role": "chronology policy, recurring motifs and editorial rules migrated into structured sections",
-      "migrationStatus": "migrated-to-json; source-file-removed",
-      "runtimeDependency": false
-    }
-  ]
-}
+{"documentId":"japan-trip-2026","sourceProvenance":[{"format":"markdown-editorial-index","gitBlobSha":"e0d22933b5e887e0fd8bebfbe5491811056d6b36","role":"chronology policy, recurring motifs and editorial rules migrated into structured sections","migrationStatus":"migrated-to-json; source-file-removed","runtimeDependency":false}]}

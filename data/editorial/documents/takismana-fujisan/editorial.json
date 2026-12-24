@@ -1,12 +1,1 @@
-{
-  "documentId": "takismana-fujisan",
-  "sourceProvenance": [
-    {
-      "format": "markdown",
-      "gitBlobSha": "c3dc78fe22a37710210ec24fef6f69f521a81083",
-      "role": "original first-person account; authorial voice and wording preserved",
-      "migrationStatus": "migrated-to-json; source-file-removed",
-      "runtimeDependency": false
-    }
-  ]
-}
+{"documentId":"takismana-fujisan","sourceProvenance":[{"format":"markdown","gitBlobSha":"c3dc78fe22a37710210ec24fef6f69f521a81083","role":"original first-person account; authorial voice and wording preserved","migrationStatus":"migrated-to-json; source-file-removed","runtimeDependency":false}]}
