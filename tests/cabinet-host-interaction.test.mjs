@@ -1191,7 +1191,7 @@ test("Sound Lab uses a full-viewport machine workspace and exits through the art
   );
   assert.match(
     machine,
-    /suppressForPanel\("artifact-panel", !0\);\s*\(window\.JIHANKI_ARTIFACT_WINDOW\.isOpen\(\)/,
+    /suppressForPanel\("artifact-panel", !0\),?\s*\(window\.JIHANKI_ARTIFACT_WINDOW\.isOpen\(\)/,
     "archive players suppress ambient audio as soon as their panel opens",
   );
   assert.match(html, /id="artifact-close"[\s\S]*?aria-label="Close"/);
