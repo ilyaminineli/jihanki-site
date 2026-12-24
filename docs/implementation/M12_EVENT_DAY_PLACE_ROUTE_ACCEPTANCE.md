@@ -197,3 +197,12 @@ The current read-only census now covers **164 occurrences: 15 resolved, 149 unre
 
 The next owner/participant review is a structured memory survey. It must collect first-hand status (visited, transfer, passed nearby, context only, planned, or unknown), exact name/identity distinctions, source/photo references and confidence separately. Responses are evidence leads, not automatic approvals. Do not merge similar labels, promote a route line, or mint a place ID from a poll response alone. The review sheet is prepared for the project owner to distribute; M12 remains **IN PROGRESS / NOT ACCEPTED** pending the remaining source review, place-link and route compatibility coverage, downstream parity and exact-head acceptance.
 
+
+
+## 15. Owner travel clarification ledger — 25 December 2026
+
+The project owner completed four batches of first-person travel clarification. The documentation-only source ledger is [M12 Owner Travel Clarification Ledger](M12_OWNER_TRAVEL_CLARIFICATION_LEDGER.md). It records confirmed visits, five distinct Fuji-area shrine identities, the all-five-lakes scope, repeated Aokigahara exploration, the same-outing cave visit, separate Mount Ashiwada occasions, the broader Odawara excursion, the former Kamikuishiki site/memorial recollection, and the Tagonoura park/harbour relationship.
+
+The ledger preserves unresolved groupings, order, exact sublocations, dates, and photo matches. In particular, it does not equate the Kamikuishiki memorial footprint with Satyam 1 without visual confirmation, and it leaves “Jiokudani” unidentified. The owner requested that the survey be paused after Batch 4; do not prepare Batch 5 until explicitly resumed.
+
+This is owner-source documentation only. It does not mint place IDs, promote place assignments, edit canonical archive or route data, assign photos, introduce coordinates/geometry, change runtime behavior, or reopen frozen soundscape work. M12 remains **IN PROGRESS / NOT ACCEPTED**.
