@@ -20,6 +20,19 @@
         spatialAnchor: null,
       },
       {
+        id: "place-kashima-jingu",
+        name: "Kashima Jingū",
+        names: [
+          { value: "Kashima Jingu", language: "en", role: "transliteration" },
+          { value: "鹿島神宮", language: "ja", role: "alternate" },
+        ],
+        kind: "site",
+        disambiguation:
+          "Shinto shrine in Kashima, Ibaraki; distinct from Kashima as the transit interchange and from Katori Jingū.",
+        status: "active",
+        spatialAnchor: null,
+      },
+      {
         id: "place-nagahama",
         name: "Nagahama",
         names: [],

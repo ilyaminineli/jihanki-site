@@ -317,11 +317,12 @@
     {
       id: "takismana-katori-final-day",
       kind: "final-day-memory-sequence",
-      title: "KAWAGUCHIKO — TOKYO — KASHIMA — KATORI — TOKYO",
+      title: "KAWAGUCHIKO — TOKYO — KASHIMA / KASHIMA JINGŪ — KATORI — TOKYO",
       stops: [
         "Kawaguchiko",
         "Tokyo",
         "Kashima",
+        "Kashima Jingū",
         "Katori Station",
         "Katori Jingu",
         "Katori Station",
@@ -331,7 +332,7 @@
       mode: "FINAL-DAY / 19 AUGUST 2026 / BUS, LOCAL TRAIN AND TAXI",
       mapLine: !1,
       description:
-        "Takismana’s full account follows an early bus from Kawaguchiko to Tokyo, a bus to Kashima, a local train to Katori and the shrine visit, then the return to Kashima and a taxi back to Tokyo airport. The source calls it the last day in Japan but does not state a calendar date. The 19 August 2026 photographs of the road to Katori Jingu and Katori Station corroborate that date for the described sequence. The airport name remains unspecified. Ordered memory stops only; no road or transit route is plotted.",
+        "Takismana’s full account follows an early bus from Kawaguchiko to Tokyo, a bus to Kashima, a visit to Kashima Jingū, a local train to Katori and the Katori Jingū visit, then the return to Kashima and a taxi back to Tokyo airport. The source calls it the last day in Japan but does not state a calendar date. The 19 August 2026 photographs of the road to Katori Jingu and Katori Station corroborate that date for the described sequence. The airport name remains unspecified. Ordered memory stops only; no road or transit route is plotted.",
       stages: [
         {
           title: "DEPARTURE / LAKE SAIKO TO TOKYO",
@@ -339,9 +340,9 @@
             "The day began from the Lake Saiko accommodation; an early bus from Kawaguchiko brought both travellers to Tokyo. Their suitcases were left at a luggage counter and sent to the hotel.",
         },
         {
-          title: "KASHIMA / TOGOKU SANSHA CONTEXT",
+          title: "KASHIMA / SHRINE VISIT AND RAIL TRANSFER",
           detail:
-            "A bus from Tokyo brought them to Kashima, where they changed to a local train for Katori. Kashima Jingū is named as part of the historical Togoku Sansha pilgrimage context, but the account does not describe a visit there. Ikisu Jinja is likewise contextual, not a visited stop.",
+            "A bus from Tokyo brought them to Kashima. The first-person account says the travellers had time to stop at Kashima Jingū before going to the railway station; the project owner confirms that the visit took place. They then took a local train to Katori. Ikisu Jinja remains historical Togoku Sansha context only, not a visited stop.",
         },
         {
           title: "KATORI / THE SHRINE WALK",
@@ -388,17 +389,18 @@
             "photo-273",
             "photo-274",
           ],
-          placeIds: ["Kawaguchiko", "Tokyo", "Kashima", "Katori Station", "Katori Jingu"],
+          placeIds: ["Kawaguchiko", "Tokyo", "Kashima", "Kashima Jingū", "Katori Station", "Katori Jingu"],
           supports: [
             "ordered-bus-train-taxi-memory",
             "Katori-Jingu-visit",
+            "Kashima-Jingu-visit",
             "Kashima-transit-interchange",
           ],
           provenance:
             "The dated 19 August account narrates the early bus from Kawaguchiko to Tokyo, bus to Kashima, local train to Katori Station, the walk to Katori Jingū, return to Kashima and taxi to Tokyo airport.",
           limitations: [
             "The narrative calls this the last day in Japan but does not state a calendar date; the document date and linked 19 August photographs corroborate the date.",
-            "Kashima Jingū is named as pilgrimage context, not as a visited stop.",
+            "The Kashima Jingū visit is owner-confirmed from the first-person account; no exact shrine entrance, camera position or walking geometry is asserted.",
           ],
         },
         {
@@ -423,7 +425,7 @@
         stopPrecision: "city-station-and-visited-site-level",
         geometry: "not-reconstructed",
         gaps: [
-          "Kashima is a transit interchange; Kashima Jingū is not a visit stop in this account.",
+          "Kashima as the transit interchange and Kashima Jingū as the visited shrine are separate stops; the exact approach and camera position at Kashima Jingū are not identified.",
           "The exact airport name and taxi destination entrance are unspecified.",
           "The roughly half-hour station-to-shrine walk is a remembered estimate, not a measured track.",
           "No bus line, train service, timetable or taxi route geometry is reconstructed.",

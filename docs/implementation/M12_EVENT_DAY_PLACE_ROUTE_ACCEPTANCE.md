@@ -173,12 +173,27 @@ The parity tests compare every current archive record's location array and aggre
 
 Resolved labels are Lake Kawaguchi, Nagahama, Oishi Park and Uno-Misaki Tunnel. Unresolved labels receive no generated IDs. The census is preparatory evidence, not a migration or place-identification decision; similar labels are not merged by spelling and ordered route stops do not establish geometry.
 
-## 13. Next bounded source-review candidate — Katori final-day sequence — 24 December 2026
+## 13. Owner-confirmed Kashima Jingū visit — 24 December 2026
 
-The next source-review candidate is the `takismana-katori-final-day` sequence, supported by the first-person document `takismana-katori` and the linked 19 August photo set (`photo-32`, `photo-33`, `photo-35`, `photo-36`, `photo-37`, `photo-68`, `photo-69`, `photo-273`, `photo-274`). The current route sequence is Kawaguchiko → Tokyo → Kashima → Katori Station → Katori Jingū → Katori Station → Kashima → Tokyo.
+The project owner confirms that the travellers visited **Kashima Jingū** during the 19 August 2026 final-day sequence, before proceeding to the railway station and taking the local train to Katori. This is consistent with the first-person account's sentence that they had time to stop at Kashima Jingū before heading to the station. The earlier editorial interpretation that Kashima Jingū was context-only is superseded.
 
-The first-person account directly supports the bus to Kashima, local train to Katori Station, the visit to Katori Jingū and the return through Kashima. The roughly half-hour station-to-shrine walk is a recollected duration, not a measured path. The narrative calls this the last day in Japan without stating the calendar date; the 19 August document/photo timestamps corroborate the date. The airport remains unnamed.
+The route now distinguishes the ordered stops:
 
-**Owner clarification required:** the source document says the travellers had time to stop at Kashima Jingū before going to the railway station, while the route record and later editorial interpretation treat Kashima Jingū as pilgrimage context rather than a visited stop. Do not promote a Kashima Jingū visit until this conflict is resolved. Kashima as a transit interchange, Kashima Jingū as a shrine, Katori as a locality, Katori Station and Katori Jingū must remain distinct identities. Likewise, do not merge Kawaguchiko or Fujikawaguchiko with Lake Kawaguchi without source-backed identity and scope.
+1. Kawaguchiko → Tokyo
+2. Kashima (bus / transit interchange)
+3. Kashima Jingū (visited shrine)
+4. Katori Station (local-rail arrival)
+5. Katori Jingū (visited shrine)
+6. Katori Station → Kashima (return)
+7. Tokyo (taxi / airport destination not named in the account)
 
-This is a review candidate only. No new place entity, assignment, route segment, coordinate or map line is added. The trail retains `mapLine: false`; no bus line, train service, taxi route, exact airport or measured walking geometry is inferred.
+A stable target place identity, `place-kashima-jingu`, is now registered with the preferred name Kashima Jingū, transliteration alias Kashima Jingu and Japanese name 鹿島神宮. It is a site-level identity with `spatialAnchor: null`. It is explicitly distinct from Kashima as the transit interchange and from Katori Jingū. The coverage test confirms that both the legacy Kashima Jingū place-link label and the new ordered route stop resolve to this entity.
+
+The existing photo IDs attached to the route remain unchanged; this update does not attach any specific photograph to Kashima Jingū without an individually verified archive-record ID. The owner's confirmation and the first-person account establish the visit. No exact shrine entrance, camera position, coordinate, walking track, bus line, train service or taxi route is inferred. Ikisu Jinja remains historical pilgrimage context only, not a visited stop. `mapLine: false` remains unchanged.
+
+## 14. Next M12 source-review work — unresolved place and route labels
+
+The current read-only census now covers **164 occurrences: 15 resolved, 149 unresolved, zero ambiguous**. Events are 4/4 resolved, place links 10/90, and routes 1/70. The confirmed Kashima Jingū identity resolves one existing place-link label and the newly recorded route stop. All other unresolved labels remain without generated IDs.
+
+The next owner/participant review is a structured memory survey. It must collect first-hand status (visited, transfer, passed nearby, context only, planned, or unknown), exact name/identity distinctions, source/photo references and confidence separately. Responses are evidence leads, not automatic approvals. Do not merge similar labels, promote a route line, or mint a place ID from a poll response alone. The review sheet is prepared for the project owner to distribute; M12 remains **IN PROGRESS / NOT ACCEPTED** pending the remaining source review, place-link and route compatibility coverage, downstream parity and exact-head acceptance.
+

@@ -29,7 +29,7 @@ test("legacy coverage census resolves the approved tunnel and August event place
     placeEntities: relationships.placeEntities,
   });
 
-  assert.equal(report.targetPlaceCount, 4);
+  assert.equal(report.targetPlaceCount, 5);
   assert.ok(
     report.resolvedNames.some(
       (entry) =>
@@ -41,6 +41,7 @@ test("legacy coverage census resolves the approved tunnel and August event place
     ["Nagahama", "place-nagahama"],
     ["Lake Kawaguchi", "place-lake-kawaguchi"],
     ["Oishi Park", "place-oishi-park"],
+    ["Kashima Jingū", "place-kashima-jingu"],
   ]) {
     assert.ok(
       report.resolvedNames.some(
