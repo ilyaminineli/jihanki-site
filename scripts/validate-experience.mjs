@@ -12,6 +12,8 @@ const context = vm.createContext({ console });
 context.window = context;
 
 const collectionScripts = [
+  "js/shared/regex.js",
+  "js/shared/text.js",
   "data/archive/collections/videos.js",
   "data/archive/collections/photos.js",
   "data/archive/collections/utau.js",

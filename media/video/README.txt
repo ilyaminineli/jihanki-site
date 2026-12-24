@@ -114,7 +114,7 @@ The landscapes gradually become characters. Familiar places shift until it becom
 
 The mountain remembers, even when we forget.
 
-**Music, sound design, video concept and editing:** Ilya Minin (Eli)  
+**Music, sound design, video concept and editing:** Eli Minin  
 **UTAU voicebanks:** Akane Iirai (茜音イーライ), Eugene (友人), Takismana (タキスマナ)
 
 **Places appearing in or associated with the work:** Mount Fuji; the Fuji Five Lakes; Lake Saiko; Aokigahara; Lake Kawaguchi; Lake Shōji; Lake Motosu; roads around the Fuji Five Lakes; shrines; tunnels; vending machines.
@@ -170,7 +170,7 @@ The six beings are invented. The film is a fictional work made as an homage to J
 
 The narration gives the creatures small territories and characteristic signs: a windless whirl of fallen leaves; a change in spring-water levels; stones moved in thick fog; a voice travelling through flowers; footprints on an empty old road; and an unseen protective boundary. The closing line lets the fiction slip: even when asked, local people have never heard of these beings.
 
-**Illustration, script and editing:** Ilya Minin (Eli)  
+**Illustration, script and editing:** Eli Minin  
 **Voice:** Pos Eugene (ポス・ユージーン / 友人)
 
 **Fiction notice:** The six yōkai, the traditions attributed to them and the historical records mentioned in the film are inventions. They are not documented Japanese folklore or historical sources.

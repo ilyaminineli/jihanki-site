@@ -10,6 +10,7 @@ import { resolve } from "node:path";
 import {
   analyzeResourceRequestSegments,
   compareViewportImageRequests,
+  summarizeModuleOperationSamples,
 } from "./performance-diagnostics.mjs";
 
 const require = createRequire(import.meta.url);
@@ -17,7 +18,7 @@ const axeSource = await readFile(
   require.resolve("axe-core/axe.min.js"),
   "utf8",
 );
-const baseUrl = process.env.JIHANKI_BASE_URL || "http://127.0.0.1:4173/";
+const baseUrl = process.env.JIHANKI_BASE_URL || "http://localhost:4173/";
 const outputDir = resolve(process.cwd(), "artifacts/browser-qa");
 await mkdir(outputDir, { recursive: true });
 
@@ -26,71 +27,927 @@ const report = {
   testedAt: new Date().toISOString(),
   browser: "Chromium / Playwright",
   viewports: [],
+  modulePerformance: null,
   errors: [],
   warnings: [],
+  transactionAcceptance: [],
+  maintenanceAcceptance: [],
+  cabinetHostPanelReturnProbe: [],
 };
 const fail = (message) => report.errors.push(message);
 const warn = (message) => report.warnings.push(message);
 
-async function capturePerformanceCheckpoint(page, label) {
-  return page.evaluate((checkpointLabel) => {
-    const resourceEntries = performance
-      .getEntriesByType("resource")
-      .filter((entry) => {
-        try {
-          return new URL(entry.name, location.href).origin === location.origin;
-        } catch (_) {
-          return false;
-        }
-      })
-      .map((entry) => ({
-        url: entry.name,
-        initiatorType: entry.initiatorType || "other",
-        encodedBytes: Number(entry.encodedBodySize || 0),
-        decodedBytes: Number(entry.decodedBodySize || 0),
-        transferBytes: Number(entry.transferSize || 0),
-        durationMs: Number.isFinite(entry.duration) ? entry.duration : 0,
-      }));
-    const imageElements = [...document.images].map((image) => {
-      const rect = image.getBoundingClientRect();
-      const artifact = image.closest("#artifact");
-      const screenContent = image.closest("#screen-content");
-      return {
-        url: image.currentSrc || image.src,
-        alt: image.alt || "",
-        className: String(image.className || ""),
-        loading: image.loading || "auto",
-        complete: Boolean(image.complete),
-        naturalWidth: Number(image.naturalWidth || 0),
-        naturalHeight: Number(image.naturalHeight || 0),
-        top: Math.round(rect.top),
-        bottom: Math.round(rect.bottom),
-        withinViewport: rect.bottom >= 0 && rect.top <= window.innerHeight,
-        recordId:
-          image.closest("[data-temporal-open]")?.dataset.temporalOpen || null,
-        temporalYearOpen: image.closest("details.temporal-year")?.open ?? null,
-        rendered: rect.width > 0 && rect.height > 0,
-        container: artifact
-          ? "artifact"
-          : screenContent
-            ? "screen-content"
-            : "document",
+async function capturePerformanceCheckpoint(page, label, owner = null) {
+  return page.evaluate(
+    ({ checkpointLabel, checkpointOwner }) => {
+      const resourceEntries = performance
+        .getEntriesByType("resource")
+        .filter((entry) => {
+          try {
+            return (
+              new URL(entry.name, location.href).origin === location.origin
+            );
+          } catch (_) {
+            return false;
+          }
+        })
+        .map((entry) => ({
+          url: entry.name,
+          initiatorType: entry.initiatorType || "other",
+          encodedBytes: Number(entry.encodedBodySize || 0),
+          decodedBytes: Number(entry.decodedBodySize || 0),
+          transferBytes: Number(entry.transferSize || 0),
+          durationMs: Number.isFinite(entry.duration) ? entry.duration : 0,
+        }));
+      const imageElements = [...document.images].map((image) => {
+        const rect = image.getBoundingClientRect();
+        const artifact = image.closest("#artifact");
+        const screenContent = image.closest("#screen-content");
+        return {
+          url: image.currentSrc || image.src,
+          alt: image.alt || "",
+          className: String(image.className || ""),
+          loading: image.loading || "auto",
+          complete: Boolean(image.complete),
+          naturalWidth: Number(image.naturalWidth || 0),
+          naturalHeight: Number(image.naturalHeight || 0),
+          top: Math.round(rect.top),
+          bottom: Math.round(rect.bottom),
+          withinViewport: rect.bottom >= 0 && rect.top <= window.innerHeight,
+          recordId:
+            image.closest("[data-temporal-open]")?.dataset.temporalOpen || null,
+          temporalYearOpen:
+            image.closest("details.temporal-year")?.open ?? null,
+          rendered: rect.width > 0 && rect.height > 0,
+          container: artifact
+            ? "artifact"
+            : screenContent
+              ? "screen-content"
+              : "document",
+        };
+      });
+      const checkpoint = {
+        label: checkpointLabel,
+        owner: checkpointOwner || null,
+        documentIndex: Number.isFinite(window.__jihankiDocumentIndex)
+          ? window.__jihankiDocumentIndex
+          : 0,
+        documentPath: location.pathname + location.search,
+        capturedAt: new Date().toISOString(),
+        resourceEntries,
+        imageElements,
       };
+      // Each named checkpoint owns a disjoint resource-timing interval.
+      performance.clearResourceTimings();
+      return checkpoint;
+    },
+    { checkpointLabel: label, checkpointOwner: owner },
+  );
+}
+
+async function measureModuleOperation(
+  page,
+  samples,
+  owner,
+  operation,
+  action,
+  metadata = {},
+) {
+  const before = await page.evaluate(
+    () => window.__jihankiModuleProfileSnapshot?.() || null,
+  );
+  const startedAt = await page.evaluate(() => {
+    window.__jihankiProfileStartFrameSample?.();
+    return performance.now();
+  });
+  let operationError = null;
+  try {
+    await action();
+  } catch (error) {
+    operationError = String(error?.message || error);
+    throw error;
+  } finally {
+    const after = await page.evaluate(() => ({
+      profile: window.__jihankiModuleProfileSnapshot?.() || null,
+      frameSample: window.__jihankiProfileStopFrameSample?.() || null,
+    }));
+    const profileAfter = after.profile;
+    const profileBefore = before || {};
+    const callbackDelta = {};
+    const beforeOwners = profileBefore.callbackTotals || {};
+    const afterOwners = profileAfter?.callbackTotals || {};
+    for (const ownerName of new Set([
+      ...Object.keys(beforeOwners),
+      ...Object.keys(afterOwners),
+    ])) {
+      const previous = beforeOwners[ownerName] || {};
+      const current = afterOwners[ownerName] || {};
+      const kinds = {};
+      for (const kind of new Set([
+        ...Object.keys(previous),
+        ...Object.keys(current),
+      ])) {
+        const a = previous[kind] || {};
+        const b = current[kind] || {};
+        kinds[kind] = {
+          count: Math.max(0, Number(b.count || 0) - Number(a.count || 0)),
+          totalMs: Math.max(0, Number(b.totalMs || 0) - Number(a.totalMs || 0)),
+          maxMs: Number(b.maxMs || 0),
+        };
+      }
+      callbackDelta[ownerName] = kinds;
+    }
+    const round = (value) =>
+      Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
+    samples.push({
+      owner,
+      operation,
+      ...metadata,
+      wallDurationMs: round((profileAfter?.nowMs || startedAt) - startedAt),
+      callbackDelta,
+      longTaskDelta: {
+        count: Math.max(
+          0,
+          Number(profileAfter?.longTaskCount || 0) -
+            Number(profileBefore.longTaskCount || 0),
+        ),
+        durationMs: round(
+          Math.max(
+            0,
+            Number(profileAfter?.longTaskDurationMs || 0) -
+              Number(profileBefore.longTaskDurationMs || 0),
+          ),
+        ),
+      },
+      dom: {
+        before: profileBefore.dom || null,
+        after: profileAfter?.dom || null,
+      },
+      heap: {
+        beforeBytes: profileBefore.heapUsedBytes ?? null,
+        afterBytes: profileAfter?.heapUsedBytes ?? null,
+      },
+      activeMedia: {
+        before: profileBefore.activeMedia || null,
+        after: profileAfter?.activeMedia || null,
+      },
+      soundscapeState: profileAfter?.soundscapeState || null,
+      frameSample: after.frameSample,
+      error: operationError,
     });
-    const checkpoint = {
-      label: checkpointLabel,
-      documentIndex: Number.isFinite(window.__jihankiDocumentIndex)
-        ? window.__jihankiDocumentIndex
-        : 0,
-      documentPath: location.pathname + location.search,
-      capturedAt: new Date().toISOString(),
-      resourceEntries,
-      imageElements,
+  }
+}
+
+async function installSoundscapeLayerAddProbe(page, recordId) {
+  return page.evaluate((targetId) => {
+    const root = document.querySelector("#artifact .sound-installation");
+    const stage = root?.querySelector("[data-sound-stage]");
+    const record = window.JIHANKI_ARCHIVE_CATALOGUE?.get?.(targetId);
+    if (!root || !stage || !record?.file)
+      throw new Error(
+        "Soundscape layer-add probe could not resolve its root or archive record.",
+      );
+    const now = () => performance.now();
+    const probe = {
+      active: true,
+      recordId: targetId,
+      startedAt: null,
+      lookupStartAt: null,
+      lookupEndAt: null,
+      lookupCount: 0,
+      audioCreatedAt: null,
+      sourceAssignedAt: null,
+      audioAppendedAt: null,
+      processorStartedAt: null,
+      processorFinishedAt: null,
+      stateCreatedAt: null,
+      domInsertedAt: null,
+      layoutReadAt: null,
+      visibleAt: null,
+      rafRequestedAt: null,
+      rafCallbackAt: null,
+      rafCallbackTimestamp: null,
+      geometryReadStartedAt: null,
+      geometryReadFinishedAt: null,
+      geometryRead: null,
+      nextRafRequestedAt: null,
+      nextRafCallbackAt: null,
+      nextRafCallbackTimestamp: null,
+      metadataReadyAt: null,
+      mediaErrorAt: null,
+      audio: null,
+      restore: [],
+      observer: null,
     };
-    // Each named checkpoint owns a disjoint resource-timing interval.
-    performance.clearResourceTimings();
-    return checkpoint;
-  }, label);
+    const originalMapGet = Map.prototype.get;
+    Map.prototype.get = function (key) {
+      const startedAt = now(),
+        value = originalMapGet.call(this, key),
+        finishedAt = now();
+      if (probe.active && key === targetId && value === record) {
+        probe.lookupCount += 1;
+        if (probe.lookupStartAt === null) {
+          probe.lookupStartAt = startedAt;
+          probe.lookupEndAt = finishedAt;
+        }
+      }
+      return value;
+    };
+    probe.restore.push(() => {
+      Map.prototype.get = originalMapGet;
+    });
+    const expectedSourceUrl = new URL(record.file, location.href).href;
+    const createdAudioElements = new Map();
+    const documentPrototype = Document.prototype;
+    const originalCreateElement = documentPrototype.createElement;
+    documentPrototype.createElement = function (name, ...args) {
+      const element = originalCreateElement.call(this, name, ...args);
+      if (
+        probe.active &&
+        probe.startedAt !== null &&
+        String(name).toLowerCase() === "audio"
+      ) {
+        const candidate = {
+          createdAt: now(),
+          metadataReadyAt: null,
+          mediaErrorAt: null,
+        };
+        createdAudioElements.set(element, candidate);
+        element.addEventListener(
+          "loadedmetadata",
+          () => {
+            candidate.metadataReadyAt ??= now();
+            if (probe.audio === element)
+              probe.metadataReadyAt ??= candidate.metadataReadyAt;
+          },
+          { once: true },
+        );
+        element.addEventListener(
+          "error",
+          () => {
+            candidate.mediaErrorAt ??= now();
+            if (probe.audio === element)
+              probe.mediaErrorAt ??= candidate.mediaErrorAt;
+          },
+          { once: true },
+        );
+      }
+      return element;
+    };
+    probe.restore.push(() => {
+      documentPrototype.createElement = originalCreateElement;
+    });
+    let srcOwner = window.HTMLMediaElement?.prototype || null;
+    while (srcOwner && !Object.getOwnPropertyDescriptor(srcOwner, "src"))
+      srcOwner = Object.getPrototypeOf(srcOwner);
+    const srcDescriptor = srcOwner
+      ? Object.getOwnPropertyDescriptor(srcOwner, "src")
+      : null;
+    if (srcDescriptor?.set) {
+      Object.defineProperty(srcOwner, "src", {
+        ...srcDescriptor,
+        set(value) {
+          const result = srcDescriptor.set.call(this, value);
+          const candidate = createdAudioElements.get(this);
+          let assignedSourceUrl = null;
+          try {
+            assignedSourceUrl = new URL(String(value), location.href).href;
+          } catch (_) {}
+          if (
+            probe.active &&
+            candidate &&
+            assignedSourceUrl === expectedSourceUrl
+          ) {
+            probe.audio = this;
+            probe.audioCreatedAt = candidate.createdAt;
+            probe.sourceAssignedAt = now();
+            probe.metadataReadyAt = candidate.metadataReadyAt;
+            probe.mediaErrorAt = candidate.mediaErrorAt;
+          }
+          return result;
+        },
+      });
+      probe.restore.push(() =>
+        Object.defineProperty(srcOwner, "src", srcDescriptor),
+      );
+    }
+    const elementPrototype = Element.prototype,
+      originalAppend = elementPrototype.append;
+    if (typeof originalAppend === "function") {
+      elementPrototype.append = function (...nodes) {
+        const result = originalAppend.apply(this, nodes);
+        if (
+          probe.active &&
+          this === root.querySelector("[data-sound-audio-bank]") &&
+          nodes.includes(probe.audio)
+        )
+          probe.audioAppendedAt = now();
+        return result;
+      };
+      probe.restore.push(() => {
+        elementPrototype.append = originalAppend;
+      });
+    }
+    const audioApi = window.JIHANKI_AUDIO,
+      originalProcessorFactory = audioApi?.createSoundLabLayer;
+    if (typeof originalProcessorFactory === "function") {
+      audioApi.createSoundLabLayer = function (...args) {
+        if (probe.active && args[0] === probe.audio)
+          probe.processorStartedAt = now();
+        const result = originalProcessorFactory.apply(this, args);
+        if (probe.active && args[0] === probe.audio)
+          probe.processorFinishedAt = now();
+        return result;
+      };
+      probe.restore.push(() => {
+        audioApi.createSoundLabLayer = originalProcessorFactory;
+      });
+    }
+    const events = window.JIHANKI_EVENTS,
+      originalRecord = events?.record;
+    if (typeof originalRecord === "function") {
+      events.record = function (type, ...args) {
+        if (probe.active && type === "sound-layer-added")
+          probe.stateCreatedAt = now();
+        return originalRecord.call(this, type, ...args);
+      };
+      probe.restore.push(() => {
+        events.record = originalRecord;
+      });
+    }
+    const clickCapture = (event) => {
+      if (!probe.active || probe.startedAt !== null) return;
+      if (event.target?.closest?.("[data-sound-add-layer]"))
+        probe.startedAt = now();
+    };
+    document.addEventListener("click", clickCapture, true);
+    probe.restore.push(() =>
+      document.removeEventListener("click", clickCapture, true),
+    );
+    probe.observer = new MutationObserver(() => {
+      if (!probe.active || probe.domInsertedAt !== null) return;
+      const row = [...stage.querySelectorAll("[data-sound-layer-row]")].find(
+        (item) => item.getAttribute("data-sound-layer-row") === targetId,
+      );
+      if (!row) return;
+      probe.domInsertedAt = now();
+      probe.rafRequestedAt = now();
+      performance.mark("jihanki-soundscape-layer-add-dom-inserted");
+      performance.mark("jihanki-soundscape-layer-add-raf-requested");
+      requestAnimationFrame((rafTimestamp) => {
+        probe.rafCallbackAt = now();
+        probe.rafCallbackTimestamp = Number.isFinite(rafTimestamp)
+          ? rafTimestamp
+          : null;
+        performance.mark("jihanki-soundscape-layer-add-raf-callback");
+        const currentRow = [
+          ...stage.querySelectorAll("[data-sound-layer-row]"),
+        ].find(
+          (item) => item.getAttribute("data-sound-layer-row") === targetId,
+        );
+        probe.geometryReadStartedAt = now();
+        const rect = currentRow?.getBoundingClientRect() || null;
+        probe.geometryReadFinishedAt = now();
+        probe.geometryRead = rect
+          ? { width: rect.width, height: rect.height }
+          : null;
+        probe.layoutReadAt = probe.geometryReadFinishedAt;
+        performance.mark("jihanki-soundscape-layer-add-geometry-read-start");
+        performance.mark("jihanki-soundscape-layer-add-geometry-read-end");
+        probe.nextRafRequestedAt = now();
+        requestAnimationFrame((nextRafTimestamp) => {
+          probe.nextRafCallbackAt = now();
+          probe.nextRafCallbackTimestamp = Number.isFinite(nextRafTimestamp)
+            ? nextRafTimestamp
+            : null;
+          performance.mark("jihanki-soundscape-layer-add-next-raf-callback");
+        });
+      });
+    });
+    probe.observer.observe(stage, { childList: true, subtree: true });
+    window.__jihankiSoundscapeLayerAddProbe = probe;
+    return {
+      installed: true,
+      recordId: targetId,
+      sourceUrl: new URL(record.file, location.href).href,
+      instrumentation: {
+        catalogueMapLookup: true,
+        audioElementCreation: true,
+        mediaSourceAssignment: Boolean(srcDescriptor?.set),
+        audioBankInsertion: typeof originalAppend === "function",
+        audioProcessorSetup: typeof originalProcessorFactory === "function",
+        layerStateEvent: typeof originalRecord === "function",
+        domMutationObserver: true,
+      },
+    };
+  }, recordId);
+}
+
+async function finishSoundscapeLayerAddProbe(page) {
+  return page.evaluate(async () => {
+    const probe = window.__jihankiSoundscapeLayerAddProbe;
+    if (!probe)
+      return { captured: false, error: "Layer-add probe was not installed." };
+    const audio = probe.audio;
+    let mediaReadiness =
+      audio?.readyState >= 1
+        ? "ready-before-wait"
+        : probe.mediaErrorAt !== null
+          ? "error"
+          : "pending";
+    if (audio && mediaReadiness === "pending") {
+      mediaReadiness = await Promise.race([
+        new Promise((resolve) => {
+          audio.addEventListener(
+            "loadedmetadata",
+            () => resolve("loadedmetadata"),
+            { once: true },
+          );
+          audio.addEventListener("error", () => resolve("error"), {
+            once: true,
+          });
+        }),
+        new Promise((resolve) => setTimeout(() => resolve("timeout"), 8000)),
+      ]);
+    }
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    );
+    const round = (value) =>
+      Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
+    const elapsed = (start, end) =>
+      Number.isFinite(start) && Number.isFinite(end)
+        ? round(end - start)
+        : null;
+    const mediaUrl = audio ? audio.currentSrc || audio.src || "" : "";
+    const absoluteUrl = mediaUrl ? new URL(mediaUrl, location.href).href : "";
+    const resource = absoluteUrl
+      ? performance.getEntriesByName(absoluteUrl, "resource").at(-1) || null
+      : null;
+    const result = {
+      recordId: probe.recordId,
+      mediaReadiness,
+      lookupCount: probe.lookupCount,
+      phaseMs: {
+        clickToSourceLookup: elapsed(probe.startedAt, probe.lookupStartAt),
+        sourceLookup: elapsed(probe.lookupStartAt, probe.lookupEndAt),
+        lookupToAudioCreation: elapsed(probe.lookupEndAt, probe.audioCreatedAt),
+        audioElementToSourceAssignment: elapsed(
+          probe.audioCreatedAt,
+          probe.sourceAssignedAt,
+        ),
+        sourceAssignmentToAudioBankInsertion: elapsed(
+          probe.sourceAssignedAt,
+          probe.audioAppendedAt,
+        ),
+        audioProcessorSetup: elapsed(
+          probe.processorStartedAt,
+          probe.processorFinishedAt,
+        ),
+        audioBankInsertionToLayerState: elapsed(
+          probe.audioAppendedAt,
+          probe.stateCreatedAt,
+        ),
+        layerStateToDomInsertion: elapsed(
+          probe.stateCreatedAt,
+          probe.domInsertedAt,
+        ),
+        domInsertionToLayoutRead: elapsed(
+          probe.domInsertedAt,
+          probe.layoutReadAt,
+        ),
+        clickToVisibleState: elapsed(probe.startedAt, probe.visibleAt),
+        audioBankInsertionToMetadata: elapsed(
+          probe.audioAppendedAt,
+          probe.metadataReadyAt,
+        ),
+        clickToMetadata: elapsed(probe.startedAt, probe.metadataReadyAt),
+      },
+      frameBoundaryMs: {
+        mutationToRafCallback: elapsed(
+          probe.domInsertedAt,
+          probe.rafCallbackAt,
+        ),
+        rafCallbackToGeometryRead: elapsed(
+          probe.rafCallbackAt,
+          probe.geometryReadStartedAt,
+        ),
+        synchronousGeometryRead: elapsed(
+          probe.geometryReadStartedAt,
+          probe.geometryReadFinishedAt,
+        ),
+        geometryReadToNextRaf: elapsed(
+          probe.geometryReadFinishedAt,
+          probe.nextRafCallbackAt,
+        ),
+        mutationToNextRaf: elapsed(
+          probe.domInsertedAt,
+          probe.nextRafCallbackAt,
+        ),
+      },
+      frameBoundaryMarks: {
+        domInsertedAt: round(probe.domInsertedAt),
+        rafRequestedAt: round(probe.rafRequestedAt),
+        rafCallbackAt: round(probe.rafCallbackAt),
+        rafCallbackTimestamp: round(probe.rafCallbackTimestamp),
+        geometryReadStartedAt: round(probe.geometryReadStartedAt),
+        geometryReadFinishedAt: round(probe.geometryReadFinishedAt),
+        geometryRead: probe.geometryRead,
+        nextRafRequestedAt: round(probe.nextRafRequestedAt),
+        nextRafCallbackAt: round(probe.nextRafCallbackAt),
+        nextRafCallbackTimestamp: round(probe.nextRafCallbackTimestamp),
+      },
+      marks: {
+        startedAt: round(probe.startedAt),
+        sourceLookupStartedAt: round(probe.lookupStartAt),
+        sourceLookupFinishedAt: round(probe.lookupEndAt),
+        audioCreatedAt: round(probe.audioCreatedAt),
+        sourceAssignedAt: round(probe.sourceAssignedAt),
+        audioAppendedAt: round(probe.audioAppendedAt),
+        processorStartedAt: round(probe.processorStartedAt),
+        processorFinishedAt: round(probe.processorFinishedAt),
+        layerStateCreatedAt: round(probe.stateCreatedAt),
+        domInsertedAt: round(probe.domInsertedAt),
+        layoutReadAt: round(probe.layoutReadAt),
+        visibleAt: round(probe.visibleAt),
+        metadataReadyAt: round(probe.metadataReadyAt),
+        mediaErrorAt: round(probe.mediaErrorAt),
+      },
+      mediaResource: resource
+        ? {
+            initiatorType: resource.initiatorType || null,
+            durationMs: round(resource.duration),
+            transferSize: Number(resource.transferSize || 0),
+            encodedBodySize: Number(resource.encodedBodySize || 0),
+            decodedBodySize: Number(resource.decodedBodySize || 0),
+            workerStartMs: round(resource.workerStart),
+            fetchStartMs: round(resource.fetchStart),
+            requestStartMs: round(resource.requestStart),
+            responseStartMs: round(resource.responseStart),
+            responseEndMs: round(resource.responseEnd),
+            nextHopProtocol: resource.nextHopProtocol || null,
+            responseStatus: Number(resource.responseStatus || 0),
+            deliveryType: resource.deliveryType || null,
+          }
+        : null,
+      timestampOrderValid:
+        Number.isFinite(probe.startedAt) &&
+        Number.isFinite(probe.lookupStartAt) &&
+        Number.isFinite(probe.lookupEndAt) &&
+        Number.isFinite(probe.audioCreatedAt) &&
+        Number.isFinite(probe.sourceAssignedAt) &&
+        Number.isFinite(probe.audioAppendedAt) &&
+        probe.startedAt <= probe.lookupStartAt &&
+        probe.lookupStartAt <= probe.lookupEndAt &&
+        probe.lookupEndAt <= probe.audioCreatedAt &&
+        probe.audioCreatedAt <= probe.sourceAssignedAt &&
+        probe.sourceAssignedAt <= probe.audioAppendedAt,
+      mediaErrorCode: audio?.error?.code || null,
+    };
+    probe.active = false;
+    probe.observer?.disconnect();
+    for (const restore of probe.restore.slice().reverse()) {
+      try {
+        restore();
+      } catch (_) {}
+    }
+    delete window.__jihankiSoundscapeLayerAddProbe;
+    return { captured: true, ...result };
+  });
+}
+
+async function warmSoundscapeMediaCache(page, sourceUrl) {
+  return page.evaluate(async (url) => {
+    const audio = new Audio();
+    audio.preload = "metadata";
+    audio.src = new URL(url, location.href).href;
+    audio.load();
+    const readiness = await Promise.race([
+      new Promise((resolve) => {
+        audio.addEventListener(
+          "loadedmetadata",
+          () => resolve("loadedmetadata"),
+          { once: true },
+        );
+        audio.addEventListener("error", () => resolve("error"), { once: true });
+      }),
+      new Promise((resolve) => setTimeout(() => resolve("timeout"), 8000)),
+    ]);
+    const result = {
+      readiness,
+      readyState: audio.readyState,
+      errorCode: audio.error?.code || null,
+    };
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+    return result;
+  }, sourceUrl);
+}
+async function inspectSoundscapeServiceWorkerCache(
+  page,
+  sourceUrl,
+  clearEntry = false,
+) {
+  return page.evaluate(
+    async ({ url, shouldClear }) => {
+      const supported = "serviceWorker" in navigator && "caches" in window;
+      if (!supported)
+        return { supported: false, controlled: false, entryPresent: false };
+      const registrations = await navigator.serviceWorker
+        .getRegistrations()
+        .catch(() => []);
+      const registration =
+        registrations.find((item) => location.href.startsWith(item.scope)) ||
+        registrations[0] ||
+        null;
+      const cacheNamesBefore = await caches.keys();
+      const shellName =
+        cacheNamesBefore.find((name) => name.startsWith("jihanki-shell-")) ||
+        null;
+      const existingRuntime =
+        cacheNamesBefore
+          .filter((name) => name.startsWith("jihanki-runtime-"))
+          .sort()
+          .at(-1) || null;
+      const version = shellName
+        ? shellName.slice("jihanki-shell-".length)
+        : null;
+      const runtimeCacheName =
+        existingRuntime || (version ? "jihanki-runtime-" + version : null);
+      if (!runtimeCacheName)
+        return {
+          supported,
+          controlled: Boolean(navigator.serviceWorker.controller),
+          controllerScriptURL:
+            navigator.serviceWorker.controller?.scriptURL || null,
+          activeWorkerState: registration?.active?.state || null,
+          registrationScope: registration?.scope || null,
+          cacheNames: cacheNamesBefore,
+          runtimeCacheName: null,
+          entryPresent: false,
+          cacheUnavailable: true,
+        };
+      const cache = await caches.open(runtimeCacheName);
+      const describe = async (response) =>
+        response
+          ? {
+              present: true,
+              status: response.status,
+              type: response.type,
+              contentLength: Number(
+                response.headers.get("content-length") || 0,
+              ),
+              cacheSizeHeader:
+                response.headers.get("x-jihanki-cache-size") || null,
+              contentType: response.headers.get("content-type") || null,
+              cacheControl: response.headers.get("cache-control") || null,
+              url: response.url || null,
+            }
+          : { present: false };
+      const before = await cache.match(url);
+      const deleted = shouldClear ? await cache.delete(url) : false;
+      const after = await cache.match(url);
+      return {
+        supported,
+        controlled: Boolean(navigator.serviceWorker.controller),
+        controllerScriptURL:
+          navigator.serviceWorker.controller?.scriptURL || null,
+        activeWorkerState: registration?.active?.state || null,
+        waitingWorkerState: registration?.waiting?.state || null,
+        installingWorkerState: registration?.installing?.state || null,
+        registrationScope: registration?.scope || null,
+        cacheNames: await caches.keys(),
+        runtimeCacheName,
+        entryBefore: await describe(before),
+        deleted,
+        entryAfter: await describe(after),
+        entryPresent: Boolean(after),
+        cacheUnavailable: false,
+      };
+    },
+    { url: sourceUrl, shouldClear: clearEntry },
+  );
+}
+
+async function primeSoundscapeServiceWorkerCache(page, sourceUrl) {
+  return page.evaluate(async (url) => {
+    try {
+      const response = await fetch(url, { method: "GET" });
+      const body = await response.arrayBuffer();
+      return {
+        ok: response.ok,
+        status: response.status,
+        type: response.type,
+        bytesRead: body.byteLength,
+        contentLength: Number(response.headers.get("content-length") || 0),
+        cacheSizeHeader: response.headers.get("x-jihanki-cache-size") || null,
+        contentType: response.headers.get("content-type") || null,
+        cacheControl: response.headers.get("cache-control") || null,
+      };
+    } catch (error) {
+      return { ok: false, error: String(error?.message || error) };
+    }
+  }, sourceUrl);
+}
+
+async function clearSoundscapePreviewSource(page, sourceUrl) {
+  return page.evaluate((url) => {
+    const preview = document.querySelector(
+      "#artifact .sound-installation [data-sound-preview]",
+    );
+    if (!preview) return { found: false, cleared: false };
+    let current = "";
+    try {
+      current = new URL(preview.currentSrc || preview.src || "", location.href)
+        .href;
+    } catch (_) {}
+    if (current !== url)
+      return { found: true, cleared: false, currentUrl: current || null };
+    preview.pause();
+    preview.removeAttribute("src");
+    delete preview.dataset.recordId;
+    preview.load();
+    return { found: true, cleared: true, currentUrl: current };
+  }, sourceUrl);
+}
+
+function createSoundscapeNetworkCapture(session, sourceUrl) {
+  let active = null;
+  const normalize = (value) => {
+    try {
+      return new URL(value).href;
+    } catch (_) {
+      return String(value || "");
+    }
+  };
+  const header = (headers, name) => {
+    const entry = Object.entries(headers || {}).find(
+      ([key]) => key.toLowerCase() === name.toLowerCase(),
+    );
+    return entry ? String(entry[1]) : null;
+  };
+  session.on("Network.requestWillBeSent", (event) => {
+    if (!active || normalize(event.request?.url) !== sourceUrl) return;
+    const requestHeaders = event.request?.headers || {};
+    const record = {
+      requestId: event.requestId,
+      method: event.request?.method || null,
+      url: event.request?.url || null,
+      initiatorType: event.initiator?.type || null,
+      hasRange: Boolean(header(requestHeaders, "range")),
+      range: header(requestHeaders, "range"),
+      requestCacheControl: header(requestHeaders, "cache-control"),
+      requestHeaders: {
+        accept: header(requestHeaders, "accept"),
+        secFetchDest: header(requestHeaders, "sec-fetch-dest"),
+      },
+      servedFromCacheEvent: false,
+      response: null,
+      responseExtraInfo: null,
+      loadingFinished: null,
+      loadingFailed: null,
+    };
+    active.requests.push(record);
+    active.byRequestId.set(event.requestId, record);
+  });
+  session.on("Network.responseReceived", (event) => {
+    const record = active?.byRequestId.get(event.requestId);
+    if (!record) return;
+    const response = event.response || {};
+    const headers = response.headers || {};
+    record.response = {
+      status: response.status,
+      statusText: response.statusText || null,
+      mimeType: response.mimeType || null,
+      protocol: response.protocol || null,
+      fromServiceWorker: Boolean(response.fromServiceWorker),
+      fromDiskCache: Boolean(response.fromDiskCache),
+      fromPrefetchCache: Boolean(response.fromPrefetchCache),
+      serviceWorkerResponseSource: response.serviceWorkerResponseSource || null,
+      serviceWorkerRouterInfo: response.serviceWorkerRouterInfo || null,
+      contentLength: header(headers, "content-length"),
+      cacheSizeHeader: header(headers, "x-jihanki-cache-size"),
+      contentType: header(headers, "content-type"),
+      cacheControl: header(headers, "cache-control"),
+      acceptRanges: header(headers, "accept-ranges"),
+      contentRange: header(headers, "content-range"),
+    };
+  });
+  session.on("Network.responseReceivedExtraInfo", (event) => {
+    const record = active?.byRequestId.get(event.requestId);
+    if (!record) return;
+    const headers = event.headers || {};
+    record.responseExtraInfo = {
+      statusCode: event.statusCode || null,
+      cacheSizeHeader: header(headers, "x-jihanki-cache-size"),
+      contentLength: header(headers, "content-length"),
+      contentRange: header(headers, "content-range"),
+    };
+  });
+  session.on("Network.requestServedFromCache", (event) => {
+    const record = active?.byRequestId.get(event.requestId);
+    if (record) record.servedFromCacheEvent = true;
+  });
+  session.on("Network.loadingFinished", (event) => {
+    const record = active?.byRequestId.get(event.requestId);
+    if (record)
+      record.loadingFinished = {
+        encodedDataLength: Number(event.encodedDataLength || 0),
+        timestamp: event.timestamp || null,
+      };
+  });
+  session.on("Network.loadingFailed", (event) => {
+    const record = active?.byRequestId.get(event.requestId);
+    if (record)
+      record.loadingFailed = {
+        errorText: event.errorText || null,
+        canceled: Boolean(event.canceled),
+      };
+  });
+  return {
+    begin(label) {
+      active = { label, requests: [], byRequestId: new Map() };
+    },
+    finish() {
+      if (!active) return { label: null, requests: [] };
+      const result = { label: active.label, requests: active.requests };
+      active = null;
+      return result;
+    },
+  };
+}
+
+function classifySoundscapeMediaRequest(
+  networkCapture,
+  serviceWorkerControlled,
+) {
+  const requests = networkCapture?.requests || [];
+  if (!requests.length) return "no-matching-network-request-observed";
+  const request = requests.at(-1);
+  if (request.hasRange) return "range-request-bypasses-service-worker";
+  if (!serviceWorkerControlled) return "service-worker-not-controlling-page";
+  if (request.response?.fromServiceWorker && request.response.cacheSizeHeader)
+    return "jihanki-runtime-cache-response";
+  if (request.response?.fromServiceWorker)
+    return "service-worker-network-fallback-or-cache-miss";
+  if (request.response?.fromDiskCache || request.servedFromCacheEvent)
+    return "browser-http-cache-response";
+  return "network-response-without-service-worker-interception";
+}
+async function captureChromiumPerformanceTrace(page, label, action) {
+  const session = await page.context().newCDPSession(page);
+  try {
+    await session.send("Tracing.start", {
+      categories: [
+        "devtools.timeline",
+        "v8",
+        "blink.user_timing",
+        "disabled-by-default-devtools.timeline",
+      ].join(","),
+      transferMode: "ReturnAsStream",
+    });
+    const traceComplete = new Promise((resolveTrace) => {
+      session.once("Tracing.tracingComplete", resolveTrace);
+    });
+    await action();
+    await session.send("Tracing.end");
+    const result = await traceComplete;
+    const stream = result?.stream;
+    if (!stream) throw new Error("Chromium did not return a trace stream.");
+    const chunks = [];
+    let eof = false;
+    while (!eof) {
+      const chunk = await session.send("IO.read", { handle: stream });
+      if (chunk.base64Encoded) chunks.push(Buffer.from(chunk.data, "base64"));
+      else chunks.push(chunk.data || "");
+      eof = Boolean(chunk.eof);
+    }
+    await session.send("IO.close", { handle: stream });
+    const traceFile = "trace-" + label + ".json";
+    await writeFile(
+      resolve(outputDir, traceFile),
+      chunks.every((chunk) => typeof chunk === "string")
+        ? chunks.join("")
+        : Buffer.concat(
+            chunks.map((chunk) =>
+              typeof chunk === "string" ? Buffer.from(chunk) : chunk,
+            ),
+          ),
+    );
+    return { label, file: traceFile, captured: true };
+  } catch (error) {
+    try {
+      await session.send("Tracing.end");
+    } catch (_) {}
+    return {
+      label,
+      captured: false,
+      error: String(error?.message || error),
+    };
+  } finally {
+    await session.detach().catch(() => {});
+  }
 }
 
 async function scanAxe(page, label) {
@@ -270,6 +1127,46 @@ async function runViewport(browser, spec) {
   });
   const page = await context.newPage();
   const performanceCheckpoints = [];
+  const moduleOperationSamples = [];
+  const layerAddAttributionSamples = [];
+  let layerAddServiceWorkerCacheAudit = null;
+  let frameBoundaryTraceProbe = null;
+  const renderApiSamples = [];
+  const moduleTraceCaptures = [];
+  let soundPlaybackAudit = {
+    attempted: false,
+    started: false,
+    error: "Sound Lab profiling not reached.",
+  };
+  const quietModeAcceptance = {
+    enabledViaHomeControl: false,
+    mutedBeforeGameEntry: false,
+    memoryWeaveMuted: false,
+    memoryWeaveReloadMuted: false,
+    threeMarksMuted: false,
+    mutePreferenceSurvivedReload: false,
+    gameButtonSfxSuppressed: false,
+  };
+  const assertQuietMode = async (label) => {
+    const state = await page.evaluate(() => {
+      const audio = window.JIHANKI_AUDIO?.getState?.();
+      return {
+        muted: window.JIHANKI_AUDIO?.isMuted?.() === true,
+        preference: localStorage.getItem("jihanki.audio.muted.v1"),
+        ambientPlaying: audio?.ambientPlaying ?? null,
+        foregroundCount: audio?.foregroundCount ?? null,
+      };
+    });
+    if (!state.muted || state.preference !== "1" || state.foregroundCount !== 0)
+      fail(
+        spec.name +
+          ": " +
+          label +
+          " left the integrated slice outside global quiet mode. " +
+          JSON.stringify(state),
+      );
+    return state;
+  };
   const activate = async (locator) => {
     if (spec.mobile) await locator.tap({ timeout: 10000 });
     else await locator.click({ timeout: 10000 });
@@ -313,6 +1210,296 @@ async function runViewport(browser, spec) {
   await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
 
   await context.addInitScript(() => {
+    // QA-only attribution for the three refactoring owners. This wrapper is
+    // installed before application scripts and is absent from public sessions.
+    const profileOwners = [
+      "machine",
+      "cabinet-host",
+      "soundscape",
+      "atlas",
+      "temporal",
+    ];
+    const profile = {
+      schemaVersion: 1,
+      registrations: Object.fromEntries(
+        profileOwners.map((owner) => [
+          owner,
+          { eventListeners: 0, mutationObservers: 0, timers: 0 },
+        ]),
+      ),
+      callbackMetrics: new Map(),
+    };
+    const ownerFromStack = (stack) => {
+      const value = String(stack || "");
+      if (value.includes("cabinet-host.mjs")) return "cabinet-host";
+      if (value.includes("soundscape.js")) return "soundscape";
+      if (value.includes("atlas.js")) return "atlas";
+      if (value.includes("temporal.js")) return "temporal";
+      if (value.includes("machine.js")) return "machine";
+      return null;
+    };
+    const recordCallback = (owner, kind, name, duration) => {
+      if (!owner || !profile.registrations[owner]) return;
+      const key = owner + "|" + kind + "|" + name;
+      let metric = profile.callbackMetrics.get(key);
+      if (!metric) {
+        metric = {
+          owner,
+          kind,
+          name,
+          count: 0,
+          totalMs: 0,
+          maxMs: 0,
+          samples: [],
+        };
+        profile.callbackMetrics.set(key, metric);
+      }
+      metric.count += 1;
+      metric.totalMs += duration;
+      metric.maxMs = Math.max(metric.maxMs, duration);
+      if (metric.samples.length < 20000) metric.samples.push(duration);
+    };
+    const nativeAddEventListener = EventTarget.prototype.addEventListener;
+    const nativeRemoveEventListener = EventTarget.prototype.removeEventListener;
+    const listenerWrappers = new WeakMap();
+    const listenerWrapperFor = (target, type, listener, capture, create) => {
+      let targetMap = listenerWrappers.get(target);
+      if (!targetMap && create) {
+        targetMap = new Map();
+        listenerWrappers.set(target, targetMap);
+      }
+      if (!targetMap) return null;
+      const key = String(type) + "|" + (capture ? "1" : "0");
+      let listeners = targetMap.get(key);
+      if (!listeners && create) {
+        listeners = new WeakMap();
+        targetMap.set(key, listeners);
+      }
+      if (!listeners) return null;
+      let wrapped = listeners.get(listener);
+      if (!wrapped && create) {
+        const owner = ownerFromStack(new Error().stack);
+        if (!owner) return null;
+        wrapped = function (...args) {
+          const started = performance.now();
+          try {
+            return typeof listener === "function"
+              ? listener.apply(this, args)
+              : listener.handleEvent.apply(listener, args);
+          } finally {
+            recordCallback(
+              owner,
+              "event-listener",
+              String(type),
+              performance.now() - started,
+            );
+          }
+        };
+        listeners.set(listener, wrapped);
+      }
+      return wrapped || null;
+    };
+    EventTarget.prototype.addEventListener = function (
+      type,
+      listener,
+      options,
+    ) {
+      if (!listener)
+        return nativeAddEventListener.call(this, type, listener, options);
+      const capture =
+        typeof options === "boolean" ? options : Boolean(options?.capture);
+      const owner = ownerFromStack(new Error().stack);
+      if (!owner)
+        return nativeAddEventListener.call(this, type, listener, options);
+      profile.registrations[owner].eventListeners += 1;
+      const wrapped =
+        listenerWrapperFor(this, type, listener, capture, true) || listener;
+      return nativeAddEventListener.call(this, type, wrapped, options);
+    };
+    EventTarget.prototype.removeEventListener = function (
+      type,
+      listener,
+      options,
+    ) {
+      if (!listener)
+        return nativeRemoveEventListener.call(this, type, listener, options);
+      const capture =
+        typeof options === "boolean" ? options : Boolean(options?.capture);
+      const wrapped =
+        listenerWrapperFor(this, type, listener, capture, false) || listener;
+      return nativeRemoveEventListener.call(this, type, wrapped, options);
+    };
+
+    const NativeMutationObserver = window.MutationObserver;
+    if (NativeMutationObserver) {
+      window.MutationObserver = new Proxy(NativeMutationObserver, {
+        construct(target, args, newTarget) {
+          const owner = ownerFromStack(new Error().stack);
+          const callback = args[0];
+          if (!owner || typeof callback !== "function")
+            return Reflect.construct(target, args, newTarget);
+          profile.registrations[owner].mutationObservers += 1;
+          const wrapped = function (...callbackArgs) {
+            const started = performance.now();
+            try {
+              return callback.apply(this, callbackArgs);
+            } finally {
+              recordCallback(
+                owner,
+                "mutation-observer",
+                "MutationObserver",
+                performance.now() - started,
+              );
+            }
+          };
+          return Reflect.construct(
+            target,
+            [wrapped, ...args.slice(1)],
+            newTarget,
+          );
+        },
+      });
+    }
+
+    for (const timerName of ["setTimeout", "setInterval"]) {
+      const nativeTimer = window[timerName];
+      window[timerName] = function (callback, ...args) {
+        const owner = ownerFromStack(new Error().stack);
+        if (!owner || typeof callback !== "function")
+          return nativeTimer.call(this, callback, ...args);
+        profile.registrations[owner].timers += 1;
+        const wrapped = function (...callbackArgs) {
+          const started = performance.now();
+          try {
+            return callback.apply(this, callbackArgs);
+          } finally {
+            recordCallback(
+              owner,
+              "timer",
+              timerName,
+              performance.now() - started,
+            );
+          }
+        };
+        return nativeTimer.call(this, wrapped, ...args);
+      };
+    }
+
+    let frameSample = null;
+    window.__jihankiProfileStartFrameSample = () => {
+      if (frameSample?.active) return;
+      frameSample = { active: true, previous: null, intervalsMs: [] };
+      const tick = (timestamp) => {
+        if (!frameSample?.active) return;
+        if (frameSample.previous !== null)
+          frameSample.intervalsMs.push(timestamp - frameSample.previous);
+        frameSample.previous = timestamp;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    window.__jihankiProfileStopFrameSample = () => {
+      if (!frameSample) return null;
+      frameSample.active = false;
+      const intervalsMs = frameSample.intervalsMs.slice();
+      const sorted = intervalsMs.slice().sort((a, b) => a - b);
+      const p95Ms = sorted.length
+        ? sorted[Math.max(0, Math.ceil(sorted.length * 0.95) - 1)]
+        : null;
+      const result = {
+        frameCount: intervalsMs.length,
+        p95IntervalMs: p95Ms === null ? null : Math.round(p95Ms * 100) / 100,
+        lateFrameCount: intervalsMs.filter((value) => value > 25).length,
+        intervalsMs,
+      };
+      frameSample = null;
+      return result;
+    };
+
+    const callbackTotals = () => {
+      const totals = {};
+      for (const metric of profile.callbackMetrics.values()) {
+        const owner = (totals[metric.owner] ||= {});
+        const kind = (owner[metric.kind] ||= {
+          count: 0,
+          totalMs: 0,
+          maxMs: 0,
+        });
+        kind.count += metric.count;
+        kind.totalMs += metric.totalMs;
+        kind.maxMs = Math.max(kind.maxMs, metric.maxMs);
+      }
+      return totals;
+    };
+    window.__jihankiModuleProfileSnapshot = () => {
+      const tasks = Array.isArray(window.__jihankiPerformanceTasks)
+        ? window.__jihankiPerformanceTasks
+        : [];
+      const soundRoot = document.querySelector(
+        "#artifact .sound-installation, .sound-installation",
+      );
+      return {
+        nowMs: performance.now(),
+        callbackTotals: callbackTotals(),
+        longTaskCount: tasks.length,
+        longTaskDurationMs: tasks.reduce(
+          (sum, task) => sum + Number(task.duration || 0),
+          0,
+        ),
+        dom: {
+          totalElements: document.getElementsByTagName("*").length,
+          screenContentElements:
+            document.querySelector("#screen-content")?.getElementsByTagName("*")
+              .length || 0,
+          artifactContentElements:
+            document
+              .querySelector("#artifact-content")
+              ?.getElementsByTagName("*").length || 0,
+        },
+        heapUsedBytes: Number.isFinite(performance.memory?.usedJSHeapSize)
+          ? performance.memory.usedJSHeapSize
+          : null,
+        activeMedia: {
+          audioVideoElements: document.querySelectorAll("audio,video").length,
+          playingElements: [...document.querySelectorAll("audio,video")].filter(
+            (element) => !element.paused,
+          ).length,
+        },
+        soundscapeState: soundRoot
+          ? window.JIHANKI_SOUNDSCAPE?.getState?.(soundRoot) || null
+          : null,
+      };
+    };
+    window.__jihankiCollectModuleProfile = () => {
+      const quantile = (values, fraction) => {
+        const sorted = values.slice().sort((a, b) => a - b);
+        return sorted.length
+          ? sorted[Math.max(0, Math.ceil(sorted.length * fraction) - 1)]
+          : null;
+      };
+      return {
+        schemaVersion: profile.schemaVersion,
+        attribution: "event/timer/MutationObserver callback registration stack",
+        registrations: profile.registrations,
+        callbacks: [...profile.callbackMetrics.values()].map((metric) => ({
+          owner: metric.owner,
+          kind: metric.kind,
+          name: metric.name,
+          count: metric.count,
+          totalMs: Math.round(metric.totalMs * 100) / 100,
+          maxMs: Math.round(metric.maxMs * 100) / 100,
+          p50Ms:
+            quantile(metric.samples, 0.5) === null
+              ? null
+              : Math.round(quantile(metric.samples, 0.5) * 100) / 100,
+          p95Ms:
+            quantile(metric.samples, 0.95) === null
+              ? null
+              : Math.round(quantile(metric.samples, 0.95) * 100) / 100,
+        })),
+      };
+    };
+
     const performanceSessionKey = "__jihankiBrowserQaPerformanceSegments";
     let documentIndex = 0;
     try {
@@ -725,6 +1912,21 @@ async function runViewport(browser, spec) {
     state: "attached",
     timeout: 10000,
   });
+  const musicPanelAmbient = await page.evaluate(() => ({
+    targetVolume: window.JIHANKI_AUDIO?.getState?.().targetVolume ?? null,
+    muted: window.JIHANKI_AUDIO?.isMuted?.() ?? true,
+    foregroundCount: window.JIHANKI_AUDIO?.getState?.().foregroundCount ?? -1,
+  }));
+  if (
+    musicPanelAmbient.targetVolume !== 0 ||
+    musicPanelAmbient.muted ||
+    musicPanelAmbient.foregroundCount !== 0
+  ) {
+    fail(
+      spec.name +
+        ": the MUSIC player panel did not suppress machine ambience before track playback.",
+    );
+  }
   await activate(page.locator("[data-media-play]"));
   await page.waitForFunction(
     () => {
@@ -812,6 +2014,7 @@ async function runViewport(browser, spec) {
   musicPlaybackAudit = {
     tested: true,
     foregroundAudioAdvanced: musicBeforeMute.currentTime,
+    ambientSuppressedOnPlayerOpen: musicPanelAmbient.targetVolume === 0,
     ambientSuppressedWhilePlaying: musicBeforeMute.ambientTarget === 0,
     activeOwner: musicBeforeMute.activeOwners.join(","),
     globalMutePausedPlayer: musicAfterUnmute.paused,
@@ -887,16 +2090,72 @@ async function runViewport(browser, spec) {
   }
 
   // Exercise Acoustic Field as a first-class mobile and desktop cabinet surface.
-  await activate(page.locator("#sound"));
-  await page.waitForFunction(
-    () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "sound",
-    null,
-    { timeout: 5000 },
+  await measureModuleOperation(
+    page,
+    moduleOperationSamples,
+    "soundscape",
+    "field-initial-render",
+    async () => {
+      await activate(page.locator("#sound"));
+      await page.waitForFunction(
+        () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "sound",
+        null,
+        { timeout: 5000 },
+      );
+      await page.locator(".sound-field-layout").waitFor({
+        state: "visible",
+        timeout: 10000,
+      });
+    },
   );
-  await page.locator(".sound-field-layout").waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
+  const acousticFieldAmbient = await page.evaluate(() => ({
+    targetVolume: window.JIHANKI_AUDIO?.getState?.().targetVolume ?? null,
+    muted: window.JIHANKI_AUDIO?.isMuted?.() ?? true,
+  }));
+  if (acousticFieldAmbient.targetVolume !== 0 || acousticFieldAmbient.muted) {
+    fail(
+      spec.name + ": Acoustic Field did not suppress the JIHANKI ambient loop.",
+    );
+  }
+  for (let repetition = 2; repetition <= 5; repetition += 1) {
+    await activate(page.locator("#artifact-close"));
+    await page.waitForFunction(
+      () => !document.getElementById("artifact")?.classList.contains("open"),
+      null,
+      { timeout: 5000 },
+    );
+    await page.waitForFunction(
+      () => window.JIHANKI_AUDIO?.getState?.().targetVolume > 0,
+      null,
+      { timeout: 5000 },
+    );
+    await measureModuleOperation(
+      page,
+      moduleOperationSamples,
+      "soundscape",
+      "field-initial-render",
+      async () => {
+        await activate(page.locator("#sound"));
+        await page.waitForFunction(
+          () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "sound",
+          null,
+          { timeout: 5000 },
+        );
+        await page.locator(".sound-field-layout").waitFor({
+          state: "visible",
+          timeout: 10000,
+        });
+      },
+      { repetition },
+    );
+  }
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "soundscape:field-initial-render-five-cycles",
+      "soundscape",
+    ),
+  );
 
   const fieldAudit = await page.evaluate(() => {
     const visible = (element) => {
@@ -974,15 +2233,580 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
 
-  const firstFieldRecord = page
-    .locator(".sound-record-strip [data-sound-record]")
+  const allPlacesFilter = page.locator(
+    '.sound-place-entry[data-sound-place="__all__"]',
+  );
+  const initialPlaceFilter = page
+    .locator('.sound-place-entry:not([data-sound-place="__all__"])')
     .first();
-  await activate(firstFieldRecord);
-  await activate(page.locator("[data-sound-add-layer]"));
-  await page.locator("[data-sound-layer-row]").waitFor({
-    state: "visible",
-    timeout: 10000,
+  if (await initialPlaceFilter.count()) {
+    const placeId = await initialPlaceFilter.getAttribute("data-sound-place");
+    const placeFilter = page.locator(
+      '.sound-place-entry[data-sound-place="' + placeId + '"]',
+    );
+    for (let repetition = 1; repetition <= 5; repetition += 1) {
+      await measureModuleOperation(
+        page,
+        moduleOperationSamples,
+        "soundscape",
+        "location-filter",
+        async () => {
+          await activate(placeFilter);
+          await page.waitForFunction(
+            (id) =>
+              document
+                .querySelector(
+                  '.sound-place-entry[data-sound-place="' + id + '"]',
+                )
+                ?.getAttribute("aria-pressed") === "true",
+            placeId,
+            { timeout: 5000 },
+          );
+        },
+        { hasPlaceFilter: true, repetition },
+      );
+      await measureModuleOperation(
+        page,
+        moduleOperationSamples,
+        "soundscape",
+        "location-filter-reset",
+        async () => {
+          await activate(allPlacesFilter);
+          await page.waitForFunction(
+            () =>
+              document
+                .querySelector('.sound-place-entry[data-sound-place="__all__"]')
+                ?.getAttribute("aria-pressed") === "true",
+            null,
+            { timeout: 5000 },
+          );
+        },
+        { repetition },
+      );
+    }
+  }
+
+  // Separate layer-add from record selection so the cold-cache group does not
+  // inherit a preview request made by selecting the same source.
+  const layerRows = page.locator("[data-sound-layer-row]");
+  const layerAddRecordId = await page.evaluate(() => {
+    const root = document.querySelector("#artifact .sound-installation");
+    return window.JIHANKI_SOUNDSCAPE?.getState?.(root)?.selectedId || null;
   });
+  if (!layerAddRecordId)
+    throw new Error(
+      "Soundscape has no initially selected archive record for layer-add attribution.",
+    );
+  const layerAddRecord = await page.evaluate(
+    (id) => window.JIHANKI_ARCHIVE_CATALOGUE?.get?.(id)?.file || null,
+    layerAddRecordId,
+  );
+  if (!layerAddRecord)
+    throw new Error("Soundscape selected archive record has no source file.");
+  const layerAddSourceUrl = await page.evaluate(
+    (file) => new URL(file, location.href).href,
+    layerAddRecord,
+  );
+  try {
+    await page.waitForFunction(
+      () => Boolean(navigator.serviceWorker?.controller),
+      null,
+      { timeout: 10000 },
+    );
+  } catch (_) {
+    fail(
+      spec.name +
+        ": QA origin did not become controlled by the JIHANKI service worker; CacheStorage attribution is unavailable.",
+    );
+  }
+  const serviceWorkerState = await page.evaluate(async () => {
+    const supported = "serviceWorker" in navigator;
+    const registrations = supported
+      ? await navigator.serviceWorker.getRegistrations().catch(() => [])
+      : [];
+    const registration =
+      registrations.find((item) => location.href.startsWith(item.scope)) ||
+      registrations[0] ||
+      null;
+    return {
+      supported,
+      controlled: Boolean(navigator.serviceWorker?.controller),
+      controllerScriptURL:
+        navigator.serviceWorker?.controller?.scriptURL || null,
+      activeState: registration?.active?.state || null,
+      scope: registration?.scope || null,
+      secureContext: Boolean(window.isSecureContext),
+      origin: location.origin,
+    };
+  });
+  if (
+    !serviceWorkerState.supported ||
+    !serviceWorkerState.controlled ||
+    serviceWorkerState.activeState !== "activated"
+  )
+    fail(
+      spec.name +
+        ": service worker control state is not active/controlled: " +
+        JSON.stringify(serviceWorkerState),
+    );
+  const layerAddNetworkSession = await context.newCDPSession(page);
+  await layerAddNetworkSession.send("Network.enable");
+  // Disable Chromium's HTTP cache for every sample. The test now isolates
+  // JIHANKI CacheStorage and records the actual request headers/response path.
+  await layerAddNetworkSession.send("Network.setCacheDisabled", {
+    cacheDisabled: true,
+  });
+  const layerAddNetworkCapture = createSoundscapeNetworkCapture(
+    layerAddNetworkSession,
+    layerAddSourceUrl,
+  );
+  const layerAddCacheGroups = { cold: [], warm: [] };
+  let layerAddCacheWarmup = { attempted: false, readiness: "not-run" };
+  let layerAddCachePrime = { attempted: false, ok: false, reason: "not-run" };
+  let layerAddWarmupNetwork = { label: "not-run", requests: [] };
+  let layerAddPrimeNetwork = { label: "not-run", requests: [] };
+  let layerAddCacheAfterAudioWarmup = null;
+  let layerAddCacheAfterPrime = null;
+  const layerAddServiceWorkerCacheStart =
+    await inspectSoundscapeServiceWorkerCache(page, layerAddSourceUrl, false);
+  for (const condition of [
+    { name: "cold", cacheDisabled: true, repeat: 5 },
+    { name: "warm", cacheDisabled: true, repeat: 5 },
+  ]) {
+    if (condition.name === "warm") {
+      // Reproduce the old detached-Audio prewarm, then inspect whether it
+      // actually populated the worker's runtime CacheStorage entry.
+      await inspectSoundscapeServiceWorkerCache(page, layerAddSourceUrl, true);
+      await clearSoundscapePreviewSource(page, layerAddSourceUrl);
+      layerAddNetworkCapture.begin("legacy-audio-element-prewarm");
+      layerAddCacheWarmup = {
+        attempted: true,
+        ...(await warmSoundscapeMediaCache(page, layerAddRecord)),
+      };
+      await page.waitForTimeout(50);
+      layerAddWarmupNetwork = layerAddNetworkCapture.finish();
+      layerAddCacheAfterAudioWarmup = await inspectSoundscapeServiceWorkerCache(
+        page,
+        layerAddSourceUrl,
+        false,
+      );
+      // Also prime through an ordinary same-origin GET (no Range header).
+      // This distinguishes a media Range bypass from a failure to store an
+      // otherwise eligible response in the worker runtime cache.
+      if (!layerAddCacheAfterAudioWarmup.entryPresent) {
+        layerAddNetworkCapture.begin("explicit-no-range-fetch-prime");
+        layerAddCachePrime = {
+          attempted: true,
+          ...(await primeSoundscapeServiceWorkerCache(page, layerAddSourceUrl)),
+        };
+        await page.waitForTimeout(50);
+        layerAddPrimeNetwork = layerAddNetworkCapture.finish();
+      } else {
+        layerAddCachePrime = {
+          attempted: false,
+          ok: true,
+          reason: "legacy-audio-preload-populated-runtime-cache",
+        };
+      }
+      layerAddCacheAfterPrime = await inspectSoundscapeServiceWorkerCache(
+        page,
+        layerAddSourceUrl,
+        false,
+      );
+      if (!layerAddCacheAfterPrime.entryPresent)
+        warn(
+          spec.name +
+            ": a same-origin no-Range fetch did not produce a JIHANKI runtime-cache entry for the Soundscape source.",
+        );
+    }
+    for (let repetition = 1; repetition <= condition.repeat; repetition += 1) {
+      await layerAddNetworkSession.send("Network.clearBrowserCache");
+      await clearSoundscapePreviewSource(page, layerAddSourceUrl);
+      const cacheBefore = await inspectSoundscapeServiceWorkerCache(
+        page,
+        layerAddSourceUrl,
+        condition.name === "cold",
+      );
+      await page.evaluate(() => performance.clearResourceTimings());
+      if (repetition > 1 || condition.name === "warm") {
+        await activate(page.locator('[data-sound-view="field"]'));
+        await page.waitForFunction(
+          () =>
+            document
+              .querySelector('[data-sound-view="field"]')
+              ?.getAttribute("aria-pressed") === "true" &&
+            Boolean(document.querySelector(".sound-record-strip")),
+          null,
+          { timeout: 5000 },
+        );
+      }
+      const beforeLayerCount = await layerRows.count();
+      const probeSetup = await installSoundscapeLayerAddProbe(
+        page,
+        layerAddRecordId,
+      );
+      if (!probeSetup.installed)
+        throw new Error(
+          "Soundscape layer-add attribution probe did not install.",
+        );
+      const sample = {
+        viewport: spec.name,
+        cacheCondition: condition.name,
+        repetition,
+        browserHttpCacheDisabled: true,
+        recordId: layerAddRecordId,
+        cacheBefore,
+        instrumentation: probeSetup.instrumentation,
+      };
+      layerAddNetworkCapture.begin(condition.name + "-layer-add-" + repetition);
+      await measureModuleOperation(
+        page,
+        moduleOperationSamples,
+        "soundscape",
+        "layer-add",
+        async () => {
+          await activate(page.locator("[data-sound-add-layer]"));
+          await page.waitForFunction(
+            ({ count, id }) => {
+              const row = [
+                ...document.querySelectorAll("[data-sound-layer-row]"),
+              ].find(
+                (item) => item.getAttribute("data-sound-layer-row") === id,
+              );
+              return (
+                document.querySelectorAll("[data-sound-layer-row]").length ===
+                  count + 1 &&
+                Boolean(row) &&
+                document
+                  .querySelector('[data-sound-view="instrument"]')
+                  ?.getAttribute("aria-pressed") === "true"
+              );
+            },
+            { count: beforeLayerCount, id: layerAddRecordId },
+            { timeout: 10000 },
+          );
+          await page.evaluate(() => {
+            const probe = window.__jihankiSoundscapeLayerAddProbe;
+            if (probe) probe.visibleAt = performance.now();
+          });
+        },
+        {
+          repetition,
+          cacheCondition: condition.name,
+          browserHttpCacheDisabled: true,
+          recordId: layerAddRecordId,
+        },
+      );
+      const attribution = await finishSoundscapeLayerAddProbe(page);
+      await page.waitForTimeout(50);
+      sample.network = layerAddNetworkCapture.finish();
+      sample.cacheAfter = await inspectSoundscapeServiceWorkerCache(
+        page,
+        layerAddSourceUrl,
+        false,
+      );
+      sample.cachePath = classifySoundscapeMediaRequest(
+        sample.network,
+        serviceWorkerState.controlled,
+      );
+      sample.network.requestCount = sample.network.requests.length;
+      sample.network.rangeRequestCount = sample.network.requests.filter(
+        (request) => request.hasRange,
+      ).length;
+      sample.network.serviceWorkerResponseCount =
+        sample.network.requests.filter(
+          (request) => request.response?.fromServiceWorker,
+        ).length;
+      sample.network.runtimeCacheResponseCount = sample.network.requests.filter(
+        (request) => request.response?.cacheSizeHeader,
+      ).length;
+      sample.network.encodedTransferBytes = sample.network.requests.reduce(
+        (total, request) =>
+          total + Number(request.loadingFinished?.encodedDataLength || 0),
+        0,
+      );
+      sample.attribution = attribution;
+      layerAddAttributionSamples.push(sample);
+      layerAddCacheGroups[condition.name].push(sample);
+      const layerSample = moduleOperationSamples.at(-1);
+      if (layerSample?.operation === "layer-add")
+        layerSample.phaseAttribution = attribution;
+      const missingLayerAddPhases = [
+        "clickToSourceLookup",
+        "sourceLookup",
+        "lookupToAudioCreation",
+        "audioElementToSourceAssignment",
+        "sourceAssignmentToAudioBankInsertion",
+        "audioProcessorSetup",
+        "audioBankInsertionToLayerState",
+        "layerStateToDomInsertion",
+        "domInsertionToLayoutRead",
+        "clickToVisibleState",
+      ].filter((phase) => !Number.isFinite(attribution.phaseMs?.[phase]));
+      if (
+        !attribution.captured ||
+        missingLayerAddPhases.length ||
+        !attribution.timestampOrderValid
+      )
+        fail(
+          spec.name +
+            ": layer-add " +
+            condition.name +
+            " sample " +
+            repetition +
+            " has an incomplete or out-of-order phase probe (" +
+            missingLayerAddPhases.join(", ") +
+            ").",
+        );
+      if (
+        !["loadedmetadata", "ready-before-wait"].includes(
+          attribution.mediaReadiness,
+        )
+      )
+        fail(
+          spec.name +
+            ": layer-add " +
+            condition.name +
+            " sample " +
+            repetition +
+            " did not reach media metadata readiness (" +
+            attribution.mediaReadiness +
+            ").",
+        );
+      if (!sample.network.requestCount)
+        warn(
+          spec.name +
+            ": no CDP request was observed for the layer-add source in " +
+            condition.name +
+            " sample " +
+            repetition +
+            ".",
+        );
+      const layerId = await page
+        .locator("[data-sound-layer-row]")
+        .last()
+        .getAttribute("data-sound-layer-row");
+      await measureModuleOperation(
+        page,
+        moduleOperationSamples,
+        "soundscape",
+        "layer-remove",
+        async () => {
+          await activate(
+            page.locator('[data-sound-layer-remove="' + layerId + '"]'),
+          );
+          await page.waitForFunction(
+            (expectedCount) => {
+              const root = document.querySelector(
+                "#artifact .sound-installation",
+              );
+              const state = window.JIHANKI_SOUNDSCAPE?.getState?.(root);
+              const bank = document.querySelector("[data-sound-audio-bank]");
+              const mediaCount = bank
+                ? [...bank.querySelectorAll("audio")].filter(
+                    (media) => !media.hasAttribute("data-sound-preview"),
+                  ).length
+                : 0;
+              return (
+                document.querySelectorAll("[data-sound-layer-row]").length ===
+                  expectedCount &&
+                state?.layerIds?.length === expectedCount &&
+                mediaCount === expectedCount
+              );
+            },
+            beforeLayerCount,
+            { timeout: 5000 },
+          );
+        },
+        {
+          repetition,
+          cacheCondition: condition.name,
+          layerId,
+          beforeLayerCount,
+        },
+      );
+    }
+  }
+  layerAddServiceWorkerCacheAudit = {
+    serviceWorker: serviceWorkerState,
+    sourceUrl: layerAddSourceUrl,
+    runtimeCacheAtStart: layerAddServiceWorkerCacheStart,
+    legacyAudioElementPrewarm: {
+      result: layerAddCacheWarmup,
+      network: layerAddWarmupNetwork,
+      cacheAfter: layerAddCacheAfterAudioWarmup,
+    },
+    explicitNoRangePrime: {
+      result: layerAddCachePrime,
+      network: layerAddPrimeNetwork,
+      cacheAfter: layerAddCacheAfterPrime,
+    },
+    coldSamples: layerAddCacheGroups.cold,
+    warmSamples: layerAddCacheGroups.warm,
+    summary: {
+      coldSamples: layerAddCacheGroups.cold.length,
+      warmSamples: layerAddCacheGroups.warm.length,
+      coldCacheEntryAbsentBefore: layerAddCacheGroups.cold.filter(
+        (sample) => !sample.cacheBefore.entryAfter?.present,
+      ).length,
+      coldCacheEntryPresentAfter: layerAddCacheGroups.cold.filter(
+        (sample) => sample.cacheAfter.entryPresent,
+      ).length,
+      warmCacheEntryPresentBefore: layerAddCacheGroups.warm.filter(
+        (sample) => sample.cacheBefore.entryPresent,
+      ).length,
+      warmRuntimeCacheResponses: layerAddCacheGroups.warm.filter(
+        (sample) => sample.network.runtimeCacheResponseCount > 0,
+      ).length,
+      warmRangeRequestSamples: layerAddCacheGroups.warm.filter(
+        (sample) => sample.network.rangeRequestCount > 0,
+      ).length,
+      warmNetworkFallbackSamples: layerAddCacheGroups.warm.filter(
+        (sample) => sample.cachePath !== "jihanki-runtime-cache-response",
+      ).length,
+      coldCachePreconditionValid:
+        layerAddCacheGroups.cold.length === 5 &&
+        layerAddCacheGroups.cold.every(
+          (sample) =>
+            sample.cacheBefore.supported &&
+            sample.cacheBefore.controlled &&
+            !sample.cacheBefore.entryAfter?.present &&
+            sample.network.requestCount > 0 &&
+            sample.attribution?.captured,
+        ),
+      warmCachePreconditionValid:
+        layerAddCacheGroups.warm.length === 5 &&
+        layerAddCacheGroups.warm.every(
+          (sample) =>
+            sample.cacheBefore.entryPresent &&
+            sample.network.requestCount > 0 &&
+            sample.attribution?.captured,
+        ),
+      warmRangeBypassCount: layerAddCacheGroups.warm.filter(
+        (sample) =>
+          sample.cachePath === "range-request-bypasses-service-worker",
+      ).length,
+      warmNonCacheMediaRequestCount: layerAddCacheGroups.warm.filter(
+        (sample) => sample.cachePath !== "jihanki-runtime-cache-response",
+      ).length,
+      coldEncodedTransferBytes: layerAddCacheGroups.cold.reduce(
+        (total, sample) =>
+          total + Number(sample.network.encodedTransferBytes || 0),
+        0,
+      ),
+      warmEncodedTransferBytes: layerAddCacheGroups.warm.reduce(
+        (total, sample) =>
+          total + Number(sample.network.encodedTransferBytes || 0),
+        0,
+      ),
+      requestPathCounts: {
+        cold: Object.fromEntries(
+          [
+            ...new Set(
+              layerAddCacheGroups.cold.map((sample) => sample.cachePath),
+            ),
+          ].map((path) => [
+            path,
+            layerAddCacheGroups.cold.filter(
+              (sample) => sample.cachePath === path,
+            ).length,
+          ]),
+        ),
+        warm: Object.fromEntries(
+          [
+            ...new Set(
+              layerAddCacheGroups.warm.map((sample) => sample.cachePath),
+            ),
+          ].map((path) => [
+            path,
+            layerAddCacheGroups.warm.filter(
+              (sample) => sample.cachePath === path,
+            ).length,
+          ]),
+        ),
+      },
+    },
+  };
+  await layerAddNetworkSession.detach();
+
+  // Record-selection samples are measured separately after layer-add.
+  await activate(page.locator('[data-sound-view="field"]'));
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('[data-sound-view="field"]')
+        ?.getAttribute("aria-pressed") === "true" &&
+      Boolean(document.querySelector(".sound-record-strip")),
+    null,
+    { timeout: 5000 },
+  );
+  const selectionRecords = page.locator(
+    ".sound-record-strip [data-sound-record]",
+  );
+  const selectionRecordCount = await selectionRecords.count();
+  if (!selectionRecordCount)
+    throw new Error(
+      "Soundscape Field did not expose records for the selection probe.",
+    );
+  for (let repetition = 1; repetition <= 5; repetition += 1) {
+    const selectedRecord = selectionRecords.nth(
+      Math.min(repetition - 1, selectionRecordCount - 1),
+    );
+    const recordId = await selectedRecord.getAttribute("data-sound-record");
+    await measureModuleOperation(
+      page,
+      moduleOperationSamples,
+      "soundscape",
+      "record-selection",
+      async () => {
+        await activate(selectedRecord);
+        await page.waitForFunction(
+          (id) =>
+            document
+              .querySelector('[data-sound-record="' + id + '"]')
+              ?.getAttribute("aria-pressed") === "true",
+          recordId,
+          { timeout: 5000 },
+        );
+      },
+      { repetition, recordId },
+    );
+  }
+  // Ten controlled add/remove samples finish at zero layers. Create an
+  // independent source for the playback loop and the Chromium layer-add trace.
+  await activate(page.locator('[data-sound-view="field"]'));
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('[data-sound-view="field"]')
+        ?.getAttribute("aria-pressed") === "true" &&
+      Boolean(document.querySelector(".sound-record-strip")),
+    null,
+    { timeout: 5000 },
+  );
+  const playbackRecords = page.locator(
+    ".sound-record-strip [data-sound-record]",
+  );
+  const playbackCount = await playbackRecords.count();
+  if (playbackCount < 2)
+    throw new Error(
+      "Soundscape needs two archive records for isolated playback and trace fixtures.",
+    );
+  const playbackRecord = playbackRecords.last();
+  const playbackRecordId =
+    await playbackRecord.getAttribute("data-sound-record");
+  await activate(playbackRecord);
+  await activate(page.locator("[data-sound-add-layer]"));
+  await page.waitForFunction(
+    (id) =>
+      Boolean(document.querySelector('[data-sound-layer-row="' + id + '"]')) &&
+      document
+        .querySelector('[data-sound-view="instrument"]')
+        ?.getAttribute("aria-pressed") === "true",
+    playbackRecordId,
+    { timeout: 10000 },
+  );
+  await layerRows.waitFor({ state: "visible", timeout: 10000 });
 
   const instrumentAudit = await page.evaluate(() => {
     const visible = (element) => {
@@ -1034,16 +2858,520 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
 
+  await page.evaluate(() => window.JIHANKI_AUDIO?.toggleMute?.(false));
+  soundPlaybackAudit = {
+    attempted: true,
+    started: false,
+    attempts: [],
+    startedCount: 0,
+    error: null,
+  };
+  for (let repetition = 1; repetition <= 5; repetition += 1) {
+    const layerPlayButton = page.locator("[data-sound-layer-play]").first();
+    if (!(await layerPlayButton.count())) {
+      soundPlaybackAudit.error =
+        "No Soundscape layer playback control was rendered.";
+      break;
+    }
+    await measureModuleOperation(
+      page,
+      moduleOperationSamples,
+      "soundscape",
+      "layer-playback-start",
+      async () => {
+        await activate(layerPlayButton);
+        await page.waitForFunction(
+          () => {
+            const row = document.querySelector("[data-sound-layer-row]");
+            const button = row?.querySelector("[data-sound-layer-play]");
+            const bank = document.querySelector("[data-sound-audio-bank]");
+            const audio = bank?.querySelector(
+              "audio:not([data-sound-preview])",
+            );
+            return Boolean(
+              button?.getAttribute("aria-pressed") === "true" ||
+              (audio && !audio.paused),
+            );
+          },
+          null,
+          { timeout: 5000 },
+        );
+      },
+      { repetition },
+    );
+    const started = await page.evaluate(() => {
+      const bank = document.querySelector("[data-sound-audio-bank]");
+      return Boolean(
+        bank &&
+        [...bank.querySelectorAll("audio:not([data-sound-preview])")].some(
+          (audio) => !audio.paused,
+        ),
+      );
+    });
+    soundPlaybackAudit.attempts.push({ repetition, started });
+    if (started) soundPlaybackAudit.startedCount += 1;
+    soundPlaybackAudit.started = soundPlaybackAudit.started || started;
+
+    if (repetition === 5 && started) {
+      await measureModuleOperation(
+        page,
+        moduleOperationSamples,
+        "soundscape",
+        "layer-playback-sustain-5s",
+        async () => page.waitForTimeout(5000),
+        { targetDurationMs: 5000 },
+      );
+      soundPlaybackAudit.afterSustain = await page.evaluate(() => ({
+        playingElements: [...document.querySelectorAll("audio,video")].filter(
+          (media) => !media.paused,
+        ).length,
+        longTaskCount: window.__jihankiPerformanceTasks?.length || 0,
+      }));
+    }
+
+    const stopButton = page.locator("[data-sound-layer-play]").first();
+    if ((await stopButton.getAttribute("aria-pressed")) === "true") {
+      await measureModuleOperation(
+        page,
+        moduleOperationSamples,
+        "soundscape",
+        "layer-playback-stop",
+        async () => {
+          await activate(stopButton);
+          await page.waitForFunction(
+            () =>
+              document
+                .querySelector("[data-sound-layer-play]")
+                ?.getAttribute("aria-pressed") !== "true" &&
+              [
+                ...document.querySelectorAll(
+                  "[data-sound-audio-bank] audio:not([data-sound-preview])",
+                ),
+              ].every((media) => media.paused),
+            null,
+            { timeout: 5000 },
+          );
+        },
+        { repetition, afterSustain: repetition === 5 },
+      );
+    }
+  }
+  if (soundPlaybackAudit.startedCount !== 5) {
+    soundPlaybackAudit.error =
+      "Playback did not start in every repeat; inspect attempts and browser media state.";
+  }
+  moduleTraceCaptures.push(
+    await captureChromiumPerformanceTrace(
+      page,
+      spec.name + "-soundscape-layer-add",
+      async () => {
+        await activate(page.locator('[data-sound-view="field"]'));
+        await page.waitForFunction(
+          () =>
+            document
+              .querySelector('[data-sound-view="field"]')
+              ?.getAttribute("aria-pressed") === "true" &&
+            Boolean(document.querySelector(".sound-record-strip")),
+          null,
+          { timeout: 5000 },
+        );
+        const recordButtons = page.locator(
+          ".sound-record-strip [data-sound-record]",
+        );
+        if (!(await recordButtons.count()))
+          throw new Error(
+            "Soundscape Field did not expose its record strip for trace capture.",
+          );
+        const traceRecord = recordButtons.first();
+        const traceRecordId =
+          await traceRecord.getAttribute("data-sound-record");
+        await activate(traceRecord);
+        const traceProbeSetup = await installSoundscapeLayerAddProbe(
+          page,
+          traceRecordId,
+        );
+        await activate(page.locator("[data-sound-add-layer]"));
+        await page.waitForFunction(
+          (id) =>
+            document.querySelectorAll("[data-sound-layer-row]").length >= 2 &&
+            Boolean(
+              document.querySelector('[data-sound-layer-row="' + id + '"]'),
+            ) &&
+            document
+              .querySelector('[data-sound-view="instrument"]')
+              ?.getAttribute("aria-pressed") === "true",
+          traceRecordId,
+          { timeout: 10000 },
+        );
+        await page.evaluate(() => {
+          const probe = window.__jihankiSoundscapeLayerAddProbe;
+          if (probe) probe.visibleAt = performance.now();
+        });
+        frameBoundaryTraceProbe = await finishSoundscapeLayerAddProbe(page);
+        if (
+          !traceProbeSetup.installed ||
+          !frameBoundaryTraceProbe.timestampOrderValid
+        )
+          fail(
+            spec.name +
+              ": frame-boundary trace probe did not produce monotonic source/DOM marks.",
+          );
+      },
+    ),
+  );
+  const soundViewSequence = [
+    "trace",
+    "instrument",
+    "trace",
+    "instrument",
+    "trace",
+  ];
+  for (let index = 0; index < soundViewSequence.length; index += 1) {
+    const view = soundViewSequence[index];
+    await measureModuleOperation(
+      page,
+      moduleOperationSamples,
+      "soundscape",
+      "view-switch",
+      async () => {
+        await activate(page.locator('[data-sound-view="' + view + '"]'));
+        await page.waitForFunction(
+          (expected) =>
+            document
+              .querySelector('[data-sound-view="' + expected + '"]')
+              ?.getAttribute("aria-pressed") === "true",
+          view,
+          { timeout: 5000 },
+        );
+      },
+      { targetView: view, repetition: index + 1 },
+    );
+    performanceCheckpoints.push(
+      await capturePerformanceCheckpoint(
+        page,
+        "soundscape:view-switch:" + view + ":" + (index + 1),
+        "soundscape",
+      ),
+    );
+  }
+  moduleTraceCaptures.push(
+    await captureChromiumPerformanceTrace(
+      page,
+      spec.name + "-soundscape-view-switch",
+      async () => {
+        await activate(page.locator('[data-sound-view="instrument"]'));
+        await page.waitForFunction(
+          () =>
+            document
+              .querySelector('[data-sound-view="instrument"]')
+              ?.getAttribute("aria-pressed") === "true",
+          null,
+          { timeout: 5000 },
+        );
+      },
+    ),
+  );
+  // Clear the playback and trace-capture sources before the persistence
+  // fixture, so it starts empty and cannot collide with a loaded record.
+  await activate(page.locator('[data-sound-view="instrument"]'));
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('[data-sound-view="instrument"]')
+        ?.getAttribute("aria-pressed") === "true",
+    null,
+    { timeout: 5000 },
+  );
+  while (await layerRows.count()) {
+    const row = layerRows.first();
+    const id = await row.getAttribute("data-sound-layer-row");
+    const countBefore = await layerRows.count();
+    await activate(page.locator('[data-sound-layer-remove="' + id + '"]'));
+    await page.waitForFunction(
+      (count) =>
+        document.querySelectorAll("[data-sound-layer-row]").length === count,
+      countBefore - 1,
+      { timeout: 5000 },
+    );
+  }
+
+  // Dedicated single-source fixture for local trace save/restore acceptance.
+  await activate(page.locator('[data-sound-view="field"]'));
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('[data-sound-view="field"]')
+        ?.getAttribute("aria-pressed") === "true",
+    null,
+    { timeout: 5000 },
+  );
+  const traceRecord = page
+    .locator(".sound-record-strip [data-sound-record]")
+    .first();
+  const traceSourceId = await traceRecord.getAttribute("data-sound-record");
+  await activate(traceRecord);
+  await activate(page.locator("[data-sound-add-layer]"));
+  await page.waitForFunction(
+    (id) =>
+      Boolean(document.querySelector('[data-sound-layer-row="' + id + '"]')) &&
+      document
+        .querySelector('[data-sound-view="instrument"]')
+        ?.getAttribute("aria-pressed") === "true",
+    traceSourceId,
+    { timeout: 10000 },
+  );
+  const traceLayer = page.locator(
+    '[data-sound-layer-row="' + traceSourceId + '"]',
+  );
+  await activate(traceLayer.locator("[data-sound-layer-loop]"));
+  await traceLayer.locator("[data-sound-layer-volume]").fill("61");
+  await traceLayer.locator("[data-sound-layer-rate]").selectOption("1.25");
+  // Capture Instrument controls before switching to Trace: the view renderer
+  // replaces the Instrument row DOM, while the Soundscape state remains live.
+  const beforeTraceSave = await page.evaluate((id) => {
+    const root = document.querySelector("#artifact .sound-installation");
+    const state = window.JIHANKI_SOUNDSCAPE?.getState?.(root);
+    const row = document.querySelector('[data-sound-layer-row="' + id + '"]');
+    return {
+      layerIds: state?.layerIds || [],
+      settings: row
+        ? {
+            id,
+            loop:
+              row
+                .querySelector("[data-sound-layer-loop]")
+                ?.getAttribute("aria-pressed") || "false",
+            echo:
+              row
+                .querySelector("[data-sound-layer-echo]")
+                ?.getAttribute("aria-pressed") || "false",
+            reversed:
+              row
+                .querySelector("[data-sound-layer-reverse]")
+                ?.getAttribute("aria-pressed") || "false",
+            rate: row.querySelector("[data-sound-layer-rate]")?.value || null,
+            volume:
+              row.querySelector("[data-sound-layer-volume]")?.value || null,
+            pan: row.querySelector("[data-sound-layer-pan]")?.value || null,
+          }
+        : null,
+    };
+  }, traceSourceId);
+  if (
+    beforeTraceSave.layerIds.length !== 1 ||
+    beforeTraceSave.layerIds[0] !== traceSourceId ||
+    !beforeTraceSave.settings
+  )
+    fail(spec.name + ": trace round-trip precondition failed.");
+
   await activate(page.locator('[data-sound-view="trace"]'));
   await page.locator("[data-sound-trace-form]").waitFor({
     state: "visible",
     timeout: 5000,
   });
+  const traceName = "M44.7 lifecycle " + spec.name;
+  await page
+    .locator("[data-sound-trace-form] input[name='name']")
+    .fill(traceName);
+  await measureModuleOperation(
+    page,
+    moduleOperationSamples,
+    "soundscape",
+    "trace-preserve",
+    async () => {
+      await page
+        .locator("[data-sound-trace-form] button[type='submit']")
+        .click();
+      await page.waitForFunction(
+        (name) =>
+          [...document.querySelectorAll(".sound-saved-trace")].some((card) =>
+            card.innerText.includes(name),
+          ),
+        traceName,
+        { timeout: 5000 },
+      );
+    },
+    { layerCount: 1 },
+  );
+  const savedTrace = await page.evaluate((name) => {
+    const traces = JSON.parse(
+      localStorage.getItem("jihanki.acoustic-field.traces.v1") || "[]",
+    );
+    return traces.find((item) => item.name === name) || null;
+  }, traceName);
+  if (
+    !savedTrace ||
+    savedTrace.sources.length !== 1 ||
+    savedTrace.sources[0].id !== traceSourceId
+  )
+    fail(spec.name + ": saved trace did not retain the source identity.");
+
+  await measureModuleOperation(
+    page,
+    moduleOperationSamples,
+    "soundscape",
+    "trace-restore",
+    async () => {
+      await activate(
+        page.locator('[data-sound-trace-restore="' + savedTrace.id + '"]'),
+      );
+      await page.waitForFunction(
+        (ids) => {
+          const root = document.querySelector("#artifact .sound-installation");
+          const state = window.JIHANKI_SOUNDSCAPE?.getState?.(root);
+          return (
+            state?.view === "instrument" &&
+            JSON.stringify(state.layerIds) === JSON.stringify(ids)
+          );
+        },
+        savedTrace.sources.map((source) => source.id),
+        { timeout: 10000 },
+      );
+    },
+    { layerCount: savedTrace.sources.length },
+  );
+  const afterTraceRestore = await page.evaluate(() => {
+    const root = document.querySelector("#artifact .sound-installation");
+    const state = window.JIHANKI_SOUNDSCAPE?.getState?.(root);
+    const bank = document.querySelector("[data-sound-audio-bank]");
+    const mediaCount = bank
+      ? [...bank.querySelectorAll("audio")].filter(
+          (media) => !media.hasAttribute("data-sound-preview"),
+        ).length
+      : 0;
+    const row = document.querySelector("[data-sound-layer-row]");
+    return {
+      layerIds: state?.layerIds || [],
+      mediaCount,
+      settings: row
+        ? {
+            id: row.getAttribute("data-sound-layer-row"),
+            loop:
+              row
+                .querySelector("[data-sound-layer-loop]")
+                ?.getAttribute("aria-pressed") || "false",
+            echo:
+              row
+                .querySelector("[data-sound-layer-echo]")
+                ?.getAttribute("aria-pressed") || "false",
+            reversed:
+              row
+                .querySelector("[data-sound-layer-reverse]")
+                ?.getAttribute("aria-pressed") || "false",
+            rate: row.querySelector("[data-sound-layer-rate]")?.value || null,
+            volume:
+              row.querySelector("[data-sound-layer-volume]")?.value || null,
+            pan: row.querySelector("[data-sound-layer-pan]")?.value || null,
+          }
+        : null,
+    };
+  });
+  const restoredSource = savedTrace.sources[0];
+  const expectedSettings = restoredSource
+    ? {
+        id: restoredSource.id,
+        loop: String(Boolean(restoredSource.loop)),
+        echo: String(Boolean(restoredSource.echo)),
+        reversed: String(Boolean(restoredSource.reversed)),
+        rate: String(restoredSource.speed ?? 1),
+        volume: String(Math.round((restoredSource.volume ?? 0.72) * 100)),
+        pan: String(Math.round((restoredSource.pan ?? 0) * 100)),
+      }
+    : null;
+  const traceRestored =
+    JSON.stringify(afterTraceRestore.layerIds) ===
+      JSON.stringify(savedTrace.sources.map((source) => source.id)) &&
+    afterTraceRestore.mediaCount === savedTrace.sources.length &&
+    JSON.stringify(afterTraceRestore.settings) ===
+      JSON.stringify(expectedSettings);
+  if (!traceRestored)
+    fail(spec.name + ": trace restore source/settings parity failed.");
+  const traceRestoreAudit = {
+    attempted: true,
+    restored: traceRestored,
+    sourceIds: afterTraceRestore.layerIds,
+    expectedSettings,
+    actualSettings: afterTraceRestore.settings,
+  };
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-sound-trace.png"),
     fullPage: false,
     animations: "disabled",
   });
+
+  const layerDisposeAudit = {
+    attempted: true,
+    disposed: false,
+    remainingLayerIds: [],
+    remainingLayerMedia: null,
+    playingMedia: null,
+  };
+  await measureModuleOperation(
+    page,
+    moduleOperationSamples,
+    "soundscape",
+    "layer-dispose",
+    async () => {
+      await page.evaluate(() => {
+        const root = document.querySelector("#artifact .sound-installation");
+        window.JIHANKI_SOUNDSCAPE?.dispose?.(root);
+      });
+      await page.waitForFunction(
+        () => {
+          const root = document.querySelector("#artifact .sound-installation");
+          const state = window.JIHANKI_SOUNDSCAPE?.getState?.(root);
+          const bank = document.querySelector("[data-sound-audio-bank]");
+          const media = bank
+            ? [...bank.querySelectorAll("audio")].filter(
+                (item) => !item.hasAttribute("data-sound-preview"),
+              )
+            : [];
+          return (
+            state?.layerIds?.length === 0 &&
+            media.length === 0 &&
+            ![...document.querySelectorAll("audio,video")].some(
+              (item) => !item.paused,
+            )
+          );
+        },
+        null,
+        { timeout: 5000 },
+      );
+    },
+    {
+      layerCount: savedTrace.sources.length,
+      via: "JIHANKI_SOUNDSCAPE.dispose",
+    },
+  );
+  Object.assign(
+    layerDisposeAudit,
+    await page.evaluate(() => {
+      const root = document.querySelector("#artifact .sound-installation");
+      const state = window.JIHANKI_SOUNDSCAPE?.getState?.(root);
+      const bank = document.querySelector("[data-sound-audio-bank]");
+      const media = bank
+        ? [...bank.querySelectorAll("audio")].filter(
+            (item) => !item.hasAttribute("data-sound-preview"),
+          )
+        : [];
+      const playingMedia = [...document.querySelectorAll("audio,video")].filter(
+        (item) => !item.paused,
+      ).length;
+      return {
+        disposed:
+          state?.layerIds?.length === 0 &&
+          media.length === 0 &&
+          playingMedia === 0,
+        remainingLayerIds: state?.layerIds || [],
+        remainingLayerMedia: media.length,
+        playingMedia,
+      };
+    }),
+  );
+  if (!layerDisposeAudit.disposed)
+    fail(spec.name + ": dispose retained Soundscape media or active playback.");
+  soundPlaybackAudit.traceRestore = traceRestoreAudit;
+  soundPlaybackAudit.layerDispose = layerDisposeAudit;
   await activate(page.locator("#artifact-close"));
   await page.waitForFunction(
     () => !document.getElementById("artifact")?.classList.contains("open"),
@@ -1070,7 +3398,20 @@ async function runViewport(browser, spec) {
   // cards and a Location Index. The preview must not intrude into its copy.
   const locationRecord = page.locator('[data-archive-id="photo-06"]');
   await locationRecord.waitFor({ state: "visible", timeout: 10000 });
-  await activate(locationRecord);
+  await measureModuleOperation(
+    page,
+    moduleOperationSamples,
+    "machine",
+    "archive-record-open",
+    async () => {
+      await activate(locationRecord);
+      await page.locator("#artifact-content .artifact-title").waitFor({
+        state: "visible",
+        timeout: 10000,
+      });
+    },
+    { recordId: "photo-06", repetition: 1 },
+  );
   await page.locator("#artifact-content .artifact-title").waitFor({
     state: "visible",
     timeout: 10000,
@@ -1090,7 +3431,53 @@ async function runViewport(browser, spec) {
       timeout: 10000,
     });
   performanceCheckpoints.push(
-    await capturePerformanceCheckpoint(page, "archive-record-related-media"),
+    await capturePerformanceCheckpoint(
+      page,
+      "machine:archive-record-related-media",
+      "machine",
+    ),
+  );
+  for (let repeat = 1; repeat < 5; repeat += 1) {
+    await activate(page.locator("#artifact-close"));
+    await page.waitForFunction(
+      () => !document.getElementById("artifact")?.classList.contains("open"),
+      null,
+      { timeout: 5000 },
+    );
+    await measureModuleOperation(
+      page,
+      moduleOperationSamples,
+      "machine",
+      "archive-record-open",
+      async () => {
+        await activate(locationRecord);
+        await page.locator("#artifact-content .artifact-title").waitFor({
+          state: "visible",
+          timeout: 10000,
+        });
+      },
+      { recordId: "photo-06", repetition: repeat + 1 },
+    );
+  }
+  moduleTraceCaptures.push(
+    await captureChromiumPerformanceTrace(
+      page,
+      spec.name + "-machine-archive-record",
+      async () => {
+        await activate(page.locator("#artifact-close"));
+        await page.waitForFunction(
+          () =>
+            !document.getElementById("artifact")?.classList.contains("open"),
+          null,
+          { timeout: 5000 },
+        );
+        await activate(locationRecord);
+        await page.locator("#artifact-content .artifact-title").waitFor({
+          state: "visible",
+          timeout: 10000,
+        });
+      },
+    ),
   );
   if (!spec.mobile) {
     const responsiveRelationMetrics = await page.evaluate(() => {
@@ -1297,6 +3684,53 @@ async function runViewport(browser, spec) {
     );
   }
 
+  // M16-A08: use the actual JIHANKI HOME sound control to enter quiet mode.
+  // Keep the same archive/game route operational while ambient and SFX are muted.
+  await activate(page.locator("#home-button"));
+  await page.locator("#screen-content .home-boot").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const homeAudioToggle = page.locator(
+    '#screen-content button[data-home-action="audio"]',
+  );
+  await homeAudioToggle.waitFor({ state: "visible", timeout: 10000 });
+  await activate(homeAudioToggle);
+  const homeMuteControl = await page.evaluate(() => {
+    const control = document.querySelector(
+      '#screen-content button[data-home-action="audio"]',
+    );
+    return {
+      muted: window.JIHANKI_AUDIO?.isMuted?.() === true,
+      controlMuted: control?.dataset.muted === "true",
+      pressed: control?.getAttribute("aria-pressed"),
+      preference: localStorage.getItem("jihanki.audio.muted.v1"),
+    };
+  });
+  if (
+    !homeMuteControl.muted ||
+    !homeMuteControl.controlMuted ||
+    homeMuteControl.pressed !== "false" ||
+    homeMuteControl.preference !== "1"
+  )
+    fail(
+      spec.name +
+        ": the ordinary HOME sound control did not establish authoritative quiet mode. " +
+        JSON.stringify(homeMuteControl),
+    );
+  quietModeAcceptance.enabledViaHomeControl = true;
+  quietModeAcceptance.mutedBeforeGameEntry = (
+    await assertQuietMode("ordinary archive before game entry")
+  ).muted;
+
+  // HOME returned to the ordinary cabinet; continue through its existing PHOTO slot.
+  await activate(page.locator("#photo"));
+  await page.waitForFunction(
+    () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "photo",
+    null,
+    { timeout: 5000 },
+  );
+
   // Enter the game from the canonical PHOTO record; the cabinet remains the page.
   const cabinetUrl = page.url();
   const photoRecord = page.locator('[data-archive-id="photo-02"]');
@@ -1351,7 +3785,25 @@ async function runViewport(browser, spec) {
     fullPage: true,
     animations: "disabled",
   });
-  await activate(traceAction);
+  await measureModuleOperation(
+    page,
+    moduleOperationSamples,
+    "cabinet-host",
+    "yard-entry",
+    async () => {
+      await activate(traceAction);
+      await page.locator("#screen-content .crt-game").waitFor({
+        state: "visible",
+        timeout: 10000,
+      });
+      await page.waitForFunction(
+        () => window.JIHANKI_MACHINE?.getState?.().currentView === "game",
+        null,
+        { timeout: 10000 },
+      );
+    },
+    { sourceRecordId: "photo-02" },
+  );
   await page.locator("#screen-content .crt-game").waitFor({
     state: "visible",
     timeout: 10000,
@@ -1362,7 +3814,7 @@ async function runViewport(browser, spec) {
     { timeout: 10000 },
   );
 
-  const forecourt = await page.evaluate(() => {
+  const yard = await page.evaluate(() => {
     const bank = document.getElementById("game-action-buttons");
     const buttons = [
       ...(bank?.querySelectorAll("button[data-game-control]") || []),
@@ -1392,57 +3844,47 @@ async function runViewport(browser, spec) {
         .map((button) => button.id),
     };
   });
-  if (
-    page.url() !== cabinetUrl ||
-    forecourt.path !== new URL(cabinetUrl).pathname
-  )
+  if (page.url() !== cabinetUrl || yard.path !== new URL(cabinetUrl).pathname)
     fail(
       spec.name +
         ": game entry navigated away from the original JIHANKI cabinet.",
     );
-  if (
-    forecourt.currentView !== "game" ||
-    !/CABINET FORECOURT/i.test(forecourt.screenText)
-  )
+  if (yard.currentView !== "game" || !/CABINET YARD/i.test(yard.screenText))
     fail(
-      spec.name +
-        ": canonical PHOTO did not open the Cabinet Forecourt in the CRT.",
+      spec.name + ": canonical PHOTO did not open the Cabinet Yard in the CRT.",
     );
-  if (forecourt.bankHidden || forecourt.bankAriaHidden !== "false")
+  if (yard.bankHidden || yard.bankAriaHidden !== "false")
     fail(
       spec.name +
         ": the game-action bank did not become visible to assistive technology.",
     );
-  if (
-    forecourt.bankRole !== "group" ||
-    forecourt.bankLabel !== "Cabinet game actions"
-  )
+  if (yard.bankRole !== "group" || yard.bankLabel !== "Cabinet game actions")
     fail(spec.name + ": the action bank lost its accessible group semantics.");
   if (
-    forecourt.buttonCount !== 8 ||
-    forecourt.enabledButtons !== 7 ||
-    !forecourt.compareEnabled ||
-    !forecourt.returnDisabled
+    yard.buttonCount !== 8 ||
+    yard.enabledButtons !== 7 ||
+    !yard.compareEnabled ||
+    !yard.returnDisabled
   )
     fail(
       spec.name +
-        ": Forecourt must expose seven enabled verbs and keep entry-scene RETURN disabled.",
+        ": Yard must expose seven enabled verbs and keep entry-scene RETURN disabled.",
     );
   if (
-    !/^COMPARE$/i.test(forecourt.compareName) ||
+    !/^COMPARE$/i.test(yard.compareName) ||
     !/Compare the relevant objects or archive records/i.test(
-      forecourt.compareDescription,
+      yard.compareDescription,
     )
   )
     fail(
       spec.name +
-        ": Forecourt button 4 must expose the visible COMPARE name and its accessible description.",
+        ": Yard button 4 must expose the visible COMPARE name and its accessible description.",
     );
-  if (forecourt.missingNames.length)
+  if (yard.missingNames.length)
     fail(
       spec.name +
         ": action controls are missing accessible names: " +
-        forecourt.missingNames.join(", "),
+        yard.missingNames.join(", "),
     );
 
   const creditHeaderAudit = await page.evaluate(() => {
@@ -1521,11 +3963,8 @@ async function runViewport(browser, spec) {
           controlGaps: captionAudit.controlGaps,
         }),
     );
-  const forecourtMetrics = await inspectOverflow(
-    page,
-    spec.name + " Cabinet Forecourt",
-  );
-  const forecourtAxe = await scanAxe(page, spec.name + " Cabinet Forecourt");
+  const yardMetrics = await inspectOverflow(page, spec.name + " Cabinet Yard");
+  const yardAxe = await scanAxe(page, spec.name + " Cabinet Yard");
   const reducedMotion = await page.evaluate(() => {
     const preference = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -1735,7 +4174,7 @@ async function runViewport(browser, spec) {
     )
       fail(
         spec.name +
-          ": Forecourt must expose COMPARE and keep RETURN disabled at entry.",
+          ": Yard must expose COMPARE and keep RETURN disabled at entry.",
       );
     actionBankKeyboard = {
       tested: true,
@@ -1746,12 +4185,19 @@ async function runViewport(browser, spec) {
   }
 
   await page.screenshot({
-    path: resolve(outputDir, spec.name + "-game-forecourt.png"),
+    path: resolve(outputDir, spec.name + "-game-yard.png"),
     fullPage: true,
     animations: "disabled",
   });
 
-  const forecourtActionCoverage = [];
+  const yardActionCoverage = [];
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "cabinet-host:yard-enter",
+      "cabinet-host",
+    ),
+  );
 
   // B1–B8 host the scene-specific trace actions. B1 opens PHOTO-02;
   // the modal reader uses its explicit BACK TO TRACE action before the CRT resumes.
@@ -1765,10 +4211,19 @@ async function runViewport(browser, spec) {
   if (firstTraceAction !== "PHOTO-02")
     fail(spec.name + ": B1 must use the concise PHOTO-02 trace label.");
 
-  await activate(page.locator("#video"));
-  await page
-    .locator("#artifact.open")
-    .waitFor({ state: "visible", timeout: 10000 });
+  await measureModuleOperation(
+    page,
+    moduleOperationSamples,
+    "cabinet-host",
+    "panel-open",
+    async () => {
+      await activate(page.locator("#video"));
+      await page
+        .locator("#artifact.open")
+        .waitFor({ state: "visible", timeout: 10000 });
+    },
+    { panel: "archive-source-reader" },
+  );
   const temporaryRecordReturnPanel = page.locator(
     '#artifact-content .trace-navigation-panel[data-trace-navigation="archive-return"]',
   );
@@ -1793,7 +4248,7 @@ async function runViewport(browser, spec) {
   if (
     coveredTraceActions.length !== 8 ||
     coveredTraceActions[0].action !== "photo-two" ||
-    coveredTraceActions[1].action !== "forecourt-hum"
+    coveredTraceActions[1].action !== "yard-hum"
   )
     fail(
       spec.name +
@@ -1809,12 +4264,21 @@ async function runViewport(browser, spec) {
         ": the fixed round-action bank must yield while the canonical record reader is open.",
     );
 
-  await activate(
-    temporaryRecordReturnPanel.locator('[data-game-trace-action="back"]'),
+  await measureModuleOperation(
+    page,
+    moduleOperationSamples,
+    "cabinet-host",
+    "panel-close-return-to-trace",
+    async () => {
+      await activate(
+        temporaryRecordReturnPanel.locator('[data-game-trace-action="back"]'),
+      );
+      await page
+        .locator("#artifact.open")
+        .waitFor({ state: "hidden", timeout: 10000 });
+    },
+    { panel: "archive-source-reader" },
   );
-  await page
-    .locator("#artifact.open")
-    .waitFor({ state: "hidden", timeout: 10000 });
   await page
     .locator("#screen-content .crt-game-scene")
     .waitFor({ state: "visible", timeout: 10000 });
@@ -1829,7 +4293,7 @@ async function runViewport(browser, spec) {
   if (
     restoredTraceSlots.length !== 8 ||
     restoredTraceSlots[0].action !== "photo-two" ||
-    restoredTraceSlots[1].action !== "forecourt-hum" ||
+    restoredTraceSlots[1].action !== "yard-hum" ||
     restoredTraceSlots[0].label !== "PHOTO-02" ||
     restoredTraceSlots[1].label !== "IDLE SIGNAL" ||
     restoredTraceSlots[2].label !== "↪" ||
@@ -1846,27 +4310,297 @@ async function runViewport(browser, spec) {
       spec.name +
         ": the fixed round-action bank did not return with the scene.",
     );
-  forecourtActionCoverage.push("B1 / PHOTO-02 / BACK TO TRACE / restore B1–B8");
+  yardActionCoverage.push("B1 / PHOTO-02 / BACK TO TRACE / restore B1–B8");
 
-  await activate(
-    page.locator("#products .product[data-game-hotspot='service-seam']"),
+  for (let repetition = 2; repetition <= 5; repetition += 1) {
+    await measureModuleOperation(
+      page,
+      moduleOperationSamples,
+      "cabinet-host",
+      "panel-open",
+      async () => {
+        await activate(page.locator("#video"));
+        await page.locator("#artifact.open").waitFor({
+          state: "visible",
+          timeout: 10000,
+        });
+      },
+      { panel: "archive-source-reader", repetition },
+    );
+    await measureModuleOperation(
+      page,
+      moduleOperationSamples,
+      "cabinet-host",
+      "panel-close-return-to-trace",
+      async () => {
+        await activate(
+          page.locator('#artifact-content [data-game-trace-action="back"]'),
+        );
+        await page.locator("#artifact.open").waitFor({
+          state: "hidden",
+          timeout: 10000,
+        });
+        await page.locator("#screen-content .crt-game-scene").waitFor({
+          state: "visible",
+          timeout: 10000,
+        });
+      },
+      { panel: "archive-source-reader", repetition },
+    );
+  }
+
+  // Capture one unmeasured diagnostic return trace after the five timed
+  // repetitions. This preserves the five-sample distribution above.
+  const captureCabinetReturnState = async () =>
+    page.evaluate(() => {
+      const active = document.activeElement;
+      const focusedSlot = active?.closest?.("#products .product");
+      const screen = document.getElementById("screen-content");
+      const scene = screen?.querySelector(".crt-game-scene");
+      const slots = [...document.querySelectorAll("#products .product")];
+      const profile = window.__jihankiModuleProfileSnapshot?.() || null;
+      return {
+        artifactOpen: Boolean(document.querySelector("#artifact.open")),
+        focusedElement: active
+          ? {
+              tag: active.tagName,
+              id: active.id || null,
+              role: active.getAttribute("role"),
+              label:
+                active.getAttribute("aria-label") ||
+                active.textContent?.trim()?.slice(0, 80) ||
+                null,
+            }
+          : null,
+        focusedTraceSlot: focusedSlot
+          ? {
+              label:
+                focusedSlot
+                  .querySelector(".product-label")
+                  ?.textContent?.trim() || "",
+              action: focusedSlot.dataset.gameHotspot || "",
+            }
+          : null,
+        windowScroll: { x: window.scrollX, y: window.scrollY },
+        screenScrollTop: screen?.scrollTop ?? null,
+        sceneText: scene?.innerText?.slice(0, 500) || null,
+        traceSlots: slots.map((button) => ({
+          label:
+            button.querySelector(".product-label")?.textContent?.trim() || "",
+          action: button.dataset.gameHotspot || "",
+          disabled: Boolean(button.disabled),
+        })),
+        actionBankHidden:
+          document.getElementById("game-action-buttons")?.hidden ?? null,
+        callbackTotals: profile?.callbackTotals || {},
+        longTaskCount: profile?.longTaskCount ?? null,
+        longTaskDurationMs: profile?.longTaskDurationMs ?? null,
+        dom: profile?.dom || null,
+      };
+    });
+
+  const panelReturnBefore = await captureCabinetReturnState();
+  const panelReturnTrace = await captureChromiumPerformanceTrace(
+    page,
+    spec.name + "-cabinet-host-panel-return",
+    async () => {
+      await activate(page.locator("#video"));
+      await page.locator("#artifact.open").waitFor({
+        state: "visible",
+        timeout: 10000,
+      });
+      await page
+        .locator('#artifact-content [data-game-trace-action="back"]')
+        .waitFor({ state: "visible", timeout: 10000 });
+      await activate(
+        page.locator('#artifact-content [data-game-trace-action="back"]'),
+      );
+      await page.locator("#artifact.open").waitFor({
+        state: "hidden",
+        timeout: 10000,
+      });
+      await page.locator("#screen-content .crt-game-scene").waitFor({
+        state: "visible",
+        timeout: 10000,
+      });
+    },
   );
-  const returnChannelText = await page
-    .locator("#screen-content .crt-game-scene")
-    .innerText();
-  if (!/RETURN CHANNEL/i.test(returnChannelText))
-    fail(spec.name + ": B3 / RETURN SEAM did not enter Return Channel.");
-  await activate(
-    page.locator("#products .product[data-game-hotspot='channel-return']"),
-  );
-  const forecourtTextAfterSeam = await page
-    .locator("#screen-content .crt-game-scene")
-    .innerText();
-  if (!/CABINET FORECOURT/i.test(forecourtTextAfterSeam))
+  const panelReturnAfter = await captureCabinetReturnState();
+  const callbackDelta = {};
+  for (const owner of new Set([
+    ...Object.keys(panelReturnBefore.callbackTotals || {}),
+    ...Object.keys(panelReturnAfter.callbackTotals || {}),
+  ])) {
+    callbackDelta[owner] = {};
+    for (const kind of new Set([
+      ...Object.keys(panelReturnBefore.callbackTotals?.[owner] || {}),
+      ...Object.keys(panelReturnAfter.callbackTotals?.[owner] || {}),
+    ])) {
+      const beforeMetric =
+        panelReturnBefore.callbackTotals?.[owner]?.[kind] || {};
+      const afterMetric =
+        panelReturnAfter.callbackTotals?.[owner]?.[kind] || {};
+      callbackDelta[owner][kind] = {
+        count: Math.max(
+          0,
+          Number(afterMetric.count || 0) - Number(beforeMetric.count || 0),
+        ),
+        totalMs: Math.max(
+          0,
+          Number(afterMetric.totalMs || 0) - Number(beforeMetric.totalMs || 0),
+        ),
+      };
+    }
+  }
+  const focusRestored =
+    panelReturnBefore.focusedElement?.id ===
+      panelReturnAfter.focusedElement?.id &&
+    panelReturnBefore.focusedTraceSlot?.label ===
+      panelReturnAfter.focusedTraceSlot?.label &&
+    panelReturnBefore.focusedTraceSlot?.action ===
+      panelReturnAfter.focusedTraceSlot?.action;
+  const scrollRestored =
+    panelReturnBefore.windowScroll?.x === panelReturnAfter.windowScroll?.x &&
+    panelReturnBefore.windowScroll?.y === panelReturnAfter.windowScroll?.y &&
+    panelReturnBefore.screenScrollTop === panelReturnAfter.screenScrollTop;
+  const sceneRestored =
+    panelReturnBefore.sceneText === panelReturnAfter.sceneText &&
+    JSON.stringify(panelReturnBefore.traceSlots) ===
+      JSON.stringify(panelReturnAfter.traceSlots) &&
+    panelReturnBefore.actionBankHidden === panelReturnAfter.actionBankHidden;
+  const panelReturnPassed =
+    !panelReturnAfter.artifactOpen &&
+    !panelReturnAfter.actionBankHidden &&
+    panelReturnAfter.traceSlots.length === 8 &&
+    panelReturnAfter.traceSlots[0]?.action === "photo-two" &&
+    panelReturnAfter.traceSlots[0]?.label === "PHOTO-02" &&
+    panelReturnAfter.traceSlots[1]?.action === "yard-hum" &&
+    focusRestored &&
+    scrollRestored &&
+    sceneRestored;
+  const panelReturnProbe = {
+    viewport: spec.name,
+    passed: panelReturnPassed,
+    focusRestored,
+    scrollRestored,
+    sceneRestored,
+    before: panelReturnBefore,
+    after: panelReturnAfter,
+    callbackDelta,
+    trace: panelReturnTrace,
+  };
+  report.cabinetHostPanelReturnProbe.push(panelReturnProbe);
+  moduleTraceCaptures.push(panelReturnTrace);
+  if (!panelReturnPassed) {
     fail(
       spec.name +
-        ": the Return Channel pictogram did not return to Cabinet Forecourt.",
+        ": dedicated panel-return trace did not restore exact focus/scroll/scene/action-bank state. " +
+        JSON.stringify(panelReturnProbe),
     );
+  }
+
+  let returnChannelText = "";
+  let yardTextAfterSeam = "";
+  for (let repetition = 0; repetition < 5; repetition += 1) {
+    await measureModuleOperation(
+      page,
+      moduleOperationSamples,
+      "cabinet-host",
+      "scene-transition-to-return-channel",
+      async () => {
+        await activate(
+          page.locator("#products .product[data-game-hotspot='service-seam']"),
+        );
+        await page.waitForFunction(
+          () =>
+            /RETURN CHANNEL/i.test(
+              document.querySelector("#screen-content .crt-game-scene")
+                ?.innerText || "",
+            ),
+          null,
+          { timeout: 10000 },
+        );
+      },
+      { repetition: repetition + 1 },
+    );
+    returnChannelText = await page
+      .locator("#screen-content .crt-game-scene")
+      .innerText();
+    if (!/RETURN CHANNEL/i.test(returnChannelText))
+      fail(spec.name + ": B3 / RETURN SEAM did not enter Return Channel.");
+    await measureModuleOperation(
+      page,
+      moduleOperationSamples,
+      "cabinet-host",
+      "scene-transition-to-yard",
+      async () => {
+        await activate(
+          page.locator(
+            "#products .product[data-game-hotspot='channel-return']",
+          ),
+        );
+        await page.waitForFunction(
+          () =>
+            /CABINET YARD/i.test(
+              document.querySelector("#screen-content .crt-game-scene")
+                ?.innerText || "",
+            ),
+          null,
+          { timeout: 10000 },
+        );
+      },
+      { repetition: repetition + 1 },
+    );
+    yardTextAfterSeam = await page
+      .locator("#screen-content .crt-game-scene")
+      .innerText();
+    if (!/CABINET YARD/i.test(yardTextAfterSeam))
+      fail(
+        spec.name +
+          ": the Return Channel pictogram did not return to Cabinet Yard.",
+      );
+  }
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "cabinet-host:scene-transition-cycles",
+      "cabinet-host",
+    ),
+  );
+  moduleTraceCaptures.push(
+    await captureChromiumPerformanceTrace(
+      page,
+      spec.name + "-cabinet-host-scene-transition",
+      async () => {
+        await activate(
+          page.locator("#products .product[data-game-hotspot='service-seam']"),
+        );
+        await page.waitForFunction(
+          () =>
+            /RETURN CHANNEL/i.test(
+              document.querySelector("#screen-content .crt-game-scene")
+                ?.innerText || "",
+            ),
+          null,
+          { timeout: 10000 },
+        );
+        await activate(
+          page.locator(
+            "#products .product[data-game-hotspot='channel-return']",
+          ),
+        );
+        await page.waitForFunction(
+          () =>
+            /CABINET YARD/i.test(
+              document.querySelector("#screen-content .crt-game-scene")
+                ?.innerText || "",
+            ),
+          null,
+          { timeout: 10000 },
+        );
+      },
+    ),
+  );
 
   await activate(
     page.locator(
@@ -1883,15 +4617,15 @@ async function runViewport(browser, spec) {
       "#products .product[data-game-hotspot='return-from-memory-weave']",
     ),
   );
-  const forecourtTextAfterWeave = await page
+  const yardTextAfterWeave = await page
     .locator("#screen-content .crt-game-scene")
     .innerText();
-  if (!/CABINET FORECOURT/i.test(forecourtTextAfterWeave))
+  if (!/CABINET YARD/i.test(yardTextAfterWeave))
     fail(
       spec.name +
-        ": the Memory Weave return pictogram did not restore Cabinet Forecourt.",
+        ": the Memory Weave return pictogram did not restore Cabinet Yard.",
     );
-  forecourtActionCoverage.push("B3–B4 / pictogram links / return routing");
+  yardActionCoverage.push("B3–B4 / pictogram links / return routing");
 
   // Physical COIN must update the existing A4 marquee without replacing the active CRT.
   await page.evaluate(() => {
@@ -1934,7 +4668,7 @@ async function runViewport(browser, spec) {
     !coinFeedbackState.readerVisible ||
     !/COIN ACCEPTED/i.test(coinFeedbackState.notice) ||
     coinFeedbackState.fallbackInserted ||
-    !/CABINET FORECOURT/i.test(coinFeedbackState.title) ||
+    !/CABINET YARD/i.test(coinFeedbackState.title) ||
     !coinFeedbackState.activeSlot
   )
     fail(
@@ -1942,7 +4676,7 @@ async function runViewport(browser, spec) {
         ": pressing COIN must preserve the active trace and report through A4. " +
         JSON.stringify(coinFeedbackState),
     );
-  forecourtActionCoverage.push("COIN / A4 feedback / preserve live scene");
+  yardActionCoverage.push("COIN / A4 feedback / preserve live scene");
 
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-return-trace-slots.png"),
@@ -2080,7 +4814,7 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 10000 },
   );
-  forecourtActionCoverage.push("FACE / inspect cabinet");
+  yardActionCoverage.push("FACE / inspect cabinet");
   const updatedInteractionZones = await readInteractionZoneGeometry();
   if (
     !updatedInteractionZones ||
@@ -2125,7 +4859,7 @@ async function runViewport(browser, spec) {
     );
   const openedPhotoText = await page.locator("#artifact-content").innerText();
   if (!/A single machine under shelter/i.test(openedPhotoText))
-    fail(spec.name + ": Forecourt PHOTO did not open canonical photo-02.");
+    fail(spec.name + ": Yard PHOTO did not open canonical photo-02.");
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-return-trace-record.png"),
     fullPage: true,
@@ -2135,7 +4869,7 @@ async function runViewport(browser, spec) {
   await page
     .locator("#screen-content .crt-game-scene")
     .waitFor({ state: "visible", timeout: 10000 });
-  forecourtActionCoverage.push("PHOTO / open photo-02 and return");
+  yardActionCoverage.push("PHOTO / open photo-02 and return");
 
   const memoryWeaveActionCoverage = [];
   await activate(page.locator("#game-action-4"));
@@ -2145,7 +4879,7 @@ async function runViewport(browser, spec) {
   });
   const memoryWeaveIntro = await page.locator("#screen-content").innerText();
   if (!/UNO-MISAKI \/ RELATIONSHIPS/i.test(memoryWeaveIntro))
-    fail(spec.name + ": COMPARE from Forecourt did not open the Memory Weave.");
+    fail(spec.name + ": COMPARE from Yard did not open the Memory Weave.");
   const initialRelationshipRows = await page
     .locator("#screen-content .crt-game-thread-row")
     .evaluateAll((rows) =>
@@ -2310,7 +5044,7 @@ async function runViewport(browser, spec) {
       const atlasTitle = await page
         .locator("#artifact")
         .getAttribute("aria-label");
-      if (!/ATLAS OF TRACES/i.test(atlasTitle || "")) {
+      if (!/TRACE ATLAS/i.test(atlasTitle || "")) {
         fail(
           spec.name +
             ": contextual source action did not open the existing Atlas window.",
@@ -3115,6 +5849,9 @@ async function runViewport(browser, spec) {
   };
 
   const memoryWeaveNotebook = await inspectMemoryWeaveNotebook("first visit");
+  quietModeAcceptance.memoryWeaveMuted = (
+    await assertQuietMode("Memory Weave with Notebook open")
+  ).muted;
   performanceCheckpoints.push(
     await capturePerformanceCheckpoint(page, "memory-weave-notebook-return"),
   );
@@ -3240,6 +5977,9 @@ async function runViewport(browser, spec) {
   });
   const memoryWeaveNotebookAfterReload =
     await inspectMemoryWeaveNotebook("after reload");
+  quietModeAcceptance.memoryWeaveReloadMuted = (
+    await assertQuietMode("Memory Weave after HOME/reload/re-entry")
+  ).muted;
 
   // M16-A06 / visitor-authored Field Impression: keep it interpretive, local to the
   // game save, source-free unless a source is explicitly attached, and safely rendered.
@@ -3526,7 +6266,7 @@ async function runViewport(browser, spec) {
     },
   };
 
-  // Return from Memory Weave to Forecourt before checking Forecourt actions.
+  // Return from Memory Weave to Yard before checking Yard actions.
   await activate(page.locator("#game-action-8"));
   await page
     .locator("#screen-content .crt-game-scene")
@@ -3541,7 +6281,7 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 10000 },
   );
-  forecourtActionCoverage.push("LISTEN / forecourt signal");
+  yardActionCoverage.push("LISTEN / yard signal");
 
   // LOCATE opens the existing geographic Memory Map through the machine-owned dialog.
   await activate(page.locator("#game-action-5"));
@@ -3562,7 +6302,7 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 5000 },
   );
-  forecourtActionCoverage.push("LOCATE / open geographic Memory Map");
+  yardActionCoverage.push("LOCATE / open geographic Memory Map");
 
   // PRESERVE writes only to the visitor's Museum and leaves canonical archive data untouched.
   const museumBeforePreserve = await page.evaluate(
@@ -3595,7 +6335,7 @@ async function runViewport(browser, spec) {
   await page.evaluate((ids) => {
     ids.forEach((id) => window.JIHANKI_MUSEUM.toggleKeep(id));
   }, newlyKept);
-  forecourtActionCoverage.push(
+  yardActionCoverage.push(
     "PRESERVE / save canonical source to personal Museum",
   );
 
@@ -3617,7 +6357,7 @@ async function runViewport(browser, spec) {
   await page
     .locator("#screen-content .crt-game-scene")
     .waitFor({ state: "visible", timeout: 10000 });
-  forecourtActionCoverage.push("STATUS / open and return through Context");
+  yardActionCoverage.push("STATUS / open and return through Context");
 
   await activate(page.locator("#game-action-7"));
   await activate(page.locator('#screen-content [data-game-panel="notebook"]'));
@@ -3637,7 +6377,7 @@ async function runViewport(browser, spec) {
   await page
     .locator("#screen-content .crt-game-scene")
     .waitFor({ state: "visible", timeout: 10000 });
-  forecourtActionCoverage.push("NOTEBOOK / open and return through Context");
+  yardActionCoverage.push("NOTEBOOK / open and return through Context");
 
   // MEMORY / PICK UP remains machine-owned; Pocket is reached through CONTEXT.
   await activate(page.locator("#memory-button"));
@@ -3729,7 +6469,7 @@ async function runViewport(browser, spec) {
         ": Escape from Context did not restore focus to the physical CONTEXT action.",
     );
 
-  // FOLLOW enters Return Channel from the Forecourt without leaving the cabinet.
+  // FOLLOW enters Return Channel from the Yard without leaving the cabinet.
   if (spec.mobile) {
     await activate(page.locator("#game-action-2"));
   } else {
@@ -3971,6 +6711,11 @@ async function runViewport(browser, spec) {
         JSON.stringify(completedMechanismSave),
     );
 
+  quietModeAcceptance.threeMarksMuted = (
+    await assertQuietMode(
+      "Three Marks wrong alignment and successful completion",
+    )
+  ).muted;
   // POCKET is a Context destination; preserve the existing reward and source slip.
   await activate(page.locator("#game-action-7"));
   await activate(page.locator('#screen-content [data-game-panel="pocket"]'));
@@ -3994,9 +6739,6 @@ async function runViewport(browser, spec) {
     );
   // Instrument the current page realm; page.reload() below replaces it.
   await installButtonCueAudit(page);
-  const gameCueCountBefore = await page.evaluate(
-    () => window.__jihankiButtonCueCount || 0,
-  );
   await activate(page.locator("#game-action-8"));
   await page
     .locator("#screen-content .crt-game-context")
@@ -4126,7 +6868,15 @@ async function runViewport(browser, spec) {
     { timeout: 15000 },
   );
   const threeMarksAfterReload = await readThreeMarksEnvelope();
+  quietModeAcceptance.mutePreferenceSurvivedReload = (
+    await assertQuietMode("Three Marks after HOME and full reload")
+  ).muted;
   await installButtonCueAudit(page);
+  const gameCueBaseline = await page.evaluate(() => ({
+    plays: window.__jihankiButtonCueCount || 0,
+    calls: window.__jihankiButtonSfxCallCount || 0,
+    muted: window.JIHANKI_AUDIO?.isMuted?.() === true,
+  }));
   await activate(page.locator("#photo"));
   const reentryRecord = page.locator('[data-archive-id="photo-02"]');
   await reentryRecord.waitFor({ state: "visible", timeout: 10000 });
@@ -4148,7 +6898,7 @@ async function runViewport(browser, spec) {
   const threeMarksAfterGameReentry = await readThreeMarksEnvelope();
   const restoredSceneText = await page.locator("#screen-content").innerText();
   if (!/RETURN CHANNEL/i.test(restoredSceneText)) {
-    // A new save starts in the Forecourt; an existing save may restore Return Channel.
+    // A new save starts in the Yard; an existing save may restore Return Channel.
     await activate(page.locator("#game-action-2"));
     await page.waitForFunction(
       () =>
@@ -4239,18 +6989,38 @@ async function runViewport(browser, spec) {
   await page
     .locator("#screen-content .crt-game-scene")
     .waitFor({ state: "visible", timeout: 10000 });
-  const gameCueCountAfter = await page.evaluate(
-    () => window.__jihankiButtonCueCount || 0,
-  );
-  if (gameCueCountAfter <= gameCueCountBefore)
+  const gameCueAuditAfter = await page.evaluate(() => ({
+    plays: window.__jihankiButtonCueCount || 0,
+    calls: window.__jihankiButtonSfxCallCount || 0,
+    muted: window.JIHANKI_AUDIO?.isMuted?.() === true,
+  }));
+  if (gameCueBaseline.muted) {
+    if (
+      gameCueAuditAfter.calls <= gameCueBaseline.calls ||
+      gameCueAuditAfter.plays !== gameCueBaseline.plays ||
+      !gameCueAuditAfter.muted
+    )
+      fail(
+        spec.name +
+          ": game actions must continue while muted, with button SFX delegated to the shared owner and playback suppressed. " +
+          JSON.stringify({ before: gameCueBaseline, after: gameCueAuditAfter }),
+      );
+    quietModeAcceptance.gameButtonSfxSuppressed = true;
+  } else if (gameCueAuditAfter.plays <= gameCueBaseline.plays) {
     fail(
       spec.name +
         ": in-CRT game action buttons did not play the cabinet press cue.",
     );
+  }
   mapFitAudit.push({
     gameButtonFeedback: {
-      observed: gameCueCountAfter > gameCueCountBefore,
-      presses: gameCueCountAfter - gameCueCountBefore,
+      observed: gameCueAuditAfter.calls > gameCueBaseline.calls,
+      plays: gameCueAuditAfter.plays - gameCueBaseline.plays,
+      calls: gameCueAuditAfter.calls - gameCueBaseline.calls,
+      muted: gameCueAuditAfter.muted,
+      playbackSuppressed: gameCueBaseline.muted
+        ? gameCueAuditAfter.plays === gameCueBaseline.plays
+        : false,
     },
   });
   await activate(page.locator("#home-button"));
@@ -4452,11 +7222,22 @@ async function runViewport(browser, spec) {
   );
 
   // Atlas is the single Home archive entry; Chronicle lives inside its WHEN lens.
-  await activate(page.locator('[data-home-action="map"]'));
-  await page.locator("#artifact .atlas-shell").waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
+  await measureModuleOperation(
+    page,
+    moduleOperationSamples,
+    "machine",
+    "atlas-open",
+    async () => {
+      await activate(page.locator('[data-home-action="map"]'));
+      await page.locator("#artifact .atlas-shell").waitFor({
+        state: "visible",
+        timeout: 10000,
+      });
+    },
+  );
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "machine:atlas-open", "machine"),
+  );
   const atlasDialogName = await page
     .locator("#artifact")
     .getAttribute("aria-label");
@@ -4467,7 +7248,7 @@ async function runViewport(browser, spec) {
     .locator("#artifact #artifact-dialog-title")
     .count();
   if (
-    atlasDialogName !== "ATLAS OF TRACES" ||
+    atlasDialogName !== "TRACE ATLAS" ||
     duplicateDialogHeadingCount !== 0 ||
     atlasShellHeadingCount < 1
   )
@@ -4497,15 +7278,61 @@ async function runViewport(browser, spec) {
     timeout: 10000,
   });
   await page.waitForTimeout(60);
-  await activate(page.locator('#artifact [data-atlas-view="chronicle"]'));
-  await page.waitForFunction(
-    () =>
-      document
-        .querySelector('#artifact [data-atlas-view="chronicle"]')
-        ?.getAttribute("aria-pressed") === "true" &&
-      Boolean(document.querySelector("#artifact .temporal-archive")),
-    null,
-    { timeout: 10000 },
+  await measureModuleOperation(
+    page,
+    moduleOperationSamples,
+    "machine",
+    "atlas-view-switch",
+    async () => {
+      await activate(page.locator('#artifact [data-atlas-view="chronicle"]'));
+      await page.waitForFunction(
+        () =>
+          document
+            .querySelector('#artifact [data-atlas-view="chronicle"]')
+            ?.getAttribute("aria-pressed") === "true" &&
+          Boolean(document.querySelector("#artifact .temporal-archive")),
+        null,
+        { timeout: 10000 },
+      );
+    },
+    { targetView: "chronicle" },
+  );
+  for (let repetition = 0; repetition < 4; repetition += 1) {
+    await measureModuleOperation(
+      page,
+      moduleOperationSamples,
+      "machine",
+      "atlas-view-switch",
+      async () => {
+        await activate(page.locator('#artifact [data-atlas-view="territory"]'));
+        await page.locator("#artifact .atlas-shell").waitFor({
+          state: "visible",
+          timeout: 10000,
+        });
+      },
+      { targetView: "territory", repetition: repetition + 1 },
+    );
+    await measureModuleOperation(
+      page,
+      moduleOperationSamples,
+      "machine",
+      "atlas-view-switch",
+      async () => {
+        await activate(page.locator('#artifact [data-atlas-view="chronicle"]'));
+        await page.locator("#artifact .temporal-archive").waitFor({
+          state: "visible",
+          timeout: 10000,
+        });
+      },
+      { targetView: "chronicle", repetition: repetition + 1 },
+    );
+  }
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "machine:atlas-chronicle-initial-mount",
+      "machine",
+    ),
   );
   await page
     .locator("#artifact .temporal-archive")
@@ -4513,6 +7340,74 @@ async function runViewport(browser, spec) {
   performanceCheckpoints.push(
     await capturePerformanceCheckpoint(page, "atlas-chronicle-initial-mount"),
   );
+  const directRenderApiSamples = await page.evaluate(() => {
+    const atlas = window.JIHANKI_ATLAS;
+    const temporal = window.JIHANKI_TEMPORAL;
+    if (
+      typeof atlas?.render !== "function" ||
+      typeof atlas?.currentViewMarkup !== "function" ||
+      typeof atlas?.normalizeState !== "function" ||
+      typeof temporal?.render !== "function"
+    ) {
+      throw new Error(
+        "Atlas/Temporal render APIs are not available for profiling.",
+      );
+    }
+    const samples = [];
+    const measure = (owner, operation, view, invoke) => {
+      invoke(); // warm-up, excluded from samples
+      for (let repetition = 1; repetition <= 5; repetition += 1) {
+        const startedAt = performance.now();
+        invoke();
+        samples.push({
+          owner,
+          operation,
+          view,
+          repetition,
+          durationMs: Math.round((performance.now() - startedAt) * 100) / 100,
+        });
+      }
+    };
+    for (const view of atlas.views().map((item) => item.id)) {
+      const state = atlas.normalizeState(view, {});
+      measure("atlas", "render", view, () => atlas.render(view, state));
+      measure("atlas", "current-view-markup", view, () =>
+        atlas.currentViewMarkup(view, state),
+      );
+    }
+    measure("temporal", "render", "chronicle", () => temporal.render());
+    return samples;
+  });
+  renderApiSamples.push(...directRenderApiSamples);
+
+  moduleTraceCaptures.push(
+    await captureChromiumPerformanceTrace(
+      page,
+      spec.name + "-atlas-render-cycle",
+      async () => {
+        for (const view of [
+          "territory",
+          "chronicle",
+          "constellations",
+          "trajectories",
+          "chronicle",
+        ]) {
+          await activate(
+            page.locator('#artifact [data-atlas-view="' + view + '"]'),
+          );
+          await page.waitForFunction(
+            (expected) =>
+              document
+                .querySelector("#artifact .atlas-shell")
+                ?.getAttribute("data-atlas-current-view") === expected,
+            view,
+            { timeout: 10000 },
+          );
+        }
+      },
+    ),
+  );
+
   const chronologyAudit = await page.evaluate(() => {
     const root = document.querySelector("#artifact .temporal-archive");
     const records = [...(root?.querySelectorAll(".temporal-record") || [])];
@@ -4676,7 +7571,7 @@ async function runViewport(browser, spec) {
     ),
   }));
   if (
-    contextualChronicleReturn.dialogName !== "ATLAS OF TRACES" ||
+    contextualChronicleReturn.dialogName !== "TRACE ATLAS" ||
     contextualChronicleReturn.focusedRecordId !== "photo-251" ||
     contextualChronicleReturn.focusedRecordTitle !==
       "Uno-Misaki Tunnel — named portal" ||
@@ -5340,6 +8235,190 @@ async function runViewport(browser, spec) {
     },
   };
 
+  const moduleProfileCallbacks = await page.evaluate(
+    () => window.__jihankiCollectModuleProfile?.() || null,
+  );
+  const moduleOperationSummary = summarizeModuleOperationSamples(
+    moduleOperationSamples,
+  );
+  const renderApiSummary = summarizeModuleOperationSamples(
+    renderApiSamples.map((sample) => ({
+      owner: sample.owner,
+      operation: sample.operation + "/" + sample.view,
+      wallDurationMs: sample.durationMs,
+    })),
+  );
+  const layerAddRequiredPhases = [
+    "clickToSourceLookup",
+    "sourceLookup",
+    "lookupToAudioCreation",
+    "audioElementToSourceAssignment",
+    "sourceAssignmentToAudioBankInsertion",
+    "audioProcessorSetup",
+    "audioBankInsertionToLayerState",
+    "layerStateToDomInsertion",
+    "domInsertionToLayoutRead",
+    "clickToVisibleState",
+  ];
+  const layerAddAttributionAudit = {
+    sampleCount: layerAddAttributionSamples.length,
+    capturedProbeCount: layerAddAttributionSamples.filter(
+      (sample) => sample.attribution?.captured,
+    ).length,
+    completePhaseProbeCount: layerAddAttributionSamples.filter(
+      (sample) =>
+        sample.attribution?.captured &&
+        layerAddRequiredPhases.every((phase) =>
+          Number.isFinite(sample.attribution.phaseMs?.[phase]),
+        ),
+    ).length,
+    mediaReadyCount: layerAddAttributionSamples.filter((sample) =>
+      ["loadedmetadata", "ready-before-wait"].includes(
+        sample.attribution?.mediaReadiness,
+      ),
+    ).length,
+    timestampOrderValidCount: layerAddAttributionSamples.filter(
+      (sample) => sample.attribution?.timestampOrderValid,
+    ).length,
+  };
+  const summarizeFrameValues = (samples, key) => {
+    const values = samples
+      .map((sample) => sample.attribution?.frameBoundaryMs?.[key])
+      .filter((value) => Number.isFinite(value))
+      .sort((a, b) => a - b);
+    const quantile = (fraction) =>
+      values.length
+        ? values[Math.max(0, Math.ceil(values.length * fraction) - 1)]
+        : null;
+    return {
+      sampleCount: values.length,
+      p50Ms:
+        quantile(0.5) === null ? null : Math.round(quantile(0.5) * 100) / 100,
+      p95Ms:
+        quantile(0.95) === null ? null : Math.round(quantile(0.95) * 100) / 100,
+      maxMs: values.length
+        ? Math.round(values[values.length - 1] * 100) / 100
+        : null,
+    };
+  };
+  const frameBoundaryKeys = [
+    "mutationToRafCallback",
+    "rafCallbackToGeometryRead",
+    "synchronousGeometryRead",
+    "geometryReadToNextRaf",
+    "mutationToNextRaf",
+  ];
+  const frameBoundarySummary = {
+    all: Object.fromEntries(
+      frameBoundaryKeys.map((key) => [
+        key,
+        summarizeFrameValues(layerAddAttributionSamples, key),
+      ]),
+    ),
+    cold: Object.fromEntries(
+      frameBoundaryKeys.map((key) => [
+        key,
+        summarizeFrameValues(
+          layerAddAttributionSamples.filter(
+            (sample) => sample.cacheCondition === "cold",
+          ),
+          key,
+        ),
+      ]),
+    ),
+    warm: Object.fromEntries(
+      frameBoundaryKeys.map((key) => [
+        key,
+        summarizeFrameValues(
+          layerAddAttributionSamples.filter(
+            (sample) => sample.cacheCondition === "warm",
+          ),
+          key,
+        ),
+      ]),
+    ),
+    traceProbe: frameBoundaryTraceProbe?.frameBoundaryMs || null,
+  };
+  if (
+    layerAddAttributionAudit.sampleCount !== 10 ||
+    layerAddAttributionAudit.completePhaseProbeCount !== 10 ||
+    layerAddAttributionAudit.mediaReadyCount !== 10 ||
+    layerAddAttributionAudit.timestampOrderValidCount !== 10
+  )
+    fail(
+      spec.name +
+        ": M44.10 requires ten complete, ordered, media-ready phase probes.",
+    );
+  if (!layerAddServiceWorkerCacheAudit?.serviceWorker?.controlled)
+    fail(
+      spec.name +
+        ": M44.10 did not run under an active JIHANKI service-worker controller.",
+    );
+  if (!layerAddServiceWorkerCacheAudit?.summary?.warmCachePreconditionValid)
+    warn(
+      spec.name +
+        ": M44.10 could not establish a populated CacheStorage entry before every warm media request.",
+    );
+  const modulePerformanceProfile = {
+    schemaVersion: 1,
+    viewport: {
+      name: spec.name,
+      width: spec.width,
+      height: spec.height,
+      mobile: Boolean(spec.mobile),
+      deviceScaleFactor: 1,
+      reducedMotion: "reduce",
+      browser: browser.version(),
+      platform: process.platform,
+      architecture: process.arch,
+      networkThrottling: "none",
+      contextCache: "new isolated browser context per viewport",
+    },
+    methodology: {
+      eventAndMutationObserverAttribution:
+        "Owner is the source file registering the callback; duration is inclusive and may include downstream modules.",
+      wallTime:
+        "Measured from before the user action through the visible-state wait; includes automation/browser wait and is not CPU-only.",
+      layerAddPhases:
+        "QA-only Chromium probe: archive lookup, audio/source/processor setup, state and DOM insertion, requestAnimationFrame scheduling, synchronous geometry read, next-frame arrival and media readiness. Ten samples per viewport.",
+      serviceWorkerCache:
+        "The CI origin is localhost so the existing production registration guard activates the JIHANKI service worker. Chromium's HTTP cache is disabled for all samples. The test separately observes legacy detached-Audio prewarm, an explicit no-Range fetch prime, exact CacheStorage match/delete state, request Range headers, CDP fromServiceWorker and X-Jihanki-Cache-Size response markers.",
+      frameBoundary:
+        "requestAnimationFrame request-to-callback delay, synchronous getBoundingClientRect duration and the following frame interval are recorded separately. UserTiming marks are included in the representative Chrome trace; Layout/UpdateLayoutTree durations remain trace-derived CPU evidence.",
+      longTasks:
+        "Document-wide Long Tasks; not falsely attributed to individual modules.",
+      frames:
+        "requestAnimationFrame intervals sampled only during named operations; 25ms is a diagnostic late-frame threshold.",
+      memory:
+        "performance.memory is Chromium-only; deltas are observations, not proof of leaks.",
+      privacy:
+        "No search query, archive text, notebook content, or saved trace contents are collected.",
+    },
+    operationSummary: moduleOperationSummary,
+    operationSamples: moduleOperationSamples,
+    layerAddAttribution: layerAddAttributionSamples,
+    layerAddCacheWarmup,
+    layerAddServiceWorkerCacheAudit,
+    layerAddAttributionAudit,
+    frameBoundarySummary,
+    frameBoundaryTraceProbe,
+    renderApiSummary,
+    renderApiSamples,
+    callbackProfile: moduleProfileCallbacks,
+    traceCaptures: moduleTraceCaptures,
+    soundPlaybackAudit,
+    initialBoot: {
+      navigation: initialPerformanceAudit.navigation,
+      longTasks: initialPerformanceAudit.longTasks,
+      initialCabinetStateCapturedAfter:
+        "DOMContentLoaded, cabinet image load, archive initialisation and a 300ms visual settle",
+    },
+  };
+  await writeFile(
+    resolve(outputDir, "module-performance-" + spec.name + ".json"),
+    JSON.stringify(modulePerformanceProfile, null, 2) + "\n",
+  );
+
   // Aokigahara standalone page: real image, section navigation and internal links.
   await page.goto(new URL("/projects/aokigahara/", baseUrl).toString(), {
     waitUntil: "domcontentloaded",
@@ -5397,6 +8476,8 @@ async function runViewport(browser, spec) {
   report.viewports.push({
     name: spec.name,
     performanceAudit,
+    modulePerformanceProfile,
+    soundPlaybackAudit,
     viewport: {
       width: spec.width,
       height: spec.height,
@@ -5413,14 +8494,14 @@ async function runViewport(browser, spec) {
     mapFitAudit,
     atlasAudioAudit,
     chronologyAudit,
-    forecourt,
-    forecourtMetrics,
-    forecourtAxe,
+    yard,
+    yardMetrics,
+    yardAxe,
     arrowHotspotNavigation,
     reducedMotion,
     actionBankTargets,
     actionBankKeyboard,
-    forecourtActionCoverage,
+    yardActionCoverage,
     memoryWeaveActionCoverage,
     memoryWeaveMetrics,
     memoryWeaveAxe,
@@ -5429,6 +8510,7 @@ async function runViewport(browser, spec) {
     memoryWeaveNotebookDialogAxe,
     memoryWeaveHomeBank,
     memoryWeaveReentry,
+    quietModeAcceptance,
     memoryWeaveNotebookAfterReload,
     visitorImpressionAcceptance,
     returnChannelActionCoverage,
@@ -5448,6 +8530,395 @@ async function runViewport(browser, spec) {
     failedLocalRequests,
   });
   await context.close();
+}
+
+async function runTransactionViewport(browser, spec) {
+  const context = await browser.newContext({
+    viewport: { width: spec.width, height: spec.height },
+    deviceScaleFactor: 1,
+    isMobile: Boolean(spec.mobile),
+    hasTouch: Boolean(spec.mobile),
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  const failedLocalRequests = [];
+  const activate = async (locator) => {
+    if (spec.mobile) await locator.tap({ timeout: 10000 });
+    else await locator.click({ timeout: 10000 });
+  };
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() !== "error") return;
+    const value = message.text();
+    if (
+      !/fonts\\.googleapis\\.com|fonts\\.gstatic\\.com/.test(value) &&
+      value !== "Failed to load resource: net::ERR_FAILED"
+    )
+      pageErrors.push(value);
+  });
+  page.on("requestfailed", (request) => {
+    if (
+      request.resourceType() === "media" &&
+      request.failure()?.errorText === "net::ERR_ABORTED"
+    )
+      return;
+    if (new URL(request.url()).origin === new URL(baseUrl).origin) {
+      failedLocalRequests.push(
+        request.url() + " — " + (request.failure()?.errorText || "failed"),
+      );
+    }
+  });
+  page.on("response", (response) => {
+    if (
+      new URL(response.url()).origin === new URL(baseUrl).origin &&
+      response.status() >= 400
+    )
+      failedLocalRequests.push(response.status() + " " + response.url());
+  });
+  await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
+  await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
+
+  try {
+    await page.goto(new URL("/", baseUrl).toString(), {
+      waitUntil: "domcontentloaded",
+    });
+    await page.locator("#machine-image").waitFor({
+      state: "visible",
+      timeout: 15000,
+    });
+    await page.waitForFunction(
+      () =>
+        Boolean(
+          window.JIHANKI_MACHINE &&
+          window.JIHANKI_ARCHIVE_CATALOGUE?.all &&
+          window.JIHANKI_INVENTORY &&
+          window.JIHANKI_RECEIPTS &&
+          window.JIHANKI_COLLECTION,
+        ),
+      null,
+      { timeout: 15000 },
+    );
+
+    const fixture = await page.evaluate(() => {
+      window.JIHANKI_ANOMALIES &&
+        (window.JIHANKI_ANOMALIES.maybe = () => false);
+      const item = window.JIHANKI_INVENTORY.available(
+        window.JIHANKI_ARCHIVE_CATALOGUE.all(),
+      )[0];
+      if (!item)
+        throw new Error("No available live archive item for purchase QA.");
+      const before = {
+        itemId: item.id,
+        receiptCount: window.JIHANKI_RECEIPTS.all().length,
+        collection: localStorage.getItem("jihanki.collection.v1"),
+      };
+      window.JIHANKI_MACHINE.openItem(item);
+      return before;
+    });
+
+    await page
+      .locator(
+        "#artifact.open .artifact-actions [data-action='insert-credit-current']",
+      )
+      .waitFor({ state: "visible", timeout: 10000 });
+    await activate(
+      page.locator(
+        "#artifact.open .artifact-actions [data-action='insert-credit-current']",
+      ),
+    );
+    await page
+      .locator(
+        "#artifact.open .artifact-actions [data-action='purchase-current']",
+      )
+      .waitFor({ state: "visible", timeout: 10000 });
+    await activate(
+      page.locator(
+        "#artifact.open .artifact-actions [data-action='purchase-current']",
+      ),
+    );
+
+    await page.waitForFunction(
+      (expected) => {
+        const state = window.JIHANKI_MACHINE?.getState?.();
+        return Boolean(
+          state &&
+          state.transaction?.status === "dispensed" &&
+          String(state.transaction.itemId) === String(expected.itemId) &&
+          state.transaction.receiptCode &&
+          !state.purchasePending &&
+          window.JIHANKI_RECEIPTS.all().length === expected.receiptCount + 1 &&
+          localStorage.getItem("jihanki.collection.v1") !== expected.collection,
+        );
+      },
+      fixture,
+      { timeout: 10000 },
+    );
+
+    const result = await page.evaluate((expected) => {
+      const state = window.JIHANKI_MACHINE.getState();
+      const receipt = window.JIHANKI_RECEIPTS.get(
+        state.transaction.receiptCode,
+      );
+      const visibleReceiptCode =
+        document
+          .querySelector("#artifact-content .receipt-ticket .receipt-code")
+          ?.textContent?.trim() || null;
+      return {
+        itemId: expected.itemId,
+        credits: state.credits,
+        transaction: state.transaction,
+        purchasePending: state.purchasePending,
+        receiptFound: Boolean(receipt),
+        receiptMatchesItem: receipt?.itemId === expected.itemId,
+        visibleReceiptMatches:
+          visibleReceiptCode === state.transaction.receiptCode,
+        receiptCount: window.JIHANKI_RECEIPTS.all().length,
+        collectionChanged:
+          localStorage.getItem("jihanki.collection.v1") !== expected.collection,
+        artifactOpen: document.querySelector("#artifact.open") !== null,
+      };
+    }, fixture);
+
+    if (
+      result.credits !== 0 ||
+      result.purchasePending ||
+      result.transaction.status !== "dispensed" ||
+      !result.transaction.receiptCode ||
+      !result.receiptFound ||
+      !result.receiptMatchesItem ||
+      !result.visibleReceiptMatches ||
+      !result.collectionChanged ||
+      !result.artifactOpen
+    ) {
+      fail(
+        spec.name +
+          ": archive purchase did not complete its receipt/Collection transaction. " +
+          JSON.stringify(result),
+      );
+    }
+
+    if (pageErrors.length) {
+      fail(
+        spec.name + ": transaction browser errors: " + pageErrors.join(" | "),
+      );
+    }
+    if (failedLocalRequests.length) {
+      fail(
+        spec.name +
+          ": transaction failed local requests: " +
+          failedLocalRequests.join(" | "),
+      );
+    }
+
+    report.transactionAcceptance.push({
+      viewport: spec.name,
+      passed:
+        result.credits === 0 &&
+        !result.purchasePending &&
+        result.transaction.status === "dispensed" &&
+        Boolean(result.transaction.receiptCode) &&
+        result.receiptFound &&
+        result.receiptMatchesItem &&
+        result.visibleReceiptMatches &&
+        result.collectionChanged &&
+        result.artifactOpen &&
+        pageErrors.length === 0 &&
+        failedLocalRequests.length === 0,
+      ...result,
+      pageErrors,
+      failedLocalRequests,
+    });
+  } catch (error) {
+    fail(
+      spec.name +
+        ": transaction acceptance sequence failed: " +
+        String(error?.message || error),
+    );
+    report.transactionAcceptance.push({
+      viewport: spec.name,
+      passed: false,
+      error: String(error?.message || error),
+      pageErrors,
+      failedLocalRequests,
+    });
+  } finally {
+    await context.close();
+  }
+}
+
+async function runMaintenanceViewport(browser, spec) {
+  const context = await browser.newContext({
+    viewport: { width: spec.width, height: spec.height },
+    deviceScaleFactor: 1,
+    isMobile: Boolean(spec.mobile),
+    hasTouch: Boolean(spec.mobile),
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  const failedLocalRequests = [];
+  const activate = async (locator) => {
+    if (spec.mobile) await locator.tap({ timeout: 10000 });
+    else await locator.click({ timeout: 10000 });
+  };
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() !== "error") return;
+    const value = message.text();
+    if (
+      !/fonts\\.googleapis\\.com|fonts\\.gstatic\\.com/.test(value) &&
+      value !== "Failed to load resource: net::ERR_FAILED"
+    )
+      pageErrors.push(value);
+  });
+  page.on("requestfailed", (request) => {
+    if (
+      request.resourceType() === "media" &&
+      request.failure()?.errorText === "net::ERR_ABORTED"
+    )
+      return;
+    if (new URL(request.url()).origin === new URL(baseUrl).origin) {
+      failedLocalRequests.push(
+        request.url() + " — " + (request.failure()?.errorText || "failed"),
+      );
+    }
+  });
+  page.on("response", (response) => {
+    if (
+      new URL(response.url()).origin === new URL(baseUrl).origin &&
+      response.status() >= 400
+    )
+      failedLocalRequests.push(response.status() + " " + response.url());
+  });
+  await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
+  await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
+
+  try {
+    await page.goto(new URL("/", baseUrl).toString(), {
+      waitUntil: "domcontentloaded",
+    });
+    await page.locator("#memory-button").waitFor({
+      state: "visible",
+      timeout: 15000,
+    });
+    await page.waitForFunction(
+      () => Boolean(window.JIHANKI_MACHINE && window.JIHANKI_INTERACTION),
+      null,
+      { timeout: 15000 },
+    );
+    await page.evaluate(() => {
+      if (window.JIHANKI_ANOMALIES)
+        window.JIHANKI_ANOMALIES.maybe = () => false;
+      window.__maintenanceMemoryClickCount = 0;
+      document.getElementById("memory-button").addEventListener("click", () => {
+        window.__maintenanceMemoryClickCount += 1;
+      });
+    });
+
+    for (let i = 0; i < 3; i++) {
+      await activate(page.locator("#home-button"));
+    }
+    for (let i = 0; i < 2; i++) {
+      await activate(page.locator("#coin-button"));
+    }
+    await page.waitForFunction(
+      () =>
+        document
+          .getElementById("machine-announcer")
+          ?.textContent?.includes("SERVICE SEQUENCE READY"),
+      null,
+      { timeout: 8000 },
+    );
+
+    const memory = page.locator("#memory-button");
+    const bounds = await memory.boundingBox();
+    if (!bounds)
+      throw new Error("Physical Memory / Pick Up control is not measurable.");
+    await page.mouse.move(
+      bounds.x + bounds.width / 2,
+      bounds.y + bounds.height / 2,
+    );
+    await page.mouse.down();
+    await page.waitForTimeout(2700);
+    await page.mouse.up();
+
+    await page.waitForFunction(
+      () => window.JIHANKI_MACHINE?.getState?.().maintenanceActive === true,
+      null,
+      { timeout: 8000 },
+    );
+    const clickCount = await page.evaluate(
+      () => window.__maintenanceMemoryClickCount || 0,
+    );
+    // Mouse-up normally emits the first click and consumes suppression. In
+    // browsers that omit that compatibility click, explicitly consume it.
+    if (clickCount === 0) await activate(memory);
+    const stillInService = await page.evaluate(
+      () => window.JIHANKI_MACHINE.getState().maintenanceActive,
+    );
+    if (!stillInService) {
+      throw new Error(
+        "The held Memory click was not suppressed after service entry.",
+      );
+    }
+
+    await activate(memory);
+    await page.waitForFunction(
+      () => {
+        const state = window.JIHANKI_MACHINE?.getState?.();
+        return (
+          state?.maintenanceActive === false && state.currentView === "idle"
+        );
+      },
+      null,
+      { timeout: 8000 },
+    );
+
+    const result = await page.evaluate(() => ({
+      view: window.JIHANKI_MACHINE.getState().currentView,
+      maintenanceActive: window.JIHANKI_MACHINE.getState().maintenanceActive,
+      memoryClicks: window.__maintenanceMemoryClickCount,
+      credits: window.JIHANKI_MACHINE.getState().credits,
+      announcement:
+        document.getElementById("machine-announcer")?.textContent || "",
+    }));
+    const passed =
+      result.view === "idle" &&
+      result.maintenanceActive === false &&
+      result.memoryClicks >= 2 &&
+      pageErrors.length === 0 &&
+      failedLocalRequests.length === 0;
+    if (!passed) {
+      fail(
+        spec.name +
+          ": maintenance access/exit browser acceptance failed. " +
+          JSON.stringify(result),
+      );
+    }
+    report.maintenanceAcceptance.push({
+      viewport: spec.name,
+      passed,
+      ...result,
+      pageErrors,
+      failedLocalRequests,
+    });
+  } catch (error) {
+    fail(
+      spec.name +
+        ": maintenance access browser sequence failed: " +
+        String(error?.message || error),
+    );
+    report.maintenanceAcceptance.push({
+      viewport: spec.name,
+      passed: false,
+      error: String(error?.message || error),
+      pageErrors,
+      failedLocalRequests,
+    });
+  } finally {
+    await context.close();
+  }
 }
 
 async function runResponsiveLayoutViewport(browser, spec) {
@@ -5586,6 +9057,28 @@ try {
     height: 844,
     mobile: true,
   });
+  await runTransactionViewport(browser, {
+    name: "transaction-desktop",
+    width: 1440,
+    height: 960,
+  });
+  await runTransactionViewport(browser, {
+    name: "transaction-mobile",
+    width: 390,
+    height: 844,
+    mobile: true,
+  });
+  await runMaintenanceViewport(browser, {
+    name: "maintenance-desktop",
+    width: 1440,
+    height: 960,
+  });
+  await runMaintenanceViewport(browser, {
+    name: "maintenance-mobile",
+    width: 390,
+    height: 844,
+    mobile: true,
+  });
   await runResponsiveLayoutViewport(browser, {
     name: "desktop-1440x900",
     width: 1440,
@@ -5618,6 +9111,147 @@ if (desktopViewport && mobileViewport) {
     mobileViewport.performanceAudit.resourceRequestAnalysis,
   );
 }
+const desktopModuleProfile = desktopViewport?.modulePerformanceProfile || null;
+const mobileModuleProfile = mobileViewport?.modulePerformanceProfile || null;
+const renderApiKeys = new Set([
+  ...(desktopModuleProfile?.renderApiSummary || []).map(
+    (item) => item.owner + "|" + item.operation,
+  ),
+  ...(mobileModuleProfile?.renderApiSummary || []).map(
+    (item) => item.owner + "|" + item.operation,
+  ),
+]);
+const renderApiComparisons = [...renderApiKeys].sort().map((key) => {
+  const [owner, operation] = key.split("|");
+  return {
+    owner,
+    operation,
+    desktop:
+      desktopModuleProfile?.renderApiSummary?.find(
+        (item) => item.owner === owner && item.operation === operation,
+      ) || null,
+    mobile:
+      mobileModuleProfile?.renderApiSummary?.find(
+        (item) => item.owner === owner && item.operation === operation,
+      ) || null,
+  };
+});
+const comparisonKeys = new Set([
+  ...(desktopModuleProfile?.operationSummary || []).map(
+    (item) => item.owner + "|" + item.operation,
+  ),
+  ...(mobileModuleProfile?.operationSummary || []).map(
+    (item) => item.owner + "|" + item.operation,
+  ),
+]);
+const operationComparisons = [...comparisonKeys].sort().map((key) => {
+  const [owner, operation] = key.split("|");
+  return {
+    owner,
+    operation,
+    desktop:
+      desktopModuleProfile?.operationSummary?.find(
+        (item) => item.owner === owner && item.operation === operation,
+      ) || null,
+    mobile:
+      mobileModuleProfile?.operationSummary?.find(
+        (item) => item.owner === owner && item.operation === operation,
+      ) || null,
+  };
+});
+report.modulePerformance = {
+  schemaVersion: 1,
+  interpretation:
+    "Desktop and mobile distributions are kept separate. Wall time includes the awaited UI-state condition; callback profiles are synchronous JavaScript attribution; Long Tasks remain document-wide.",
+  operationComparisons,
+  renderApiComparisons,
+  callbackOwners: {
+    desktop: desktopModuleProfile?.callbackProfile?.callbacks || [],
+    mobile: mobileModuleProfile?.callbackProfile?.callbacks || [],
+  },
+};
+await writeFile(
+  resolve(outputDir, "module-performance-comparison.json"),
+  JSON.stringify(report.modulePerformance, null, 2) + "\n",
+);
+const profileMarkdown =
+  [
+    "# M44 — Browser profiling results",
+    "",
+    "Generated: " + report.testedAt,
+    "",
+    "| Owner | Operation | Desktop p50 / p95 / max (ms) | Mobile p50 / p95 / max (ms) | Samples desktop / mobile |",
+    "|---|---|---:|---:|---:|",
+    ...operationComparisons.map((item) => {
+      const format = (summary) =>
+        summary
+          ? [
+              summary.wallTime.p50Ms,
+              summary.wallTime.p95Ms,
+              summary.wallTime.maxMs,
+            ]
+              .map((value) => (value === null ? "n/a" : value.toFixed(2)))
+              .join(" / ")
+          : "n/a";
+      return (
+        "| " +
+        item.owner +
+        " | " +
+        item.operation +
+        " | " +
+        format(item.desktop) +
+        " | " +
+        format(item.mobile) +
+        " | " +
+        (item.desktop?.wallTime.sampleCount ?? 0) +
+        " / " +
+        (item.mobile?.wallTime.sampleCount ?? 0) +
+        " |"
+      );
+    }),
+    "",
+    "",
+    "## Direct Atlas and Temporal render API timings",
+    "",
+    "| API | Desktop p50 / p95 (ms) | Mobile p50 / p95 (ms) | Samples desktop / mobile |",
+    "|---|---:|---:|---:|",
+    ...renderApiComparisons.map((item) => {
+      const format = (summary) =>
+        summary
+          ? [summary.wallTime.p50Ms, summary.wallTime.p95Ms]
+              .map((value) => (value === null ? "n/a" : value.toFixed(2)))
+              .join(" / ")
+          : "n/a";
+      return (
+        "| " +
+        item.owner +
+        "." +
+        item.operation +
+        " | " +
+        format(item.desktop) +
+        " | " +
+        format(item.mobile) +
+        " | " +
+        (item.desktop?.wallTime.sampleCount ?? 0) +
+        " / " +
+        (item.mobile?.wallTime.sampleCount ?? 0) +
+        " |"
+      );
+    }),
+    "",
+    "Direct API calls use synchronous performance.now() after one warm-up per API/view; they are separate from Playwright wall time. Atlas.render includes its current-view markup internally; current-view-markup and Temporal.render are also timed independently.",
+    "",
+    "Callback attribution uses the source file registering each callback. Duration is inclusive of downstream calls; a machine-registered delegated callback may include Atlas/Temporal render work. Long Tasks remain document-wide.",
+    "",
+    "Raw per-viewport measurements: `module-performance-desktop.json` and `module-performance-mobile.json`.",
+    "Representative Chromium traces are included as `trace-*.json` files.",
+    "",
+    "This report does not claim that a large source file is a bottleneck. Use callback distributions and traces to classify CPU, DOM/layout/paint, media/audio or lifecycle cost before extracting a module.",
+  ].join("\n") + "\n";
+await writeFile(
+  resolve(outputDir, "module-performance-report.md"),
+  profileMarkdown,
+);
 await writeFile(
   resolve(outputDir, "report.json"),
   JSON.stringify(report, null, 2) + "\n",
@@ -5628,7 +9262,16 @@ console.log(
       viewports: report.viewports.length,
       errors: report.errors,
       warnings: report.warnings,
+      transactionAcceptance: report.transactionAcceptance,
+      maintenanceAcceptance: report.maintenanceAcceptance,
+      cabinetHostPanelReturnProbe: report.cabinetHostPanelReturnProbe,
       artifactDirectory: "artifacts/browser-qa/",
+      modulePerformance: operationComparisons.map((item) => ({
+        owner: item.owner,
+        operation: item.operation,
+        desktop: item.desktop?.wallTime || null,
+        mobile: item.mobile?.wallTime || null,
+      })),
     },
     null,
     2,

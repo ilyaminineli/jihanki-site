@@ -2,7 +2,7 @@
 /* Generate or validate the cabinet's offline dependency manifest. */
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -12,7 +12,7 @@ const required = new Set(["./", "./index.html"]);
 const cssQueue = [];
 const core = [
   "data/documents/index.json",
-  "data/documents/search-index.json",
+  "data/documents/search-index/index.json",
   "data/events/index.json",
   "data/media-manifest.json",
   "data/game/world.json",
@@ -49,6 +49,23 @@ for (const m of html.matchAll(/<(?:script|img|source|link)\b[^>]*>/gi)) {
     add(href, "index.html");
 }
 for (const p of core) add(p, "index.html");
+
+// The search shard manifest names query-loaded files. Include the complete
+// generated shard tree in the install shell so every query remains available
+// after the first successful offline-shell installation.
+async function addSearchShardTree(directory) {
+  const entries = await readdir(path.join(root, directory), {
+    withFileTypes: true,
+  });
+  for (const entry of entries) {
+    const relative = path.posix.join(directory, entry.name);
+    if (entry.isDirectory()) await addSearchShardTree(relative);
+    else if (entry.isFile() && entry.name.endsWith(".json"))
+      add(relative, "index.html");
+  }
+}
+await addSearchShardTree("data/documents/search-index");
+
 const audio = await readFile(path.join(root, "js/audio.js"), "utf8");
 for (const m of audio.matchAll(/["']((?:\.\/)?media\/[^"']+)["']/g))
   add(m[1], "index.html");

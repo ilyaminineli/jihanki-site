@@ -28,8 +28,12 @@ function checkUniqueLiteralKeys(source, startMarker, endMarker, label) {
     return;
   }
   const keys = [
-    ...source.slice(start, end).matchAll(/^\s*"([^"]+)"\s*:/gm),
-  ].map((match) => match[1]);
+    ...source
+      .slice(start, end)
+      .matchAll(
+        /^\s*(?:"([^"]+)"|([\p{ID_Start}_$][\p{ID_Continue}$]*))\s*:/gmu,
+      ),
+  ].map((match) => match[1] || match[2]);
   const seen = new Set();
   keys.forEach((key) => {
     if (seen.has(key)) report("Duplicate " + label + " key: " + key);
@@ -52,15 +56,15 @@ const seenArchiveKeys = new Set(archiveTopLevelKeys);
 const geographySource = read("js/geography.js");
 checkUniqueLiteralKeys(
   geographySource,
-  "const PLACE_BY_ID = {",
-  "  const PLACE_ALIASES",
-  "PLACE_BY_ID",
+  "const a = {",
+  "    o = Object.freeze({",
+  "geography record-location map",
 );
 checkUniqueLiteralKeys(
   geographySource,
-  "const PLACES = {",
-  "  function locations",
-  "PLACES",
+  "    n = {",
+  "    t = Object.freeze({",
+  "geography place-description map",
 );
 
 try {
@@ -363,24 +367,151 @@ try {
 }
 
 const documentManifestText = read("data/documents/index.json");
-const documentSearchIndexText = read("data/documents/search-index.json");
+const documentSearchIndexManifestText = read(
+  "data/documents/search-index/index.json",
+);
 const documentEventIndexText = read("data/events/index.json");
 const structuredDocumentIds = new Set();
-if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
+if (
+  documentManifestText &&
+  documentSearchIndexManifestText &&
+  documentEventIndexText
+) {
   try {
     const manifest = JSON.parse(documentManifestText);
-    const documentSearchIndex = JSON.parse(documentSearchIndexText);
+    const searchManifest = JSON.parse(documentSearchIndexManifestText);
     const eventIndex = JSON.parse(documentEventIndexText);
+    const documentSearchIndex = {
+      schemaVersion: searchManifest.schemaVersion,
+      documents: [],
+    };
+    const expectedPublicCount = manifest.documents.filter(
+      (entry) => entry.visibility !== "internal",
+    ).length;
+    const documentShardKeys = [];
+    const documentShardPaths = new Set();
+    const termShardKeys = new Set();
     if (
       manifest.schemaVersion !== 2 ||
       !Array.isArray(manifest.documents) ||
-      documentSearchIndex.schemaVersion !== 1 ||
-      !Array.isArray(documentSearchIndex.documents) ||
+      searchManifest.schemaVersion !== 1 ||
+      searchManifest.strategy !==
+        "alphabetical-document-shards-with-ngram-shard-bitmasks" ||
+      !Array.isArray(searchManifest.documentShards) ||
+      !Array.isArray(searchManifest.termShards) ||
+      searchManifest.documentCount !== expectedPublicCount ||
+      searchManifest.termShardCount !== searchManifest.termShards.length ||
       eventIndex.schemaVersion !== 1 ||
       !Array.isArray(eventIndex.events)
     ) {
-      report("Modular document, search or event index has an invalid schema.");
+      report(
+        "Modular document, sharded search or event index has an invalid schema.",
+      );
     }
+    for (const descriptor of searchManifest.documentShards || []) {
+      if (
+        !descriptor ||
+        !/^(?:[a-z]|0-9|other)$/.test(descriptor.key) ||
+        descriptor.path !==
+          "documents/search-index/documents/" + descriptor.key + ".json" ||
+        !Number.isInteger(descriptor.count) ||
+        descriptor.count < 1 ||
+        documentShardPaths.has(descriptor.path)
+      ) {
+        report("Invalid or duplicate document search shard descriptor.");
+        continue;
+      }
+      documentShardKeys.push(descriptor.key);
+      documentShardPaths.add(descriptor.path);
+      try {
+        const shard = JSON.parse(read("data/" + descriptor.path));
+        if (
+          shard.schemaVersion !== 1 ||
+          shard.prefix !== descriptor.key ||
+          !Array.isArray(shard.documents) ||
+          shard.documents.length !== descriptor.count
+        ) {
+          report("Invalid document search shard: " + descriptor.key);
+        } else {
+          documentSearchIndex.documents.push(...shard.documents);
+        }
+      } catch (error) {
+        report(
+          "Could not read document search shard " +
+            descriptor.key +
+            ": " +
+            error.message,
+        );
+      }
+    }
+    if (documentShardKeys.length !== searchManifest.documentShards.length)
+      report("Document search shard manifest contains invalid descriptors.");
+    if (documentSearchIndex.documents.length !== expectedPublicCount)
+      report("Document search shards do not cover every public document.");
+    const validShardMask = 2 ** documentShardKeys.length - 1;
+    const seenSearchGrams = new Set();
+    for (const descriptor of searchManifest.termShards || []) {
+      if (
+        !descriptor ||
+        !/^(?:[a-z]|0-9|other)$/.test(descriptor.key) ||
+        descriptor.path !==
+          "documents/search-index/terms/" + descriptor.key + ".json" ||
+        !Number.isInteger(descriptor.count) ||
+        descriptor.count < 1 ||
+        termShardKeys.has(descriptor.key)
+      ) {
+        report("Invalid or duplicate term search shard descriptor.");
+        continue;
+      }
+      termShardKeys.add(descriptor.key);
+      try {
+        const shard = JSON.parse(read("data/" + descriptor.path));
+        if (
+          shard.schemaVersion !== 1 ||
+          shard.prefix !== descriptor.key ||
+          !Array.isArray(shard.grams) ||
+          shard.grams.length !== descriptor.count
+        ) {
+          report("Invalid term search shard: " + descriptor.key);
+          continue;
+        }
+        for (const posting of shard.grams) {
+          const first =
+            [
+              ...String(posting?.gram || "")
+                .normalize("NFC")
+                .toLocaleLowerCase(),
+            ][0] || "";
+          const expectedKey = /^[a-z]$/.test(first)
+            ? first
+            : /^[0-9]$/.test(first)
+              ? "0-9"
+              : "other";
+          if (
+            !posting ||
+            typeof posting.gram !== "string" ||
+            expectedKey !== descriptor.key ||
+            !Number.isSafeInteger(posting.mask) ||
+            posting.mask <= 0 ||
+            posting.mask > validShardMask ||
+            seenSearchGrams.has(posting.gram)
+          ) {
+            report(
+              "Invalid or duplicate n-gram shard bitmask: " +
+                String(posting?.gram),
+            );
+          } else seenSearchGrams.add(posting.gram);
+        }
+      } catch (error) {
+        report(
+          "Could not read term search shard " +
+            descriptor.key +
+            ": " +
+            error.message,
+        );
+      }
+    }
+
     if (manifest.schemaVersion === 2 && Array.isArray(manifest.documents)) {
       context.window.JIHANKI_DOCUMENTS = {
         ids: () => manifest.documents.map((entry) => entry.id),
@@ -1312,6 +1443,12 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
         },
       });
       try {
+        vm.runInContext(read("js/shared/regex.js"), documentContext, {
+          filename: "js/shared/regex.js",
+        });
+        vm.runInContext(read("js/shared/text.js"), documentContext, {
+          filename: "js/shared/text.js",
+        });
         vm.runInContext(read("js/archive-documents.js"), documentContext, {
           filename: "js/archive-documents.js",
         });
@@ -1342,6 +1479,9 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
             }
           }
         }
+        await documentContext.window.JIHANKI_DOCUMENTS?.prepareQuery?.(
+          "nagahama furusato festival",
+        );
         const festivalSearchText =
           documentContext.window.JIHANKI_DOCUMENTS?.searchText?.(
             festivalEventId,
@@ -1439,6 +1579,9 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
           ["aokigahara-pentalogy", "strong but absent"],
         ];
         for (const [id, phrase] of searchChecks) {
+          await documentContext.window.JIHANKI_DOCUMENTS?.prepareQuery?.(
+            phrase,
+          );
           const indexedText = searchText?.(id) || "";
           const terms = (
             phrase.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []
@@ -1946,29 +2089,36 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
           );
         }
         if (
-          !acousticField.includes('item?.type === "audio"') ||
-          !acousticField.includes('item.category === "sound"') ||
-          /!item\.metadata\?\.eventId/.test(acousticField) ||
+          !acousticField.includes(
+            "window.JIHANKI_ARCHIVE_CATALOGUE?.all?.()",
+          ) ||
+          !acousticField.includes('"audio" === t?.type') ||
+          !acousticField.includes('"sound" === t.category') ||
           acousticField.includes("eventCollectionMarkup")
         ) {
           report(
             "Event recordings must remain browsable in the unified Acoustic Field catalogue, not a separate player.",
           );
         }
-        const tripSearch = searchText?.("japan-trip-2026") || "";
-        ["Akatsuki", "SPIDER / ガラス蜘蛛", "recorded in Japan"].forEach(
-          (phrase) => {
-            const terms = phrase
-              .toLowerCase()
-              .split(/\s+/u)
-              .filter((term) => term.length > 1);
-            if (!terms.every((term) => tripSearch.includes(term)))
-              report(
-                "Japan voicebank recording detail is missing from full-text search: " +
-                  phrase,
-              );
-          },
-        );
+        for (const phrase of [
+          "Akatsuki",
+          "SPIDER / ガラス蜘蛛",
+          "recorded in Japan",
+        ]) {
+          await documentContext.window.JIHANKI_DOCUMENTS?.prepareQuery?.(
+            phrase,
+          );
+          const tripSearch = searchText?.("japan-trip-2026") || "";
+          const terms = phrase
+            .toLowerCase()
+            .split(/\s+/u)
+            .filter((term) => term.length > 1);
+          if (!terms.every((term) => tripSearch.includes(term)))
+            report(
+              "Japan voicebank recording detail is missing from full-text search: " +
+                phrase,
+            );
+        }
         const archiveCss = read("css/archive-system.css");
         [
           ".archive-block-meta",
