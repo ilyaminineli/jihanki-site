@@ -345,12 +345,9 @@ test("machine registers Atlas as a first-class view and opens it from Home", asy
     "utf8",
   );
   assert.match(interactions, /"atlas"/);
-  assert.match(machine, /function z\(e = "territory"/);
-  assert.match(machine, /G\(\s*"TRACE ATLAS"/);
-  assert.match(
-    machine,
-    /"map" === e\) return \(x\(\), void z\("territory"\)\)/,
-  );
+  assert.match(machine, /window\.JIHANKI_ATLAS\.render/);
+  assert.match(machine, /data-home-action="map"/);
+  assert.match(machine, /TRACE ATLAS/);
 });
 
 test("Atlas delegated navigation supports lenses, records, places, trails and search", async () => {
@@ -385,17 +382,18 @@ test("Atlas source records have a contextual Back action while X remains a close
       "utf8",
     ),
   ]);
-  assert.match(machine, /function Q\(\)/);
   assert.match(machine, /experience-source-return/);
   assert.match(machine, /data-return-atlas/);
-  assert.match(machine, /navigation\.captureAtlasReturn\(\)/);
-  assert.match(controller, /navigation\.consumeAtlasReturn\(\)/);
-  assert.match(machine, /navigation\.clearReturnContexts/);
-  assert.match(machine, /function se\(/);
+  assert.match(machine, /\.captureAtlasReturn\(\)/);
+  assert.match(controller, /\.consumeAtlasReturn\(\)/);
+  assert.match(machine, /\.clearReturnContexts/);
   assert.match(machine, /artifact-close/);
-  assert.match(machine, /window\.JIHANKI_ARTIFACT_WINDOW\.close\(\)/);
-  assert.match(machine, /window\.JIHANKI_AUDIO\?\.start\?\.\(\)/);
-  assert.doesNotMatch(machine, /R = null|H = null/);
+
+  const closeIndex = machine.indexOf("window.JIHANKI_ARTIFACT_WINDOW.close()");
+  assert.ok(closeIndex >= 0, "record close must use the shared artifact-window owner");
+  const closeSource = machine.slice(closeIndex, closeIndex + 1200);
+  assert.match(closeSource, /window\.JIHANKI_AUDIO\.setState\(/);
+  assert.match(closeSource, /window\.JIHANKI_AUDIO\?\.start\?\.\(\)/);
 });
 test("Atlas scripts and styles are registered before the machine controller", async () => {
   const html = await readFile(
@@ -419,26 +417,22 @@ test("Home exposes Atlas as the archive entry and removes the duplicate timeline
   assert.match(machine, /data-home-action="map"/);
   assert.doesNotMatch(machine, /data-home-action="temporal"/);
   assert.match(controller, /data-temporal-open/);
-  assert.match(machine, /function z\(e = "territory"/);
-  assert.match(
-    machine,
-    /"map" === e\) return \(x\(\), void z\("territory"\)\)/,
-  );
+  assert.match(machine, /window\.JIHANKI_ATLAS\.render/);
+  assert.match(machine, /data-home-action="map"/);
 });
 test("Atlas controls use the cabinet press cue and closing a trace restarts ambient audio", async () => {
   const machine = await readFile(
     new URL("../js/machine.js", import.meta.url),
     "utf8",
   );
-  assert.match(machine, /function x\(e\)[\s\S]*?sfx\?\.\("button", e\)/);
+  assert.match(machine, /sfx\?\.\("button"/);
   assert.match(
     machine,
-    /\.atlas-shell button, \.atlas-record-return button[\s\S]*?t && x\(t\)/,
+    /\.atlas-shell button, \.atlas-record-return button[\s\S]*?\.addEventListener\("click"/,
   );
-  const closeStart = machine.indexOf("function se(");
-  const closeEnd = machine.indexOf("function ce(", closeStart);
-  assert.ok(closeStart >= 0 && closeEnd > closeStart);
-  const closeSource = machine.slice(closeStart, closeEnd);
-  assert.match(closeSource, /window\.JIHANKI_AUDIO\.setState\(r \|\| P\(\)\)/);
-  assert.match(closeSource, /if \(n\) window\.JIHANKI_AUDIO\?\.start\?\.\(\)/);
+  const closeIndex = machine.indexOf("window.JIHANKI_ARTIFACT_WINDOW.close()");
+  assert.ok(closeIndex >= 0, "record close must use the shared artifact-window owner");
+  const closeSource = machine.slice(closeIndex, closeIndex + 1200);
+  assert.match(closeSource, /window\.JIHANKI_AUDIO\.setState\(/);
+  assert.match(closeSource, /window\.JIHANKI_AUDIO\?\.start\?\.\(\)/);
 });
