@@ -793,8 +793,8 @@ test("existing machine close, backdrop and Escape routes close game dialogs thro
   );
   assert.equal(harness.api.closeGameDialog("game-save-tools").accepted, true);
   assert.equal(harness.artifact.classList.contains("open"), false);
-  assert.equal(harness.context.m.overlay, "none");
-  assert.equal(harness.context.K, null);
+  assert.equal(harness.context.interactionState.overlay, "none");
+  assert.equal(harness.context.activeGameDialogId, null);
   assert.equal(opener.focusCalls, 1);
   assert.equal(harness.document.activeElement, opener);
   assert.ok(
