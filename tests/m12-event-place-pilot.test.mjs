@@ -119,7 +119,7 @@ test("four owner-approved event-place relations are factual at their recorded pr
   const assignments = relationships.placeAssignments.assignments;
   const eventAssignments = assignments.filter((assignment) => assignment.subject?.type === "event");
 
-  assert.equal(relationships.placeEntities.places.length, 4);
+  assert.equal(relationships.placeEntities.places.length, 5);
   assert.equal(eventAssignments.length, 4);
   assert.ok(eventAssignments.every((assignment) => assignment.status === "confirmed"));
   assert.ok(eventAssignments.every((assignment) => isFactualPlaceAssignment(assignment)));
