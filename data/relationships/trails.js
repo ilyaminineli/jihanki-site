@@ -389,7 +389,14 @@
             "photo-273",
             "photo-274",
           ],
-          placeIds: ["Kawaguchiko", "Tokyo", "Kashima", "Kashima Jingū", "Katori Station", "Katori Jingu"],
+          placeIds: [
+            "Kawaguchiko",
+            "Tokyo",
+            "Kashima",
+            "Kashima Jingū",
+            "Katori Station",
+            "Katori Jingu",
+          ],
           supports: [
             "ordered-bus-train-taxi-memory",
             "Katori-Jingu-visit",
@@ -410,8 +417,20 @@
           strength: "contextual",
           documentIds: [],
           recordIds: [],
-          placeIds: ["Kawaguchiko", "Tokyo", "Kashima", "Kashima Jingū", "Katori Station", "Katori Jingu"],
-          supports: ["named-transit-interchange", "Kashima-Jingu-visit", "Katori-Jingu-visit", "station-to-shrine-walk"],
+          placeIds: [
+            "Kawaguchiko",
+            "Tokyo",
+            "Kashima",
+            "Kashima Jingū",
+            "Katori Station",
+            "Katori Jingu",
+          ],
+          supports: [
+            "named-transit-interchange",
+            "Kashima-Jingu-visit",
+            "Katori-Jingu-visit",
+            "station-to-shrine-walk",
+          ],
           provenance:
             "The geography registry distinguishes Kashima as the transit interchange from Kashima Jingū, Katori Station and Katori Jingū as separate visited places.",
           limitations: [

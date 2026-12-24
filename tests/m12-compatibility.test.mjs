@@ -3,7 +3,10 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
 
-import { buildLegacyEventPlaceProjection, buildLegacyGeographyProjection } from "../scripts/m12-compatibility.mjs";
+import {
+  buildLegacyEventPlaceProjection,
+  buildLegacyGeographyProjection,
+} from "../scripts/m12-compatibility.mjs";
 import { makeValidM12Fixture } from "./fixtures/m12-contract-fixtures.mjs";
 
 const collectionFiles = [
@@ -101,7 +104,6 @@ test("photo-251 retains its broad legacy context while its target site name is c
   });
   assert.deepEqual(projection.records[0].locations, ["Uno-Misaki Tunnel", "Yamanashi"]);
 });
-
 
 test("confirmed August event-place assignments reproduce legacy event place labels without mutation", async () => {
   const window = await loadLegacyGeography();

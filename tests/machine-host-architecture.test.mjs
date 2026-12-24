@@ -333,10 +333,7 @@ test("COIN remains machine-owned archive credit and never becomes game currency"
     machine,
     /getElementById\("coin-button"\)\.addEventListener\("click",\s*\(\)\s*=>\s*\{\s*P\("physical"\)/,
   );
-  assert.match(
-    machine,
-    /function P\(e\)[\s\S]*?INSERT_CREDIT[\s\S]*?source: e \|\| "physical"/,
-  );
+  assert.match(machine, /function P\(e\)[\s\S]*?INSERT_CREDIT[\s\S]*?source: e \|\| "physical"/);
   assert.match(machine, /R\.recordPhysicalInput\("COIN"\)/);
   assert.doesNotMatch(host, /coin-button|coinButton/);
 });

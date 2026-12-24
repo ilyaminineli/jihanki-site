@@ -108,29 +108,30 @@ Additional owner clarifications:
 
 ## Batch 4 — survey checkpoint
 
-| Topic | Owner answer | Remaining limit |
-| --- | --- | --- |
-| Fuji shrine outing groups | Cannot distinguish groupings | No grouping or complete sequence |
-| Shrine order | Not remembered | No order |
-| Komuro surroundings | Visit remembered, surroundings not | No sublocation detail |
-| Fuji Five Lakes | All five lake areas visited | No per-lake dates, routes, or exact access points |
-| Aokigahara scope | Both deeper forest exploration and nearby areas | No trail boundaries or daily path reconstruction |
-| Three caves | Not enough memory to distinguish | Same outing only; order unknown |
-| Mount Ashiwada | Both visits during July 2026 stay near Saiko | Observation deck first; exact dates unknown |
-| Odawara | Several types of places, exact stops not named | Only Miyuki Beach / Miyukihama identity is specific |
-| Kamikuishiki memorial | Owner can identify from a photograph or map | Exact present-day memorial / former Satyam site match awaits visual comparison |
-| “Jiokudani” | Owner unsure what the term meant | Unresolved label; no place entity |
+| Topic                     | Owner answer                                    | Remaining limit                                                                |
+| ------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------ |
+| Fuji shrine outing groups | Cannot distinguish groupings                    | No grouping or complete sequence                                               |
+| Shrine order              | Not remembered                                  | No order                                                                       |
+| Komuro surroundings       | Visit remembered, surroundings not              | No sublocation detail                                                          |
+| Fuji Five Lakes           | All five lake areas visited                     | No per-lake dates, routes, or exact access points                              |
+| Aokigahara scope          | Both deeper forest exploration and nearby areas | No trail boundaries or daily path reconstruction                               |
+| Three caves               | Not enough memory to distinguish                | Same outing only; order unknown                                                |
+| Mount Ashiwada            | Both visits during July 2026 stay near Saiko    | Observation deck first; exact dates unknown                                    |
+| Odawara                   | Several types of places, exact stops not named  | Only Miyuki Beach / Miyukihama identity is specific                            |
+| Kamikuishiki memorial     | Owner can identify from a photograph or map     | Exact present-day memorial / former Satyam site match awaits visual comparison |
+| “Jiokudani”               | Owner unsure what the term meant                | Unresolved label; no place entity                                              |
 
 ## External-source note: Kamikuishiki memorial and Satyam numbering
 
-External sources establish that the former Kamikuishiki commune was cleared and that a publicly maintained park and memorial were created at part of the former complex. The Oxford chapter *Commemorating Crisis: State, Media, and Civil Responses to the Aum Affair* describes the former commune site and a memorial stone, while reporting that the stone itself is inscribed only as a cenotaph. A 2025 retrospective identifies the present park site as the former Satyam No. 2 area, with Satyam Nos. 1 and 4 adjacent. The Tokyo Photographic Art Museum separately catalogues a 1995 photograph explicitly titled “Aum Shinrikyo Satyam 1” in Kamikuishiki.
+External sources establish that the former Kamikuishiki commune was cleared and that a publicly maintained park and memorial were created at part of the former complex. The Oxford chapter _Commemorating Crisis: State, Media, and Civil Responses to the Aum Affair_ describes the former commune site and a memorial stone, while reporting that the stone itself is inscribed only as a cenotaph. A 2025 retrospective identifies the present park site as the former Satyam No. 2 area, with Satyam Nos. 1 and 4 adjacent. The Tokyo Photographic Art Museum separately catalogues a 1995 photograph explicitly titled “Aum Shinrikyo Satyam 1” in Kamikuishiki.
 
 These sources support the historical distinction between the numbered former facilities and the present memorial landscape; they do **not** prove that the memorial stone stands on the exact footprint of Satyam 1. The owner's recollection of visiting the former site and seeing a memorial remains recorded as owner testimony. The exact site label should be reconciled against the owner's photograph or map before any precise place assignment is made.
 
 Sources:
-- Oxford Academic, *Commemorating Crisis: State, Media, and Civil Responses to the Aum Affair*: https://academic.oup.com/british-academy-scholarship-online/book/44964/chapter/385185926
+
+- Oxford Academic, _Commemorating Crisis: State, Media, and Civil Responses to the Aum Affair_: https://academic.oup.com/british-academy-scholarship-online/book/44964/chapter/385185926
 - FRIDAY DIGITAL, retrospective on the former Kamikuishiki sites (2025): https://en.friday.news/article/35422
-- Tokyo Photographic Art Museum collection record, *Aum Shinrikyo Satyam 1, Kamikuishiki-mura*: https://museumcollection.tokyo/en/works/106135/
+- Tokyo Photographic Art Museum collection record, _Aum Shinrikyo Satyam 1, Kamikuishiki-mura_: https://museumcollection.tokyo/en/works/106135/
 
 ## Resume point
 

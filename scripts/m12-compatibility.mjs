@@ -132,17 +132,12 @@ export function buildLegacyGeographyProjection({
   };
 }
 
-
 /**
  * Build a read-only compatibility view of legacy event place labels from the
  * confirmed target assignment store. Legacy event rows remain authoritative
  * until every downstream consumer has parity evidence.
  */
-export function buildLegacyEventPlaceProjection({
-  events,
-  placeEntities,
-  placeAssignments,
-}) {
+export function buildLegacyEventPlaceProjection({ events, placeEntities, placeAssignments }) {
   if (!Array.isArray(events)) throw new TypeError("events must be an array.");
   if (!Array.isArray(placeEntities?.places)) {
     throw new TypeError("placeEntities.places must be an array.");

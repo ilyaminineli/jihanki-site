@@ -137,12 +137,12 @@ See [M12 Uno-Misaki Tunnel place pilot](M12_PLACE_PILOT_UNO_MISAKI.md) for the s
 
 The project owner approved the four existing event-place assignments for promotion to **confirmed** status. The canonical assignments are recorded in `data/relationships/place-assignments.js` with an explicit `ownerApproval` record dated 24 December 2026:
 
-| Event | Place | Role | Retained precision |
-| --- | --- | --- | --- |
-| 15 August — Nagahama Furusato Festival | Nagahama | event-area | district |
-| 15 August — Nagahama Furusato Festival | Lake Kawaguchi | event-area | site |
-| 16 August — Mt. Fuji Lantern Floating | Oishi Park | event-venue | venue |
-| 16 August — Mt. Fuji Lantern Floating | Lake Kawaguchi | event-area | site |
+| Event                                  | Place          | Role        | Retained precision |
+| -------------------------------------- | -------------- | ----------- | ------------------ |
+| 15 August — Nagahama Furusato Festival | Nagahama       | event-area  | district           |
+| 15 August — Nagahama Furusato Festival | Lake Kawaguchi | event-area  | site               |
+| 16 August — Mt. Fuji Lantern Floating  | Oishi Park     | event-venue | venue              |
+| 16 August — Mt. Fuji Lantern Floating  | Lake Kawaguchi | event-area  | site               |
 
 This is an owner-approved documentary association at the stated event-area / venue level. It does **not** identify the exact festival or lantern-release position, individual camera positions, a shoreline point, GPS coordinates, or route geometry. All four place entities retain `spatialAnchor: null`; the raw observation store remains empty. The 15 August `photo-180` filename/date conflict remains preserved as source provenance, and Julia's explanation of the lantern observance remains attributed recollection.
 
@@ -164,12 +164,12 @@ The parity tests compare every current archive record's location array and aggre
 
 `scripts/m12-legacy-coverage.mjs` and `tests/m12-legacy-coverage.test.mjs` provide a read-only census across v2 event place labels, name-based place-link endpoints, route stops and route-evidence place names. The current four-place registry covers **13 of 163 occurrences**; **150 remain unresolved** and none are ambiguous:
 
-| Domain | Total | Resolved | Unresolved |
-| --- | ---: | ---: | ---: |
-| Events | 4 | 4 | 0 |
-| Place links | 90 | 9 | 81 |
-| Routes | 69 | 0 | 69 |
-| **Total** | **163** | **13** | **150** |
+| Domain      |   Total | Resolved | Unresolved |
+| ----------- | ------: | -------: | ---------: |
+| Events      |       4 |        4 |          0 |
+| Place links |      90 |        9 |         81 |
+| Routes      |      69 |        0 |         69 |
+| **Total**   | **163** |   **13** |    **150** |
 
 Resolved labels are Lake Kawaguchi, Nagahama, Oishi Park and Uno-Misaki Tunnel. Unresolved labels receive no generated IDs. The census is preparatory evidence, not a migration or place-identification decision; similar labels are not merged by spelling and ordered route stops do not establish geometry.
 
@@ -196,8 +196,6 @@ The existing photo IDs attached to the route remain unchanged; this update does 
 The current read-only census now covers **164 occurrences: 15 resolved, 149 unresolved, zero ambiguous**. Events are 4/4 resolved, place links 10/90, and routes 1/70. The confirmed Kashima Jingū identity resolves one existing place-link label and the newly recorded route stop. All other unresolved labels remain without generated IDs.
 
 The next owner/participant review is a structured memory survey. It must collect first-hand status (visited, transfer, passed nearby, context only, planned, or unknown), exact name/identity distinctions, source/photo references and confidence separately. Responses are evidence leads, not automatic approvals. Do not merge similar labels, promote a route line, or mint a place ID from a poll response alone. The review sheet is prepared for the project owner to distribute; M12 remains **IN PROGRESS / NOT ACCEPTED** pending the remaining source review, place-link and route compatibility coverage, downstream parity and exact-head acceptance.
-
-
 
 ## 15. Owner travel clarification ledger — 25 December 2026
 
