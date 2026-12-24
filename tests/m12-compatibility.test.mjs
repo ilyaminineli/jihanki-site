@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
 
-import { buildLegacyGeographyProjection } from "../scripts/m12-compatibility.mjs";
+import { buildLegacyEventPlaceProjection, buildLegacyGeographyProjection } from "../scripts/m12-compatibility.mjs";
 import { makeValidM12Fixture } from "./fixtures/m12-contract-fixtures.mjs";
 
 const collectionFiles = [
@@ -27,6 +27,7 @@ async function loadLegacyGeography() {
     "../js/geography.js",
     "../data/relationships/places.js",
     "../data/relationships/place-assignments.js",
+    "../data/relationships/events.js",
   ];
   for (const path of files) {
     const source = await readFile(new URL(path, import.meta.url), "utf8");
@@ -99,6 +100,34 @@ test("photo-251 retains its broad legacy context while its target site name is c
     placeAssignments: window.JIHANKI_RELATIONSHIP_DATA.placeAssignments,
   });
   assert.deepEqual(projection.records[0].locations, ["Uno-Misaki Tunnel", "Yamanashi"]);
+});
+
+
+test("confirmed August event-place assignments reproduce legacy event place labels without mutation", async () => {
+  const window = await loadLegacyGeography();
+  const events = window.JIHANKI_EVENT_DATA.events;
+  const placeEntities = window.JIHANKI_RELATIONSHIP_DATA.placeEntities;
+  const placeAssignments = window.JIHANKI_RELATIONSHIP_DATA.placeAssignments;
+  const before = JSON.stringify({ events, placeEntities, placeAssignments });
+
+  const projection = buildLegacyEventPlaceProjection({
+    events,
+    placeEntities,
+    placeAssignments,
+  });
+
+  assert.deepEqual(projection.diagnostics, []);
+  assert.deepEqual(
+    projection.events,
+    events.map((event) => ({ id: event.id, placeIds: event.placeIds })),
+  );
+  assert.deepEqual(projection.appliedAssignmentIds, [
+    "assignment-event-2026-08-15-nagahama-area",
+    "assignment-event-2026-08-15-lake-kawaguchi-area",
+    "assignment-event-2026-08-16-oishi-park-venue",
+    "assignment-event-2026-08-16-lake-kawaguchi-area",
+  ]);
+  assert.equal(JSON.stringify({ events, placeEntities, placeAssignments }), before);
 });
 
 test("unconfirmed assignments are ignored and ambiguous aliases are never selected arbitrarily", () => {
