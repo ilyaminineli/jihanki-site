@@ -119,29 +119,6 @@ The target place stores are not loaded by the production runtime. Current v2 eve
 
 **M12 remains IN PROGRESS / NOT ACCEPTED.** The bounded place pilot and geography parity are complete. Event, place-link and route coverage, source-backed identity expansion, downstream consumer parity and exact-head runtime acceptance remain outstanding.
 
-## 10. Owner-approved August event-place cluster — 24 December 2026
-
-The project owner approved the four existing event-place assignments for promotion to **confirmed** status. The canonical assignments are recorded in `data/relationships/place-assignments.js` with an explicit `ownerApproval` record dated 24 December 2026:
-
-| Event | Place | Role | Retained precision |
-| --- | --- | --- | --- |
-| 15 August — Nagahama Furusato Festival | Nagahama | event-area | district |
-| 15 August — Nagahama Furusato Festival | Lake Kawaguchi | event-area | site |
-| 16 August — Mt. Fuji Lantern Floating | Oishi Park | event-venue | venue |
-| 16 August — Mt. Fuji Lantern Floating | Lake Kawaguchi | event-area | site |
-
-This is an owner-approved documentary association at the stated event-area / venue level. It does **not** identify the exact festival or lantern-release position, individual camera positions, a shoreline point, GPS coordinates, or route geometry. All four place entities retain `spatialAnchor: null`; the raw observation store remains empty. The 15 August `photo-180` filename/date conflict remains preserved as source provenance, and Julia's explanation of the lantern observance remains attributed recollection.
-
-The M12 event-place regression now requires the four assignments to be confirmed, owner-attributed and limitation-preserving; it also checks that no coordinates are introduced.
-
-**Read-only event-place compatibility — 24 December 2026:** `buildLegacyEventPlaceProjection` is now implemented in `scripts/m12-compatibility.mjs`. It derives the legacy event `placeIds` projection from confirmed target assignments, checks exact ordered label parity, reports unresolved event/place references and leaves the legacy and target stores unchanged. The regression verifies all four approved assignment IDs and no input mutation. This is an adapter/parity step, not a v2 event-model migration.
-
-**Legacy-name census — 24 December 2026:** the current four-place registry covers 13 of 163 legacy occurrences; 150 remain unresolved and none are ambiguous. Domain coverage: events 4/4; place links 9/90; routes 0/69. The resolved labels are Lake Kawaguchi, Nagahama, Oishi Park and Uno-Misaki Tunnel. Unresolved labels remain without generated place IDs. The next M12 review should source-check high-frequency place-link/route labels (including Kawaguchiko, Lake Saiko, Fujikawaguchiko, Katori Station and Katori Jingu) as distinct candidates; do not merge similar names or infer route geometry.
-
- This approval closes the bounded event-place decision only. It does not accept M12 as a whole, migrate the legacy v2 event model, resolve the remaining M11 owner queue, or authorize M13.
-
-**Next M12 implementation gate:** extend the read-only compatibility and parity harness across the confirmed event-place cluster and target event/place-link/route stores. Preserve legacy projections until exact-head parity and all existing consumers are verified. Do not infer day-chapter links or route geometry.
-
 ## 9. Bounded place pilot — 21 December 2026
 
 See [M12 Uno-Misaki Tunnel place pilot](M12_PLACE_PILOT_UNO_MISAKI.md) for the source ledger and exact limits.
@@ -156,18 +133,52 @@ See [M12 Uno-Misaki Tunnel place pilot](M12_PLACE_PILOT_UNO_MISAKI.md) for the s
 
 **Read-only geography parity:** `scripts/m12-compatibility.mjs` now reproduces every current archive record's legacy geography location array and aggregate place counts after applying the approved target assignment. `tests/m12-compatibility.test.mjs` checks field-for-field equality, immutability, candidate exclusion and ambiguous-alias rejection. This is place-projection parity for the current archive baseline, not runtime migration or consumer acceptance. Event v2/v3, place links, route stops, chronology, Memory Map and event-reader compatibility remain outstanding.
 
-## 10. Owner approval and read-only parity checkpoint — 21 December 2026
+## 10. Owner-approved August event-place cluster — 24 December 2026
 
-The project owner approved the `photo-251` depiction claim at site precision. The approval scope and review state are stored on the assignment row; the row is now `confirmed` and `documentary`. The source date remains 3 August 2026 at 20:15.
+The project owner approved the four existing event-place assignments for promotion to **confirmed** status. The canonical assignments are recorded in `data/relationships/place-assignments.js` with an explicit `ownerApproval` record dated 24 December 2026:
+
+| Event | Place | Role | Retained precision |
+| --- | --- | --- | --- |
+| 15 August — Nagahama Furusato Festival | Nagahama | event-area | district |
+| 15 August — Nagahama Furusato Festival | Lake Kawaguchi | event-area | site |
+| 16 August — Mt. Fuji Lantern Floating | Oishi Park | event-venue | venue |
+| 16 August — Mt. Fuji Lantern Floating | Lake Kawaguchi | event-area | site |
+
+This is an owner-approved documentary association at the stated event-area / venue level. It does **not** identify the exact festival or lantern-release position, individual camera positions, a shoreline point, GPS coordinates, or route geometry. All four place entities retain `spatialAnchor: null`; the raw observation store remains empty. The 15 August `photo-180` filename/date conflict remains preserved as source provenance, and Julia's explanation of the lantern observance remains attributed recollection.
+
+The event-place regression requires the four assignments to be confirmed, owner-attributed and limitation-preserving; it also checks that no coordinates are introduced. This closes the four assignment decisions only. It does not accept M12 as a whole, migrate the legacy v2 event model, resolve the remaining M11 owner queue, or authorize M13.
+
+## 11. Read-only place and event-place parity checkpoint — 24 December 2026
+
+The project owner also approved the `photo-251` depiction claim at site precision. Its source date remains 3 August 2026 at 20:15.
 
 The read-only adapter in `scripts/m12-compatibility.mjs` overlays confirmed documentary M12 place assignments on the current legacy geography projection. It retains legacy locations for non-migrated claims and records, rewrites a matching preferred/alternate label to the target preferred name, refuses ambiguous matches, and does not mutate source rows.
 
-The parity test compares every current archive record's location array and aggregate place-name counts field-for-field. The adapter does not load in `index.html`; no production caller has switched. Place-link/event/route stores and downstream runtime projections remain on their legacy authorities.
+The same module now exposes `buildLegacyEventPlaceProjection`: it derives the legacy event `placeIds` projection from confirmed target assignments, checks exact ordered label parity, reports unresolved event/place references and leaves the legacy and target stores unchanged. `tests/m12-compatibility.test.mjs` verifies the four approved event-place assignment IDs, ordered parity for the legacy event rows and no input mutation.
 
-**Current result:** owner approval and place-geography preview parity are complete. M12 remains **IN PROGRESS / NOT ACCEPTED** until adapter coverage is expanded to populated target domains, consumer parity and runtime acceptance are demonstrated, and M11 dependencies relevant to further pilots are addressed.
+The parity tests compare every current archive record's location array and aggregate place-name counts field-for-field, and compare the confirmed target event-place assignments against the legacy v2 event labels. The adapters do not load in `index.html`; no production caller has switched. The v2 event model, place-link store and route-stop store remain legacy authorities.
 
-## 12. Legacy-name coverage census — 21 December 2026
+**Current result:** the bounded place and event-place read-only parity checks pass. M12 remains **IN PROGRESS / NOT ACCEPTED** until the remaining place-link/route adapter coverage, downstream consumer parity and exact-head consumer acceptance are demonstrated, and M11 dependencies relevant to further pilots are addressed.
 
-`scripts/m12-legacy-coverage.mjs` and `tests/m12-legacy-coverage.test.mjs` provide a read-only coverage census across the current v2 event place labels, name-based place-link endpoints, route stops and route-evidence place names. Labels are resolved only against existing stable M12 place entities and their declared names/aliases. The report separates resolved, unresolved and ambiguous labels, preserves all candidate IDs for ambiguous names, and never derives an ID from a display string.
+## 12. Legacy-name coverage census — 24 December 2026
 
-This census is preparatory evidence for the next bounded migration. It does not promote unresolved names, edit current event/link/route rows or infer route geometry from ordered stops or `mapLine`. The next gate is source review and explicit decisions for a small group of unresolved names that are needed by one selected event or relationship cluster; only then should target entities/assignments/edges be added and compatibility parity extended.
+`scripts/m12-legacy-coverage.mjs` and `tests/m12-legacy-coverage.test.mjs` provide a read-only census across v2 event place labels, name-based place-link endpoints, route stops and route-evidence place names. The current four-place registry covers **13 of 163 occurrences**; **150 remain unresolved** and none are ambiguous:
+
+| Domain | Total | Resolved | Unresolved |
+| --- | ---: | ---: | ---: |
+| Events | 4 | 4 | 0 |
+| Place links | 90 | 9 | 81 |
+| Routes | 69 | 0 | 69 |
+| **Total** | **163** | **13** | **150** |
+
+Resolved labels are Lake Kawaguchi, Nagahama, Oishi Park and Uno-Misaki Tunnel. Unresolved labels receive no generated IDs. The census is preparatory evidence, not a migration or place-identification decision; similar labels are not merged by spelling and ordered route stops do not establish geometry.
+
+## 13. Next bounded source-review candidate — Katori final-day sequence — 24 December 2026
+
+The next source-review candidate is the `takismana-katori-final-day` sequence, supported by the first-person document `takismana-katori` and the linked 19 August photo set (`photo-32`, `photo-33`, `photo-35`, `photo-36`, `photo-37`, `photo-68`, `photo-69`, `photo-273`, `photo-274`). The current route sequence is Kawaguchiko → Tokyo → Kashima → Katori Station → Katori Jingū → Katori Station → Kashima → Tokyo.
+
+The first-person account directly supports the bus to Kashima, local train to Katori Station, the visit to Katori Jingū and the return through Kashima. The roughly half-hour station-to-shrine walk is a recollected duration, not a measured path. The narrative calls this the last day in Japan without stating the calendar date; the 19 August document/photo timestamps corroborate the date. The airport remains unnamed.
+
+**Owner clarification required:** the source document says the travellers had time to stop at Kashima Jingū before going to the railway station, while the route record and later editorial interpretation treat Kashima Jingū as pilgrimage context rather than a visited stop. Do not promote a Kashima Jingū visit until this conflict is resolved. Kashima as a transit interchange, Kashima Jingū as a shrine, Katori as a locality, Katori Station and Katori Jingū must remain distinct identities. Likewise, do not merge Kawaguchiko or Fujikawaguchiko with Lake Kawaguchi without source-backed identity and scope.
+
+This is a review candidate only. No new place entity, assignment, route segment, coordinate or map line is added. The trail retains `mapLine: false`; no bus line, train service, taxi route, exact airport or measured walking geometry is inferred.
