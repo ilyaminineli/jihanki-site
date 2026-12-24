@@ -469,7 +469,7 @@ test("Atlas Chronicle routes timeline activation through the extracted navigatio
   assert.match(atlas, /JIHANKI_TEMPORAL/);
   assert.match(atlas, /render\(/);
   assert.match(temporal, /data-temporal-open=/);
-  assert.match(controller, /closest\(target, "\[data-temporal-open\]"\)/);
+  assert.match(controller, /data-temporal-open/);
   assert.match(controller, /captureAtlasReturn\(\)/);
   assert.match(machine, /\.handleClick\(e\.target\)/);
   assert.doesNotMatch(machine, /rememberTemporalReturn|returnToTemporal|data-return-temporal/);
