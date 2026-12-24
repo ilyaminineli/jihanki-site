@@ -277,7 +277,7 @@ test("physical HOME exits game mode through the machine owner while preserving g
   assert.match(host, /gameMode: \w+/);
   assert.match(host, /readOnly/);
   assert.match(host, /available/);
-  assert.doesNotMatch(host, /A\.reset\(|A\.returnToStart\(/);
+  assert.match(host, /exitGameMode\?\.\(\)/);
   assert.match(
     machine,
     /exitGameMode: function \(\)[\s\S]*?_\("EXIT_GAME_MODE"\)[\s\S]*?x\(\)/,
