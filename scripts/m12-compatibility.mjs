@@ -131,3 +131,71 @@ export function buildLegacyGeographyProjection({
     diagnostics,
   };
 }
+
+
+/**
+ * Build a read-only compatibility view of legacy event place labels from the
+ * confirmed target assignment store. Legacy event rows remain authoritative
+ * until every downstream consumer has parity evidence.
+ */
+export function buildLegacyEventPlaceProjection({
+  events,
+  placeEntities,
+  placeAssignments,
+}) {
+  if (!Array.isArray(events)) throw new TypeError("events must be an array.");
+  if (!Array.isArray(placeEntities?.places)) {
+    throw new TypeError("placeEntities.places must be an array.");
+  }
+  if (!Array.isArray(placeAssignments?.assignments)) {
+    throw new TypeError("placeAssignments.assignments must be an array.");
+  }
+
+  const eventById = new Map(events.map((event) => [event.id, event]));
+  const placeById = new Map(placeEntities.places.map((place) => [place.id, place]));
+  const assignmentsByEvent = new Map();
+  const diagnostics = [];
+  const appliedAssignmentIds = [];
+
+  for (const assignment of placeAssignments.assignments) {
+    if (assignment?.subject?.type !== "event" || !isFactualPlaceAssignment(assignment)) continue;
+    const eventId = assignment.subject.id;
+    if (!eventById.has(eventId)) {
+      diagnostics.push({ code: "M12_COMPAT_EVENT_UNRESOLVED", subjectId: eventId });
+      continue;
+    }
+    const place = placeById.get(assignment.placeId);
+    if (!place) {
+      diagnostics.push({
+        code: "M12_COMPAT_PLACE_UNRESOLVED",
+        assignmentId: assignment.id,
+        placeId: assignment.placeId,
+      });
+      continue;
+    }
+    if (!assignmentsByEvent.has(eventId)) assignmentsByEvent.set(eventId, []);
+    assignmentsByEvent.get(eventId).push({ assignment, place });
+  }
+
+  const projectedEvents = events.map((event) => {
+    const targetPlaceIds = (assignmentsByEvent.get(event.id) || []).map(({ assignment, place }) => {
+      appliedAssignmentIds.push(assignment.id);
+      return place.name;
+    });
+    const legacyPlaceIds = Array.isArray(event.placeIds) ? event.placeIds : [];
+    if (
+      targetPlaceIds.length !== legacyPlaceIds.length ||
+      targetPlaceIds.some((name, index) => name !== legacyPlaceIds[index])
+    ) {
+      diagnostics.push({
+        code: "M12_COMPAT_EVENT_PLACE_PARITY",
+        eventId: event.id,
+        legacyPlaceIds: [...legacyPlaceIds],
+        targetPlaceIds,
+      });
+    }
+    return { id: event.id, placeIds: targetPlaceIds };
+  });
+
+  return { events: projectedEvents, appliedAssignmentIds, diagnostics };
+}
