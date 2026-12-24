@@ -196,3 +196,11 @@ The current shared `game-design` HEAD is `a5ccb3fe3c40140600b536a3d021ff8755f81d
 - Failure logs show multiple source-shape assertions that depend on the prior minified representation, alongside a JSON parse error and a test-evaluation `R is not defined` error. Treat these as unclassified until each is checked; do not label the full failure set cosmetic.
 
 **Next coordinator gate:** reconcile all 37 regression failures and six focused machine-navigation failures; repair test contracts without weakening ownership/behavior assertions; fix any actual source or harness defects; then rerun both workflows at one exact HEAD. Do not re-minify/revert wholesale. No further M44 extraction, new game content or M17 expansion is authorised while this gate is red. Human/device/assistive/audio/owner gates remain independently open.
+
+
+## Owner direction — formatting, tests, Soundscape and M12–M17 sequence (24 December 2026)
+
+- **Prettier:** use `npx.cmd prettier --write . --ignore-unknown`; repository rules and generated-file exclusions live in `.prettierrc.json` and `.prettierignore`. See [Code Formatting](../qa/CODE_FORMATTING.md). Do not blanket-ignore `data/`; authored source data remains reviewable.
+- **Tests:** do not delete failures wholesale. Reconcile brittle source-shape checks against stable runtime/API/ownership behavior; remove only proven duplicates with equivalent coverage. Classify production regressions, test-harness defects and formatting-sensitive assertions separately.
+- **Soundscape:** frozen by project-owner direction for this pass. Keep existing generated audio, assets, cue mapping, single shared audio owner, mute and panel-suppression behavior unchanged. No new sound generation, cue swaps, registration or refactor.
+- **Milestone order:** restore exact-head CI, then continue M12 → M13 → M14 → M15 → M16 under their existing gates. M11 owner/evidence work remains open and cannot be silently bypassed. M17 remains blocked until M16 human/device/assistive/audio/owner acceptance. No expansion of game content as a substitute for those gates.
