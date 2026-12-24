@@ -821,6 +821,6 @@ test("existing machine close, backdrop and Escape routes close game dialogs thro
   );
   assert.match(artifactSource, /"Escape" === \w+\.key/);
   assert.match(artifactSource, /"Tab" !== \w+\.key/);
-  assert.match(artifactSource, /event\.preventDefault\(\)/);
+  assert.match(artifactSource, /\w+\.preventDefault\(\)/);
   assert.match(artifactSource, /restoreFocus/);
 });
