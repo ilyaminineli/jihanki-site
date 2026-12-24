@@ -132,7 +132,13 @@ The project owner approved the four existing event-place assignments for promoti
 
 This is an owner-approved documentary association at the stated event-area / venue level. It does **not** identify the exact festival or lantern-release position, individual camera positions, a shoreline point, GPS coordinates, or route geometry. All four place entities retain `spatialAnchor: null`; the raw observation store remains empty. The 15 August `photo-180` filename/date conflict remains preserved as source provenance, and Julia's explanation of the lantern observance remains attributed recollection.
 
-The M12 event-place regression now requires the four assignments to be confirmed, owner-attributed and limitation-preserving; it also checks that no coordinates are introduced. This approval closes the bounded event-place decision only. It does not accept M12 as a whole, migrate the legacy v2 event model, resolve the remaining M11 owner queue, or authorize M13.
+The M12 event-place regression now requires the four assignments to be confirmed, owner-attributed and limitation-preserving; it also checks that no coordinates are introduced.
+
+**Read-only event-place compatibility — 24 December 2026:** `buildLegacyEventPlaceProjection` is now implemented in `scripts/m12-compatibility.mjs`. It derives the legacy event `placeIds` projection from confirmed target assignments, checks exact ordered label parity, reports unresolved event/place references and leaves the legacy and target stores unchanged. The regression verifies all four approved assignment IDs and no input mutation. This is an adapter/parity step, not a v2 event-model migration.
+
+**Legacy-name census — 24 December 2026:** the current four-place registry covers 13 of 163 legacy occurrences; 150 remain unresolved and none are ambiguous. Domain coverage: events 4/4; place links 9/90; routes 0/69. The resolved labels are Lake Kawaguchi, Nagahama, Oishi Park and Uno-Misaki Tunnel. Unresolved labels remain without generated place IDs. The next M12 review should source-check high-frequency place-link/route labels (including Kawaguchiko, Lake Saiko, Fujikawaguchiko, Katori Station and Katori Jingu) as distinct candidates; do not merge similar names or infer route geometry.
+
+ This approval closes the bounded event-place decision only. It does not accept M12 as a whole, migrate the legacy v2 event model, resolve the remaining M11 owner queue, or authorize M13.
 
 **Next M12 implementation gate:** extend the read-only compatibility and parity harness across the confirmed event-place cluster and target event/place-link/route stores. Preserve legacy projections until exact-head parity and all existing consumers are verified. Do not infer day-chapter links or route geometry.
 

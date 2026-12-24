@@ -79,7 +79,7 @@ function projectLegacyEventToM12(event, sourceDocument) {
   };
 }
 
-test("August event-place candidates validate against target event/date references", async () => {
+test("August event-place assignments validate against target event/date references", async () => {
   const { window, documents } = await loadSource();
   const relationships = window.JIHANKI_RELATIONSHIP_DATA;
   const legacyEvents = window.JIHANKI_EVENT_DATA.events;
