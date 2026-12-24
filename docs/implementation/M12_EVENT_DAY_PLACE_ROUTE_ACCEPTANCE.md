@@ -119,6 +119,23 @@ The target place stores are not loaded by the production runtime. Current v2 eve
 
 **M12 remains IN PROGRESS / NOT ACCEPTED.** The bounded place pilot and geography parity are complete. Event, place-link and route coverage, source-backed identity expansion, downstream consumer parity and exact-head runtime acceptance remain outstanding.
 
+## 10. Owner-approved August event-place cluster — 24 December 2026
+
+The project owner approved the four existing event-place assignments for promotion to **confirmed** status. The canonical assignments are recorded in `data/relationships/place-assignments.js` with an explicit `ownerApproval` record dated 24 December 2026:
+
+| Event | Place | Role | Retained precision |
+| --- | --- | --- | --- |
+| 15 August — Nagahama Furusato Festival | Nagahama | event-area | district |
+| 15 August — Nagahama Furusato Festival | Lake Kawaguchi | event-area | site |
+| 16 August — Mt. Fuji Lantern Floating | Oishi Park | event-venue | venue |
+| 16 August — Mt. Fuji Lantern Floating | Lake Kawaguchi | event-area | site |
+
+This is an owner-approved documentary association at the stated event-area / venue level. It does **not** identify the exact festival or lantern-release position, individual camera positions, a shoreline point, GPS coordinates, or route geometry. All four place entities retain `spatialAnchor: null`; the raw observation store remains empty. The 15 August `photo-180` filename/date conflict remains preserved as source provenance, and Julia's explanation of the lantern observance remains attributed recollection.
+
+The M12 event-place regression now requires the four assignments to be confirmed, owner-attributed and limitation-preserving; it also checks that no coordinates are introduced. This approval closes the bounded event-place decision only. It does not accept M12 as a whole, migrate the legacy v2 event model, resolve the remaining M11 owner queue, or authorize M13.
+
+**Next M12 implementation gate:** extend the read-only compatibility and parity harness across the confirmed event-place cluster and target event/place-link/route stores. Preserve legacy projections until exact-head parity and all existing consumers are verified. Do not infer day-chapter links or route geometry.
+
 ## 9. Bounded place pilot — 21 December 2026
 
 See [M12 Uno-Misaki Tunnel place pilot](M12_PLACE_PILOT_UNO_MISAKI.md) for the source ledger and exact limits.
