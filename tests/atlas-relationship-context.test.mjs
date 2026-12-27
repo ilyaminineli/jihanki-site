@@ -463,7 +463,7 @@ test("M11–M12 relationship projections deep-copy nested provenance arrays", ()
   assert.deepEqual(Array.from(edgeSource.evidence[0].documentIds), ["daily-2026-08-15"]);
 });
 
-test("Kashima is a transit interchange, not a visited Kashima Jingū location", async () => {
+test("Kashima transit and the owner-confirmed Kashima Jingū visit remain distinct geography entries", async () => {
   const context = vm.createContext({ window: {} });
   for (const file of [
     "data/archive/collections/videos.js",
@@ -485,7 +485,10 @@ test("Kashima is a transit interchange, not a visited Kashima Jingū location", 
 
   const record = context.window.JIHANKI_ARCHIVE.find((item) => item.id === "takismana-katori");
   const places = context.window.JIHANKI_GEOGRAPHY.locations(record);
-  assert.ok(places.includes("Kashima"));
+  assert.ok(places.includes("Kashima"), "the transit interchange remains represented");
+  assert.ok(places.includes("Kashima Jingū"), "the owner-confirmed shrine visit must be represented separately");
   assert.ok(places.includes("Katori Station"));
-  assert.ok(!places.includes("Kashima Jingū"));
+  const geographyPlaces = context.window.JIHANKI_GEOGRAPHY.places();
+  assert.ok(geographyPlaces.some((place) => place.name === "Kashima"));
+  assert.ok(geographyPlaces.some((place) => place.name === "Kashima Jingū"));
 });
