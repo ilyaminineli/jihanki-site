@@ -204,3 +204,10 @@ The project owner completed four batches of first-person travel clarification. T
 The ledger preserves unresolved groupings, order, exact sublocations, dates, and photo matches. In particular, it does not equate the Kamikuishiki memorial footprint with Satyam 1 without visual confirmation, and it leaves “Jiokudani” unidentified. The owner requested that the survey be paused after Batch 4; do not prepare Batch 5 until explicitly resumed.
 
 This is owner-source documentation only. It does not mint place IDs, promote place assignments, edit canonical archive or route data, assign photos, introduce coordinates/geometry, change runtime behavior, or reopen frozen soundscape work. M12 remains **IN PROGRESS / NOT ACCEPTED**.
+
+
+## 16. Read-only place-link and route projection foundation — 27 December 2026
+
+The compatibility layer now includes stable-ID place-link and route projections alongside the existing archive-geography and event-place projections. Place-link endpoints resolve only through registered place IDs; unresolved endpoints are diagnostic and are not guessed. Route stops resolve through their own confirmed route-stop assignments. The legacy `mapLine` flag is derived only from segment geometry carrying source-observation references; ordered stops without measured geometry remain sequence-only.
+
+The implementation is deliberately adapter-only: no legacy place-link or trail rows were rewritten, no new place identities or assignments were minted, and no runtime consumer was switched. Synthetic fixtures exercise a sequence-only route, a measured route, endpoint conversion, unresolved-stop withholding and source immutability. This advances the M12 migration foundation without claiming M12 acceptance or bypassing the paused owner-clarification survey.

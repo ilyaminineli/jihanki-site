@@ -6,6 +6,8 @@ import vm from "node:vm";
 import {
   buildLegacyEventPlaceProjection,
   buildLegacyGeographyProjection,
+  buildLegacyPlaceLinkProjection,
+  buildLegacyTrailProjection,
 } from "../scripts/m12-compatibility.mjs";
 import { makeValidM12Fixture } from "./fixtures/m12-contract-fixtures.mjs";
 
@@ -163,4 +165,57 @@ test("unconfirmed assignments are ignored and ambiguous aliases are never select
   assert.ok(
     ambiguousProjection.diagnostics.some((issue) => issue.code === "M12_COMPAT_ALIAS_AMBIGUOUS"),
   );
+});
+
+
+test("M12 place-link adapter projects stable endpoints to exact legacy labels without mutation", () => {
+  const fixture = makeValidM12Fixture();
+  const before = JSON.stringify({ places: fixture.places, links: fixture.placeLinks });
+  const projection = buildLegacyPlaceLinkProjection({
+    placeEntities: fixture.places,
+    placeLinkGraph: fixture.placeLinks,
+  });
+  assert.deepEqual(projection.diagnostics, []);
+  assert.deepEqual(projection.links, [{
+    kind: "within",
+    label: "SYNTHETIC CONTAINMENT",
+    evidence: fixture.placeLinks.links[0].evidence,
+    from: "Example Park",
+    to: "Example City",
+  }]);
+  assert.equal(JSON.stringify({ places: fixture.places, links: fixture.placeLinks }), before);
+});
+
+test("M12 route adapter preserves ordered stops and derives lines only from measured geometry", () => {
+  const fixture = makeValidM12Fixture();
+  const before = JSON.stringify({ routes: fixture.routes, assignments: fixture.assignments, places: fixture.places });
+  const projection = buildLegacyTrailProjection({
+    routes: fixture.routes,
+    placeEntities: fixture.places,
+    placeAssignments: fixture.assignments,
+  });
+  assert.deepEqual(projection.diagnostics, []);
+  assert.deepEqual(projection.routes.map((route) => ({
+    id: route.id,
+    stops: route.stops,
+    mapLine: route.mapLine,
+  })), [
+    { id: "synthetic-sequence-route", stops: ["Example Park", "Example City"], mapLine: false },
+    { id: "synthetic-measured-route", stops: ["Example Park", "Example City"], mapLine: true },
+  ]);
+  assert.deepEqual(projection.appliedRouteIds, ["synthetic-sequence-route", "synthetic-measured-route"]);
+  assert.equal(JSON.stringify({ routes: fixture.routes, assignments: fixture.assignments, places: fixture.places }), before);
+});
+
+test("M12 route adapter withholds routes containing unconfirmed or unresolved stops", () => {
+  const fixture = makeValidM12Fixture();
+  fixture.assignments.assignments[2] = { ...fixture.assignments.assignments[2], status: "candidate" };
+  const projection = buildLegacyTrailProjection({
+    routes: { schemaVersion: 2, routes: [fixture.routes.routes[0]] },
+    placeEntities: fixture.places,
+    placeAssignments: fixture.assignments,
+  });
+  assert.deepEqual(projection.routes, []);
+  assert.deepEqual(projection.appliedRouteIds, []);
+  assert.ok(projection.diagnostics.some((issue) => issue.code === "M12_COMPAT_ROUTE_STOP_UNRESOLVED"));
 });

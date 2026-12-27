@@ -194,3 +194,89 @@ export function buildLegacyEventPlaceProjection({ events, placeEntities, placeAs
 
   return { events: projectedEvents, appliedAssignmentIds, diagnostics };
 }
+
+
+/**
+ * Project stable-ID place edges back into the legacy name-based relationship
+ * shape. Unresolved endpoints are reported and never guessed from partial text.
+ */
+export function buildLegacyPlaceLinkProjection({ placeEntities, placeLinkGraph }) {
+  if (!Array.isArray(placeEntities?.places)) throw new TypeError("placeEntities.places must be an array.");
+  if (!Array.isArray(placeLinkGraph?.links)) throw new TypeError("placeLinkGraph.links must be an array.");
+  const placeById = new Map(placeEntities.places.map((place) => [place.id, place]));
+  const diagnostics = [];
+  const links = [];
+  for (const [index, link] of placeLinkGraph.links.entries()) {
+    const from = placeById.get(link?.fromPlaceId);
+    const to = placeById.get(link?.toPlaceId);
+    if (!from || !to) {
+      diagnostics.push({
+        code: "M12_COMPAT_PLACE_LINK_ENDPOINT_UNRESOLVED",
+        index,
+        fromPlaceId: link?.fromPlaceId ?? null,
+        toPlaceId: link?.toPlaceId ?? null,
+      });
+      continue;
+    }
+    links.push({ ...link, from: from.name, to: to.name });
+    delete links[links.length - 1].fromPlaceId;
+    delete links[links.length - 1].toPlaceId;
+  }
+  return { links, diagnostics };
+}
+
+/**
+ * Project target route stops back to the legacy ordered-name shape.
+ * A route is emitted only when every stop resolves through its own confirmed
+ * route-stop assignment. Map lines are derived exclusively from measured,
+ * source-backed segment geometry; stop order alone never creates a line.
+ */
+export function buildLegacyTrailProjection({ routes, placeEntities, placeAssignments }) {
+  if (!Array.isArray(routes?.routes)) throw new TypeError("routes.routes must be an array.");
+  if (!Array.isArray(placeEntities?.places)) throw new TypeError("placeEntities.places must be an array.");
+  if (!Array.isArray(placeAssignments?.assignments)) throw new TypeError("placeAssignments.assignments must be an array.");
+  const placeById = new Map(placeEntities.places.map((place) => [place.id, place]));
+  const assignmentById = new Map(placeAssignments.assignments.map((item) => [item.id, item]));
+  const diagnostics = [];
+  const projectedRoutes = [];
+  const appliedRouteIds = [];
+
+  for (const route of routes.routes) {
+    const orderedStops = [...(Array.isArray(route?.stops) ? route.stops : [])]
+      .sort((left, right) => left.order - right.order);
+    const stopLabels = [];
+    let complete = orderedStops.length >= 2;
+    for (const stop of orderedStops) {
+      const assignment = assignmentById.get(stop.placeAssignmentId);
+      const place = placeById.get(assignment?.placeId);
+      const validSubject =
+        assignment?.subject?.type === "route-stop" &&
+        assignment.subject.routeId === route.id &&
+        assignment.subject.stopId === stop.id;
+      if (!assignment || assignment.status !== "confirmed" || !place || !validSubject) {
+        complete = false;
+        diagnostics.push({
+          code: "M12_COMPAT_ROUTE_STOP_UNRESOLVED",
+          routeId: route.id,
+          stopId: stop.id,
+          assignmentId: stop.placeAssignmentId ?? null,
+        });
+        continue;
+      }
+      stopLabels.push(place.name);
+    }
+    if (!complete || stopLabels.length !== orderedStops.length) continue;
+    const { segments = [], ...legacyRoute } = route;
+    const hasMeasuredGeometry = segments.some((segment) => {
+      const geometry = segment?.geometry;
+      return geometry?.type === "LineString" &&
+        Array.isArray(geometry.coordinates) &&
+        geometry.coordinates.length >= 2 &&
+        Array.isArray(geometry.sourceObservationIds) &&
+        geometry.sourceObservationIds.length >= 2;
+    });
+    projectedRoutes.push({ ...legacyRoute, stops: stopLabels, mapLine: hasMeasuredGeometry });
+    appliedRouteIds.push(route.id);
+  }
+  return { routes: projectedRoutes, appliedRouteIds, diagnostics };
+}
