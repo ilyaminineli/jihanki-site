@@ -1,9 +1,18 @@
 # M16 — Integrated archive-first immersive-sim acceptance
 
-**Status:** A01–A08 have automated evidence on the current exact head; A09 uncoached visitor acceptance and physical/assistive/audible/owner gates remain open. Scope stays frozen to the existing source cluster and implemented systems.  
+**Status:** Current integrated implementation passes exact-head automated QA and desktop/mobile Chromium. M16-A09 unfamiliar-visitor, physical-device, real assistive-technology, audible-output and owner acceptance evidence remains pending. These are not code-sequencing stops; M17 is acceptance-pending, not a blocker to independent implementation. Scope stays frozen to the existing source cluster and implemented systems.  
 **Branch:** `game-design` only.  
 **Parent milestone:** M15 deterministic machine and environmental systems.  
 **Related:** [Development milestones](../project/DEVELOPMENT_MILESTONES.md), [Machine-State Ownership and Transition Matrix](MACHINE_STATE_OWNERSHIP_TRANSITION_MATRIX.md).
+
+
+## Owner-directed sequencing update — 27 December 2026
+
+The project owner removed the remaining M11–M16 acceptance gates as hard stops for implementation. The intended milestone order remains, but implementation may continue without waiting for unfamiliar-visitor sessions, physical-device testing, real assistive-technology sessions, audible-output auditions or owner visual acceptance. These remain explicit acceptance/release evidence; none is represented as passed by this sequencing decision.
+
+Exact branch head [`1e8f0de`](https://github.com/ilyaminineli/jihanki-site/commit/1e8f0de53b09da86fc68c9c9e26496d43f9797b2) passed QA baseline [#1415](https://github.com/ilyaminineli/jihanki-site/actions/runs/52118338749), **381/381** regression tests, and Archive/Browser [#3397](https://github.com/ilyaminineli/jihanki-site/actions/runs/52118338765): archive/reference integrity passed and desktop/mobile Chromium passed **14/14** checks across two viewports with zero failed checks.
+
+M16 remains an implemented, in-progress slice with A09 and external acceptance evidence pending. M17 remains **ACCEPTANCE PENDING** and is not an implementation gate. No new content, relationship, room, quest, record, save namespace, machine subsystem or audio owner is authorized by this change.
 
 ## Latest exact-head automated revalidation — 19 December 2026
 
