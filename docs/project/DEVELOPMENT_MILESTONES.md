@@ -183,6 +183,9 @@ M11.4 is **IN PROGRESS / NOT ACCEPTED**. No canonical archive IDs, media bytes/p
 - Every place assignment carries an explicit role, spatial precision, truth layer, review status and resolvable evidence.
 - Route sequences do not draw lines without measured segment geometry; existing chronology, Memory Map, event reader and archive viewer continue to work through a parity-preserving adapter.
 
+
+**Read-only place-link and route adapter foundation — 27 December 2026:** the M12 compatibility layer now projects stable-ID place-link endpoints and ordered route stops back to the legacy name-based shape. Route stops require their own confirmed route-stop assignments; route lines require valid geometry whose referenced track/survey observations resolve to the exact segment and source every coordinate. Sequence-only routes remain line-free. Synthetic tests cover place-link projection, route ordering, measured versus sequence-only routes, unresolved stops and source immutability. No canonical legacy relationship rows, route records, archive metadata, generated indexes or runtime callers were changed. Exact-head CI is running; this is implementation progress, not M12 acceptance. The owner clarification survey remains paused after Batch 4; no further batch is initiated.
+
 ## M13 — Modular archive catalogue and authoring foundation
 
 **Purpose:** Make the canonical catalogue safely maintainable and reusable without breaking its existing consumers.
