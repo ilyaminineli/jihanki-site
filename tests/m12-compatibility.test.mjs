@@ -5,6 +5,7 @@ import vm from "node:vm";
 
 import {
   buildLegacyEventPlaceProjection,
+  buildLegacyEventDayProjection,
   buildLegacyGeographyProjection,
   buildLegacyPlaceLinkProjection,
   buildLegacyTrailProjection,
@@ -225,4 +226,52 @@ test("M12 route adapter withholds routes containing unconfirmed or unresolved st
   assert.deepEqual(projection.routes, []);
   assert.deepEqual(projection.appliedRouteIds, []);
   assert.ok(projection.diagnostics.some((issue) => issue.code === "M12_COMPAT_ROUTE_STOP_UNRESOLVED"));
+});
+
+test("M12 event/day adapter preserves many-to-many day membership without changing other event fields", () => {
+  const fixture = makeValidM12Fixture();
+  const legacyEvents = [
+    { id: "synthetic-event-alpha", title: "Legacy alpha", dailyChapterIds: [], notes: ["keep"] },
+    { id: "synthetic-event-beta", title: "Legacy beta", dailyChapterIds: [], status: "source-derived" },
+  ];
+  const before = JSON.stringify({ legacyEvents, targetEvents: fixture.events.events, documents: fixture.context.documents });
+  const projection = buildLegacyEventDayProjection({
+    events: legacyEvents,
+    targetEvents: fixture.events.events,
+    documents: fixture.context.documents,
+  });
+
+  assert.deepEqual(projection.diagnostics, []);
+  assert.deepEqual(projection.appliedEventIds, ["synthetic-event-alpha", "synthetic-event-beta"]);
+  assert.deepEqual(
+    projection.events.map((event) => [event.id, event.dailyChapterIds]),
+    [
+      ["synthetic-event-alpha", ["synthetic-day-2026-08-15", "synthetic-day-2026-08-16"]],
+      ["synthetic-event-beta", ["synthetic-day-2026-08-15"]],
+    ],
+  );
+  assert.equal(projection.events[0].title, "Legacy alpha");
+  assert.deepEqual(projection.events[0].notes, ["keep"]);
+  assert.equal(projection.events[1].status, "source-derived");
+  assert.equal(JSON.stringify({ legacyEvents, targetEvents: fixture.events.events, documents: fixture.context.documents }), before);
+});
+
+test("M12 event/day adapter withholds invalid, journey and unresolved day references", () => {
+  const fixture = makeValidM12Fixture();
+  const legacyEvents = [{ id: "synthetic-event-alpha", dailyChapterIds: ["legacy-day"] }];
+  const targetEvents = [{
+    ...fixture.events.events[0],
+    dayChapterIds: ["synthetic-august-journey"],
+  }];
+  const projection = buildLegacyEventDayProjection({
+    events: legacyEvents,
+    targetEvents,
+    documents: fixture.context.documents,
+  });
+  assert.deepEqual(projection.appliedEventIds, []);
+  assert.deepEqual(projection.events[0].dailyChapterIds, ["legacy-day"]);
+  assert.ok(projection.diagnostics.some((issue) =>
+    issue.code === "M12_COMPAT_EVENT_DAY_UNRESOLVED" &&
+    issue.dayChapterId === "synthetic-august-journey"
+  ));
 });
