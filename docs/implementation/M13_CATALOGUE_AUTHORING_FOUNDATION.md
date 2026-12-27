@@ -35,7 +35,7 @@ The command reads the nine existing group modules in their established order and
 - missing local media paths;
 - duplicate/missing record IDs, invalid groups and archive-schema diagnostics.
 
-The report is an audit output, not a canonical data store. The command does not repair, normalize or write archive records. It is suitable for review in CI or before a contributor edit.
+The reports are audit outputs, not canonical data stores. They do not repair, normalize or write archive records. The consumer scan is heuristic text evidence, not an AST call graph or field-level parity proof. It is suitable for review in CI or before a contributor edit.
 
 ## 3. Validation contract
 
@@ -72,6 +72,21 @@ Tests in `tests/archive-authoring-transaction.test.mjs` cover valid diff output,
 
 ## 5. Next implementation sequence
 
-1. Extend the inventory to an explicit reference/caller matrix, using repository source inspection rather than inferred dependencies.
+1. The read-only reference/caller audit is now available in `scripts/archive-reference-audit.mjs`; it resolves record/document references without guessing and lists static consumer source/line references.
 2. Add a preview path through the existing archive/catalogue API and cabinet, without creating a second application or CMS.
 3. Keep production consumer migration as a later, separate task behind M12 field-level parity evidence.
+
+
+## 6. Third implementation slice — source reference and consumer inventory
+
+Run:
+
+```sh
+node scripts/archive-reference-audit.mjs > archive-reference-audit.json
+```
+
+The report lists every canonical record ID with its owning group/module, date, type/category, media paths, raw location labels, related references and optional document reference. `metadata.related` resolves only to an existing archive ID or an ID in `data/documents/index.json`; unknown or ambiguous targets stay explicit.
+
+The consumer section scans the existing `js/` runtime modules and `index.html` for known public archive/relationship global tokens and records each matching path and line. This is a static source inventory only: it may miss dynamic aliases or computed lookups and must not be treated as a complete call graph or parity evidence.
+
+Tests are in `tests/archive-reference-audit.test.mjs` and cover archive/document target resolution, unresolved and ambiguous references, and stable source/line locations for consumer tokens. The tool is read-only.
