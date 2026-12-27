@@ -43,9 +43,35 @@ The pure inventory helper is covered by `tests/archive-catalogue-inventory.test.
 
 The existing modular-catalogue parity suite remains authoritative for the nine-group source order, all 383 stable IDs, canonical fixture equality, migration ledger and read-only catalogue API. M13 inventory does not replace that parity contract.
 
-## 4. Next implementation sequence
+## 4. Current implementation — one-record edit transaction
+
+A one-record update preview is available through `scripts/archive-authoring-transaction.mjs`.
+
+Transaction shape:
+
+```json
+{
+  "schemaVersion": 1,
+  "operation": "update",
+  "recordId": "photo-01",
+  "sourceGroup": "photos",
+  "expectedBefore": { "...": "exact canonical snapshot" },
+  "proposedRecord": { "...": "complete proposed record" }
+}
+```
+
+Preview command:
+
+```sh
+node scripts/archive-authoring-transaction.mjs ./photo-01-edit.json
+```
+
+The transaction is rejected when the snapshot is stale, the record is absent or ambiguous, the operation is unsupported, the stable ID changes, the proposal fails the existing archive schema, or no field changes. A valid result supplies the exact canonical source file, changed-field list, before/after values and complete preview record. It performs no writes.
+
+Tests in `tests/archive-authoring-transaction.test.mjs` cover valid diff output, stale snapshots, stable-ID preservation, schema rejection, missing/ambiguous targets, no-op updates and input immutability. This is a preview/validation boundary, not a file writer or approval to change canonical archive content.
+
+## 5. Next implementation sequence
 
 1. Extend the inventory to an explicit reference/caller matrix, using repository source inspection rather than inferred dependencies.
-2. Define an authoring transaction format for one record at a time: stable ID, source module, before/after snapshot, schema validation and reviewable diff.
-3. Add a preview path through the existing archive/catalogue API and cabinet, without creating a second application or CMS.
-4. Keep production consumer migration as a later, separate task behind M12 field-level parity evidence.
+2. Add a preview path through the existing archive/catalogue API and cabinet, without creating a second application or CMS.
+3. Keep production consumer migration as a later, separate task behind M12 field-level parity evidence.

@@ -83,3 +83,15 @@ test("catalogue inventory reports duplicate IDs, invalid groups and schema error
   assert.equal(inventory.summary.recordCount, 3);
   assert.equal(inventory.summary.uniqueIdCount, 2);
 });
+
+
+test("the read-only loader reaches the live nine canonical groups and retains the 383-record baseline", async () => {
+  const { loadCanonicalArchiveGroups } = await import("../scripts/archive-catalogue-inventory.mjs");
+  const { groups: unused } = {};
+  const live = loadCanonicalArchiveGroups(process.cwd());
+  assert.deepEqual(
+    Object.keys(live),
+    ["videos", "photos", "utau", "music", "sound", "fieldSound", "notes", "text", "performance"],
+  );
+  assert.equal(Object.values(live).reduce((sum, entries) => sum + entries.length, 0), 383);
+});

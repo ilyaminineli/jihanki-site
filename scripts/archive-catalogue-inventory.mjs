@@ -174,7 +174,7 @@ export function buildArchiveCatalogueInventory({ groups, fileExists = () => null
   };
 }
 
-function loadCanonicalGroups(root) {
+export function loadCanonicalArchiveGroups(root) {
   const context = vm.createContext({ window: {} });
   for (const file of Object.values(ARCHIVE_GROUP_FILES)) {
     vm.runInContext(readFileSync(path.join(root, file), "utf8"), context, { filename: file });
@@ -184,7 +184,7 @@ function loadCanonicalGroups(root) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
   const root = process.cwd();
-  const groups = loadCanonicalGroups(root);
+  const groups = loadCanonicalArchiveGroups(root);
   const inventory = buildArchiveCatalogueInventory({
     groups,
     fileExists: (relative) => existsSync(path.resolve(root, relative)),
