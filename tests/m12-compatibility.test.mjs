@@ -193,6 +193,7 @@ test("M12 route adapter preserves ordered stops and derives lines only from meas
     routes: fixture.routes,
     placeEntities: fixture.places,
     placeAssignments: fixture.assignments,
+    locationObservations: fixture.observations,
   });
   assert.deepEqual(projection.diagnostics, []);
   assert.deepEqual(projection.routes.map((route) => ({
@@ -205,6 +206,12 @@ test("M12 route adapter preserves ordered stops and derives lines only from meas
   ]);
   assert.deepEqual(projection.appliedRouteIds, ["synthetic-sequence-route", "synthetic-measured-route"]);
   assert.equal(JSON.stringify({ routes: fixture.routes, assignments: fixture.assignments, places: fixture.places }), before);
+  const withoutObservations = buildLegacyTrailProjection({
+    routes: { schemaVersion: 2, routes: [fixture.routes.routes[1]] },
+    placeEntities: fixture.places,
+    placeAssignments: fixture.assignments,
+  });
+  assert.equal(withoutObservations.routes[0].mapLine, false, "unresolved geometry sources must not produce a map line");
 });
 
 test("M12 route adapter withholds routes containing unconfirmed or unresolved stops", () => {
