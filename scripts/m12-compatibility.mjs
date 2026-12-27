@@ -1,5 +1,5 @@
 /* Read-only compatibility preview for the staged M12 place migration. */
-import { isFactualPlaceAssignment } from "./m12-schema.mjs";
+import { getMappableRouteSegments, isFactualPlaceAssignment } from "./m12-schema.mjs";
 
 const normalizeLabel = (value) =>
   String(value ?? "")
@@ -231,12 +231,13 @@ export function buildLegacyPlaceLinkProjection({ placeEntities, placeLinkGraph }
  * route-stop assignment. Map lines are derived exclusively from measured,
  * source-backed segment geometry; stop order alone never creates a line.
  */
-export function buildLegacyTrailProjection({ routes, placeEntities, placeAssignments }) {
+export function buildLegacyTrailProjection({ routes, placeEntities, placeAssignments, locationObservations }) {
   if (!Array.isArray(routes?.routes)) throw new TypeError("routes.routes must be an array.");
   if (!Array.isArray(placeEntities?.places)) throw new TypeError("placeEntities.places must be an array.");
   if (!Array.isArray(placeAssignments?.assignments)) throw new TypeError("placeAssignments.assignments must be an array.");
   const placeById = new Map(placeEntities.places.map((place) => [place.id, place]));
   const assignmentById = new Map(placeAssignments.assignments.map((item) => [item.id, item]));
+  const observationById = new Map((locationObservations?.observations || []).map((item) => [item.id, item]));
   const diagnostics = [];
   const projectedRoutes = [];
   const appliedRouteIds = [];
@@ -267,13 +268,20 @@ export function buildLegacyTrailProjection({ routes, placeEntities, placeAssignm
     }
     if (!complete || stopLabels.length !== orderedStops.length) continue;
     const { segments = [], ...legacyRoute } = route;
-    const hasMeasuredGeometry = segments.some((segment) => {
-      const geometry = segment?.geometry;
-      return geometry?.type === "LineString" &&
-        Array.isArray(geometry.coordinates) &&
-        geometry.coordinates.length >= 2 &&
-        Array.isArray(geometry.sourceObservationIds) &&
-        geometry.sourceObservationIds.length >= 2;
+    const hasMeasuredGeometry = getMappableRouteSegments({ segments }).some((segment) => {
+      const geometry = segment.geometry;
+      const observations = geometry.sourceObservationIds.map((id) => observationById.get(id));
+      return observations.every((observation) =>
+        observation &&
+        ["track-point", "surveyed-point"].includes(observation.kind) &&
+        observation.subject?.type === "route-segment" &&
+        observation.subject.routeId === route.id &&
+        observation.subject.segmentId === segment.id
+      ) && geometry.coordinates.every((coordinate) =>
+        observations.some((observation) =>
+          observation.longitude === coordinate[0] && observation.latitude === coordinate[1]
+        )
+      );
     });
     projectedRoutes.push({ ...legacyRoute, stops: stopLabels, mapLine: hasMeasuredGeometry });
     appliedRouteIds.push(route.id);
