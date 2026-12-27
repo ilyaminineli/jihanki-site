@@ -2,7 +2,7 @@
 
 **Strategic baseline:** 7 December 2026  
 **Direction:** Archive-first living world / liminal immersive sim  
-**Status:** Owner-directed roadmap v1 — awaiting comparison with the forthcoming Deep Learning Mode strategy  
+**Status:** Owner-directed roadmap — active implementation sequence through M17; external acceptance evidence is tracked separately.  
 **Working branch:** **game-design** only  
 **Player-facing application:** Existing JIHANKI cabinet in index.html  
 **Primary target:** Mobile browser, with desktop parity
@@ -26,6 +26,8 @@ The intended result is a liminal, quietly uncanny immersive-sim experience groun
 7. Test it with unfamiliar visitors, improve the authoring workflow and expand carefully.
 
 This sequence makes information quality and provenance a design dependency, not a cleanup task performed after gameplay.
+
+**Owner-directed gate policy — 27 December 2026:** Continue implementation through M13–M17 without waiting for unresolved survey responses, unfamiliar-visitor sessions, physical-device checks, real assistive-technology tests, audible-output checks or owner visual acceptance. These remain explicit acceptance and release-readiness evidence, not code-sequencing stops. This does not authorize unsupported factual promotion, production consumer migration without parity, deployment or claims that unperformed testing passed. Unresolved M11/M12 items remain visible and do not block work that can proceed without them.
 
 ## 2. Binding architecture and editorial invariants
 
@@ -186,11 +188,13 @@ M11.4 is **IN PROGRESS / NOT ACCEPTED**. No canonical archive IDs, media bytes/p
 
 **Read-only place-link and route adapter foundation — 27 December 2026:** the M12 compatibility layer now projects stable-ID place-link endpoints and ordered route stops back to the legacy name-based shape. Route stops require their own confirmed route-stop assignments; route lines require valid geometry whose referenced track/survey observations resolve to the exact segment and source every coordinate. Sequence-only routes remain line-free. Synthetic tests cover place-link projection, route ordering, measured versus sequence-only routes, unresolved stops and source immutability. No canonical legacy relationship rows, route records, archive metadata, generated indexes or runtime callers were changed. Exact-head CI is running; this is implementation progress, not M12 acceptance. The owner clarification survey remains paused after Batch 4; no further batch is initiated.
 
+**Owner-directed sequencing change — 27 December 2026:** the remaining M12 acceptance items are no longer hard gates to M13 implementation. M13 catalogue inventory, authoring, validation and preview tooling may proceed on the existing canonical catalogue and compatibility API. M12 remains **IN PROGRESS / NOT ACCEPTED** for production migration: no target store is made authoritative, no runtime caller is switched, and the unresolved place-name census and paused Batch 4 survey are not bypassed.
+
 ## M13 — Modular archive catalogue and authoring foundation
 
 **Purpose:** Make the canonical catalogue safely maintainable and reusable without breaking its existing consumers.
 
-**Canonical catalogue checkpoint — 9 December 2026:** the bounded nine-group source split remains field-for-field equivalent to the immutable **383-record** baseline; its original group order/counts and stable IDs remain intact, and `data/archive.js` remains the compatibility adapter. The archive validator's separate production-runtime pass reports **384 entries** after `js/categories.js` normalization: that view adds the pending Shrine and two derived daily chapters, while removing two legacy IDs, for a net increase of one. It does not change the 383-record canonical parity fixture or migration ledger. The current archive validator and exact-head Archive/Browser workflow now pass (run [#48404198433](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198433)); the regression suite is 286/286. The bounded catalogue parity pilot is healthier, but **M13 is not accepted**: M12's owner-reviewed event/day/place/route gate and the broader M13 inventory, contributor edit/preview workflow, consumer audit and compatibility acceptance remain required. Keep the adapter and do not expand into wholesale runtime deconsolidation until those gates are satisfied.
+**Canonical catalogue checkpoint — 9 December 2026:** the bounded nine-group source split remains field-for-field equivalent to the immutable **383-record** baseline; its original group order/counts and stable IDs remain intact, and `data/archive.js` remains the compatibility adapter. The archive validator's separate production-runtime pass reports **384 entries** after `js/categories.js` normalization: that view adds the pending Shrine and two derived daily chapters, while removing two legacy IDs, for a net increase of one. It does not change the 383-record canonical parity fixture or migration ledger. The current archive validator and exact-head Archive/Browser workflow now pass (run [#48404198433](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198433)); the regression suite is 286/286. The bounded catalogue parity pilot remains a validated source split, not full M13 acceptance. **M13 is IN PROGRESS**: the inventory, contributor edit/preview workflow, consumer audit and compatibility acceptance are being implemented. The 27 December owner direction removes M12 acceptance as a hard gate to this non-factual tooling work; runtime migration remains separate and still requires M12 consumer parity. Keep the adapter until that evidence is complete.
 
 **Work**
 
@@ -210,7 +214,9 @@ M11.4 is **IN PROGRESS / NOT ACCEPTED**. No canonical archive IDs, media bytes/p
 - All existing consumers use one canonical owner and all media/reference checks pass.
 - A contributor can create or edit one entity, validate it and preview it in the existing cabinet with a reviewable Git diff.
 
-## M14 — Entity affordances and shared interaction runtime
+
+
+**Owner-directed implementation start — 27 December 2026:** M13 is now **IN PROGRESS**. The first implementation slice adds a deterministic, read-only catalogue inventory CLI and test contract in [M13 Catalogue Authoring Foundation](../implementation/M13_CATALOGUE_AUTHORING_FOUNDATION.md). It reports source-group counts, type/category distributions, field coverage, date precision, media-path references, duplicate IDs and schema diagnostics without mutating records. The legacy adapter and all runtime callers remain in place while M12 factual and consumer-parity work continues; this does not authorize wholesale migration or removal of `data/archive.js`.## M14 — Entity affordances and shared interaction runtime
 
 **Purpose:** Let canonical archive entities support contextual actions without embedding gameplay logic in the archive record.
 
@@ -345,9 +351,9 @@ This is browser-test instrumentation, not a production media change: canonical i
 
 ## M17 — Human acceptance, stewardship and careful expansion
 
-**Status: BLOCKED BY M16 — preparation only. No M17 expansion or new runtime work is authorised.** The next milestone's operational sequence is prepared in the [M17 Human Acceptance and Stewardship runbook](../implementation/M17_HUMAN_ACCEPTANCE_AND_STEWARDSHIP.md). It reuses the existing M11 uncoached-visitor, M16 integrated-slice and M15 physical-device/assistive-technology protocols; it does not replace them.
+**Status: HUMAN ACCEPTANCE PENDING — not a code-sequencing blocker.** The operational sequence is prepared in the [M17 Human Acceptance and Stewardship runbook](../implementation/M17_HUMAN_ACCEPTANCE_AND_STEWARDSHIP.md). Implementation in earlier milestones may continue while external evidence is gathered.
 
-M17 execution remains gated until M16 A01–A09 and its external participant, device, assistive-technology, audible-output and owner gates have actual evidence and an explicit owner acceptance decision. Preparation of the runbook is documentation only and does not close any gate.
+M17 itself remains an evidence milestone. Its uncoached participant, physical-device, assistive-technology, audible-output and owner acceptance criteria cannot be marked complete without actual sessions and an explicit decision. Their pending status blocks release/acceptance claims that depend on them, not independent implementation work.
 
 **Purpose:** Validate the experience with real visitors and establish the evidence-based process for future additions.
 

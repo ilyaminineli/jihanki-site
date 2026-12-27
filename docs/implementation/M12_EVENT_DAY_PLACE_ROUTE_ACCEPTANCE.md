@@ -222,3 +222,11 @@ Synthetic coverage exercises one event spanning two day chapters and two events 
 A synthetic integration test now passes the event/day, place-link and route compatibility projections through the existing `js/relationships.js` public API. It asserts that `eventEvidence()`, `placeEdges()` and `trails()` preserve stable IDs, many-to-many day membership, ordered stop labels and the measured-geometry-only map-line flag. The test uses isolated synthetic stores and does not alter live archive data or switch production callers.
 
 This closes a missing adapter-to-public-API contract test, not the full downstream parity gate. Chronology, Memory Map, event reader, Atlas, archive views and production runtime consumers still require explicit field-for-field parity on a reviewed migration candidate. The unresolved place-name census and paused owner survey remain factual blockers; no unresolved labels have been promoted.
+
+## 19. Owner-directed milestone-gate change — 27 December 2026
+
+The project owner has directed that the remaining M12 acceptance items no longer act as a hard stop for later implementation milestones. M13 catalogue inventory, authoring and validation work may proceed against the existing nine canonical groups and their compatibility API while M12 remains open.
+
+This is a sequencing decision, not an acceptance claim. The M12 target stores remain staged; unresolved place names remain unresolved; the paused Batch 4 travel survey stays paused; and no unsupported place IDs, assignments, event/day links, route geometry or coordinates are created. The legacy production stores remain authoritative until each affected consumer has exact parity evidence. Runtime migration, canonical factual promotion, release and final acceptance still require their own evidence.
+
+The exact branch head before this decision, `ce9b05a04c503ecb3b56f3d31752ed247c72941b`, passed QA baseline run [#52111343811](https://github.com/ilyaminineli/jihanki-site/actions/runs/52111343811) and Archive/Browser run [#52111343708](https://github.com/ilyaminineli/jihanki-site/actions/runs/52111343708). Those workflows validate that head only; they do not convert outstanding owner or consumer-parity criteria into passed acceptance.
