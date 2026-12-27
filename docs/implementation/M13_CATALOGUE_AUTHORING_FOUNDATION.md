@@ -30,7 +30,7 @@ The command reads the nine existing group modules in their established order and
 - type and category distributions;
 - date precision buckets without converting or filling dates;
 - top-level and nested field-coverage counts;
-- references to modular document IDs and metadata-related IDs (counts only, without guessing targets);
+- aggregate reference counts; the companion reference/consumer audit resolves individual IDs against known sources;
 - unique local media paths and repeated reference counts;
 - missing local media paths;
 - duplicate/missing record IDs, invalid groups and archive-schema diagnostics.
@@ -39,7 +39,7 @@ The reports are audit outputs, not canonical data stores. They do not repair, no
 
 ## 3. Validation contract
 
-The pure inventory helper is covered by `tests/archive-catalogue-inventory.test.mjs`. Synthetic tests assert deterministic group/field/date/media reporting, missing-path detection, duplicate-ID diagnostics, schema diagnostics and input immutability.
+The pure inventory helper is covered by `tests/archive-catalogue-inventory.test.mjs`. Synthetic tests assert deterministic group/field/date/media reporting, missing-path detection, duplicate-ID diagnostics, schema diagnostics and input immutability. The archive workflow also runs both inventory CLIs against the live 383-record catalogue and enforces unique-ID/schema integrity.
 
 The existing modular-catalogue parity suite remains authoritative for the nine-group source order, all 383 stable IDs, canonical fixture equality, migration ledger and read-only catalogue API. M13 inventory does not replace that parity contract.
 

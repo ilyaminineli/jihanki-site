@@ -87,7 +87,6 @@ test("catalogue inventory reports duplicate IDs, invalid groups and schema error
 
 test("the read-only loader reaches the live nine canonical groups and retains the 383-record baseline", async () => {
   const { loadCanonicalArchiveGroups } = await import("../scripts/archive-catalogue-inventory.mjs");
-  const { groups: unused } = {};
   const live = loadCanonicalArchiveGroups(process.cwd());
   assert.deepEqual(
     Object.keys(live),

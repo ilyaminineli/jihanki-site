@@ -122,6 +122,39 @@ jobs:
         run: node scripts/m12-legacy-coverage.mjs
       - name: Validate M12 legacy-name coverage census
         run: node --test tests/m12-legacy-coverage.test.mjs
+
+      - name: Build read-only modular catalogue and reference audits
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/archive-catalogue-inventory.mjs > "$RUNNER_TEMP/archive-catalogue-inventory.json"
+          node scripts/archive-reference-audit.mjs > "$RUNNER_TEMP/archive-reference-audit.json"
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          const root = process.env.RUNNER_TEMP;
+          const catalogue = JSON.parse(readFileSync(root + "/archive-catalogue-inventory.json", "utf8"));
+          const references = JSON.parse(readFileSync(root + "/archive-reference-audit.json", "utf8"));
+          if (catalogue.summary.recordCount !== 383 || catalogue.summary.uniqueIdCount !== 383) {
+            throw new Error("Modular catalogue inventory no longer matches the 383-record canonical fixture.");
+          }
+          if (catalogue.integrity.duplicateIds.length || catalogue.integrity.invalidGroups.length || catalogue.integrity.schemaErrorCount) {
+            throw new Error("Modular catalogue inventory reports a duplicate ID, invalid group or schema error.");
+          }
+          if (references.summary.recordCount !== 383 || references.summary.duplicateIdCount !== 0 || references.summary.missingIdCount !== 0) {
+            throw new Error("Archive reference audit does not match the stable 383-record canonical set.");
+          }
+          console.log(JSON.stringify({
+            canonicalRecords: catalogue.summary.recordCount,
+            uniqueArchiveIds: catalogue.summary.uniqueIdCount,
+            relatedReferences: references.summary.relatedReferenceCount,
+            unresolvedRelatedReferences: references.summary.unresolvedRelatedReferenceCount,
+            ambiguousRelatedReferences: references.summary.ambiguousRelatedReferenceCount,
+            documentReferences: references.summary.documentReferenceCount,
+            unresolvedDocumentReferences: references.summary.unresolvedDocumentReferenceCount,
+            runtimeConsumerCallSites: references.consumerAudit.callSiteCount,
+            consumerScan: references.consumerAudit.method
+          }, null, 2));
+          NODE
       - name: Run complete regression suite
         run: node --test tests/*.test.mjs
 
