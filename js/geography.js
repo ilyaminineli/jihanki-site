@@ -318,7 +318,7 @@
       Kashima:
         "Transit interchange on the 19 August 2026 final-day journey: the first-person account records a bus from Tokyo and a local-train connection to Katori, not a shrine visit in Kashima.",
       "Kashima Jingū":
-        "Named in the Togoku Sansha pilgrimage context in the final-day account; the itinerary records Kashima as a transit interchange and does not establish a visit to Kashima Jingū.",
+        "Owner-confirmed shrine visit during the 19 August 2026 final-day journey, before the local train from Kashima to Katori; distinct from Kashima as the transit interchange.",
       "Kawaguchiko Music Forest Museum":
         "Museum of music boxes, mechanical instruments and organ performances; visited on 23 July.",
       "Hard Off Kawaguchiko Store":
@@ -420,7 +420,7 @@
       "Yamanaka Deguchi Inari Jinja":
         "The small shrine in Yamanaka, identified as 山中出口稲荷神社 by the official Yamanakako tourism association; the 5 August photograph's GPS is 35.4327861, 138.8428806.",
     },
-    t = Object.freeze({ "takismana-katori": ["Kashima Jingū"] });
+    t = Object.freeze({});
   function r(o) {
     const e = new Set((t[o?.id] || []).map(i)),
       n = Array.isArray(o?.metadata?.locations)
