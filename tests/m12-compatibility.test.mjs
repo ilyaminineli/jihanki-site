@@ -275,3 +275,63 @@ test("M12 event/day adapter withholds invalid, journey and unresolved day refere
     issue.dayChapterId === "synthetic-august-journey"
   ));
 });
+
+test("M12 compatibility projections preserve the public relationship consumer contract", async () => {
+  const fixture = makeValidM12Fixture();
+  const legacyEvents = [
+    { id: "synthetic-event-alpha", title: "Legacy alpha", dailyChapterIds: [], sourceIds: [], documentIds: [] },
+    { id: "synthetic-event-beta", title: "Legacy beta", dailyChapterIds: [], sourceIds: [], documentIds: [] },
+  ];
+  const eventProjection = buildLegacyEventDayProjection({
+    events: legacyEvents,
+    targetEvents: fixture.events.events,
+    documents: fixture.context.documents,
+  });
+  const placeLinkProjection = buildLegacyPlaceLinkProjection({
+    placeEntities: fixture.places,
+    placeLinkGraph: fixture.placeLinks,
+  });
+  const trailProjection = buildLegacyTrailProjection({
+    routes: fixture.routes,
+    placeEntities: fixture.places,
+    placeAssignments: fixture.assignments,
+    locationObservations: fixture.observations,
+  });
+
+  assert.deepEqual(eventProjection.diagnostics, []);
+  assert.deepEqual(placeLinkProjection.diagnostics, []);
+  assert.deepEqual(trailProjection.diagnostics, []);
+
+  const context = vm.createContext({ window: {
+    JIHANKI_RELATIONSHIP_DATA: {
+      recordLinks: {},
+      placeLinks: placeLinkProjection.links,
+      trails: trailProjection.routes,
+    },
+    JIHANKI_EVENT_DATA: { events: eventProjection.events },
+    JIHANKI_ARCHIVE: [],
+    JIHANKI_ARCHIVE_CATALOGUE: { all: () => [], get: () => null },
+    JIHANKI_GEOGRAPHY: { locations: () => [], places: () => [] },
+    JIHANKI_DOCUMENTS: {
+      entries: () => fixture.context.documents,
+      ids: () => fixture.context.documents.map((document) => document.id),
+    },
+  } });
+  vm.runInContext(await readFile(new URL('../js/relationships.js', import.meta.url), 'utf8'), context, {
+    filename: 'js/relationships.js',
+  });
+  const api = context.window.JIHANKI_RELATIONSHIPS;
+
+  assert.deepEqual(
+    Array.from(api.eventEvidence(), (event) => ({ id: event.id, dailyChapterIds: Array.from(event.dailyChapterIds) })),
+    eventProjection.events.map((event) => ({ id: event.id, dailyChapterIds: event.dailyChapterIds })),
+  );
+  assert.deepEqual(
+    Array.from(api.placeEdges(), (edge) => ({ from: edge.from, to: edge.to, kind: edge.kind })),
+    placeLinkProjection.links.map((edge) => ({ from: edge.from, to: edge.to, kind: edge.kind })),
+  );
+  assert.deepEqual(
+    Array.from(api.trails(), (route) => ({ id: route.id, stops: Array.from(route.stops), mapLine: route.mapLine })),
+    trailProjection.routes.map((route) => ({ id: route.id, stops: route.stops, mapLine: route.mapLine })),
+  );
+});
