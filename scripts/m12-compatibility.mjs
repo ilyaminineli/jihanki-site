@@ -197,6 +197,73 @@ export function buildLegacyEventPlaceProjection({ events, placeEntities, placeAs
 
 
 /**
+ * Project target event/day membership into the legacy dailyChapterIds field.
+ * Event rows remain the baseline owner for all other fields during migration.
+ * A target event is applied only when every referenced document is a valid day
+ * chapter; journey documents and partial memberships are never coerced.
+ */
+export function buildLegacyEventDayProjection({ events, targetEvents, documents }) {
+  if (!Array.isArray(events)) throw new TypeError("events must be an array.");
+  if (!Array.isArray(targetEvents)) throw new TypeError("targetEvents must be an array.");
+  if (!Array.isArray(documents)) throw new TypeError("documents must be an array.");
+
+  const legacyById = new Map(events.map((event) => [event.id, event]));
+  const documentById = new Map(documents.map((document) => [document.id, document]));
+  const diagnostics = [];
+  const appliedEventIds = [];
+  const seenTargetIds = new Set();
+  const projectedMemberships = new Map();
+
+  for (const target of targetEvents) {
+    if (!target || typeof target.id !== "string" || !target.id.trim()) {
+      diagnostics.push({ code: "M12_COMPAT_EVENT_ID_INVALID", eventId: target?.id ?? null });
+      continue;
+    }
+    if (seenTargetIds.has(target.id)) {
+      diagnostics.push({ code: "M12_COMPAT_EVENT_DUPLICATE", eventId: target.id });
+      continue;
+    }
+    seenTargetIds.add(target.id);
+    if (!legacyById.has(target.id)) {
+      diagnostics.push({ code: "M12_COMPAT_EVENT_UNRESOLVED", eventId: target.id });
+      continue;
+    }
+    if (!Array.isArray(target.dayChapterIds) ||
+        new Set(target.dayChapterIds).size !== target.dayChapterIds.length ||
+        target.dayChapterIds.some((id) => typeof id !== "string" || !id.trim())) {
+      diagnostics.push({ code: "M12_COMPAT_EVENT_DAY_REFERENCES_INVALID", eventId: target.id });
+      continue;
+    }
+
+    const invalidDay = target.dayChapterIds.find((id) => {
+      const document = documentById.get(id);
+      return !document ||
+        document.documentType !== "travel-diary" ||
+        document.temporalScope !== "day" ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(document.date || "");
+    });
+    if (invalidDay !== undefined) {
+      diagnostics.push({
+        code: "M12_COMPAT_EVENT_DAY_UNRESOLVED",
+        eventId: target.id,
+        dayChapterId: invalidDay,
+      });
+      continue;
+    }
+    projectedMemberships.set(target.id, [...target.dayChapterIds]);
+    appliedEventIds.push(target.id);
+  }
+
+  const projectedEvents = events.map((event) => ({
+    ...event,
+    ...(projectedMemberships.has(event.id)
+      ? { dailyChapterIds: projectedMemberships.get(event.id) }
+      : {}),
+  }));
+  return { events: projectedEvents, appliedEventIds, diagnostics };
+}
+
+/**
  * Project stable-ID place edges back into the legacy name-based relationship
  * shape. Unresolved endpoints are reported and never guessed from partial text.
  */
