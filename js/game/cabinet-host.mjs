@@ -673,7 +673,7 @@ function le(e) {
                               .join("") +
                             "</ul><p>Start with either relationship. Open its canonical source records, then use COMPARE to preserve an evidence-linked Notebook note. The archive itself remains unchanged.</p></section>"
                           );
-                        })(t)
+                        })(e)
                       : "";
                   return (
                     '<main class="crt-game crt-game-scene crt-game-shell' +
