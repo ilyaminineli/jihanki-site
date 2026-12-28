@@ -11,6 +11,7 @@ Automated verification on that candidate:
 - Archive integrity verified **384 runtime archive records** and relationships; media manifest current at **365 assets**.
 
 ### Current runtime facts that supersede older implementation snapshots
+- The eight upper selectors remain archive-category navigation in all machine modes; active gameplay does not turn them into B1–B8 scene actions. The fixed round-button bank owns the eight contextual game verbs, while the existing Context panel exposes scene-specific machine tools.
 
 - The active world contains three scenes: Cabinet Yard, Return Channel and Memory Weave, all rendered inside the original `index.html` cabinet.
 - The eight round action labels are fixed in the production registry: **INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT, RETURN**. The target and enabled state are contextual; the visible action label is not remapped between scenes.

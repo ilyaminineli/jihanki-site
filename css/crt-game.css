@@ -1052,16 +1052,12 @@
 }
 #screen-content .crt-game-mechanism-row {
   border-bottom: 1px solid var(--jhk-color-gray-255-a-1000);
-  grid-template-columns: 14px 48px minmax(0, 1fr) 22px;
+  grid-template-columns: 58px minmax(0, 1fr) 30px;
   align-items: baseline;
   gap: 5px;
   min-width: 0;
   padding: 4px 0;
   display: grid;
-}
-#screen-content .crt-game-mechanism-index {
-  color: var(--jhk-color-gray-255-a-4300);
-  font: 6px/1.25 var(--jhk-font-mono);
 }
 #screen-content .crt-game-mechanism-label {
   color: var(--jhk-color-gray-255-a-6500);
@@ -1116,7 +1112,7 @@
     padding: 5px 5px 6px;
   }
   #screen-content .crt-game-mechanism-row {
-    grid-template-columns: 12px 42px minmax(0, 1fr) 19px;
+    grid-template-columns: 52px minmax(0, 1fr) 26px;
     gap: 4px;
   }
   #screen-content .crt-game-mechanism-value {
@@ -1646,7 +1642,7 @@
   flex: none;
   font-size: 6px;
 }
-#screen-content .crt-game-slot-evidence__sources li.is-read strong {
+#screen-content .crt-game-slot-evidence__sources li.is-opened strong {
   color: var(--jhk-color-gray-255-a-9500);
 }
 #screen-content .archive-item .archive-game-evidence {
@@ -1656,7 +1652,7 @@
   margin: 3px 0 0;
   display: block;
 }
-#screen-content .archive-item.is-game-evidence-read .archive-game-evidence {
+#screen-content .archive-item.is-game-evidence-opened .archive-game-evidence {
   color: var(--jhk-color-gray-255-a-9000);
 }
 #game-action-buttons .game-action-button {

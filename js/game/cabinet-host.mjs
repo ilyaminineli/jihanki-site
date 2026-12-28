@@ -3,9 +3,6 @@ import {
   normalizeCabinetSlotCategory as t,
   resolveCabinetGameAction as a,
   resolveCabinetSlotEvidence as n,
-  resolveCabinetTraceActions as o,
-  resolveCabinetTraceLabel as i,
-  resolveCabinetTraceSymbol as s,
 } from "./action-map.mjs";
 const r = document.getElementById("screen-content"),
   c = document.getElementById("products"),
@@ -149,65 +146,23 @@ function q() {
   const e = F(),
     t = Boolean(h && A && !J()),
     a = Boolean(t && N && !b);
-  (c?.setAttribute("data-game-mode", String(t)), c?.setAttribute("data-game-active", String(a)));
-  const n = a ? V().machineDisplay : null,
-    r = n ? o(n) : [];
-  e.forEach((e, n) => {
+  (c?.setAttribute("data-game-mode", String(t)),
+    c?.setAttribute("data-game-active", String(a)));
+  e.forEach((e) => {
     const o = e.querySelector(".product-label"),
-      c = e.dataset.originalProductLabel || o?.textContent.trim() || e.textContent.trim();
-    e.dataset.originalProductLabel || (e.dataset.originalProductLabel = c);
-    const l = e.dataset.originalAriaLabel || e.getAttribute("aria-label") || c;
-    e.dataset.originalAriaLabel || (e.dataset.originalAriaLabel = l);
-    const d = void 0 !== e.dataset.originalTitle ? e.dataset.originalTitle : e.title || "";
-    if (
-      (void 0 === e.dataset.originalTitle && (e.dataset.originalTitle = d),
-      e.classList.toggle("is-game-trace-slot", a),
-      e.classList.toggle("is-game-trace-return", t && !a),
-      e.classList.remove("is-game-trace-empty"),
-      e.classList.remove("is-game-trace-symbol"),
+      n = e.dataset.originalProductLabel || o?.textContent.trim() || e.textContent.trim();
+    e.dataset.originalProductLabel || (e.dataset.originalProductLabel = n);
+    const r = e.dataset.originalAriaLabel || e.getAttribute("aria-label") || n;
+    e.dataset.originalAriaLabel || (e.dataset.originalAriaLabel = r);
+    const i = void 0 !== e.dataset.originalTitle ? e.dataset.originalTitle : e.title || "";
+    void 0 === e.dataset.originalTitle && (e.dataset.originalTitle = i);
+    (e.classList.remove("is-game-trace-slot", "is-game-trace-return", "is-game-trace-empty", "is-game-trace-symbol"),
       e.removeAttribute("data-game-hotspot"),
       delete e.dataset.gameHotspot,
-      !t)
-    )
-      return (
-        o && (o.textContent = c),
-        (e.disabled = !1),
-        e.setAttribute("aria-label", l),
-        void (e.title = d)
-      );
-    if (!a)
-      return (
-        o && (o.textContent = "RETURN TO YOUR TRACE"),
-        (e.disabled = !1),
-        e.setAttribute(
-          "aria-label",
-          "B" + (n + 1) + " / RETURN TO YOUR TRACE. Restore the same scene and keep your progress.",
-        ),
-        void (e.title = "RETURN TO YOUR TRACE")
-      );
-    const p = r[n] || null;
-    if (!p)
-      return (
-        o && (o.textContent = "NO TRACE ACTION"),
-        (e.disabled = !0),
-        e.classList.add("is-game-trace-empty"),
-        e.setAttribute(
-          "aria-label",
-          "B" + (n + 1) + " / No trace action is assigned in this scene.",
-        ),
-        void (e.title = "No trace action is available in this slot.")
-      );
-    const u = i(p),
-      m = s(p);
-    (o && (o.textContent = m || u),
-      e.classList.toggle("is-game-trace-symbol", Boolean(m)),
-      (e.dataset.gameHotspot = String(p.id)),
+      o && (o.textContent = n),
       (e.disabled = !1),
-      e.setAttribute(
-        "aria-label",
-        (m ? m + " " + u : u) + " — B" + (n + 1) + " / " + String(p.label || u),
-      ),
-      (e.title = String(p.label || u)));
+      e.setAttribute("aria-label", r),
+      (e.title = i));
   });
 }
 function j() {
@@ -236,11 +191,11 @@ function j() {
       .map(
         (e) =>
           '<li class="' +
-          (e.read ? "is-read" : "is-unread") +
+          (e.opened ? "is-opened" : "is-not-opened") +
           '"><span>' +
           U(e.title) +
           "</span><strong>" +
-          (e.read ? "READ" : "UNREAD") +
+          (e.opened ? "OPENED" : "NOT OPENED") +
           "</strong></li>",
       )
       .join(""),
@@ -248,10 +203,10 @@ function j() {
       '<div class="crt-game-slot-evidence__header"><span>SLOT / ' +
       U(s.label) +
       "</span><strong>" +
-      (s.sourceCount ? "TRACE SOURCES" : "NO CURRENT GAME SOURCES") +
+      (s.sourceCount ? "GAME SOURCES" : "NO CURRENT GAME SOURCES") +
       "</strong></div><p>" +
       (s.sourceCount
-        ? "Open a trace source below. Closing its record returns to this slot."
+        ? "These source records belong to the current game trace. OPENED records are tracked in this browser save; this does not mean they were read or understood."
         : "This bay remains a normal archive selector; no current investigation uses its records.") +
       "</p>" +
       (l ? '<ul class="crt-game-slot-evidence__sources">' + l + "</ul>" : "");
@@ -263,11 +218,11 @@ function j() {
     if (!t) return void a?.remove();
     const n = a || document.createElement("small");
     ((n.className = "archive-game-evidence"), n.setAttribute("data-game-evidence-status", ""));
-    const o = t.read ? "TRACE SOURCE / READ" : "TRACE SOURCE / UNREAD";
+    const o = t.opened ? "TRACE SOURCE / OPENED" : "TRACE SOURCE / NOT OPENED";
     (n.textContent !== o && (n.textContent = o),
       a || e.append(n),
       e.classList.toggle("has-game-evidence", !0),
-      e.classList.toggle("is-game-evidence-read", t.read));
+      e.classList.toggle("is-game-evidence-opened", t.opened));
   }),
     q());
 }
@@ -287,7 +242,7 @@ function X(e) {
     plate: (e.inspectedHotspotIds || []).includes("relay-plate")
       ? "MARKS INSPECTED"
       : "NOT INSPECTED",
-    pipe: (e.heardHotspotIds || []).includes("return-pipe") ? "3 PULSES / PAUSE" : "NOT READ",
+    pipe: (e.heardHotspotIds || []).includes("return-pipe") ? "PATTERN DISPLAYED" : "NOT EXAMINED",
     relay: e.flags?.["cooling-relay-on"] ? "VIBRATING" : "IDLE",
     cycle: e.flags?.["three-pulse-cycle-selected"] ? "THREE / REST" : "STEADY",
   };
@@ -672,31 +627,33 @@ function le(e) {
                             (T?.archiveConnections || [])
                               .map((e) => {
                                 const n = (e.endpointRecordIds || []).map((e) => {
-                                    const t = W(e);
-                                    return {
-                                      id: e,
-                                      title: String(t?.title || e),
-                                    };
+                                    const a = W(e);
+                                    return { id: e, title: String(a?.title || e), opened: t.has(e) };
                                   }),
-                                  o = n.length > 0 && n.every((e) => t.has(e.id)),
+                                  o = n.length > 0 && n.every((e) => e.opened),
                                   i = a.has(e.id),
-                                  s = i
-                                    ? "PRESERVED IN NOTEBOOK"
-                                    : o
-                                      ? "READY TO PRESERVE"
-                                      : "AVAILABLE TO EXPLORE",
+                                  s = i ? "PRESERVED IN NOTEBOOK" : o ? "READY TO PRESERVE" : "AVAILABLE TO EXPLORE",
                                   r = n
                                     .map(
                                       (e) =>
-                                        '<span class="crt-game-thread-source" data-archive-source-id="' +
+                                        '<span class="crt-game-thread-source' +
+                                        (e.opened ? " is-opened" : " is-not-opened") +
+                                        '" data-archive-source-id="' +
                                         U(e.id) +
                                         '">' +
                                         U(e.title) +
+                                        " / " +
+                                        (e.opened ? "OPENED" : "NOT OPENED") +
                                         "</span>",
                                     )
-                                    .join(
-                                      '<span class="crt-game-thread-source-separator" aria-hidden="true"> · </span>',
-                                    );
+                                    .join('<span class="crt-game-thread-source-separator" aria-hidden="true"> · </span>'),
+                                  c = o || i
+                                    ? '<p class="crt-game-thread-claim"><strong>CLAIM</strong><span>' +
+                                      U(e.claimText || e.title || e.id) +
+                                      '</span></p><p class="crt-game-thread-limitation"><strong>LIMIT</strong><span>' +
+                                      U(e.limitationText || "") +
+                                      "</span></p>"
+                                    : '<p class="crt-game-thread-prompt">OPEN THIS RELATIONSHIP’S SOURCE RECORDS TO EXAMINE ITS CLAIM AND LIMIT.</p>';
                                 return (
                                   '<li class="crt-game-thread-row' +
                                   (i ? " is-connected" : "") +
@@ -706,17 +663,15 @@ function le(e) {
                                   U(e.title || e.id) +
                                   '</strong><span class="crt-game-thread-status">' +
                                   U(s) +
-                                  '</span></div><p class="crt-game-thread-claim"><strong>CLAIM</strong><span>' +
-                                  U(e.claimText || e.title || e.id) +
-                                  '</span></p><p class="crt-game-thread-sources"><strong>SOURCES</strong><span>' +
+                                  '</span></div><p class="crt-game-thread-sources"><strong>SOURCES</strong><span>' +
                                   r +
-                                  '</span></p><p class="crt-game-thread-limitation"><strong>LIMIT</strong><span>' +
-                                  U(e.limitationText || "") +
-                                  "</span></p></li>"
+                                  "</span></p>" +
+                                  c +
+                                  "</li>"
                                 );
                               })
                               .join("") +
-                            "</ul><p>Choose either relationship first. Open its source records, then use COMPARE to preserve an evidence-linked Notebook note. The archive itself remains unchanged.</p></section>"
+                            "</ul><p>Start with either relationship. Open its canonical source records, then use COMPARE to preserve an evidence-linked Notebook note. The archive itself remains unchanged.</p></section>"
                           );
                         })(e)
                       : "";
@@ -750,34 +705,28 @@ function le(e) {
                       if ("machine-interior" !== e.machineDisplay?.sceneId) return "";
                       const t = X(e),
                         a = [
-                          ["SLIP", t.slip, "SEATED" === t.slip ? "complete" : "pending"],
-                          [
-                            "PLATE",
-                            t.plate,
-                            "MARKS INSPECTED" === t.plate ? "complete" : "pending",
-                          ],
-                          ["PIPE", t.pipe, "3 PULSES / PAUSE" === t.pipe ? "complete" : "pending"],
-                          ["RELAY", t.relay, "VIBRATING" === t.relay ? "active" : "pending"],
+                          ["PAPER", t.slip, "SEATED" === t.slip ? "complete" : "pending"],
+                          ["CONTACTS", t.plate, "MARKS INSPECTED" === t.plate ? "complete" : "pending"],
+                          ["SIGNAL", t.pipe, "PATTERN DISPLAYED" === t.pipe ? "complete" : "pending"],
+                          ["POWER", t.relay, "VIBRATING" === t.relay ? "active" : "pending"],
                         ],
-                        n = a.filter(([, , e]) => "complete" === e || "active" === e).length,
+                        n = a.every(([, , e]) => "complete" === e || "active" === e),
                         o = "THREE / REST" === t.cycle;
                       return (
-                        '<section class="crt-game-mechanism-state" aria-label="Return Channel mechanism state"><div class="crt-game-mechanism-heading"><span class="crt-game-mechanism-title">RETURN CHANNEL / STATUS</span><span class="crt-game-mechanism-progress">' +
-                        n +
-                        ' OF 4 READY</span></div><div class="crt-game-mechanism-list">' +
+                        '<section class="crt-game-mechanism-state" aria-label="Return Channel mechanism state"><div class="crt-game-mechanism-heading"><span class="crt-game-mechanism-title">RETURN CHANNEL / MECHANISM</span><span class="crt-game-mechanism-progress">' +
+                        (n ? "READY TO TEST" : "SETUP INCOMPLETE") +
+                        '</span></div><div class="crt-game-mechanism-list">' +
                         a
                           .map(
-                            ([e, t, a], n) =>
+                            ([e, t, a]) =>
                               '<div class="crt-game-mechanism-row is-' +
                               a +
-                              '"><span class="crt-game-mechanism-index">0' +
-                              (n + 1) +
-                              '</span><span class="crt-game-mechanism-label">' +
+                              '"><span class="crt-game-mechanism-label">' +
                               U(e) +
                               '</span><span class="crt-game-mechanism-value">' +
                               U(t) +
                               '</span><span class="crt-game-mechanism-mark" aria-hidden="true">' +
-                              ("complete" === a ? "OK" : "active" === a ? "ON" : "--") +
+                              ("complete" === a ? "READY" : "active" === a ? "ON" : "--") +
                               "</span></div>",
                           )
                           .join("") +
@@ -790,11 +739,11 @@ function le(e) {
                     })(e) +
                     d +
                     '</section></section><footer class="crt-game-status" aria-label="Machine notice ticker"><p class="crt-game-notice" tabindex="0" role="status" aria-live="polite" title="' +
-                    U(O || "SELECT A TRACE ACTION IN B1–B8.") +
+                    U(O || "CHOOSE A ROUND CONTROL TO ACT ON THIS SCENE.") +
                     '"><span class="crt-game-notice-track"><span class="crt-game-notice-copy">' +
-                    U(O || "SELECT A TRACE ACTION IN B1–B8.") +
+                    U(O || "CHOOSE A ROUND CONTROL TO ACT ON THIS SCENE.") +
                     '</span><span class="crt-game-notice-copy" aria-hidden="true">' +
-                    U(O || "SELECT A TRACE ACTION IN B1–B8.") +
+                    U(O || "CHOOSE A ROUND CONTROL TO ACT ON THIS SCENE.") +
                     "</span></span></p></footer></section></main>"
                   );
                 })()),
@@ -929,21 +878,18 @@ function Ee(e) {
           ? i.incompleteText || "OPEN THE REQUIRED SOURCE RECORDS BEFORE CONNECTING THIS THREAD."
           : "quest-conditions-not-met" === s.reason && "three-cut-marks" === i.id
             ? (function (e) {
-                const t = X(e),
-                  a = [];
-                return (
-                  "NOT RETRIEVED" === t.slip
-                    ? a.push("retrieve the Carbon Slip with MEMORY / PICK UP")
-                    : "SEATED" !== t.slip && a.push("seat the Carbon Slip in the slot"),
-                  "MARKS INSPECTED" !== t.plate && a.push("inspect the relay plate"),
-                  "3 PULSES / PAUSE" !== t.pipe &&
-                    a.push("read the pipe's three-pulse / pause clue with LISTEN"),
-                  "VIBRATING" !== t.relay &&
-                    a.push("operate the cooling relay until it is vibrating"),
-                  a.length
-                    ? "NOT READY TO COMPARE / " + a.join(" · ") + "."
-                    : "READY TO COMPARE / SELECT THE CYCLE: STEADY OR THREE / REST."
-                );
+                const t = X(e);
+                if ("NOT RETRIEVED" === t.slip)
+                  return "NOT READY TO COMPARE / THE PAPER SLIP IS STILL BEHIND THE PICKUP SHUTTER. PRESS MEMORY / PICK UP TO RETRIEVE IT.";
+                if ("MARKS INSPECTED" !== t.plate)
+                  return "NOT READY TO COMPARE / THREE CONTACT MARKS ARE VISIBLE ON THE RELAY PLATE. USE INSPECT TO EXAMINE THEIR SPACING.";
+                if ("PATTERN DISPLAYED" !== t.pipe)
+                  return "NOT READY TO COMPARE / SELECT LISTEN TO REVEAL THE RETURN PIPE'S WRITTEN / VISUAL PATTERN. AUDIO IS OPTIONAL.";
+                if ("SEATED" !== t.slip)
+                  return "NOT READY TO COMPARE / THE SLIP'S CUTS CAN ALIGN WITH THE THREE CONTACT MARKS. OPEN CONTEXT AND SEAT THE CARBON SLIP.";
+                if ("VIBRATING" !== t.relay)
+                  return "NOT READY TO COMPARE / THE PAPER IS SEATED, BUT THE CONTACT PLATE IS IDLE. OPEN CONTEXT AND SWITCH ON THE COOLING RELAY.";
+                return "READY TO TEST / USE CONTEXT TO CHANGE THE CYCLE, THEN COMPARE THE RESULT.";
               })(a)
             : "quest-conditions-not-met" === s.reason
               ? i.incompleteText || "THE THREE-MARK COMPARISON IS NOT READY YET."
@@ -1260,22 +1206,7 @@ function Ne(e) {
       },
       !0,
     ),
-  c &&
-    c.addEventListener(
-      "click",
-      (e) => {
-        const t = e.target.closest(".product[data-category]");
-        if (!t || !h || !A || J()) return;
-        if (l?.classList.contains("open")) return;
-        if ((e.preventDefault(), e.stopImmediatePropagation(), !N || b))
-          return void de("RETURN TO YOUR TRACE.");
-        const a = String(t.dataset.gameHotspot || "");
-        a
-          ? (window.JIHANKI_AUDIO && window.JIHANKI_AUDIO.start(), Ee(a))
-          : _("NO TRACE ACTION IS AVAILABLE IN THIS BAY.");
-      },
-      !0,
-    ),
+
   r &&
     (B.observe(r, { childList: !0, subtree: !0 }),
     r.addEventListener(
@@ -1440,7 +1371,7 @@ function Ne(e) {
                                 (L = "photo-02"),
                                 (S = null),
                                 (R = null),
-                                (O = "SELECT A TRACE ACTION IN B1–B8."),
+                                (O = "TRACE ENTERED / USE INSPECT OR FOLLOW TO EXPLORE."),
                                 le())
                               : _("OPEN PHOTO AND SELECT FOLLOW RETURN TRACE.");
                           })()

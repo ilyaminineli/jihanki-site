@@ -55,36 +55,23 @@ The rest of the application modules loaded by `index.html` include boot status, 
 | Game scenes                       | `data/game/world.json` currently defines `cabinet-yard`, `machine-interior` (Return Channel) and `memory-weave`                                        | In-world exits and `engine.returnToStart()` preserve game-local progress                                 |
 | Game evidence and Notebook        | Memory Weave opens canonical records in the ordinary archive viewer; the Field Notebook stores game-local discoveries and links back to source records | BACK TO TRACE restores the active scene; BACK TO FIELD NOTEBOOK restores the Notebook context            |
 
-### B1–B8 trace rail and the fixed round-action bank
+### Eight archive selectors and the fixed round-action bank
 
-During an active game scene, the eight upper rectangular cabinet slots become the scene-specific TRACE ACTIONS rail. The slot order is the same authored priority plus spatial fallback formerly used by the horizontal CRT snap rail. The first through eighth trace entries map directly to B1–B8; unused bays are disabled. Each slot dispatches its existing world hotspot through the same game engine path.
+The eight tall upper selectors retain their original archive-category roles in and out of game mode: VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF. They are never reassigned to scene hotspots, pictograms, puzzle inputs or a generic return action while a game trace is active. Selecting a category from the game scene opens the ordinary archive view inside the same cabinet; opening a record continues to use the machine-owned archive reader. The active scene and game save remain intact, and the contextual BACK TO TRACE control restores the same scene.
 
-| Scene          | B1–B8 trace-action labels                                                                         |
-| -------------- | ------------------------------------------------------------------------------------------------- |
-| Cabinet Yard   | PHOTO-02 · IDLE SIGNAL · ↪ RETURN SEAM · ⛓ ARCHIVE LINK · CABINET FACE · PICKUP TRAY              |
-| Return Channel | CARBON SLIP · RELAY PLATE · RETURN PIPE · COOL RELAY · PIPE CYCLE · THREE MARKS · ↩               |
-| Memory Weave   | PORTAL PHOTO · INNER PHOTO · FIELD DIARY · BELL AUDIO · TUNNEL WORK · LINK VIEWS · FIELD LINK · ↩ |
+The eight lower round controls are the only fixed game-action bank. Their visible verbs remain stable in every scene: INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT and RETURN. The existing scene-aware action resolver changes the target and enabled state, not the meaning of the verb. CONTEXT exposes the already-authored Return Channel object-use and mechanism inputs. COIN, HOME and MEMORY / PICK UP remain machine-owned controls.
 
-Within Memory Weave, the first five bays are independent shortcuts to the five canonical sources and may be used in any order; they are not a five-step progression. B6 / LINK VIEWS and B7 / FIELD LINK remain explicit preservation actions for the two authored relationships. Their full accessible names now describe the preserve action while the established compact bay labels remain unchanged.
+| Interaction surface | Responsibility | Active game-mode behaviour |
+| --- | --- | --- |
+| Eight tall selectors | Archive category navigation | Preserve original category labels, targets, accessible names and availability |
+| Eight round controls | Contextual game actions | Keep fixed verb vocabulary and resolve actions against the current scene |
+| CRT Context panel | Existing machine-world tools and personal utilities | Expose Pocket, Field Notebook, Save / Status and authored scene operations |
+| BACK TO TRACE | Contextual archive return | Restore the exact active scene after category or record browsing |
+| HOME | Machine lifecycle | Exit to ordinary JIHANKI home while preserving game progress |
 
-The CRT presents two independent relationship rows. Each row shows its authored claim, canonical endpoint titles, limitation and its own state: AVAILABLE TO EXPLORE, READY TO PRESERVE or PRESERVED IN NOTEBOOK. Readiness uses only that row's endpoint IDs. INSPECT and FOLLOW remain contextual to the currently focused source; COMPARE selects the authored relationship containing that source, or a fully reviewed relationship when no source relationship is focused. It no longer imposes the authored connection-list order. Opening all five sources never auto-confirms either relationship; the visitor must still choose COMPARE. The existing game save v1 and source-linked Notebook entries remain the only owners of review, confirmation and preserved-note state.
+The archive is not a parallel or secondary source list embedded in the game. Visitors can choose records through the established category, search, relationship, map and chronology routes. The game host observes the ordinary canonical memory-opened event to record which in-scope sources have been opened; it does not intercept category-selector clicks or invent a separate record browser. OPENED describes the software event only, not proof that a visitor read or understood the source.
 
-Physical bay labels are short, uppercase and limited to twelve characters. Full authored hotspot descriptions remain unchanged in the game data and are preserved in accessible descriptions.
-
-The CRT no longer contains a duplicate horizontal rail or a separate NEXT action card. It is reserved for the current scene title, orientation, machine state, relationship evidence and the selected canonical archive record. A2 and the former A3 action band are combined into one flexible, vertically scrollable reading surface beneath the fixed system header. Since scene-specific actions now occupy the physical B1–B8 bays, A3 no longer needs its own row; the reader expands into that space. Its scene heading, orientation, explanatory copy, mechanism state and relationship rows use a larger reading scale and remain available through scrolling.
-
-The A4 running-message ticker remains fixed at the bottom of the bordered CRT reader frame and outside the A2/A3 vertical text scroll. The redundant visible “A4 / MACHINE NOTICE” heading has been removed; only the moving message line remains, so the former heading row returns to the main reading area. The ticker's duplicated text track moves horizontally when a message exceeds the available width. The full text remains in the accessible live region and title; reduced-motion users receive a wrapped, keyboard-scrollable presentation. Machine feedback such as COIN ACCEPTED is routed into A4 without replacing the active game scene.
-
-The upper slot fields use pictograms for conventional direction/link actions (↪ seam, ⛓ archive link, ↩ return). Their accessible names retain the human-readable action and full authored hotspot description.
-
-The lower plaques and the eight separate round pictogram controls remain unchanged and fixed: INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT and RETURN. They continue to use the existing scene-aware action resolver; they are not replaced by trace actions.
-
-When a canonical archive record or a game utility is open, B1–B8 switch to **RETURN TO YOUR TRACE**. Selecting any bay closes the temporary reader/panel and restores the same game scene without discarding viewed-record or investigation progress. Outside game mode, all eight upper bays return to their original VIDEO / PHOTO / UTAU / DOCS / MUSIC / SOUND / NOTES / PERF archive-category behavior.
-
-- COIN remains the machine transaction control.
-- HOME is the physical cabinet return to ordinary JIHANKI home.
-- MEMORY / PICK UP remains the machine pickup/service surface; the game host arbitrates a pending game delivery only in its approved game context. It is not a generic “interact” button.
-
+The CRT remains reserved for the current scene, concise orientation, machine state, relationship status and immediate feedback. Long-form source material and expanded reading continue to use the existing machine-owned #artifact window. No horizontal B1–B8 trace rail or duplicate selector-based hotspot layer is part of the current control contract.
 ## 4. Return semantics
 
 | Action                          | Meaning                                                                      | What it must preserve                                                          |

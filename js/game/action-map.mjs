@@ -325,7 +325,7 @@ export function resolveCabinetSlotEvidence(e, n = {}) {
       .map((e) => ({
         id: String(e.id),
         title: String(e.title || e.id),
-        read: a.has(String(e.id)),
+        opened: a.has(String(e.id)),
       })),
     d = c.filter((e) => e.read).length;
   return {
@@ -334,33 +334,7 @@ export function resolveCabinetSlotEvidence(e, n = {}) {
     recordCount: s.length,
     sourceRecords: c,
     sourceCount: c.length,
-    readCount: d,
-    allRead: c.length > 0 && d === c.length,
+    openedCount: d,
+    allOpened: c.length > 0 && d === c.length,
   };
-}
-export function resolveCabinetTraceActions(e = {}) {
-  return (Array.isArray(e?.hotspots) ? e.hotspots : Array.isArray(e?.spots) ? e.spots : [])
-    .map((e, n) => {
-      const t = e?.position || {};
-      return {
-        spot: e,
-        index: n,
-        x: Number.isFinite(Number(t.x)) ? Math.min(96, Math.max(4, Number(t.x))) : 50,
-        y: Number.isFinite(Number(t.y)) ? Math.min(91, Math.max(8, Number(t.y))) : 50,
-        order:
-          Number.isInteger(e?.traceOrder) && e.traceOrder >= 0
-            ? e.traceOrder
-            : Number.POSITIVE_INFINITY,
-      };
-    })
-    .sort((e, n) => e.order - n.order || e.x - n.x || e.y - n.y || e.index - n.index)
-    .slice(0, 8)
-    .map(({ spot: e }) => e);
-}
-export function resolveCabinetTraceLabel(e = {}) {
-  const n = e.shortLabel || e.label || e.id || "TRACE";
-  return String(n).trim().replace(/\s+/g, " ").toUpperCase();
-}
-export function resolveCabinetTraceSymbol(e = {}) {
-  return "string" == typeof e.symbol ? e.symbol : "";
 }
