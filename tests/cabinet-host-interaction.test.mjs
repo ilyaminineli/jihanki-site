@@ -922,8 +922,8 @@ test("the CRT remains the concise game reader and keeps lifecycle ownership with
   assert.doesNotMatch(host, /resolveCabinetTraceActions|resolveCabinetTraceLabel|resolveCabinetTraceSymbol/);
   assert.match(host, /function q\\(\\)/);
   assert.match(host, /removeAttribute\\("data-game-hotspot"\\)/);
-  assert.match(host, /function he\\(/);
-  assert.match(host, /m = document\\.getElementById\\("home-button"\\)/);
+  assert.ok(host.includes("function he("));
+  assert.ok(host.includes('m = document.getElementById("home-button")'));
   assert.match(host, /m\\s*&&\\s*m\\.addEventListener\\(\\s*"click"/);
   assert.doesNotMatch(host, /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/);
   assert.doesNotMatch(host, /openArchiveEndpoint|crt-game-next-trigger/);
