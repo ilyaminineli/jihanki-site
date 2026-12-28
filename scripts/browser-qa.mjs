@@ -4320,7 +4320,7 @@ async function runViewport(browser, spec) {
           const id = source.getAttribute("data-archive-source-id");
           return {
             id,
-            title: source.textContent.trim(),
+            title: source.textContent.split(" / ")[0].trim(),
             canonicalTitle: window.JIHANKI_ARCHIVE?.find((record) => record.id === id)?.title || "",
           };
         }),
@@ -4344,22 +4344,12 @@ async function runViewport(browser, spec) {
     initialRelationshipRows.some((row) =>
       row.sources.some((source) => !source.title || source.title !== source.canonicalTitle),
     )
-  ) {
-    const memoryWeaveDiagnostics = await page.evaluate(() => {
-      const state = window.JIHANKI_GAME_ENGINE?.getSnapshot?.() || {};
-      return {
-        sceneId: state.machineDisplay?.sceneId || null,
-        viewedArchiveRecordIds: state.viewedArchiveRecordIds || [],
-        confirmedArchiveConnectionIds: state.confirmedArchiveConnectionIds || [],
-        notebookEntries: state.notebookEntries || [],
-      };
-    });
+  )
     fail(
       spec.name +
         ": Memory Weave must list both independent relationships and their canonical sources without revealing claims before source review. " +
-        JSON.stringify({ rows: initialRelationshipRows, state: memoryWeaveDiagnostics }),
+        JSON.stringify(initialRelationshipRows),
     );
-  }
   if (/Open each of the five archive records|SOURCES READ/i.test(memoryWeaveIntro))
     fail(spec.name + ": Memory Weave must not present the five sources as a required checklist.");
   // Claim/limitation disclosure is checked after each relationship's own source set is opened.
