@@ -65,6 +65,25 @@ test("view navigation, overlays and service return obey the transition table", a
   assert.equal(state.overlay, "none");
 });
 
+test("game mode can exit cleanly after browsing and closing an archive record", async () => {
+  const model = await modelForTest();
+  let state = accepted(model, model.createState(), "ENTER_GAME_MODE");
+  assert.equal(state.view, "game");
+
+  state = accepted(model, state, "BROWSE_CATEGORY", { category: "photo" });
+  assert.equal(state.view, "category");
+
+  state = accepted(model, state, "OPEN_RECORD", { itemId: "photo-02" });
+  assert.equal(state.overlay, "record");
+  state = accepted(model, state, "CLOSE_OVERLAY");
+  assert.equal(state.view, "category");
+
+  state = accepted(model, state, "EXIT_GAME_MODE");
+  assert.equal(state.view, "idle");
+  assert.equal(state.overlay, "none");
+  assert.equal(state.selectedId, null);
+});
+
 test("credit limit is nine and a rejected tenth insertion does not advance revision", async () => {
   const model = await modelForTest();
   let state = model.createState();
