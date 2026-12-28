@@ -478,12 +478,9 @@ requireText(
   /resolveCabinetGameAction as a/,
   "The fixed round-button bank must use the shared scene-aware game action resolver.",
 );
-requireText(
-  gameHost,
-  /function q\\(\\)[\\s\\S]*?removeAttribute\\(["']data-game-hotspot["']\\)/,
-  "The upper archive selectors must be restored as category controls and cleared of scene-hotspot assignments.",
-);
-if (/\\bc &&\\s*c\\.addEventListener\\(\\s*["']click["']/.test(gameHost))
+if (!gameHost.includes("function q() {") || !gameHost.includes('removeAttribute("data-game-hotspot")'))
+  issues.push("The upper archive selectors must retain their category identity and be cleared of scene-hotspot assignments.");
+if (gameHost.includes('c &&\n    c.addEventListener(\n      "click"'))
   issues.push("Cabinet Host must not intercept the physical archive-category selectors as game actions.");
 requireText(
   actionMap,
