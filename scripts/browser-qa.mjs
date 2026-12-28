@@ -1654,7 +1654,22 @@ async function runViewport(browser, spec) {
   const archivePreview = await page.evaluate(async () => {
     const canonical = window.JIHANKI_ARCHIVE.find((record) => record.id === "photo-02");
     if (!canonical) return { accepted: false, reason: "canonical-photo-missing" };
-    const machineBefore = JSON.stringify(window.JIHANKI_MACHINE.getState());
+    const stableMachineState = (state) => ({
+      credits: state.credits,
+      selectedId: state.selectedId,
+      activeCategory: state.activeCategory,
+      currentView: state.currentView,
+      transaction: state.transaction,
+      purchasePending: state.purchasePending,
+      maintenanceActive: state.maintenanceActive,
+      activeGameDialogId: state.activeGameDialogId,
+      navigation: state.navigation,
+    });
+    const machineBefore = window.JIHANKI_MACHINE.getState();
+    window.__jihankiPreviewMachineBaseline = {
+      stable: stableMachineState(machineBefore),
+      overlay: machineBefore.overlay,
+    };
     const canonicalTitle = canonical.title;
     const previewRecord = {
       ...structuredClone(canonical),
@@ -1667,11 +1682,18 @@ async function runViewport(browser, spec) {
       changedFields: ["title"],
       previewRecord,
     });
+    const machineAfter = window.JIHANKI_MACHINE.getState();
     return {
       accepted: Boolean(result?.accepted),
       reason: result?.reason || null,
       recordId: result?.recordId || null,
-      machineUnchanged: machineBefore === JSON.stringify(window.JIHANKI_MACHINE.getState()),
+      persistentMachineStateUnchanged:
+        JSON.stringify(window.__jihankiPreviewMachineBaseline.stable) ===
+        JSON.stringify(stableMachineState(machineAfter)),
+      overlayBefore: machineBefore.overlay,
+      overlayDuring: machineAfter.overlay,
+      machineStateBefore: machineBefore,
+      machineStateDuring: machineAfter,
       canonicalUnchanged: canonical.title === canonicalTitle,
       previewTitle: document.querySelector("#artifact-content .artifact-title")?.textContent || "",
       banner: document.querySelector("#artifact-content .archive-authoring-preview-banner")?.innerText || "",
@@ -1680,12 +1702,12 @@ async function runViewport(browser, spec) {
   if (
     !archivePreview.accepted ||
     archivePreview.recordId !== "photo-02" ||
-    !archivePreview.machineUnchanged ||
+    !archivePreview.persistentMachineStateUnchanged ||
     !archivePreview.canonicalUnchanged ||
     archivePreview.previewTitle !== "JIHANKI QA / LOCAL AUTHORING PREVIEW" ||
     !/NOT SAVED/.test(archivePreview.banner)
   )
-    fail(spec.name + ": local archive preview did not preserve the canonical cabinet boundary. " + JSON.stringify(archivePreview));
+    fail(spec.name + ": local archive preview changed persistent machine or canonical state. " + JSON.stringify(archivePreview));
   await page.locator("#artifact.open").waitFor({ state: "visible", timeout: 10000 });
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-archive-authoring-preview.png"),
@@ -1693,6 +1715,35 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
   await activate(page.locator("#artifact-close"));
+  await page.waitForFunction(
+    () => !document.getElementById("artifact")?.classList.contains("open"),
+    null,
+    { timeout: 5000 },
+  );
+  const previewMachineRestored = await page.evaluate(() => {
+    const baseline = window.__jihankiPreviewMachineBaseline;
+    const state = window.JIHANKI_MACHINE.getState();
+    const stable = {
+      credits: state.credits,
+      selectedId: state.selectedId,
+      activeCategory: state.activeCategory,
+      currentView: state.currentView,
+      transaction: state.transaction,
+      purchasePending: state.purchasePending,
+      maintenanceActive: state.maintenanceActive,
+      activeGameDialogId: state.activeGameDialogId,
+      navigation: state.navigation,
+    };
+    return {
+      stable: JSON.stringify(baseline?.stable) === JSON.stringify(stable),
+      overlayRestored: state.overlay === baseline?.overlay,
+      currentView: state.currentView,
+      overlay: state.overlay,
+      baselineOverlay: baseline?.overlay,
+    };
+  });
+  if (!previewMachineRestored.stable || !previewMachineRestored.overlayRestored)
+    fail(spec.name + ": closing the authoring preview did not restore the machine state. " + JSON.stringify(previewMachineRestored));
   await page.waitForFunction(
     () => !document.getElementById("artifact")?.classList.contains("open"),
     null,
@@ -4262,6 +4313,9 @@ async function runViewport(browser, spec) {
       rows.map((row) => ({
         id: row.getAttribute("data-connection-id"),
         text: row.innerText,
+        hasClaim: Boolean(row.querySelector(".crt-game-thread-claim")),
+        hasLimitation: Boolean(row.querySelector(".crt-game-thread-limitation")),
+        hasPrompt: Boolean(row.querySelector(".crt-game-thread-prompt")),
         sources: [...row.querySelectorAll("[data-archive-source-id]")].map((source) => {
           const id = source.getAttribute("data-archive-source-id");
           return {
@@ -4274,7 +4328,12 @@ async function runViewport(browser, spec) {
     );
   if (
     initialRelationshipRows.length !== 2 ||
-    initialRelationshipRows.some((row) => !/AVAILABLE TO EXPLORE/.test(row.text)) ||
+    initialRelationshipRows.some((row) =>
+      !/AVAILABLE TO EXPLORE/.test(row.text) ||
+      row.hasClaim ||
+      row.hasLimitation ||
+      !row.hasPrompt
+    ) ||
     JSON.stringify(initialRelationshipRows.map((row) => row.id)) !==
       JSON.stringify(["uno-misaki-two-views", "uno-misaki-field-to-work"]) ||
     JSON.stringify(initialRelationshipRows.map((row) => row.sources.map((source) => source.id))) !==
@@ -4284,24 +4343,15 @@ async function runViewport(browser, spec) {
       ]) ||
     initialRelationshipRows.some((row) =>
       row.sources.some((source) => !source.title || source.title !== source.canonicalTitle),
-    ) ||
-    !memoryWeaveIntro.includes("The same named tunnel was photographed on two dates.") ||
-    !memoryWeaveIntro.includes(
-      "A dated visit, its bicycle-bell recording, and the audiovisual work form one field-memory thread.",
-    ) ||
-    !memoryWeaveIntro.includes(
-      "This does not establish a continuous passage, capture order, or a route through the tunnel.",
-    ) ||
-    !memoryWeaveIntro.includes(
-      "The finished work is not proven to contain an audible bicycle-bell passage.",
     )
   )
     fail(
       spec.name +
-        ": Memory Weave must present both independent relationships, their claims, source evidence and limitations.",
+        ": Memory Weave must list both independent relationships and their canonical sources without revealing claims before source review.",
     );
   if (/Open each of the five archive records|SOURCES READ/i.test(memoryWeaveIntro))
     fail(spec.name + ": Memory Weave must not present the five sources as a required checklist.");
+  // Claim/limitation disclosure is checked after each relationship's own source set is opened.
 
   const memoryWeaveActionNames = await page
     .locator("#game-action-buttons button[data-game-control]")
@@ -4570,11 +4620,17 @@ async function runViewport(browser, spec) {
   if (
     fieldWorkReadyRows.length !== 2 ||
     !/AVAILABLE TO EXPLORE/.test(fieldWorkReadyRows[0]) ||
-    !/READY TO PRESERVE/.test(fieldWorkReadyRows[1])
+    !/READY TO PRESERVE/.test(fieldWorkReadyRows[1]) ||
+    !fieldWorkReadyRows[1].includes(
+      "A dated visit, its bicycle-bell recording, and the audiovisual work form one field-memory thread.",
+    ) ||
+    !fieldWorkReadyRows[1].includes(
+      "The finished work is not proven to contain an audible bicycle-bell passage.",
+    )
   )
     fail(
       spec.name +
-        ": the field-to-work relationship should become ready independently after its own three sources.",
+        ": the field-to-work relationship should reveal its own bounded claim and limitation only after its three sources are opened.",
     );
   if (!(await page.locator("#game-action-4").isEnabled()))
     fail(spec.name + ": COMPARE did not select the ready field-to-work relationship.");
@@ -4634,11 +4690,15 @@ async function runViewport(browser, spec) {
   if (
     documentaryReadyRows.length !== 2 ||
     !/READY TO PRESERVE/.test(documentaryReadyRows[0]) ||
-    !/PRESERVED IN NOTEBOOK/.test(documentaryReadyRows[1])
+    !/PRESERVED IN NOTEBOOK/.test(documentaryReadyRows[1]) ||
+    !documentaryReadyRows[0].includes("The same named tunnel was photographed on two dates.") ||
+    !documentaryReadyRows[0].includes(
+      "This does not establish a continuous passage, capture order, or a route through the tunnel.",
+    )
   )
     fail(
       spec.name +
-        ": only the documentary relationship should become ready after its own two sources.",
+        ": the documentary relationship should reveal its own bounded claim and limitation only after its two sources are opened.",
     );
   if (!(await page.locator("#game-action-4").isEnabled()))
     fail(spec.name + ": COMPARE did not unlock for the focused documentary relationship.");
