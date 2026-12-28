@@ -111,7 +111,9 @@ test("M16 tunnel relationship keeps the 25 July interior and 3 August portal cap
   assert.doesNotMatch(connection.discoveryText, /same documented tunnel visit/i);
 
   const weave = world.scenes.find((entry) => entry.id === "memory-weave");
-  assert.match(weave.description, /25 July and the named portal on 3 August 2026/);
+  assert.doesNotMatch(weave.description, /25 July and the named portal on 3 August 2026/);
+  assert.match(connection.discoveryText, /25 July 2026 at 19:41/);
+  assert.match(connection.discoveryText, /3 August 2026 at 20:15/);
   assert.doesNotMatch(weave.description, /one documented visit/i);
   const connectSpot = weave.spots.find((spot) => spot.connectionId === connection.id);
   assert.match(connectSpot.response, /two dated captures/i);

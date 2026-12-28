@@ -290,42 +290,42 @@ test("physical HOME exits game mode through the machine owner while preserving g
     "entry to game mode is blocked while a purchase transaction is pending",
   );
 });
-test("the eight physical selectors preserve archive navigation and map to game traces only in active gameplay", async () => {
+test("the eight physical selectors retain archive navigation while round controls own game actions", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const design = await readProjectFile("docs/design/CABINET_FORECOURT_GAME_DESIGN.md");
   const html = await readProjectFile("index.html");
   const machine = await readProjectFile("js/machine.js");
-
+  const tick = String.fromCharCode(96);
   const selectorRows = [
-    /\|\s*`#video`\s*\|\s*VIDEO\s*\/\s*`video`/,
-    /\|\s*`#photo`\s*\|\s*PHOTO\s*\/\s*`photo`/,
-    /\|\s*`#note`\s*\|\s*UTAU\s*\/\s*`utau`/,
-    /\|\s*`#yokai`\s*\|\s*DOCS\s*\/\s*`text`/,
-    /\|\s*`#music`\s*\|\s*MUSIC\s*\/\s*`music`/,
-    /\|\s*`#sound`\s*\|\s*SOUND\s*\/\s*`sound`/,
-    /\|\s*`#text`\s*\|\s*NOTES\s*\/\s*`text-index`/,
-    /\|\s*`#other`\s*\|\s*PERF\s*\/\s*`performance`/,
+    "| " + tick + "#video" + tick + " | VIDEO / " + tick + "video" + tick,
+    "| " + tick + "#photo" + tick + " | PHOTO / " + tick + "photo" + tick,
+    "| " + tick + "#note" + tick + " | UTAU / " + tick + "utau" + tick,
+    "| " + tick + "#yokai" + tick + " | DOCS / " + tick + "text" + tick,
+    "| " + tick + "#music" + tick + " | MUSIC / " + tick + "music" + tick,
+    "| " + tick + "#sound" + tick + " | SOUND / " + tick + "sound" + tick,
+    "| " + tick + "#text" + tick + " | NOTES / " + tick + "text-index" + tick,
+    "| " + tick + "#other" + tick + " | PERF / " + tick + "performance" + tick,
   ];
-  for (const row of selectorRows) assert.match(design, row);
+  for (const row of selectorRows) assert.ok(design.includes(row), row);
   assert.equal((html.match(/class="product"/g) || []).length, 8);
-
+  assert.deepEqual(
+    [...html.matchAll(/data-category="([^"]+)"/g)].map((match) => match[1]),
+    ["video", "photo", "utau", "text", "music", "sound", "text-index", "performance"],
+  );
   assert.match(machine, /document\.querySelectorAll\("\.product"\)/);
   assert.match(
     machine,
     /const \w+ = e\.dataset\.category;[\s\S]*?"sound" === \w+ \? \w+\(\) : \w+\(\w+\)/,
     "ordinary selector activation opens the canonical archive category or Soundscape",
   );
-  assert.match(
-    host,
-    /c &&\s*c\.addEventListener\(\s*"click"/,
-    "the active game host owns capture-phase selector arbitration while gameplay occupies the CRT",
-  );
-  assert.match(host, /!\w+ \|\| !\w+ \|\| \w+\(\)/);
-  assert.match(host, /t\.dataset\.gameHotspot/);
-  assert.match(host, /de\("RETURN TO YOUR TRACE\."/);
-  assert.match(host, /Ee\(a\)/);
+  assert.doesNotMatch(host, /c &&\s*c\.addEventListener\(\s*"click"/);
+  assert.doesNotMatch(host, /resolveCabinetTraceActions|data-game-hotspot.*B[1-8]|RETURN TO YOUR TRACE/);
+  assert.match(host, /CABINET_GAME_ACTIONS as e/);
+  assert.match(host, /g &&\s*g\.addEventListener\(\s*"click"/);
+  assert.match(host, /a\(s\.id, n\)/);
   assert.match(host, /FOLLOW RETURN TRACE/);
 });
+
 test("COIN remains machine-owned archive credit and never becomes game currency", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const machine = await readProjectFile("js/machine.js");

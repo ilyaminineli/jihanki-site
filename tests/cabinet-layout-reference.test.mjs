@@ -146,9 +146,10 @@ test("speculative Figma controls are not inserted into the production cabinet", 
     assert.match(html, new RegExp('id="' + id + '"'));
 });
 
-test("game scene is a readable CRT reader while trace actions live in the physical cabinet slots", async () => {
-  const [host, styles] = await Promise.all([
+test("game scene stays in the CRT and the upper selector bank remains archive navigation", async () => {
+  const [host, html, styles] = await Promise.all([
     read("js/game/cabinet-host.mjs"),
+    read("index.html"),
     read("css/crt-game.css"),
   ]);
   for (const cls of [
@@ -161,38 +162,15 @@ test("game scene is a readable CRT reader while trace actions live in the physic
     assert.ok(host.includes(cls), "active game host uses " + cls);
     assert.ok(styles.includes("." + cls), "game stylesheet owns " + cls);
   }
-  assert.ok(host.includes("resolveCabinetTraceActions"));
-  assert.match(
-    host,
-    /c &&\s*c\.addEventListener\(\s*"click"/,
-    "the Cabinet Host owns the capture-phase physical slot arbitration while the game view is active",
+  assert.doesNotMatch(host, /resolveCabinetTraceActions|resolveCabinetTraceLabel|resolveCabinetTraceSymbol/);
+  assert.doesNotMatch(host, /RETURN TO YOUR TRACE|B1–B8/);
+  assert.doesNotMatch(host, /c &&\s*c\.addEventListener\(\s*"click"/);
+  assert.deepEqual(
+    [...html.matchAll(/data-category="([^"]+)"/g)].map((match) => match[1]),
+    ["video", "photo", "utau", "text", "music", "sound", "text-index", "performance"],
   );
-  assert.match(
-    host,
-    /if \(!\w+ \|\| !\w+ \|\| !\w+ \|\| \w+\(\)\) return/,
-    "physical archive slot interception is gated to an active, non-maintenance game session",
-  );
-  assert.match(host, /e\.preventDefault\(\)/);
-  assert.match(host, /e\.stopImmediatePropagation\(\)/);
-  assert.match(
-    host,
-    /const a = String\(t\.dataset\.gameHotspot \|\| ""\);[\s\S]*?Ee\(a\)/,
-    "a physical slot dispatches the mapped scene hotspot through the Cabinet Host",
-  );
-  assert.ok(host.includes("RETURN TO YOUR TRACE"));
-  assert.doesNotMatch(host, /crt-game-actions-zone|crt-game-trace-rail|crt-game-next-action/);
-  assert.doesNotMatch(host, /A3 \/ Choose, confirm, or back/);
   assert.match(host, /A2 and A3 \/ Expanded scene reader/);
   assert.match(host, /aria-label="Machine notice ticker"/);
-  assert.doesNotMatch(host, /A4 \/ MACHINE NOTICE|crt-game-notice-label/);
-  assert.match(
-    styles,
-    /#screen-content \.crt-game\s*\{[^}]*overflow:\s*hidden auto/s,
-    "the CRT host shell retains the scrollable reader surface",
-  );
-  assert.match(
-    styles,
-    /\.crt-game-reader\s*\{[\s\S]*?grid-template-rows:\s*minmax\(0,\s*1fr\)\s+24px/,
-  );
-  assert.match(host, /class="crt-game-reader"/);
+  assert.match(host, /crt-game-notice-track/);
+  assert.match(styles, /prefers-reduced-motion:\s*reduce/);
 });
