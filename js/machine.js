@@ -611,6 +611,7 @@
         } catch (e) {}
       }),
       window.JIHANKI_AUDIO.clearMedia(a),
+      delete a.dataset.authoringPreview,
       window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", !1),
       (N = null),
       n &&
@@ -663,15 +664,18 @@
       }));
   }
   const oe = document.getElementById("machine-image");
-  async function ie(e, t) {
-    if (!e) return;
-    const n = S.getExperienceReturn();
-    if (
-      (n && String(n.recordId) !== String(e.id) && S.clearExperienceReturn(),
-      !_("OPEN_RECORD", { itemId: e.id }).accepted)
-    )
-      return;
-    if (h) {
+  async function ie(e, t, options = {}) {
+    const preview = options?.preview === true;
+    if (!e) return false;
+    if (!preview) {
+      const n = S.getExperienceReturn();
+      if (
+        (n && String(n.recordId) !== String(e.id) && S.clearExperienceReturn(),
+        !_("OPEN_RECORD", { itemId: e.id }).accepted)
+      )
+        return false;
+    }
+    if (!preview && h) {
       const e = h;
       ((h = null),
         window.JIHANKI_EVENTS?.record("game-dialog-closed", {
@@ -688,26 +692,31 @@
           }),
           window.JIHANKI_AUDIO.clearMedia(a))
         : window.JIHANKI_ARTIFACT_WINDOW.captureReturnFocus(document.activeElement),
-      (N = { item: e, receipt: t || null }));
+      (N = preview ? null : { item: e, receipt: t || null }));
     const i = ++g;
     (window.JIHANKI_AUDIO.start(),
-      t
-        ? (window.JIHANKI_AUDIO.setState("reading"),
-          window.JIHANKI_AUDIO.setState("dispensing", 1350))
-        : window.JIHANKI_AUDIO.setState("reading"),
-      window.JIHANKI_AUDIO.sfx("button"),
-      window.JIHANKI_EVENTS.record("memory-opened", {
+      preview
+        ? window.JIHANKI_AUDIO.setState("reading")
+        : t
+          ? (window.JIHANKI_AUDIO.setState("reading"),
+            window.JIHANKI_AUDIO.setState("dispensing", 1350))
+          : window.JIHANKI_AUDIO.setState("reading"),
+      !preview && window.JIHANKI_AUDIO.sfx("button"),
+      !preview && window.JIHANKI_EVENTS.record("memory-opened", {
         itemId: e.id,
         receipt: Boolean(t),
         category: e.machineCategory || e.category || e.type || "archive",
       }),
-      window.JIHANKI_INVENTORY.status(e));
-    const r = !window.JIHANKI_INVENTORY.isAvailable(e),
+      !preview && window.JIHANKI_INVENTORY.status(e));
+    const r = preview ? false : !window.JIHANKI_INVENTORY.isAvailable(e),
       c = e.date || "Undated",
       d = e.author || "ARCHIVE",
-      l = S.getAtlasReturn();
+      l = preview ? null : S.getAtlasReturn();
     ((a.innerHTML =
       z() +
+      (preview
+        ? '<div class="archive-authoring-preview-banner" role="status"><strong>LOCAL AUTHORING PREVIEW</strong><span>NOT SAVED / CANONICAL ARCHIVE UNCHANGED</span></div><div class="archive-authoring-preview-diff"><span>' + s(options.details?.canonicalSource || "ARCHIVE PROPOSAL") + '</span><strong>CHANGED / ' + s((options.details?.changedFields || []).join(" · ")) + '</strong></div>'
+        : "") +
       (l
         ? '<div class="atlas-record-return"><button type="button" data-return-atlas>← BACK TO ATLAS / ' +
           s(String(l.previousAtlasState.view || "territory").toUpperCase()) +
@@ -731,7 +740,7 @@
               : "";
           })()
         : "") +
-      (window.JIHANKI_COLLECTION?.objectMarkup(e.id, t?.code) || "") +
+      (!preview && window.JIHANKI_COLLECTION?.objectMarkup(e.id, t?.code)) || "" +
       '<h1 class="artifact-title">' +
       s(e.title || "UNTITLED") +
       '</h1><div class="artifact-meta">' +
@@ -741,8 +750,8 @@
       " / " +
       s(e.machineCategory || e.category || e.type || "ARCHIVE") +
       "</div>" +
-      (window.JIHANKI_EXPERIENCE?.renderForRecord?.(e.id) || "") +
-      '<div id="artifact-body">LOADING RECORD...</div>' +
+      (!preview && window.JIHANKI_EXPERIENCE?.renderForRecord?.(e.id)) || "" +
+      '<div id="artifact-body"' + (preview ? ' class="archive-authoring-preview-body"' : "") + '>LOADING RECORD...</div>' +
       (r
         ? '<div class="artifact-unavailable"><strong>' +
           s(window.JIHANKI_INVENTORY.label(e)) +
@@ -750,7 +759,7 @@
           s(window.JIHANKI_INVENTORY.message(e)) +
           "</div>"
         : "") +
-      (function (e) {
+      (preview ? "" : (function (e) {
         const t = window.JIHANKI_DISCOVERY.links(e),
           a = window.JIHANKI_GEOGRAPHY.locations(e);
         let n =
@@ -834,19 +843,22 @@
               '<button type="button" class="location-link location-map-link" data-open-atlas="territory">OPEN ATLAS / TERRITORY</button></section>'),
           n
         );
-      })(e) +
-      '<div class="artifact-feedback" role="status" aria-live="polite"></div><div class="artifact-actions"></div>'),
+      })(e)) +
+      (preview ? "" : '<div class="artifact-feedback" role="status" aria-live="polite"></div><div class="artifact-actions"></div>')),
       void 0 !== o && o && (o.scrollTop = 0),
       a && (a.scrollTop = 0),
+      preview && (a.dataset.authoringPreview = "true"),
       window.JIHANKI_ARTIFACT_WINDOW.open(),
-      M(),
+      !preview && M(),
       window.JIHANKI_ARTIFACT_WINDOW.focusInitial(),
       y(
-        "Opened record: " +
-          (e.title || "Untitled") +
-          ". " +
-          (r ? window.JIHANKI_INVENTORY.label(e) : "Credit balance " + p) +
-          ".",
+        preview
+          ? "Local authoring preview opened: " + (e.title || "Untitled") + ". Not saved."
+          : "Opened record: " +
+              (e.title || "Untitled") +
+              ". " +
+              (r ? window.JIHANKI_INVENTORY.label(e) : "Credit balance " + p) +
+              ".",
       ),
       a.querySelectorAll(".relation-media img").forEach(ne),
       await (async function (e, t) {
@@ -961,6 +973,7 @@
           }
         a.textContent = e.description || e.text || "NO DATA";
       })(e, i));
+    return preview ? true : undefined;
   }
   function re(e) {
     return C.purchase(e);
@@ -1867,6 +1880,25 @@
     }),
     (window.JIHANKI_MACHINE = window.JIHANKI_MACHINE_API.create({
       openItem: ie,
+      previewItem: async function (preview) {
+        const host = String(location.hostname || "").toLowerCase();
+        const local = location.protocol === "file:" || host === "localhost" ||
+          host === "127.0.0.1" || host === "::1" || host.endsWith(".localhost");
+        if (!local) return { accepted: false, reason: "local-preview-only" };
+        if (!preview || preview.status !== "ready-for-review" || preview.writesPerformed !== false ||
+            !String(preview.canonicalSource || "").startsWith("data/archive/collections/") ||
+            !Array.isArray(preview.changedFields) || !preview.previewRecord ||
+            typeof preview.previewRecord !== "object" || !preview.previewRecord.id ||
+            !preview.previewRecord.title)
+          return { accepted: false, reason: "invalid-transaction-preview" };
+        if (E === "game") return { accepted: false, reason: "game-scene-active" };
+        if (window.JIHANKI_ARTIFACT_WINDOW.isOpen())
+          return { accepted: false, reason: "cabinet-window-busy" };
+        const opened = await ie(preview.previewRecord, null, { preview: true, details: preview });
+        return opened
+          ? { accepted: true, recordId: preview.previewRecord.id, canonicalSource: preview.canonicalSource }
+          : { accepted: false, reason: "preview-open-failed" };
+      },
       purchase: re,
       dispense: se,
       showCategory: te,
