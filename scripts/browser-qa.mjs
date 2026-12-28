@@ -1649,6 +1649,56 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
 
+  // M13: a validated one-record proposal previews inside the existing cabinet
+  // reader and must not alter machine state or canonical archive data.
+  const archivePreview = await page.evaluate(async () => {
+    const canonical = window.JIHANKI_ARCHIVE.find((record) => record.id === "photo-02");
+    if (!canonical) return { accepted: false, reason: "canonical-photo-missing" };
+    const machineBefore = JSON.stringify(window.JIHANKI_MACHINE.getState());
+    const canonicalTitle = canonical.title;
+    const previewRecord = {
+      ...structuredClone(canonical),
+      title: "JIHANKI QA / LOCAL AUTHORING PREVIEW",
+    };
+    const result = await window.JIHANKI_ARCHIVE_PREVIEW?.open({
+      status: "ready-for-review",
+      writesPerformed: false,
+      canonicalSource: "data/archive/collections/photos.js",
+      changedFields: ["title"],
+      previewRecord,
+    });
+    return {
+      accepted: Boolean(result?.accepted),
+      reason: result?.reason || null,
+      recordId: result?.recordId || null,
+      machineUnchanged: machineBefore === JSON.stringify(window.JIHANKI_MACHINE.getState()),
+      canonicalUnchanged: canonical.title === canonicalTitle,
+      previewTitle: document.querySelector("#artifact-content .artifact-title")?.textContent || "",
+      banner: document.querySelector("#artifact-content .archive-authoring-preview-banner")?.innerText || "",
+    };
+  });
+  if (
+    !archivePreview.accepted ||
+    archivePreview.recordId !== "photo-02" ||
+    !archivePreview.machineUnchanged ||
+    !archivePreview.canonicalUnchanged ||
+    archivePreview.previewTitle !== "JIHANKI QA / LOCAL AUTHORING PREVIEW" ||
+    !/NOT SAVED/.test(archivePreview.banner)
+  )
+    fail(spec.name + ": local archive preview did not preserve the canonical cabinet boundary. " + JSON.stringify(archivePreview));
+  await page.locator("#artifact.open").waitFor({ state: "visible", timeout: 10000 });
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-archive-authoring-preview.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(page.locator("#artifact-close"));
+  await page.waitForFunction(
+    () => !document.getElementById("artifact")?.classList.contains("open"),
+    null,
+    { timeout: 5000 },
+  );
+
   let musicPlaybackAudit = {
     tested: false,
     reason: "music archive playback check not reached",
