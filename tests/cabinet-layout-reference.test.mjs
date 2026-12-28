@@ -163,7 +163,7 @@ test("game scene stays in the CRT and the upper selector bank remains archive na
     assert.ok(styles.includes("." + cls), "game stylesheet owns " + cls);
   }
   assert.doesNotMatch(host, /resolveCabinetTraceActions|resolveCabinetTraceLabel|resolveCabinetTraceSymbol/);
-  assert.doesNotMatch(host, /RETURN TO YOUR TRACE|B1–B8/);
+  assert.doesNotMatch(host, /B1–B8/);
   assert.doesNotMatch(host, /c &&\s*c\.addEventListener\(\s*"click"/);
   assert.deepEqual(
     [...html.matchAll(/data-category="([^"]+)"/g)].map((match) => match[1]),

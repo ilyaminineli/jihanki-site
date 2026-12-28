@@ -880,9 +880,7 @@ test("the CRT exposes mechanism state without a numbered checklist or solution l
   assert.ok(!quest.solutionFailureText.includes("THREE / REST"));
   assert.match(
     quest.notes,
-    /LISTEN records selection of the written\\/visual clue, not proof of audible playback/i,
-  );
-});
+  assert.ok(quest.notes.includes("LISTEN records selection of the written/visual clue, not proof of audible playback"));
 
 test("the production game engine rechecks the live relay state before comparison", async () => {
   const world = JSON.parse(
