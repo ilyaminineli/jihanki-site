@@ -73,7 +73,7 @@ Tests in `tests/archive-authoring-transaction.test.mjs` cover valid diff output,
 ## 5. Next implementation sequence
 
 1. The read-only reference/caller audit is now available in `scripts/archive-reference-audit.mjs`; it resolves record/document references without guessing and lists static consumer source/line references.
-2. Add a preview path through the existing archive/catalogue API and cabinet, without creating a second application or CMS.
+2. Completed: a local-only preview adapter opens validated transaction output in the existing cabinet artifact window and reuses the document/media renderers. Browser QA verifies the preview title, warning, canonical immutability and unchanged machine state.
 3. Keep production consumer migration as a later, separate task behind M12 field-level parity evidence.
 
 
@@ -90,3 +90,27 @@ The report lists every canonical record ID with its owning group/module, date, t
 The consumer section scans the existing `js/` runtime modules and `index.html` for known public archive/relationship global tokens and records each matching path and line. This is a static source inventory only: it may miss dynamic aliases or computed lookups and must not be treated as a complete call graph or parity evidence.
 
 Tests are in `tests/archive-reference-audit.test.mjs` and cover archive/document target resolution, unresolved and ambiguous references, and stable source/line locations for consumer tokens. The tool is read-only.
+
+## 7. Fourth implementation slice — local cabinet preview
+
+The browser-only adapter is loaded by `index.html` as `js/archive-preview.js`. It accepts only a transaction result with `status: "ready-for-review"`, `writesPerformed: false`, a canonical collection source path and a complete `previewRecord`. It is disabled on production origins.
+
+For a local contributor session:
+
+```sh
+node scripts/archive-authoring-transaction.mjs ./photo-01-edit.json > ./archive-preview.local.json
+python3 -m http.server 4173
+```
+
+Open `http://localhost:4173/`, then run in the browser console:
+
+```js
+const preview = await fetch("./archive-preview.local.json", { cache: "no-store" }).then((response) => response.json());
+await window.JIHANKI_ARCHIVE_PREVIEW.open(preview);
+```
+
+The proposal appears in the existing artifact window with an explicit LOCAL AUTHORING PREVIEW / NOT SAVED notice and its changed-field list. Documents use `JIHANKI_DOCUMENTS`; audio/video use `JIHANKI_MEDIA_RECORD`; ordinary text and images use the established cabinet presentation. The adapter does not call the machine transition API, does not write storage, and does not alter `window.JIHANKI_ARCHIVE`. Closing the preview returns to the previous focus target. The local output filename is ignored by Git.
+
+The desktop/mobile browser suite opens a synthetic title-only preview for canonical `photo-02`, confirms the preview surface and warning, and checks that the canonical title and machine snapshot remain unchanged before closing the existing artifact window. This establishes the preview bridge only; it does not approve the proposed edit or authorize canonical writes.
+
+Production consumer migration remains a separate future decision after field-level parity evidence.
