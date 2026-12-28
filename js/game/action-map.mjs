@@ -327,7 +327,7 @@ export function resolveCabinetSlotEvidence(e, n = {}) {
         title: String(e.title || e.id),
         opened: a.has(String(e.id)),
       })),
-    d = c.filter((e) => e.read).length;
+    d = c.filter((e) => e.opened).length;
   return {
     category: t,
     label: String(n.label || t.toUpperCase()),

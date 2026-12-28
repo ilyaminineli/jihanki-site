@@ -42,6 +42,7 @@ test("the upper cabinet remains eight archive-category selectors, not a scene-ac
     ["video", "photo", "utau", "text", "music", "sound", "text-index", "performance"],
   );
   assert.doesNotMatch(host, /resolveCabinetTraceActions|resolveCabinetTraceLabel|resolveCabinetTraceSymbol/);
-  assert.doesNotMatch(host, /data-game-hotspot.*B[1-8]|RETURN TO YOUR TRACE/);
+  assert.doesNotMatch(host, /data-game-hotspot.*B[1-8]/);
+  assert.match(host, /title: "RETURN TO YOUR TRACE"/, "the category view keeps its contextual return action");
   assert.doesNotMatch(host, /c &&\s*c\.addEventListener\(\s*"click"/);
 });

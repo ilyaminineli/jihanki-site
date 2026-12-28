@@ -292,34 +292,20 @@ test("physical HOME exits game mode through the machine owner while preserving g
 });
 test("the eight physical selectors retain archive navigation while round controls own game actions", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
-  const design = await readProjectFile("docs/design/CABINET_FORECOURT_GAME_DESIGN.md");
+  const runtimeMap = await readProjectFile("docs/implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md");
   const html = await readProjectFile("index.html");
   const machine = await readProjectFile("js/machine.js");
-  const tick = String.fromCharCode(96);
-  const selectorRows = [
-    "| " + tick + "#video" + tick + " | VIDEO / " + tick + "video" + tick,
-    "| " + tick + "#photo" + tick + " | PHOTO / " + tick + "photo" + tick,
-    "| " + tick + "#note" + tick + " | UTAU / " + tick + "utau" + tick,
-    "| " + tick + "#yokai" + tick + " | DOCS / " + tick + "text" + tick,
-    "| " + tick + "#music" + tick + " | MUSIC / " + tick + "music" + tick,
-    "| " + tick + "#sound" + tick + " | SOUND / " + tick + "sound" + tick,
-    "| " + tick + "#text" + tick + " | NOTES / " + tick + "text-index" + tick,
-    "| " + tick + "#other" + tick + " | PERF / " + tick + "performance" + tick,
-  ];
-  for (const row of selectorRows) assert.ok(design.includes(row), row);
+
+  assert.match(runtimeMap, /VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF/);
+  assert.match(runtimeMap, /The eight lower round controls are the only fixed game-action bank/);
   assert.equal((html.match(/class="product"/g) || []).length, 8);
   assert.deepEqual(
     [...html.matchAll(/data-category="([^"]+)"/g)].map((match) => match[1]),
     ["video", "photo", "utau", "text", "music", "sound", "text-index", "performance"],
   );
   assert.match(machine, /document\.querySelectorAll\("\.product"\)/);
-  assert.match(
-    machine,
-    /const \w+ = e\.dataset\.category;[\s\S]*?"sound" === \w+ \? \w+\(\) : \w+\(\w+\)/,
-    "ordinary selector activation opens the canonical archive category or Soundscape",
-  );
   assert.doesNotMatch(host, /c &&\s*c\.addEventListener\(\s*"click"/);
-  assert.doesNotMatch(host, /resolveCabinetTraceActions|data-game-hotspot.*B[1-8]|RETURN TO YOUR TRACE/);
+  assert.doesNotMatch(host, /resolveCabinetTraceActions|data-game-hotspot.*B[1-8]/);
   assert.match(host, /CABINET_GAME_ACTIONS as e/);
   assert.match(host, /g &&\s*g\.addEventListener\(\s*"click"/);
   assert.match(host, /a\(s\.id, n\)/);

@@ -169,7 +169,7 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
   assert.doesNotMatch(machine, /data-game-control/);
   assert.match(machine, /querySelectorAll\(["\'][^"\']*\.product[^"\']*["\']\)/);
   assert.doesNotMatch(host, /c &&\s*c\.addEventListener\(\s*"click"/, "the host must not intercept archive-category selectors");
-  assert.match(host, /if \(!\w+ \|\| !\w+ \|\| !\w+ \|\| \w+\(\)\) return/);
+  assert.match(host, /!h \|\| !N \|\| J\(\)/, "round actions require an active scene and no maintenance state");
   const archiveStart = html.indexOf('<div id="products"');
   const archiveEnd = html.indexOf("</div>", archiveStart);
   const archiveBank = html.slice(archiveStart, archiveEnd);
