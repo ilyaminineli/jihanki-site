@@ -733,3 +733,35 @@
     padding: 11px 12px 14px;
   }
 }
+
+
+/* Local archive authoring preview — reuses the existing cabinet artifact window. */
+.archive-authoring-preview-banner,
+.archive-authoring-preview-diff {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 14px;
+  border: 1px solid var(--jhk-color-gray-255-a-1500);
+  padding: 8px 10px;
+  color: var(--jhk-color-gray-170);
+  font: 8px/1.5 var(--jhk-font-mono);
+  letter-spacing: 0.06em;
+}
+.archive-authoring-preview-banner {
+  margin: 0 0 18px;
+  background: var(--jhk-color-gray-17);
+}
+.archive-authoring-preview-banner strong {
+  color: var(--jhk-text-strong);
+}
+.archive-authoring-preview-diff {
+  margin: 0 0 18px;
+  border-color: var(--jhk-color-gray-255-a-0800);
+  color: var(--jhk-color-gray-119);
+}
+.archive-authoring-preview-body {
+  min-width: 0;
+  margin-top: 18px;
+}
