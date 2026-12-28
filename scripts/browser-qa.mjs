@@ -5512,17 +5512,45 @@ async function runViewport(browser, spec) {
     fail(spec.name + ": Escape from Context did not restore focus to the physical CONTEXT action.");
 
   // FOLLOW enters Return Channel from the Yard without leaving the cabinet.
+  const followButton = page.locator("#game-action-2");
+  await page.evaluate(() => {
+    window.__jihankiFollowButtonClicks = 0;
+    document.getElementById("game-action-2")?.addEventListener(
+      "click",
+      () => { window.__jihankiFollowButtonClicks += 1; },
+      { capture: true },
+    );
+  });
   if (spec.mobile) {
-    await activate(page.locator("#game-action-2"));
+    await activate(followButton);
   } else {
-    await page.locator("#game-action-2").focus();
+    await followButton.focus();
     await page.keyboard.press("Enter");
   }
-  await page.waitForFunction(
-    () => /RETURN CHANNEL/i.test(document.getElementById("screen-content")?.innerText || ""),
-    null,
-    { timeout: 10000 },
-  );
+  try {
+    await page.waitForFunction(
+      () => /RETURN CHANNEL/i.test(document.getElementById("screen-content")?.innerText || ""),
+      null,
+      { timeout: 10000 },
+    );
+  } catch (error) {
+    const diagnostic = await page.evaluate(() => {
+      const button = document.getElementById("game-action-2");
+      const captionId = button?.getAttribute("aria-labelledby");
+      return {
+        activeElementId: document.activeElement?.id || null,
+        buttonDisabled: button?.disabled ?? null,
+        buttonVisible: Boolean(button?.getClientRects().length),
+        buttonClicks: window.__jihankiFollowButtonClicks ?? 0,
+        buttonCaption: captionId ? document.getElementById(captionId)?.textContent?.trim() || "" : "",
+        machineState: window.JIHANKI_MACHINE?.getState?.() || null,
+        sceneText: document.querySelector("#screen-content .crt-game-scene")?.innerText || "",
+        screenText: document.getElementById("screen-content")?.innerText || "",
+        notice: document.getElementById("machine-announcer")?.textContent || "",
+      };
+    });
+    throw new Error(spec.name + ": FOLLOW did not enter Return Channel. " + JSON.stringify(diagnostic));
+  }
   const returnChannel = await page.evaluate(() => ({
     path: location.pathname,
     currentView: window.JIHANKI_MACHINE?.getState?.().currentView || null,
