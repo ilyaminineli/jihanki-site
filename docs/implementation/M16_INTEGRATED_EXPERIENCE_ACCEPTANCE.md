@@ -6,6 +6,17 @@
 **Related:** [Development milestones](../project/DEVELOPMENT_MILESTONES.md), [Machine-State Ownership and Transition Matrix](MACHINE_STATE_OWNERSHIP_TRANSITION_MATRIX.md).
 
 
+## Latest exact-head automated revalidation — 29 December 2026
+
+**Runtime candidate:** [`9fe6ee183169e336da8835227603a387f27ecd79`](https://github.com/ilyaminineli/jihanki-site/commit/9fe6ee183169e336da8835227603a387f27ecd79), branch `game-design`.
+
+- Archive/Browser [run #52407380336](https://github.com/ilyaminineli/jihanki-site/actions/runs/52407380336): archive/reference integrity passed; desktop/mobile Chromium QA passed across five viewport scenarios. The report contains **zero errors and zero warnings**.
+- The browser route verifies the local authoring preview and its close/restore lifecycle, HOME exit from an archive category while the game host retains its session, and Memory Weave's two independent source-backed relationships.
+- Memory Weave checks preserve canonical source IDs and titles, including titles containing slashes; claims and limitations remain hidden until the corresponding relationship's full source set is opened. Each relationship reaches readiness independently.
+- QA baseline [run #52406140139](https://github.com/ilyaminineli/jihanki-site/actions/runs/52406140139): **377/377** regression tests passed on the same runtime candidate before the final browser-test-only title parser adjustment.
+
+This is automated browser and regression evidence only. It does not close M16-A09, physical-device, real assistive-technology, audible-output or owner acceptance.
+
 ## Owner-directed sequencing update — 27 December 2026
 
 The project owner removed the remaining M11–M16 acceptance gates as hard stops for implementation. The intended milestone order remains, but implementation may continue without waiting for unfamiliar-visitor sessions, physical-device testing, real assistive-technology sessions, audible-output auditions or owner visual acceptance. These remain explicit acceptance/release evidence; none is represented as passed by this sequencing decision.
