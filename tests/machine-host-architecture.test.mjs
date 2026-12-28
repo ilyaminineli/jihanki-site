@@ -281,8 +281,8 @@ test("physical HOME exits game mode through the machine owner while preserving g
   );
   assert.match(
     interaction,
-    /EXIT_GAME_MODE:\s*\{\s*from:\s*\["game"\],\s*view:\s*"idle",\s*overlay:\s*"none"/,
-    "the interaction model accepts HOME only as a game-to-idle state transition",
+    /EXIT_GAME_MODE:\s*\{[\s\S]*?from:\s*"\\*",\s*view:\s*"idle",\s*overlay:\s*"none"/,
+    "the interaction model permits the machine-owned HOME exit after archive browsing",
   );
   assert.match(
     machine,
