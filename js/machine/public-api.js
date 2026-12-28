@@ -2,6 +2,7 @@
   "use strict";
   const e = Object.freeze([
     "openItem",
+    "previewItem",
     "purchase",
     "dispense",
     "showCategory",
