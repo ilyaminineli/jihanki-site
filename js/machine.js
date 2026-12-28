@@ -740,7 +740,7 @@
               : "";
           })()
         : "") +
-      (!preview && window.JIHANKI_COLLECTION?.objectMarkup(e.id, t?.code)) || "" +
+      ((!preview && window.JIHANKI_COLLECTION?.objectMarkup(e.id, t?.code)) || "") +
       '<h1 class="artifact-title">' +
       s(e.title || "UNTITLED") +
       '</h1><div class="artifact-meta">' +
@@ -750,7 +750,7 @@
       " / " +
       s(e.machineCategory || e.category || e.type || "ARCHIVE") +
       "</div>" +
-      (!preview && window.JIHANKI_EXPERIENCE?.renderForRecord?.(e.id)) || "" +
+      ((!preview && window.JIHANKI_EXPERIENCE?.renderForRecord?.(e.id)) || "") +
       '<div id="artifact-body"' + (preview ? ' class="archive-authoring-preview-body"' : "") + '>LOADING RECORD...</div>' +
       (r
         ? '<div class="artifact-unavailable"><strong>' +
