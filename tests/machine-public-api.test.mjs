@@ -5,6 +5,7 @@ import vm from "node:vm";
 
 const EXPECTED_METHODS = [
   "openItem",
+  "previewItem",
   "purchase",
   "dispense",
   "showCategory",
@@ -101,6 +102,7 @@ test("machine host delegates public API assembly without moving operation behavi
   assert.ok(apiScript >= 0 && machineScript > apiScript);
   assert.match(source, /JIHANKI_MACHINE_API\.create\(/);
   assert.match(source, /openItem:\s*\w+/);
+  assert.match(source, /previewItem:\s*async function/);
   assert.match(source, /purchase:\s*\w+/);
   assert.match(source, /dispense:\s*\w+/);
   assert.match(source, /getState: \(\) =>/);
