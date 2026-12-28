@@ -4392,18 +4392,18 @@ async function runViewport(browser, spec) {
 
   const openMemoryWeaveSpot = async (spotId, recordId) => {
     const categoryByRecord = {
-      "photo-251": "photo",
-      "photo-206": "photo",
-      "daily-2026-07-25": "text",
-      "sound-12": "sound",
-      tunnel: "video",
+      "photo-251": { selector: "photo", activeCategory: "photo" },
+      "photo-206": { selector: "photo", activeCategory: "photo" },
+      "daily-2026-07-25": { selector: "text", activeCategory: "notes" },
+      "sound-12": { selector: "sound", activeCategory: "sound" },
+      tunnel: { selector: "video", activeCategory: "video" },
     };
     const category = categoryByRecord[recordId];
     if (!category) throw new Error("No archive category for Memory Weave source " + recordId);
-    await activate(page.locator("#" + category));
+    await activate(page.locator("#" + category.selector));
     await page.waitForFunction(
       (expected) => window.JIHANKI_MACHINE?.getState?.().activeCategory === expected,
-      category,
+      category.activeCategory,
       { timeout: 10000 },
     );
     const source = page.locator('[data-archive-id="' + recordId + '"]');
@@ -4422,8 +4422,10 @@ async function runViewport(browser, spec) {
       fail(
         spec.name +
           ": archive category " +
-          category +
-          " did not open canonical source " +
+          category.selector +
+          " (" +
+          category.activeCategory +
+          ") did not open canonical source " +
           recordId +
           " (former shortcut " +
           spotId +
