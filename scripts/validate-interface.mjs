@@ -475,9 +475,16 @@ requireText(
 );
 requireText(
   gameHost,
-  /resolveCabinetTraceActions/,
-  "Cabinet Host must use the shared authored trace-order resolver.",
+  /resolveCabinetGameAction as a/,
+  "The fixed round-button bank must use the shared scene-aware game action resolver.",
 );
+requireText(
+  gameHost,
+  /function q\\(\\)[\\s\\S]*?removeAttribute\\(["']data-game-hotspot["']\\)/,
+  "The upper archive selectors must be restored as category controls and cleared of scene-hotspot assignments.",
+);
+if (/\\bc &&\\s*c\\.addEventListener\\(\\s*["']click["']/.test(gameHost))
+  issues.push("Cabinet Host must not intercept the physical archive-category selectors as game actions.");
 requireText(
   actionMap,
   /CABINET_GAME_ACTIONS/,
@@ -485,8 +492,8 @@ requireText(
 );
 requireText(
   actionMap,
-  /resolveCabinetTraceActions/,
-  "Trace order must be owned by the action-map module.",
+  /resolveCabinetGameAction/,
+  "The scene-aware fixed-verb resolver must be owned by the action-map module.",
 );
 requireText(
   gameHost,
