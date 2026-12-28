@@ -4344,7 +4344,7 @@ async function runViewport(browser, spec) {
     initialRelationshipRows.some((row) =>
       row.sources.some((source) => !source.title || source.title !== source.canonicalTitle),
     )
-  )
+  ) {
     const memoryWeaveDiagnostics = await page.evaluate(() => {
       const state = window.JIHANKI_GAME_ENGINE?.getSnapshot?.() || {};
       return {
@@ -4359,6 +4359,7 @@ async function runViewport(browser, spec) {
         ": Memory Weave must list both independent relationships and their canonical sources without revealing claims before source review. " +
         JSON.stringify({ rows: initialRelationshipRows, state: memoryWeaveDiagnostics }),
     );
+  }
   if (/Open each of the five archive records|SOURCES READ/i.test(memoryWeaveIntro))
     fail(spec.name + ": Memory Weave must not present the five sources as a required checklist.");
   // Claim/limitation disclosure is checked after each relationship's own source set is opened.
