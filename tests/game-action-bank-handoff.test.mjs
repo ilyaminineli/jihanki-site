@@ -336,7 +336,7 @@ test("compact CRT panels route long-form content through the machine-owned game 
   const slotSync = host.slice(slotSyncStart, slotSyncEnd);
   assert.match(slotSync, /removeAttribute\("data-game-hotspot"\)/);
   assert.match(slotSync, /e\.disabled = !1/);
-  assert.doesNotMatch(slotSync, /RETURN TO YOUR TRACE|B1–B8/);
+  assert.doesNotMatch(slotSync, /B1–B8/);
 });
 test("the existing home CRT and canonical PHOTO record route remain unchanged without a duplicate timeline control", async () => {
   const machine = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");

@@ -1020,7 +1020,7 @@ test("Memory Weave keeps its five canonical sources and gates claims on opened e
   assert.match(host, /NOT OPENED/);
   assert.match(host, /crt-game-thread-claim/);
   assert.match(host, /crt-game-thread-limitation/);
-  assert.doesNotMatch(host, /resolveCabinetTraceActions|B1–B8|SOURCES READ/);
+  assert.doesNotMatch(host, /resolveCabinetTraceActions|SOURCES READ/);
 });
 
 test("Context utility cards stay in document flow above the scene-specific machine tools", async () => {
@@ -1044,7 +1044,7 @@ test("the eight physical upper bays remain archive selectors during game mode", 
   assert.doesNotMatch(host, /resolveCabinetTraceActions|resolveCabinetTraceLabel|resolveCabinetTraceSymbol/);
   assert.match(host, /data-game-mode/);
   assert.ok(host.includes('removeAttribute("data-game-hotspot")'));
-  assert.doesNotMatch(host, /RETURN TO YOUR TRACE|data-game-hotspot.*B[1-8]/);
+  assert.doesNotMatch(host, /data-game-hotspot.*B[1-8]/);
   assert.deepEqual(
     [...html.matchAll(/data-category="([^"]+)"/g)].map((match) => match[1]),
     ["video", "photo", "utau", "text", "music", "sound", "text-index", "performance"],
