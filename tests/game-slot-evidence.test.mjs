@@ -47,16 +47,16 @@ test("PHOTO bay exposes only its three canonical records used by the active game
   });
   assert.equal(model.recordCount, 4);
   assert.equal(model.sourceCount, 3);
-  assert.equal(model.readCount, 1);
+  assert.equal(model.openedCount, 1);
   assert.deepEqual(
-    model.sourceRecords.map((record) => [record.id, record.read]),
+    model.sourceRecords.map((record) => [record.id, record.opened]),
     [
       ["photo-02", true],
       ["photo-251", false],
       ["photo-206", false],
     ],
   );
-  assert.equal(model.allRead, false);
+  assert.equal(model.allOpened, false);
 });
 
 test("NOTES, SOUND and VIDEO bays surface their respective game sources", () => {
@@ -71,9 +71,9 @@ test("NOTES, SOUND and VIDEO bays surface their respective game sources", () => 
       snapshot: { viewedArchiveRecordIds: [expectedId] },
     });
     assert.equal(model.sourceCount, 1, category);
-    assert.equal(model.readCount, 1, category);
+    assert.equal(model.openedCount, 1, category);
     assert.equal(model.sourceRecords[0].id, expectedId);
-    assert.equal(model.allRead, true);
+    assert.equal(model.allOpened, true);
   }
 });
 
@@ -85,7 +85,7 @@ test("other physical bays remain normal archive selectors without invented game 
       snapshot: { viewedArchiveRecordIds: [] },
     });
     assert.equal(model.sourceCount, 0, category);
-    assert.equal(model.allRead, false, category);
+    assert.equal(model.allOpened, false, category);
   }
 });
 

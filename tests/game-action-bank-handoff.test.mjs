@@ -158,7 +158,7 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
     assert.ok(sync.includes(contract), "missing current action-bank sync contract " + contract);
   assert.match(sync, /"unavailable" === r\.kind/);
   const handlerStart = host.indexOf('g &&\n    g.addEventListener(\n      "click"');
-  const handlerEnd = host.indexOf("\n  c &&\n    c.addEventListener", handlerStart);
+  const handlerEnd = host.indexOf("\n  r &&\n    (B.observe", handlerStart);
   assert.ok(handlerStart >= 0 && handlerEnd > handlerStart);
   const handler = host.slice(handlerStart, handlerEnd);
   assert.match(handler, /!\w+[\s\S]*!\w+[\s\S]*\w+\(\)[\s\S]*classList\.contains\("open"\)/);
@@ -168,7 +168,7 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
   assert.match(handler, /ge\(n\.panel, t\)/);
   assert.doesNotMatch(machine, /data-game-control/);
   assert.match(machine, /querySelectorAll\(["\'][^"\']*\.product[^"\']*["\']\)/);
-  assert.match(host, /c &&\s*c\.addEventListener\(\s*"click"/);
+  assert.doesNotMatch(host, /c &&\s*c\.addEventListener\(\s*"click"/, "the host must not intercept archive-category selectors");
   assert.match(host, /if \(!\w+ \|\| !\w+ \|\| !\w+ \|\| \w+\(\)\) return/);
   const archiveStart = html.indexOf('<div id="products"');
   const archiveEnd = html.indexOf("</div>", archiveStart);
@@ -198,7 +198,7 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
 test("physical round-button activation uses one shared button cue and dispatches the shared action descriptor", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const start = host.indexOf('g &&\n    g.addEventListener(\n      "click"');
-  const end = host.indexOf("\n  c &&\n    c.addEventListener", start);
+  const end = host.indexOf("\n  r &&\n    (B.observe", start);
   assert.ok(start >= 0 && end > start);
   const handler = host.slice(start, end);
   const accepted = handler.indexOf("t.preventDefault()");

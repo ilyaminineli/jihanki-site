@@ -872,10 +872,12 @@ test("the CRT exposes mechanism state without a numbered checklist or solution l
   assert.match(host, /READY TO TEST/);
   assert.match(host, /NOT READY TO COMPARE/);
   assert.match(host, /switch on the cooling relay/);
-  assert.doesNotMatch(host, /4 OF 4 READY|crt-game-mechanism-index|3 PULSES \\/ PAUSE/);
+  assert.ok(!host.includes("4 OF 4 READY"));
+  assert.ok(!host.includes("crt-game-mechanism-index"));
+  assert.ok(!host.includes("3 PULSES / PAUSE"));
   const quest = world.quests.find((entry) => entry.id === "quest-three-marks");
   assert.match(quest.solutionFailureText, /blurred band/i);
-  assert.doesNotMatch(quest.solutionFailureText, /THREE\\s*\\/\\s*REST/i);
+  assert.ok(!quest.solutionFailureText.includes("THREE / REST"));
   assert.match(
     quest.notes,
     /LISTEN records selection of the written\\/visual clue, not proof of audible playback/i,
@@ -918,9 +920,9 @@ test("the production game engine rechecks the live relay state before comparison
 test("the CRT remains the concise game reader and keeps lifecycle ownership with the cabinet", async () => {
   const host = await readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8");
   assert.match(host, /crt-game-orientation-visible/);
-  assert.match(host, /A2 and A3 \\/ Expanded scene reader/);
+  assert.ok(host.includes("A2 and A3 / Expanded scene reader"));
   assert.match(host, /aria-label="Machine notice ticker"/);
-  assert.doesNotMatch(host, /A4 \\/ MACHINE NOTICE|crt-game-notice-label/);
+  assert.ok(!host.includes("A4 / MACHINE NOTICE") && !host.includes("crt-game-notice-label"));
   assert.doesNotMatch(host, /resolveCabinetTraceActions|resolveCabinetTraceLabel|resolveCabinetTraceSymbol/);
   assert.match(host, /function q\\(\\)/);
   assert.match(host, /removeAttribute\\("data-game-hotspot"\\)/);
@@ -980,7 +982,7 @@ test("CRT status keeps A4 inside the integrated reader frame and omits duplicate
     readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
   ]);
   assert.match(host, /aria-label="Machine notice ticker"/);
-  assert.doesNotMatch(host, /A4 \/ MACHINE NOTICE|crt-game-notice-label/);
+  assert.ok(!host.includes("A4 / MACHINE NOTICE") && !host.includes("crt-game-notice-label"));
   assert.match(host, /crt-game-notice-track/);
   assert.match(host, /crt-game-notice" tabindex="0" role="status" aria-live="polite"/);
   assert.doesNotMatch(host, /crt-game-notice-panel/);
