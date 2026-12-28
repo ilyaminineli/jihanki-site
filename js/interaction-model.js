@@ -64,7 +64,9 @@
         clearsSelection: !0,
       },
       EXIT_GAME_MODE: {
-        from: ["game"],
+        // Game mode can remain active while the visitor browses archive views.
+        // The physical HOME control must still be able to leave the game session.
+        from: "*",
         view: "idle",
         overlay: "none",
         clearsSelection: !0,
