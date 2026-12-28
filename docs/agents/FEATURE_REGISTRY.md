@@ -29,7 +29,7 @@ Current production source and visitor routes are mapped in the [Runtime and Visi
 
 ## M13 authoring tooling
 
-The one-record transaction CLI remains read-only. Its `ready-for-review` output can be rendered locally through `window.JIHANKI_ARCHIVE_PREVIEW.open(result)`. The adapter is available only on `file:` or localhost origins, reuses the existing cabinet artifact window plus archive document/media renderers, and does not mutate canonical archive data, machine state, credits, inventory or game saves. It is contributor tooling, not a second CMS or a public visitor feature. The default local output filename `archive-preview.local.json` is ignored by Git.
+The one-record transaction CLI remains read-only. Its `ready-for-review` output is rendered locally through `window.JIHANKI_ARCHIVE_PREVIEW.open(result)`, which delegates to `JIHANKI_MACHINE.previewItem`. The machine-owned operation reuses the normal archive record reader rather than a parallel renderer; it is available only on `file:` or localhost origins. Canonical archive data and persistent machine/game/transaction state remain unchanged; the existing artifact overlay and reading-audio lifecycle are restored on close. The current output provides a field-level diff, not yet a source-level Git patch, so canonical writes remain out of scope. This is contributor tooling, not a second CMS or public visitor feature. `archive-preview.local.json` is ignored by Git.
 
 ## Canonical feature inventory
 
