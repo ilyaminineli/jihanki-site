@@ -3465,9 +3465,9 @@ async function runViewport(browser, spec) {
         ": game-action controls retain a transition longer than 1 ms under reduced motion.",
     );
 
-  const visibleHotspotSelector = "#products .product[data-game-hotspot]";
-  const visibleHotspotOrder = await page
-    .locator(visibleHotspotSelector)
+  const archiveSelectorSelector = "#products .product[data-category]";
+  const visibleArchiveCategories = await page
+    .locator(archiveSelectorSelector)
     .evaluateAll((buttons) =>
       buttons
         .filter(
@@ -3477,60 +3477,57 @@ async function runViewport(browser, spec) {
             button.getClientRects().length > 0 &&
             getComputedStyle(button).visibility !== "hidden",
         )
-        .map((button) => button.getAttribute("data-game-hotspot")),
+        .map((button) => button.dataset.category),
     );
-  const arrowHotspotNavigation = {
-    tested: visibleHotspotOrder.length >= 2,
-    order: visibleHotspotOrder,
+  const expectedArchiveCategories = [
+    "video",
+    "photo",
+    "utau",
+    "text",
+    "music",
+    "sound",
+    "text-index",
+    "performance",
+  ];
+  const archiveSelectorNavigation = {
+    tested: visibleArchiveCategories.length === 8,
+    categories: visibleArchiveCategories,
     rightFocus: null,
     leftFocus: null,
     leftWrapFocus: null,
     rightWrapFocus: null,
   };
-  if (visibleHotspotOrder.length < 2) {
-    fail(
-      spec.name +
-        ": Physical B1–B8 trace rail does not expose at least two visible, enabled slots for arrow navigation.",
-    );
+  if (JSON.stringify(visibleArchiveCategories) !== JSON.stringify(expectedArchiveCategories)) {
+    fail(spec.name + ": game mode must retain all eight archive-category selectors in their original order.");
   } else {
-    const hotspotById = (id) =>
-      page.locator(
-        visibleHotspotSelector + '[data-game-hotspot="' + id.replaceAll('"', '\\"') + '"]',
-      );
-    await hotspotById(visibleHotspotOrder[0]).focus();
+    const selectorByCategory = (category) =>
+      page.locator(archiveSelectorSelector + '[data-category="' + category + '"]');
+    await selectorByCategory("video").focus();
     await page.keyboard.press("ArrowRight");
-    arrowHotspotNavigation.rightFocus = await page.evaluate(
-      () => document.activeElement?.getAttribute("data-game-hotspot") || null,
+    archiveSelectorNavigation.rightFocus = await page.evaluate(
+      () => document.activeElement?.dataset?.category || null,
     );
-    if (arrowHotspotNavigation.rightFocus !== visibleHotspotOrder[1])
-      fail(spec.name + ": ArrowRight did not move focus to the next physical trace bay.");
-
+    if (archiveSelectorNavigation.rightFocus !== "photo")
+      fail(spec.name + ": ArrowRight did not move focus to the next archive category.");
     await page.keyboard.press("ArrowLeft");
-    arrowHotspotNavigation.leftFocus = await page.evaluate(
-      () => document.activeElement?.getAttribute("data-game-hotspot") || null,
+    archiveSelectorNavigation.leftFocus = await page.evaluate(
+      () => document.activeElement?.dataset?.category || null,
     );
-    if (arrowHotspotNavigation.leftFocus !== visibleHotspotOrder[0])
-      fail(spec.name + ": ArrowLeft did not return focus to the previous physical trace bay.");
-
+    if (archiveSelectorNavigation.leftFocus !== "video")
+      fail(spec.name + ": ArrowLeft did not return focus to the previous archive category.");
     await page.keyboard.press("ArrowLeft");
-    arrowHotspotNavigation.leftWrapFocus = await page.evaluate(
-      () => document.activeElement?.getAttribute("data-game-hotspot") || null,
+    archiveSelectorNavigation.leftWrapFocus = await page.evaluate(
+      () => document.activeElement?.dataset?.category || null,
     );
-    if (
-      arrowHotspotNavigation.leftWrapFocus !== visibleHotspotOrder[visibleHotspotOrder.length - 1]
-    )
-      fail(spec.name + ": ArrowLeft on the first physical trace bay did not wrap to the last bay.");
-
+    if (archiveSelectorNavigation.leftWrapFocus !== "performance")
+      fail(spec.name + ": ArrowLeft on the first archive category did not wrap to the last.");
     await page.keyboard.press("ArrowRight");
-    arrowHotspotNavigation.rightWrapFocus = await page.evaluate(
-      () => document.activeElement?.getAttribute("data-game-hotspot") || null,
+    archiveSelectorNavigation.rightWrapFocus = await page.evaluate(
+      () => document.activeElement?.dataset?.category || null,
     );
-    if (arrowHotspotNavigation.rightWrapFocus !== visibleHotspotOrder[0])
-      fail(
-        spec.name + ": ArrowRight on the last physical trace bay did not wrap to the first bay.",
-      );
+    if (archiveSelectorNavigation.rightWrapFocus !== "video")
+      fail(spec.name + ": ArrowRight on the last archive category did not wrap to the first.");
   }
-
   const actionBankTargets = await page
     .locator("#game-action-buttons button[data-game-control]")
     .evaluateAll((buttons) =>
@@ -3638,59 +3635,56 @@ async function runViewport(browser, spec) {
     await capturePerformanceCheckpoint(page, "cabinet-host:yard-enter", "cabinet-host"),
   );
 
-  // B1–B8 host the scene-specific trace actions. B1 opens PHOTO-02;
-  // the modal reader uses its explicit BACK TO TRACE action before the CRT resumes.
-  await page.locator("#video[data-game-hotspot='photo-two']").waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
-  const firstTraceAction = await page.locator("#video .product-label").innerText();
-  if (firstTraceAction !== "PHOTO-02")
-    fail(spec.name + ": B1 must use the concise PHOTO-02 trace label.");
-
-  await measureModuleOperation(
-    page,
-    moduleOperationSamples,
-    "cabinet-host",
-    "panel-open",
-    async () => {
-      await activate(page.locator("#video"));
-      await page.locator("#artifact.open").waitFor({ state: "visible", timeout: 10000 });
-    },
-    { panel: "archive-source-reader" },
-  );
+  // Keep the upper bank as archive navigation while the active scene remains saved.
+  const expectedArchiveSlots = [
+    ["VIDEO", "video"],
+    ["PHOTO", "photo"],
+    ["UTAU", "utau"],
+    ["DOCS", "text"],
+    ["MUSIC", "music"],
+    ["SOUND", "sound"],
+    ["NOTES", "text-index"],
+    ["PERF", "performance"],
+  ];
+  const openYardPhoto02FromArchive = async () => {
+    await activate(page.locator("#photo"));
+    await page.waitForFunction(
+      () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "photo",
+      null,
+      { timeout: 10000 },
+    );
+    const record = page.locator('[data-archive-id="photo-02"]');
+    await record.waitFor({ state: "visible", timeout: 10000 });
+    await activate(record);
+    await page.locator("#artifact.open").waitFor({ state: "visible", timeout: 10000 });
+  };
+  const assertArchiveSelectorsRemainIntact = async (label) => {
+    const slots = await page.locator("#products .product").evaluateAll((buttons) =>
+      buttons.map((button) => ({
+        label: button.querySelector(".product-label")?.textContent.trim() || "",
+        category: button.dataset.category || "",
+        hotspot: button.dataset.gameHotspot || "",
+        disabled: button.disabled,
+      })),
+    );
+    if (
+      JSON.stringify(slots.map((slot) => [slot.label, slot.category])) !==
+        JSON.stringify(expectedArchiveSlots) ||
+      slots.some((slot) => slot.hotspot || slot.disabled)
+    )
+      fail(spec.name + ": " + label + " changed or disabled one of the eight archive selectors.");
+  };
+  await assertArchiveSelectorsRemainIntact("Active game mode");
+  await openYardPhoto02FromArchive();
   const temporaryRecordReturnPanel = page.locator(
     '#artifact-content .trace-navigation-panel[data-trace-navigation="archive-return"]',
   );
-  await temporaryRecordReturnPanel.waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
+  await temporaryRecordReturnPanel.waitFor({ state: "visible", timeout: 10000 });
   const openRecordText = await page.locator("#artifact-content").innerText();
   if (!/A single machine under shelter/i.test(openRecordText))
-    fail(spec.name + ": B1 did not open the canonical PHOTO-02 archive record.");
-
-  const coveredTraceActions = await page.locator("#products .product").evaluateAll((buttons) =>
-    buttons.map((button) => ({
-      label: button.querySelector(".product-label")?.textContent.trim() || "",
-      action: button.dataset.gameHotspot || "",
-    })),
-  );
-  if (
-    coveredTraceActions.length !== 8 ||
-    coveredTraceActions[0].action !== "photo-two" ||
-    coveredTraceActions[1].action !== "yard-hum"
-  )
-    fail(
-      spec.name +
-        ": the trace bay mapping must remain attached to the saved scene while the archive reader is open.",
-    );
+    fail(spec.name + ": the PHOTO category did not open canonical PHOTO-02 during game mode.");
   if (!(await page.locator("#game-action-buttons").evaluate((bank) => bank.hidden)))
-    fail(
-      spec.name +
-        ": the fixed round-action bank must yield while the canonical record reader is open.",
-    );
-
+    fail(spec.name + ": the fixed round-action bank must yield while the canonical record reader is open.");
   await measureModuleOperation(
     page,
     moduleOperationSamples,
@@ -3702,29 +3696,11 @@ async function runViewport(browser, spec) {
     },
     { panel: "archive-source-reader" },
   );
-  await page
-    .locator("#screen-content .crt-game-scene")
-    .waitFor({ state: "visible", timeout: 10000 });
-  const restoredTraceSlots = await page.locator("#products .product").evaluateAll((buttons) =>
-    buttons.map((button) => ({
-      label: button.querySelector(".product-label")?.textContent.trim() || "",
-      action: button.dataset.gameHotspot || "",
-    })),
-  );
-  if (
-    restoredTraceSlots.length !== 8 ||
-    restoredTraceSlots[0].action !== "photo-two" ||
-    restoredTraceSlots[1].action !== "yard-hum" ||
-    restoredTraceSlots[0].label !== "PHOTO-02" ||
-    restoredTraceSlots[1].label !== "IDLE SIGNAL" ||
-    restoredTraceSlots[2].label !== "↪" ||
-    restoredTraceSlots[3].label !== "⛓"
-  )
-    fail(spec.name + ": BACK TO TRACE must restore B1–B8 in the same scene order.");
-
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  await assertArchiveSelectorsRemainIntact("BACK TO TRACE");
   if (await page.locator("#game-action-buttons").evaluate((bank) => bank.hidden))
     fail(spec.name + ": the fixed round-action bank did not return with the scene.");
-  yardActionCoverage.push("B1 / PHOTO-02 / BACK TO TRACE / restore B1–B8");
+  yardActionCoverage.push("PHOTO category / PHOTO-02 / BACK TO TRACE / preserve category selectors");
 
   for (let repetition = 2; repetition <= 5; repetition += 1) {
     await measureModuleOperation(
@@ -3733,7 +3709,7 @@ async function runViewport(browser, spec) {
       "cabinet-host",
       "panel-open",
       async () => {
-        await activate(page.locator("#video"));
+        await openYardPhoto02FromArchive();
         await page.locator("#artifact.open").waitFor({
           state: "visible",
           timeout: 10000,
@@ -3766,7 +3742,7 @@ async function runViewport(browser, spec) {
   const captureCabinetReturnState = async () =>
     page.evaluate(() => {
       const active = document.activeElement;
-      const focusedSlot = active?.closest?.("#products .product");
+      const focusedSlot = active?.closest?.("#products .product[data-category]");
       const screen = document.getElementById("screen-content");
       const scene = screen?.querySelector(".crt-game-scene");
       const slots = [...document.querySelectorAll("#products .product")];
@@ -3784,18 +3760,19 @@ async function runViewport(browser, spec) {
                 null,
             }
           : null,
-        focusedTraceSlot: focusedSlot
+        focusedArchiveSelector: focusedSlot
           ? {
               label: focusedSlot.querySelector(".product-label")?.textContent?.trim() || "",
-              action: focusedSlot.dataset.gameHotspot || "",
+              category: focusedSlot.dataset.category || "",
             }
           : null,
         windowScroll: { x: window.scrollX, y: window.scrollY },
         screenScrollTop: screen?.scrollTop ?? null,
         sceneText: scene?.innerText?.slice(0, 500) || null,
-        traceSlots: slots.map((button) => ({
+        archiveSelectors: slots.map((button) => ({
           label: button.querySelector(".product-label")?.textContent?.trim() || "",
-          action: button.dataset.gameHotspot || "",
+          category: button.dataset.category || "",
+          hotspot: button.dataset.gameHotspot || "",
           disabled: Boolean(button.disabled),
         })),
         actionBankHidden: document.getElementById("game-action-buttons")?.hidden ?? null,
@@ -3811,7 +3788,7 @@ async function runViewport(browser, spec) {
     page,
     spec.name + "-cabinet-host-panel-return",
     async () => {
-      await activate(page.locator("#video"));
+      await openYardPhoto02FromArchive();
       await page.locator("#artifact.open").waitFor({
         state: "visible",
         timeout: 10000,
@@ -3851,23 +3828,25 @@ async function runViewport(browser, spec) {
   }
   const focusRestored =
     panelReturnBefore.focusedElement?.id === panelReturnAfter.focusedElement?.id &&
-    panelReturnBefore.focusedTraceSlot?.label === panelReturnAfter.focusedTraceSlot?.label &&
-    panelReturnBefore.focusedTraceSlot?.action === panelReturnAfter.focusedTraceSlot?.action;
+    panelReturnBefore.focusedArchiveSelector?.label === panelReturnAfter.focusedArchiveSelector?.label &&
+    panelReturnBefore.focusedArchiveSelector?.category === panelReturnAfter.focusedArchiveSelector?.category;
   const scrollRestored =
     panelReturnBefore.windowScroll?.x === panelReturnAfter.windowScroll?.x &&
     panelReturnBefore.windowScroll?.y === panelReturnAfter.windowScroll?.y &&
     panelReturnBefore.screenScrollTop === panelReturnAfter.screenScrollTop;
   const sceneRestored =
     panelReturnBefore.sceneText === panelReturnAfter.sceneText &&
-    JSON.stringify(panelReturnBefore.traceSlots) === JSON.stringify(panelReturnAfter.traceSlots) &&
+    JSON.stringify(panelReturnBefore.archiveSelectors) === JSON.stringify(panelReturnAfter.archiveSelectors) &&
     panelReturnBefore.actionBankHidden === panelReturnAfter.actionBankHidden;
   const panelReturnPassed =
     !panelReturnAfter.artifactOpen &&
     !panelReturnAfter.actionBankHidden &&
-    panelReturnAfter.traceSlots.length === 8 &&
-    panelReturnAfter.traceSlots[0]?.action === "photo-two" &&
-    panelReturnAfter.traceSlots[0]?.label === "PHOTO-02" &&
-    panelReturnAfter.traceSlots[1]?.action === "yard-hum" &&
+    panelReturnAfter.archiveSelectors.length === 8 &&
+    panelReturnAfter.archiveSelectors[0]?.category === "video" &&
+    panelReturnAfter.archiveSelectors[0]?.label === "VIDEO" &&
+    panelReturnAfter.archiveSelectors[1]?.category === "photo" &&
+    panelReturnAfter.archiveSelectors[1]?.label === "PHOTO" &&
+    panelReturnAfter.archiveSelectors.every((slot) => !slot.hotspot && !slot.disabled) &&
     focusRestored &&
     scrollRestored &&
     sceneRestored;
@@ -3901,7 +3880,7 @@ async function runViewport(browser, spec) {
       "cabinet-host",
       "scene-transition-to-return-channel",
       async () => {
-        await activate(page.locator("#products .product[data-game-hotspot='service-seam']"));
+        await activate(page.locator("#game-action-2"));
         await page.waitForFunction(
           () =>
             /RETURN CHANNEL/i.test(
@@ -3922,7 +3901,7 @@ async function runViewport(browser, spec) {
       "cabinet-host",
       "scene-transition-to-yard",
       async () => {
-        await activate(page.locator("#products .product[data-game-hotspot='channel-return']"));
+        await activate(page.locator("#game-action-8"));
         await page.waitForFunction(
           () =>
             /CABINET YARD/i.test(
@@ -3950,7 +3929,7 @@ async function runViewport(browser, spec) {
       page,
       spec.name + "-cabinet-host-scene-transition",
       async () => {
-        await activate(page.locator("#products .product[data-game-hotspot='service-seam']"));
+        await activate(page.locator("#game-action-2"));
         await page.waitForFunction(
           () =>
             /RETURN CHANNEL/i.test(
@@ -3959,7 +3938,7 @@ async function runViewport(browser, spec) {
           null,
           { timeout: 10000 },
         );
-        await activate(page.locator("#products .product[data-game-hotspot='channel-return']"));
+        await activate(page.locator("#game-action-8"));
         await page.waitForFunction(
           () =>
             /CABINET YARD/i.test(
@@ -3972,11 +3951,11 @@ async function runViewport(browser, spec) {
     ),
   );
 
-  await activate(page.locator("#products .product[data-game-hotspot='archive-thread-entry']"));
+  await activate(page.locator("#game-action-4"));
   const memoryWeaveText = await page.locator("#screen-content .crt-game-scene").innerText();
   if (!/MEMORY WEAVE/i.test(memoryWeaveText))
     fail(spec.name + ": B4 / ARCHIVE LINK did not enter Memory Weave.");
-  await activate(page.locator("#products .product[data-game-hotspot='return-from-memory-weave']"));
+  await activate(page.locator("#game-action-8"));
   const yardTextAfterWeave = await page.locator("#screen-content .crt-game-scene").innerText();
   if (!/CABINET YARD/i.test(yardTextAfterWeave))
     fail(spec.name + ": the Memory Weave return pictogram did not restore Cabinet Yard.");
@@ -4002,20 +3981,23 @@ async function runViewport(browser, spec) {
     notice: document.querySelector("#screen-content .crt-game-notice-copy")?.textContent || "",
     fallbackInserted: Boolean(document.querySelector("#screen-content [data-back-to-trace]")),
     title: document.querySelector("#screen-content .crt-game-heading h1")?.textContent || "",
-    activeSlot:
-      document.querySelector("#products .product[data-game-hotspot='photo-two']") !== null,
-  }));
+    archiveSelectors:
+      document.querySelectorAll("#products .product[data-category]").length === 8 &&
+      [...document.querySelectorAll("#products .product .product-label")]
+        .map((label) => label.textContent.trim())
+        .join("|") === "VIDEO|PHOTO|UTAU|DOCS|MUSIC|SOUND|NOTES|PERF" &&
+      ![...document.querySelectorAll("#products .product")].some((button) => button.dataset.gameHotspot || button.disabled),;
   if (
     !coinFeedbackState.sceneVisible ||
     !coinFeedbackState.readerVisible ||
     !/COIN ACCEPTED/i.test(coinFeedbackState.notice) ||
     coinFeedbackState.fallbackInserted ||
     !/CABINET YARD/i.test(coinFeedbackState.title) ||
-    !coinFeedbackState.activeSlot
+    !coinFeedbackState.archiveSelectors
   )
     fail(
       spec.name +
-        ": pressing COIN must preserve the active trace and report through A4. " +
+        ": pressing COIN must preserve the active trace and archive-category selectors while reporting through A4. " +
         JSON.stringify(coinFeedbackState),
     );
   yardActionCoverage.push("COIN / A4 feedback / preserve live scene");
@@ -4166,7 +4148,7 @@ async function runViewport(browser, spec) {
   )
     fail(spec.name + ": executing INSPECT moved one or more fixed CRT interaction zones.");
 
-  await activate(page.locator('#products .product[data-game-hotspot="photo-two"]'));
+  await openYardPhoto02FromArchive();
   await page.locator("#artifact.open").waitFor({ state: "visible", timeout: 10000 });
   const recordReturnPanel = page.locator(
     '#artifact-content .trace-navigation-panel[data-trace-navigation="archive-return"]',
@@ -4408,9 +4390,24 @@ async function runViewport(browser, spec) {
   };
 
   const openMemoryWeaveSpot = async (spotId, recordId) => {
-    const physicalSlot = page.locator("#products .product[data-game-hotspot='" + spotId + "']");
-    await physicalSlot.waitFor({ state: "visible", timeout: 10000 });
-    await activate(physicalSlot);
+    const categoryByRecord = {
+      "photo-251": "photo",
+      "photo-206": "photo",
+      "daily-2026-07-25": "text",
+      "sound-12": "sound",
+      tunnel: "video",
+    };
+    const category = categoryByRecord[recordId];
+    if (!category) throw new Error("No archive category for Memory Weave source " + recordId);
+    await activate(page.locator("#" + category));
+    await page.waitForFunction(
+      (expected) => window.JIHANKI_MACHINE?.getState?.().activeCategory === expected,
+      category,
+      { timeout: 10000 },
+    );
+    const source = page.locator('[data-archive-id="' + recordId + '"]');
+    await source.waitFor({ state: "visible", timeout: 10000 });
+    await activate(source);
     await page.locator("#artifact.open .artifact-title").waitFor({
       state: "visible",
       timeout: 10000,
@@ -4423,11 +4420,13 @@ async function runViewport(browser, spec) {
     if (!expectedTitle || displayedTitle !== expectedTitle)
       fail(
         spec.name +
-          ": physical Memory Weave source slot " +
-          spotId +
+          ": archive category " +
+          category +
           " did not open canonical source " +
           recordId +
-          ".",
+          " (former shortcut " +
+          spotId +
+          ").",
       );
     const backToTrace = page.locator('#artifact [data-game-trace-action="back"]');
     await backToTrace.waitFor({ state: "visible", timeout: 10000 });
@@ -4447,6 +4446,19 @@ async function runViewport(browser, spec) {
 
   // Start with a field-work source directly from its physical source bay.
   await openMemoryWeaveSpot("thread-diary", "daily-2026-07-25");
+  const unopenedRelationshipCopy = await page
+    .locator("#screen-content .crt-game-thread-row")
+    .evaluateAll((rows) => rows.map((row) => ({
+      claim: Boolean(row.querySelector(".crt-game-thread-claim")),
+      limitation: Boolean(row.querySelector(".crt-game-thread-limitation")),
+      prompt: Boolean(row.querySelector(".crt-game-thread-prompt")),
+    })));
+  if (
+    unopenedRelationshipCopy.length !== 2 ||
+    unopenedRelationshipCopy.some((row) => row.claim || row.limitation || !row.prompt)
+  )
+    fail(spec.name + ": Memory Weave disclosed a relationship claim/limit before its source records were opened.");
+
   const oneFieldEndpointRows = await page
     .locator("#screen-content .crt-game-thread-row")
     .evaluateAll((rows) => rows.map((row) => row.innerText));
@@ -4461,6 +4473,23 @@ async function runViewport(browser, spec) {
   // FOLLOW must stay with the relationship represented by the focused source.
   await openMemoryWeaveSource(2, "sound-12");
   await openMemoryWeaveSource(2, "tunnel");
+  const fieldWorkReadyCopy = await page
+    .locator("#screen-content .crt-game-thread-row")
+    .evaluateAll((rows) => rows.map((row) => ({
+      claim: Boolean(row.querySelector(".crt-game-thread-claim")),
+      limitation: Boolean(row.querySelector(".crt-game-thread-limitation")),
+      prompt: Boolean(row.querySelector(".crt-game-thread-prompt")),
+    })));
+  if (
+    fieldWorkReadyCopy.length !== 2 ||
+    fieldWorkReadyCopy[0].claim ||
+    fieldWorkReadyCopy[0].limitation ||
+    !fieldWorkReadyCopy[1].claim ||
+    !fieldWorkReadyCopy[1].limitation ||
+    fieldWorkReadyCopy[1].prompt
+  )
+    fail(spec.name + ": only the fully opened field-work relationship should disclose its claim/limit.");
+
   const fieldWorkReadyRows = await page
     .locator("#screen-content .crt-game-thread-row")
     .evaluateAll((rows) => rows.map((row) => row.innerText));
@@ -7139,7 +7168,7 @@ async function runViewport(browser, spec) {
     yard,
     yardMetrics,
     yardAxe,
-    arrowHotspotNavigation,
+    archiveSelectorNavigation,
     reducedMotion,
     actionBankTargets,
     actionBankKeyboard,
