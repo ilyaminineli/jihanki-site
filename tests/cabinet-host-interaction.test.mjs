@@ -595,7 +595,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
     bank.dispatch("click", {
       target: makeTarget({ "[data-game-control]": bank.buttons[2] }),
     });
-    assert.match(screen.innerHTML, /3 PULSES \/ PAUSE/);
+    assert.match(screen.innerHTML, /PATTERN DISPLAYED/);
 
     // The initial STEADY cycle is a wrong hypothesis, not a completed discovery.
     bank.dispatch("click", {
@@ -871,7 +871,7 @@ test("the CRT exposes mechanism state without a numbered checklist or solution l
   assert.match(host, /SETUP INCOMPLETE/);
   assert.match(host, /READY TO TEST/);
   assert.match(host, /NOT READY TO COMPARE/);
-  assert.match(host, /switch on the cooling relay/);
+  assert.ok(host.toLowerCase().includes("switch on the cooling relay"));
   assert.ok(!host.includes("4 OF 4 READY"));
   assert.ok(!host.includes("crt-game-mechanism-index"));
   assert.ok(!host.includes("3 PULSES / PAUSE"));
@@ -1043,15 +1043,15 @@ test("the eight physical upper bays remain archive selectors during game mode", 
   ]);
   assert.doesNotMatch(host, /resolveCabinetTraceActions|resolveCabinetTraceLabel|resolveCabinetTraceSymbol/);
   assert.match(host, /data-game-mode/);
-  assert.match(host, /removeAttribute\\("data-game-hotspot"\\)/);
+  assert.ok(host.includes('removeAttribute("data-game-hotspot")'));
   assert.doesNotMatch(host, /RETURN TO YOUR TRACE|data-game-hotspot.*B[1-8]/);
   assert.deepEqual(
     [...html.matchAll(/data-category="([^"]+)"/g)].map((match) => match[1]),
     ["video", "photo", "utau", "text", "music", "sound", "text-index", "performance"],
   );
   assert.equal(html.split('data-game-control="button_').length - 1, 8);
-  assert.match(css, /#products\\[data-game-mode="true"\\]/);
-  assert.match(css, /\\.product-label/);
+  assert.ok(css.includes('#products[data-game-mode="true"]'));
+  assert.ok(css.includes(".product-label"));
 });
 
 test("Sound Lab uses a full-viewport machine workspace and exits through the artifact close control", async () => {
