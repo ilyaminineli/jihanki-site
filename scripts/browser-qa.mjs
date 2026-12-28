@@ -5597,7 +5597,7 @@ async function runViewport(browser, spec) {
   await page.waitForFunction(
     () =>
       /MARKS INSPECTED/i.test(document.getElementById("screen-content")?.innerText || "") &&
-      /3 PULSES \/ PAUSE/i.test(document.getElementById("screen-content")?.innerText || ""),
+      /PATTERN DISPLAYED/i.test(document.getElementById("screen-content")?.innerText || ""),
     null,
     { timeout: 10000 },
   );
