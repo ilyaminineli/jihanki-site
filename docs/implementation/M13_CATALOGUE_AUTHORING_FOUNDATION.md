@@ -93,7 +93,7 @@ Tests are in `tests/archive-reference-audit.test.mjs` and cover archive/document
 
 ## 7. Fourth implementation slice — local cabinet preview
 
-The browser-only adapter is loaded by `index.html` as `js/archive-preview.js`. It accepts only a transaction result with `status: "ready-for-review"`, `writesPerformed: false`, a canonical collection source path and a complete `previewRecord`. It is disabled on production origins.
+The browser adapter is loaded by `index.html` as `js/archive-preview.js`. It delegates to the local-only `JIHANKI_MACHINE.previewItem` operation, which accepts only a transaction result with `status: "ready-for-review"`, `writesPerformed: false`, a canonical collection source path and a complete `previewRecord`. Production origins are rejected.
 
 For a local contributor session:
 
@@ -109,8 +109,8 @@ const preview = await fetch("./archive-preview.local.json", { cache: "no-store" 
 await window.JIHANKI_ARCHIVE_PREVIEW.open(preview);
 ```
 
-The proposal appears in the existing artifact window with an explicit LOCAL AUTHORING PREVIEW / NOT SAVED notice and its changed-field list. Documents use `JIHANKI_DOCUMENTS`; audio/video use `JIHANKI_MEDIA_RECORD`; ordinary text and images use the established cabinet presentation. The adapter does not call the machine transition API, does not write storage, and does not alter `window.JIHANKI_ARCHIVE`. Closing the preview returns to the previous focus target. The local output filename is ignored by Git.
+The proposal appears in the existing artifact window with an explicit LOCAL AUTHORING PREVIEW / NOT SAVED notice and its changed-field list. It uses the same machine-owned archive record reader as normal browsing; document, media, voicebank, text and image handling are not duplicated. The artifact overlay and reading-audio profile are transient machine-owned presentation state and are restored on close. Persistent view/category/selection/credits/transaction/navigation state and `window.JIHANKI_ARCHIVE` remain unchanged. The local output filename is ignored by Git.
 
-The desktop/mobile browser suite opens a synthetic title-only preview for canonical `photo-02`, confirms the preview surface and warning, and checks that the canonical title and machine snapshot remain unchanged before closing the existing artifact window. This establishes the preview bridge only; it does not approve the proposed edit or authorize canonical writes.
+The desktop/mobile browser suite opens a synthetic title-only preview for canonical `photo-02`, checks the preview surface and warning, verifies persistent machine state and canonical data remain unchanged, and confirms the prior overlay state is restored after close. This establishes the preview bridge only; it does not approve the proposed edit or authorize canonical writes.
 
-Production consumer migration remains a separate future decision after field-level parity evidence.
+**Remaining M13 work:** the transaction currently supplies a field-level changed-field diff. A source-level, reviewable Git patch workflow has not yet been produced. Keep M13 **IN PROGRESS** until that review artifact exists. Production consumer migration remains a separate future decision after field-level parity evidence.
