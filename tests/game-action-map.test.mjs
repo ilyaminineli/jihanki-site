@@ -3,9 +3,6 @@ import assert from "node:assert/strict";
 import {
   CABINET_GAME_ACTIONS,
   resolveCabinetGameAction,
-  resolveCabinetTraceActions,
-  resolveCabinetTraceLabel,
-  resolveCabinetTraceSymbol,
 } from "../js/game/action-map.mjs";
 
 const world = {
@@ -460,20 +457,4 @@ test("Context derives object and mechanism tools from the current scene", () => 
     tools.find((tool) => tool.target === "pulse-cycle-selector").reason,
     /THREE \/ REST/,
   );
-});
-
-test("trace-bank order, labels and symbols come from authored hotspot metadata", () => {
-  const scene = {
-    spots: [
-      { id: "second", traceOrder: 1, shortLabel: "Second / Trace" },
-      { id: "first", traceOrder: 0, shortLabel: "First / Trace", symbol: "↪" },
-    ],
-  };
-  const ordered = resolveCabinetTraceActions(scene);
-  assert.deepEqual(
-    ordered.map((spot) => spot.id),
-    ["first", "second"],
-  );
-  assert.equal(resolveCabinetTraceLabel(ordered[0]), "FIRST / TRACE");
-  assert.equal(resolveCabinetTraceSymbol(ordered[0]), "↪");
 });

@@ -330,7 +330,13 @@ test("compact CRT panels route long-form content through the machine-owned game 
   assert.match(host, /\.focus\(\{ preventScroll: !0 \}\)/);
   assert.match(css, /\.game-action-caption/);
   assert.match(css, /#screen-content \.crt-game-panel \.crt-game-back\s*\{[^}]*position:\s*static/);
-  assert.match(host, /resolveCabinetTraceActions as o/);
+  assert.doesNotMatch(host, /resolveCabinetTraceActions|resolveCabinetTraceLabel|resolveCabinetTraceSymbol/);
+  const slotSyncStart = host.indexOf("function q() {");
+  const slotSyncEnd = host.indexOf("\nfunction j()", slotSyncStart);
+  const slotSync = host.slice(slotSyncStart, slotSyncEnd);
+  assert.match(slotSync, /removeAttribute\("data-game-hotspot"\)/);
+  assert.match(slotSync, /e\.disabled = !1/);
+  assert.doesNotMatch(slotSync, /RETURN TO YOUR TRACE|B1–B8/);
 });
 test("the existing home CRT and canonical PHOTO record route remain unchanged without a duplicate timeline control", async () => {
   const machine = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");

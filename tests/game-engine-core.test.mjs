@@ -278,6 +278,7 @@ test("the engine accepts the current composite Cabinet Yard data without editing
   assert.equal(wrong.accepted, true);
   assert.equal(wrong.result.comparison, "misaligned");
   assert.match(wrong.result.response, /blurred band/i);
+  assert.doesNotMatch(wrong.result.response, /THREE\\s*\\/\\s*REST/i, "failed comparison must not reveal the solution");
   assert.equal(wrong.snapshot.questProgress["quest-three-marks"].status, "ready");
   assert.ok(!wrong.snapshot.inventoryObjectIds.includes("obj-return-rubbing"));
   assert.equal(engine.performAction("pulse-cycle-selector").accepted, true);
