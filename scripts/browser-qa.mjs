@@ -4320,7 +4320,7 @@ async function runViewport(browser, spec) {
           const id = source.getAttribute("data-archive-source-id");
           return {
             id,
-            title: source.textContent.split(" / ")[0].trim(),
+            title: source.textContent.trim().replace(/ \/ (?:OPENED|NOT OPENED)$/, ""),
             canonicalTitle: window.JIHANKI_ARCHIVE?.find((record) => record.id === id)?.title || "",
           };
         }),
