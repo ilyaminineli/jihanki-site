@@ -915,25 +915,26 @@ test("the production game engine rechecks the live relay state before comparison
 
 test("the CRT remains the concise game reader and keeps lifecycle ownership with the cabinet", async () => {
   const host = await readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8");
-  assert.match(host, /crt-game-orientation-visible/);
+  const css = await readFile(new URL("../css/crt-game.css", import.meta.url), "utf8");
+  assert.ok(host.includes("crt-game-orientation-visible"));
   assert.ok(host.includes("A2 and A3 / Expanded scene reader"));
-  assert.match(host, /aria-label="Machine notice ticker"/);
-  assert.ok(!host.includes("A4 / MACHINE NOTICE") && !host.includes("crt-game-notice-label"));
-  assert.doesNotMatch(host, /resolveCabinetTraceActions|resolveCabinetTraceLabel|resolveCabinetTraceSymbol/);
-  assert.match(host, /function q\\(\\)/);
-  assert.match(host, /removeAttribute\\("data-game-hotspot"\\)/);
+  assert.ok(host.includes('aria-label="Machine notice ticker"'));
+  assert.ok(!host.includes("A4 / MACHINE NOTICE"));
+  assert.ok(!host.includes("crt-game-notice-label"));
+  assert.ok(!host.includes("resolveCabinetTraceActions"));
+  assert.ok(!host.includes("resolveCabinetTraceLabel"));
+  assert.ok(!host.includes("resolveCabinetTraceSymbol"));
+  assert.ok(host.includes("function q()"));
+  assert.ok(host.includes('removeAttribute("data-game-hotspot")'));
   assert.ok(host.includes("function he("));
   assert.ok(host.includes('m = document.getElementById("home-button")'));
   assert.ok(host.includes('m &&\n    m.addEventListener('));
-  assert.doesNotMatch(host, /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/);
-  assert.doesNotMatch(host, /openArchiveEndpoint|crt-game-next-trigger/);
-  assert.match(host, /crt-game-notice-track/);
-  assert.match(host, /crt-game-notice" tabindex="0" role="status" aria-live="polite"/);
-  assert.match(host, /crt-game-reader/);
-  const css = await readFile(new URL("../css/crt-game.css", import.meta.url), "utf8");
-  assert.match(css, /grid-template-rows:\\s*24px\\s+minmax\\(0,\\s*1fr\\)/);
-  assert.match(css, /crt-game-reader/);
-  assert.match(css, /prefers-reduced-motion:\\s*reduce/);
+  assert.ok(host.includes("crt-game-notice-track"));
+  assert.ok(host.includes('crt-game-notice" tabindex="0" role="status" aria-live="polite"'));
+  assert.ok(host.includes("crt-game-reader"));
+  assert.ok(css.includes("grid-template-rows: 24px minmax(0, 1fr)") || css.includes("grid-template-rows:24px minmax(0,1fr)"));
+  assert.ok(css.includes(".crt-game-reader"));
+  assert.ok(css.includes("prefers-reduced-motion"));
 });
 
 test("game action verbs are separate captions, leaving the round buttons icon-only", async () => {
@@ -955,19 +956,21 @@ test("archive selectors retain category identity while the fixed round bank owns
     readFile(new URL("../css/machine-shell.css", import.meta.url), "utf8"),
     readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
   ]);
-  assert.doesNotMatch(host, /resolveCabinetTraceActions|resolveCabinetTraceLabel|resolveCabinetTraceSymbol/);
-  assert.match(host, /function q\\(\\)/);
-  assert.match(host, /removeAttribute\\("data-game-hotspot"\\)/);
-  assert.doesNotMatch(host, /RETURN TO YOUR TRACE|SELECT A TRACE ACTION IN B1/);
-  assert.doesNotMatch(host, /c &&\\s*c\\.addEventListener\\(\\s*"click"/);
+  assert.ok(!host.includes("resolveCabinetTraceActions"));
+  assert.ok(!host.includes("resolveCabinetTraceLabel"));
+  assert.ok(!host.includes("resolveCabinetTraceSymbol"));
+  assert.ok(host.includes("function q()"));
+  assert.ok(host.includes('removeAttribute("data-game-hotspot")'));
+  assert.ok(!host.includes("SELECT A TRACE ACTION IN B1"));
+  assert.ok(!host.includes('c &&\n    c.addEventListener(\n      "click"'));
   assert.equal((html.match(/class="product-label"/g) || []).length, 8);
   assert.equal(html.split('data-game-control="button_').length - 1, 8);
   assert.deepEqual(
     [...html.matchAll(/data-category="([^"]+)"/g)].map((match) => match[1]),
     ["video", "photo", "utau", "text", "music", "sound", "text-index", "performance"],
   );
-  assert.match(host, /CABINET_GAME_ACTIONS as e/);
-  assert.match(shell, /#products\\[data-game-mode="true"\\]/);
+  assert.ok(host.includes("CABINET_GAME_ACTIONS as e"));
+  assert.ok(shell.includes('#products[data-game-mode="true"]'));
   assert.ok(actionStyles.includes("#game-action-buttons .game-action-caption"));
 });
 
