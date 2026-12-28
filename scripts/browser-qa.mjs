@@ -3261,11 +3261,32 @@ async function runViewport(browser, spec) {
 
   // M16-A08: use the actual JIHANKI HOME sound control to enter quiet mode.
   // Keep the same archive/game route operational while ambient and SFX are muted.
-  await activate(page.locator("#home-button"));
-  await page.locator("#screen-content .home-boot").waitFor({
-    state: "visible",
-    timeout: 10000,
+  await page.evaluate(() => {
+    window.__jihankiHomeButtonClicks = 0;
+    document.getElementById("home-button")?.addEventListener(
+      "click",
+      () => { window.__jihankiHomeButtonClicks += 1; },
+      { capture: true },
+    );
   });
+  await activate(page.locator("#home-button"));
+  try {
+    await page.locator("#screen-content .home-boot").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+  } catch (error) {
+    const diagnostic = await page.evaluate(() => ({
+      homeButtonClicks: window.__jihankiHomeButtonClicks ?? 0,
+      screenText: document.getElementById("screen-content")?.innerText || "",
+      screenHtml: document.getElementById("screen-content")?.innerHTML.slice(0, 1800) || "",
+      machineState: window.JIHANKI_MACHINE?.getState?.() || null,
+      gameSceneVisible: Boolean(document.querySelector("#screen-content .crt-game-scene")),
+      gameMode: document.getElementById("products")?.getAttribute("data-game-mode"),
+      artifactOpen: document.getElementById("artifact")?.classList.contains("open") || false,
+    }));
+    throw new Error(spec.name + ": HOME did not return to the home boot surface. " + JSON.stringify(diagnostic));
+  }
   const homeAudioToggle = page.locator('#screen-content button[data-home-action="audio"]');
   await homeAudioToggle.waitFor({ state: "visible", timeout: 10000 });
   await activate(homeAudioToggle);
