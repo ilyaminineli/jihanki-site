@@ -3986,7 +3986,8 @@ async function runViewport(browser, spec) {
       [...document.querySelectorAll("#products .product .product-label")]
         .map((label) => label.textContent.trim())
         .join("|") === "VIDEO|PHOTO|UTAU|DOCS|MUSIC|SOUND|NOTES|PERF" &&
-      ![...document.querySelectorAll("#products .product")].some((button) => button.dataset.gameHotspot || button.disabled),;
+      ![...document.querySelectorAll("#products .product")].some((button) => button.dataset.gameHotspot || button.disabled),
+  }));
   if (
     !coinFeedbackState.sceneVisible ||
     !coinFeedbackState.readerVisible ||
