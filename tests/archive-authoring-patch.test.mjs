@@ -11,6 +11,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { generateArchiveRecordPatch } from "../scripts/archive-authoring-patch.mjs";
+import { loadCanonicalArchiveGroups } from "../scripts/archive-catalogue-inventory.mjs";
 
 function fixture() {
   const root = mkdtempSync(path.join(os.tmpdir(), "jihanki-authoring-patch-"));
@@ -263,5 +264,41 @@ test("rejects stale or schema-invalid transactions before producing a patch", ()
     assert.ok(invalidResult.diagnostics.some((item) => item.code === "ARCHIVE_SCHEMA_INVALID"));
   } finally {
     data.cleanup();
+  }
+});
+
+test("the CLI emits a review patch for a real canonical record without changing its source file", () => {
+  const root = process.cwd();
+  const groups = loadCanonicalArchiveGroups(root);
+  const original = structuredClone(groups.photos.find((record) => record.id === "photo-01"));
+  assert.ok(original, "canonical photo-01 fixture must exist");
+  const sourcePath = path.join(root, "data/archive/collections/photos.js");
+  const sourceBefore = readFileSync(sourcePath, "utf8");
+  const transactionPath = path.join(
+    os.tmpdir(),
+    "jihanki-archive-patch-" + process.pid + "-" + Date.now() + ".json",
+  );
+  const input = {
+    schemaVersion: 1,
+    operation: "update",
+    recordId: original.id,
+    sourceGroup: "photos",
+    expectedBefore: original,
+    proposedRecord: { ...original, title: original.title + " / PATCH REVIEW ONLY" },
+  };
+
+  try {
+    writeFileSync(transactionPath, JSON.stringify(input, null, 2), "utf8");
+    const result = spawnSync(
+      process.execPath,
+      [path.join(root, "scripts/archive-authoring-patch.mjs"), transactionPath],
+      { cwd: root, encoding: "utf8" },
+    );
+    assert.equal(result.status, 0, result.stderr || result.error?.message);
+    assert.match(result.stdout, /^diff --git a\/data\/archive\/collections\/photos\.js/m);
+    assert.match(result.stdout, /PATCH REVIEW ONLY/);
+    assert.equal(readFileSync(sourcePath, "utf8"), sourceBefore);
+  } finally {
+    rmSync(transactionPath, { force: true });
   }
 });
