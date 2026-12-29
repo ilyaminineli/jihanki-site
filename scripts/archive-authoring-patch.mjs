@@ -131,6 +131,7 @@ function parseObjectProperties(source, open, close) {
     if (source[cursor] === "}") break;
 
     const propertyLineStart = source.lastIndexOf("\n", cursor - 1) + 1;
+    const propertyKeyStart = cursor;
     const { key, end: keyEnd } = readPropertyKey(source, cursor);
     if (seen.has(key)) throw new Error("Duplicate top-level property '" + key + "' in source record.");
     seen.add(key);
@@ -184,7 +185,7 @@ function parseObjectProperties(source, open, close) {
 
     properties.push({
       key,
-      keyStart: cursor,
+      keyStart: propertyKeyStart,
       lineStart: propertyLineStart,
       valueStart,
       valueEnd,
