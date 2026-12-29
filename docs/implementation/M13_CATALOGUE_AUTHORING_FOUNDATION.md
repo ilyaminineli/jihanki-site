@@ -72,9 +72,10 @@ Tests in `tests/archive-authoring-transaction.test.mjs` cover valid diff output,
 
 ## 5. Next implementation sequence
 
-1. The read-only reference/caller audit is now available in `scripts/archive-reference-audit.mjs`; it resolves record/document references without guessing and lists static consumer source/line references.
-2. Completed: a local-only preview adapter opens validated transaction output in the existing cabinet artifact window and reuses the document/media renderers. Browser QA verifies the preview title, warning, canonical immutability and unchanged machine state.
-3. Keep production consumer migration as a later, separate task behind M12 field-level parity evidence.
+1. The read-only reference/caller audit is available in `scripts/archive-reference-audit.mjs`; it resolves record/document references without guessing and lists static consumer source/line references.
+2. Completed: a local-only preview adapter opens validated transaction output in the existing cabinet artifact window and reuses the document/media renderers. Browser QA verifies canonical immutability, unchanged persistent machine state and overlay restoration.
+3. Completed: `scripts/archive-authoring-patch.mjs` produces a deterministic, reviewable, one-file Git patch from a validated transaction. It is read-only and does not apply the patch.
+4. Keep production consumer migration as a later, separate task behind M12 field-level parity evidence.
 
 
 ## 6. Third implementation slice — source reference and consumer inventory
@@ -113,4 +114,36 @@ The proposal appears in the existing artifact window with an explicit LOCAL AUTH
 
 The desktop/mobile browser suite opens a synthetic title-only preview for canonical `photo-02`, checks the preview surface and warning, verifies persistent machine state and canonical data remain unchanged, and confirms the prior overlay state is restored after close. This establishes the preview bridge only; it does not approve the proposed edit or authorize canonical writes.
 
-**Remaining M13 work:** the transaction currently supplies a field-level changed-field diff. A source-level, reviewable Git patch workflow has not yet been produced. Keep M13 **IN PROGRESS** until that review artifact exists. Production consumer migration remains a separate future decision after field-level parity evidence.
+## 8. Fifth implementation slice — source-level review patch
+
+Generate a Git patch from the same transaction JSON used by the validation preview:
+
+```sh
+node scripts/archive-authoring-transaction.mjs ./photo-01-edit.json
+node scripts/archive-authoring-patch.mjs ./photo-01-edit.json > ./photo-01-review.patch
+```
+
+The first command emits the structured field-level preview. The second emits a deterministic, one-file unified Git patch to standard output; redirecting stdout creates a separate review artifact and does not change the canonical collection file.
+
+Before considering application, inspect the patch and run:
+
+```sh
+git apply --stat ./photo-01-review.patch
+git apply --check ./photo-01-review.patch
+```
+
+Only after explicit contributor/owner review should a separate command apply it:
+
+```sh
+git apply ./photo-01-review.patch
+git diff --check
+git diff -- data/archive/collections/
+```
+
+The generator accepts only the existing schema-version-1, single-record `update` transaction. It first runs the original transaction validator, then requires the ID to be globally unique across all nine canonical groups, locates the record in the declared source module, and compares the source-object parse with both the canonical loader and the exact `expectedBefore` snapshot. It changes only top-level fields listed in `changedFields`, preserving untouched source text and unrelated record objects. Nested changed fields are replaced as one serialized value; added fields are inserted deterministically, and removed root fields are removed with their own source line. The updated module is evaluated in isolation and checked against the exact proposed record and unchanged neighboring records before a patch is returned.
+
+The result carries the old/new Git blob hashes and a standard unified hunk. Stale snapshots, mismatched source text, duplicate IDs, invalid schemas, unsupported source syntax and any reconstructed output mismatch are rejected. CRLF source files are rejected rather than silently normalized. The CLI writes no canonical file and never runs `git apply`; it returns a patch only.
+
+Coverage in `tests/archive-authoring-patch.test.mjs` includes deterministic output, byte-for-byte source immutability, field replacement/addition/removal, nested values, a real `git apply --check` and apply against an isolated temporary repository, stale/source mismatch rejection, global duplicate-ID rejection, and a CLI smoke test against canonical `photo-01`.
+
+**Remaining M13 work:** production consumer migration remains a separate future decision after M12 field-level parity evidence. The patch generator completes the authoring review-artifact slice; it does not approve any proposed factual change, authorize automatic writes, or close M13 as a whole.
